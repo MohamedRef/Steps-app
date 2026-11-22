@@ -82,6 +82,23 @@ fn json_and_yaml_take_lists_and_count_by_question() {
 }
 
 #[test]
+fn mh_zip_packages_take_json_or_yaml_and_link_the_named_figure() {
+    let json = br#"[{"id":"MH-1","category":"MH","lecture":"cvs.L03","stem":"Stem?",
+        "options":["One","Two"],"answer":"B","image":"MH-1.png"}]"#;
+    let yaml = b"- id: MH-1\n  category: MH\n  lecture: cvs.L03\n  stem: Stem?\n  options: [One, Two]\n  answer: B\n  image: MH-1.png\n";
+    for (name, rows) in [("questions.json", json.as_slice()), ("questions.yaml", yaml.as_slice())] {
+        let zip = zip_of(&[(name, rows), ("figures/mh-1.PNG", PNG)]);
+        let checked = check("mh.zip", &zip);
+        assert!(checked.problems.is_empty(), "{:?}", checked.problems);
+        let [question] = checked.questions.as_slice() else {
+            panic!("expected one question from {name}");
+        };
+        assert_eq!(steps_core::exam::Set::of_tags(&question.item().tags), steps_core::exam::Set::Vq);
+        assert_eq!(question.image.as_ref().map(|image| image.kind.as_str()), Some("image/png"));
+    }
+}
+
+#[test]
 fn questions_filed_under_mh_join_the_mh_bank_itself() {
     let json = r#"[{"id": "VQ-1315", "category": "mh", "lecture": "imm.L04", "topic": "Immunosuppressants",
         "stem": "Which drug binds cyclophilin?", "options": ["Cyclosporine", "Sirolimus"], "answer": "A"}]"#;

@@ -35,9 +35,8 @@ class DocumentActivity : Activity() {
                     .setType(if (name.endsWith(".json")) "application/json" else "application/octet-stream")
                     .putExtra(Intent.EXTRA_TITLE, intent.getStringExtra(EXTRA_NAME) ?: "steps-export.json")
             } else {
-                // The caller's types (a restore: JSON; questions from a file:
-                // Excel, zip, JSON, YAML). Some providers label JSON and YAML as
-                // octet-stream or plain text, so callers list those too.
+                // Questions can come from providers that mislabel ZIP files.
+                // With */* let the importer validate the selected file.
                 val types =
                     intent.getStringExtra(EXTRA_TYPES)?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }
                         ?.takeIf { it.isNotEmpty() }
@@ -45,7 +44,9 @@ class DocumentActivity : Activity() {
                 Intent(Intent.ACTION_OPEN_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE)
                     .setType("*/*")
-                    .putExtra(Intent.EXTRA_MIME_TYPES, types.toTypedArray())
+                    .apply {
+                        if ("*/*" !in types) putExtra(Intent.EXTRA_MIME_TYPES, types.toTypedArray())
+                    }
             }
         try {
             @Suppress("DEPRECATION")

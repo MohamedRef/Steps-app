@@ -92,25 +92,10 @@ fn documents_are_android_only() {
     assert!(documents::POLL < Duration::from_secs(1));
 }
 
-/// #834: the Android picker greyed out Excel and zip files for questions from
-/// a file, because it offered only a backup's types.
 #[test]
-fn the_questions_picker_offers_every_kind_of_file_it_reads() {
-    for (kind, mime) in [
-        ("xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
-        ("zip", "application/zip"),
-        ("json", "application/json"),
-        ("yaml", "application/yaml"),
-        ("yml", "application/x-yaml"),
-    ] {
-        assert!(documents::QUESTIONS.contains(&mime), "{kind}: {mime}");
-    }
-    // A restore still offers only a backup's types.
-    assert!(!documents::BACKUP.iter().any(|t| t.contains("spreadsheet") || t.contains("zip")));
-    // The types reach Kotlin as one comma-separated string.
-    for t in documents::QUESTIONS.iter().chain(documents::BACKUP) {
-        assert!(!t.contains(',') && t.contains('/'), "{t}");
-    }
+fn the_questions_picker_does_not_filter_by_provider_mime_type() {
+    assert_eq!(documents::QUESTIONS, &["*/*"]);
+    assert_eq!(documents::BACKUP, &["application/json", "application/octet-stream", "text/plain"]);
 }
 
 #[test]
