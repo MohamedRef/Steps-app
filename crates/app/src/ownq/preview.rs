@@ -40,7 +40,19 @@ pub(super) fn QuestionPreview(
             aria_modal: "true",
             aria_labelledby: "ownq-preview-title",
             onmounted: move |_| {
-                document::eval("document.querySelector('.ownq-preview')?.showModal()");
+                document::eval(r#"
+                    const dialog = document.querySelector('.ownq-preview');
+                    if (dialog && !dialog.open) {
+                        const opener = document.activeElement;
+                        dialog.showModal();
+                        const observer = new MutationObserver(() => {
+                            if (dialog.isConnected) return;
+                            observer.disconnect();
+                            if (opener?.isConnected) opener.focus({ preventScroll: true });
+                        });
+                        observer.observe(document.body, { childList: true, subtree: true });
+                    }
+                "#);
             },
             onkeydown: move |event: KeyboardEvent| {
                 if event.key() == Key::Escape {
