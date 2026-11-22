@@ -3,11 +3,13 @@
 //! Below: his categories, each with how many questions, to delete one.
 
 use std::path::PathBuf;
+use std::rc::Rc;
 
 use dioxus::prelude::*;
 use steps_core::ownq::{self, OwnQuestion, Places, Plan, RowProblem};
 
 use super::file::{self, Read, Shape};
+use super::preview::Figures;
 use super::report::{self, Report, ReportView};
 use crate::content::Library;
 use crate::i18n::ownq as tx;
@@ -46,7 +48,7 @@ pub struct Checked {
     pub problems: Vec<String>,
     /// What it would do, question by question.
     pub report: Report,
-    figures: Vec<(ownq::Image, Vec<u8>)>,
+    figures: Figures,
 }
 
 /// Reads and checks a file; what a tap on «ضيفهم» would store.
@@ -65,7 +67,7 @@ pub fn check(name: &str, bytes: &[u8]) -> Checked {
     let existing = crate::store::shared().own_questions();
     let plan = ownq::plan(&existing, &questions);
     let report = report::report(&questions, &existing, &plan, problems.clone());
-    let figures = read.figures(&questions);
+    let figures = Rc::from(read.figures(&questions));
     Checked { questions, plan, problems, report, figures }
 }
 
@@ -90,8 +92,6 @@ pub fn reopen(review: &crate::store::Review) {
 #[component]
 pub fn OwnQuestionsCard() -> Element {
     let review = crate::store::use_review();
-    let ui = use_context::<crate::Ui>();
-    let settings = use_context::<crate::settings::SettingsNav>();
     let mut step = use_signal(|| match LAST.peek().as_ref() {
         Some((name, report)) => Step::Done { name: name.clone(), report: Box::new(report.clone()) },
         None => Step::Pick,
@@ -215,7 +215,7 @@ pub fn OwnQuestionsCard() -> Element {
                         strong { {tx::will(read.report.new.len(), read.report.changed.len(), &names(&read.report))} }
                     }
                 }
-                ReportView { report: read.report.clone(), done: false }
+                ReportView { report: read.report.clone(), done: false, figures: read.figures.clone() }
                 if !read.problems.is_empty() && adds > 0 {
                     p { class: "muted small", {tx::SKIPPED} }
                 }
@@ -248,17 +248,8 @@ pub fn OwnQuestionsCard() -> Element {
         Step::Done { name, report } => {
             rsx! {
                 p { class: "small", "{tx::FILE} " bdi { dir: "ltr", "{name}" } }
-                p { role: "status", strong { {tx::done(report.new.len(), report.changed.len(), &names(&report))} } }
                 ReportView { report: (*report).clone(), done: true }
                 div { class: "row",
-                    for (i, (set, c)) in report.sets().into_iter().enumerate() {
-                        button {
-                            key: "{set}",
-                            class: if i == 0 { "btn btn-primary" } else { "btn btn-tonal" },
-                            onclick: move |_| report::open_category(ui, settings, &c),
-                            {tx::open_set(&set)}
-                        }
-                    }
                     button { class: "btn btn-secondary", onclick: move |_| restart(), {tx::AGAIN} }
                 }
             }

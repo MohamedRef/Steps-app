@@ -41,11 +41,11 @@ Picking a file shows what it would do, question by question, like Anki's import 
   - its lecture and topic, its page, and its answer;
   - for a changed question, what changed («اتغيّر: الإجابة بقت C (كانت B)، الشرح», from `steps_core::ownq::changes`). A question that moved to another lecture also says that its answers start again.
 - each row left out, with where it is and why.
+- tapping a question opens its complete preview in Settings, with its figure from the archive, choices, correct answer and any explanations, before «ضيفهم».
 
 «ضيفهم» stores the new and changed rows and turns the same view into what the import did:
 - «اتضاف سؤالين في «أسئلة MH»», and the tiles «اتضاف», «اتعدّل», «زي ما هو» and «اتساب»;
-- a tap on a listed question closes Settings and opens it in the bank;
-- «افتح أسئلة MH في البنك» opens the bank on that set.
+- tapping the result summary shows the questions added in this batch (or the edited ones if none were added); a tap on a listed question opens its full preview again. From the preview, «افتح السؤال ده في البنك» opens that question. The category list underneath still opens a whole bank.
 
 The report stays while Steps is open, until another file is read or «ضيف ملف تاني» is tapped, so it is still there after opening a question from it.
 
