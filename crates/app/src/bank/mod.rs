@@ -406,7 +406,8 @@ pub fn open_set(mut ui: crate::Ui, set: exam::Set) {
         *PHASE.write() = Phase::Setup;
     }
     ui.screen.set(crate::Screen::Bank);
-    to_top();
+    // The bank can already be selected under a tool page (e.g. UWorld).
+    crate::lecture::close_all();
 }
 
 /// The course in view changed: lecture and topic picks of other courses go.
