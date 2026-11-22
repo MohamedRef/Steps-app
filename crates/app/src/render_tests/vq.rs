@@ -154,6 +154,24 @@ fn unlocked_the_question_its_figure_and_its_chip_show() {
 }
 
 #[test]
+fn mh_sidebar_reopens_the_bank_from_a_tool_page() {
+    testing::install();
+    let mut app = App::open(Screen::Today);
+    open_data(&mut app);
+    type_key(&mut app, &testing::key().text());
+    app.assert_has(tx::SAID_OPENED);
+    app.tap(crate::i18n::settings::CLOSE);
+    app.tap_tab(Screen::Learn);
+
+    app.tap(tx::SET);
+    app.assert_has(tx::BANK_TITLE);
+    app.tap(crate::i18n::qbank::PAGE_TITLE);
+    app.assert_lacks(tx::BANK_TITLE);
+    app.tap(tx::SET);
+    app.assert_has(tx::BANK_TITLE);
+}
+
+#[test]
 fn another_key_stays_locked_with_no_error() {
     testing::install();
     let mut app = App::open(Screen::Today);
