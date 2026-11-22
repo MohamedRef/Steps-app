@@ -30,7 +30,7 @@ A lecture that isn't one is named with the lectures its course has (`imm.L01` to
 
 ## Adding and updating
 
-On Android the file can also come from outside Steps (#836): **share** it to Steps, or **«Open with» Steps**, from Files, Drive or a chat app. Steps opens Settings › بياناتك with the file already read, as if picked in the card. A JSON file that is a Steps backup goes to the restore card instead. `app.steps.ShareActivity` copies the file into the app (at most 50 MB) and keeps its name in `PendingFile`; `crate::inbox` takes it when Steps comes to the front and hands it to the card. The manifest offers Steps for the same types as the card's picker (`platform::documents::QUESTIONS`, which a test checks against the manifest).
+On Android the file can also come from outside Steps (#836): **share** it to Steps, or **«Open with» Steps**, from Files, Drive or a chat app. Steps opens Settings › بياناتك with the file already read, as if picked in the card. A JSON file that is a Steps backup goes to the restore card instead. `app.steps.ShareActivity` copies the file into the app (at most 50 MB) and keeps its name in `PendingFile`; `crate::inbox` takes it when Steps comes to the front and hands it to the card. The manifest lists the file types Steps can open from other apps. In Steps, «اختار ملف» lets you select archives even if the file provider labels them with a different type. Steps checks the format after selection.
 
 Picking a file shows what it would do, question by question, like Anki's import log (`ownq/report.rs`, 2026-11-20):
 - a sentence that names the bank: «هيتضاف 12 سؤال ويتعدّل 3 أسئلة في «أسئلة Pathoma»»;

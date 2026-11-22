@@ -50,10 +50,9 @@ fn the_waiting_file_is_read_once_and_its_copy_deleted() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
-/// What the manifest offers Steps for is what the questions picker offers
-/// (plain text is the text share's own filter).
+/// Files the manifest offers Steps for, apart from its plain text share filter.
 #[test]
-fn the_manifest_takes_every_kind_of_file_the_questions_picker_does() {
+fn the_manifest_takes_shared_question_file_types() {
     let manifest = include_str!("../../../android/src/main/AndroidManifest.xml");
     let share =
         manifest.split("app.steps.ShareActivity").nth(1).unwrap().split("</activity>").next().unwrap();
@@ -63,7 +62,18 @@ fn the_manifest_takes_every_kind_of_file_the_questions_picker_does() {
             .filter(|f| f.contains(action))
             .find(|f| f.contains("application/zip"))
             .unwrap_or_else(|| panic!("no file filter for {action}"));
-        for t in crate::platform::documents::QUESTIONS.iter().filter(|t| **t != "text/plain") {
+        for t in [
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "application/vnd.ms-excel",
+            "application/zip",
+            "application/x-zip-compressed",
+            "application/json",
+            "application/yaml",
+            "application/x-yaml",
+            "text/yaml",
+            "text/x-yaml",
+            "application/octet-stream",
+        ] {
             assert!(filter.contains(&format!("android:mimeType=\"{t}\"")), "{action}: {t}");
         }
     }

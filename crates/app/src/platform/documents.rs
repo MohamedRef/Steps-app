@@ -41,22 +41,9 @@ pub fn save(path: &str, name: &str) -> Result<(), String> {
 /// octet-stream or plain text.
 pub const BACKUP: &[&str] = &["application/json", "application/octet-stream", "text/plain"];
 
-/// What questions from a file pick: an Excel sheet, a zip, JSON or YAML (#834).
-/// Providers label YAML several ways, and some give a sheet or a zip a generic
-/// type; the file is read by its extension, so a wrong pick is still told.
-pub const QUESTIONS: &[&str] = &[
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "application/vnd.ms-excel",
-    "application/zip",
-    "application/x-zip-compressed",
-    "application/json",
-    "application/yaml",
-    "application/x-yaml",
-    "text/yaml",
-    "text/x-yaml",
-    "application/octet-stream",
-    "text/plain",
-];
+/// Let the questions picker show files even when a provider gives an archive
+/// an unusual MIME type. The importer checks the actual file after selection.
+pub const QUESTIONS: &[&str] = &["*/*"];
 
 /// Shows the system file picker, offering files of `types` (MIME types).
 pub fn open(types: &[&str]) -> Result<(), String> {
