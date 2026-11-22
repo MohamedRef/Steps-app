@@ -159,7 +159,9 @@ fn mh_sidebar_reopens_the_bank_from_a_tool_page() {
     let mut app = App::open(Screen::Today);
     open_data(&mut app);
     type_key(&mut app, &testing::key().text());
+    app.assert_has(tx::SAID_OPENED);
     app.tap(crate::i18n::settings::CLOSE);
+    app.tap_tab(Screen::Learn);
 
     app.tap(tx::SET);
     app.assert_has(tx::BANK_TITLE);
