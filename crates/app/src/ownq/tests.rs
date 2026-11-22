@@ -266,58 +266,67 @@ fn a_report_names_each_question_and_what_a_file_again_changes() {
 }
 
 #[test]
-fn the_card_shows_what_a_file_will_do_and_did_and_opens_each_question() {
+fn an_mh_import_previews_the_full_question_and_lists_its_batch_after_saving() {
     use super::report::Group;
     use i18n::ownq as tx;
 
     let mut app = App::open(Screen::Today);
+    let old = JSON.replace("U-1", "MH-OLD").replace("UWorld notes", "MH");
+    let old = check("old.json", old.as_bytes());
+    crate::store::shared().put_own_questions(&old.questions, &[]).unwrap();
+
     app.tap(Screen::Settings.label());
     app.tap(i18n::settings::DATA);
+    let mut batch: serde_json::Value = serde_json::from_str(JSON).unwrap();
+    let imported = &mut batch["questions"][0];
+    imported["category"] = "MH".into();
+    imported["id"] = "MH-NEW".into();
+    imported["image"] = "MH-NEW.png".into();
+    imported["stem"] = format!("Which murmur? {} End of the full question.", "word ".repeat(40)).into();
+    let zip = zip_of(&[("questions.json", batch.to_string().as_bytes()), ("images/MH-NEW.png", PNG)]);
     app.run(|| {
         *crate::inbox::QUESTIONS.write() =
-            Some(crate::inbox::Arrived { name: "q.json".into(), bytes: Some(JSON.as_bytes().to_vec()) })
+            Some(crate::inbox::Arrived { name: "mh.zip".into(), bytes: Some(zip) })
     });
     app.wait(50);
 
-    // Before: the row left out first, with why; then what it adds.
     app.assert_has(tx::group_title(Group::Skipped, false));
     app.assert_has("«C»");
     app.tap(tx::group(Group::New, false));
-    app.assert_has(tx::group_title(Group::New, false));
-    app.assert_has("U-1");
-    app.assert_has("Which murmur is holosystolic at the apex?");
+    app.assert_has("MH-NEW");
+    app.assert_lacks("End of the full question.");
+    app.tap("MH-NEW");
+    app.assert_has(tx::PREVIEW);
+    app.assert_has("End of the full question.");
+    app.assert_has("Mitral regurgitation");
+    app.assert_has("Right. Apex, to the axilla.");
     app.assert_has(&tx::answer('B'));
-    app.assert_has(tx::VIDEO);
-    assert!(!app.can_tap("Which murmur is holosystolic"), "not added yet: nothing to open");
+    assert!(app.html().contains("data:image/png;base64,"));
+    assert_eq!(crate::store::shared().own_questions().len(), 1, "preview does not save");
+    app.tap("ownq-preview-close");
 
-    // After: what it did, by question.
     app.tap(tx::APPLY);
-    let set = tx::set("UWorld notes");
-    app.assert_has(&tx::done(1, 0, std::slice::from_ref(&set)));
+    let summary = tx::done(1, 0, &[crate::i18n::vq::SET.into()]);
+    app.tap(tx::group(Group::Skipped, true));
+    app.tap(&summary);
     app.assert_has(tx::group_title(Group::New, true));
-    app.assert_has(tx::TAP_TO_OPEN);
+    app.assert_has("MH-NEW");
+    app.assert_lacks("MH-OLD");
 
-    // The category opens in the bank.
-    app.tap(&tx::open_set(&set));
+    app.tap("MH-NEW");
+    app.assert_has(tx::PREVIEW);
+    app.assert_has("End of the full question.");
+    app.tap(tx::OPEN_QUESTION);
     app.assert_lacks(tx::TITLE);
-    app.assert_has(&tx::bank_title("UWorld notes"));
-
-    // Back in Settings the report is still there, and a question opens.
-    app.tap(Screen::Settings.label());
-    app.tap(i18n::settings::DATA);
-    app.assert_has(tx::group_title(Group::New, true));
-    app.tap("Which murmur is holosystolic at the apex?");
-    app.assert_lacks(tx::TITLE);
-    app.assert_has("Which murmur is holosystolic at the apex?");
     app.assert_has("Mitral regurgitation");
 
-    // Another file starts afresh; the category list opens the bank too.
+    // The batch survives closing Settings, and a new import clears it.
     app.tap(Screen::Settings.label());
     app.tap(i18n::settings::DATA);
+    app.assert_has(tx::group_title(Group::New, true));
     app.tap(tx::AGAIN);
     app.assert_lacks(tx::group_title(Group::New, true));
     app.assert_has(tx::PICK);
-    assert!(app.can_tap(&tx::open_set(&set)));
 }
 
 #[test]

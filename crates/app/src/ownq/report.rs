@@ -2,15 +2,16 @@
 //! log (Mohamed, 2026-11-20): before «ضيفهم» what it would add, change, keep
 //! and leave out, and after it what it did. Each question shows its number,
 //! lecture, page, the start of its stem, its answer, and whether it has a
-//! figure or a video; a changed one says what changed. After the import a
-//! question opens in the bank with a tap.
+//! figure or a video. Tapping a row previews the complete question.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::rc::Rc;
 
 use dioxus::prelude::*;
 use steps_core::exam::Set;
 use steps_core::ownq::{self, Field, OwnQuestion, Plan};
 
+use super::preview::{Figures, QuestionPreview};
 use crate::content::Library;
 use crate::i18n::ownq as tx;
 
@@ -38,6 +39,7 @@ pub struct Line {
     pub category: String,
     /// The bank item it is (to open it).
     pub item_id: String,
+    pub question: Rc<OwnQuestion>,
     /// «مناعة › Immunosuppressants», with its topic's title when it has one.
     pub place: String,
     pub page: Option<u32>,
@@ -161,6 +163,7 @@ fn line(lib: &Library, q: &OwnQuestion, old: Option<&OwnQuestion>) -> Line {
         id: q.id.clone(),
         category: q.category.clone(),
         item_id: q.item_id(),
+        question: Rc::new(q.clone()),
         place,
         page: q.page,
         stem: stem_start(&q.stem),
@@ -196,24 +199,40 @@ pub fn open_category(ui: crate::Ui, settings: crate::settings::SettingsNav, cate
     crate::bank::open_set(ui, Set::of_category(category));
 }
 
-/// The report: a tile per group (each shows its list), then the list.
-/// After the import (`done`), a question opens in the bank.
+/// Filter the file by outcome and preview its questions before or after saving.
 #[component]
-pub fn ReportView(report: Report, done: bool) -> Element {
+pub fn ReportView(report: Report, done: bool, #[props(default)] figures: Figures) -> Element {
     // His pick, while it still has questions (another file may come in).
-    let mut picked = use_signal(|| None::<Group>);
-    let ui = use_context::<crate::Ui>();
-    let settings = use_context::<crate::settings::SettingsNav>();
-    let several = report.sets().len() > 1;
+    let mut picked = use_signal(|| None::<(bool, Group)>);
+    let mut selected = use_signal(|| None::<Line>);
+    let mut limit = use_signal(|| SHOWN);
+    let set_names: Vec<_> = report.sets().into_iter().map(|(name, _)| name).collect();
+    let several = set_names.len() > 1;
     let tone = |g: Group| match g {
         Group::New => "good",
         Group::Changed => "accent",
         Group::Same => "",
         Group::Skipped => "bad",
     };
-    let group = picked().filter(|g| report.count(*g) > 0).or_else(|| report.first(done));
+    let group = picked()
+        .filter(|(was_done, g)| *was_done == done && report.count(*g) > 0)
+        .map(|(_, g)| g)
+        .or_else(|| report.first(done));
     let count = group.map_or(0, |g| report.count(g));
     rsx! {
+        if done {
+            div { role: "status",
+                button {
+                    class: "tap tap-plain ownq-summary",
+                    onclick: move |_| {
+                        picked.set(None);
+                        limit.set(SHOWN);
+                        document::eval("document.getElementById('ownq-import-group')?.focus()");
+                    },
+                    strong { {tx::done(report.new.len(), report.changed.len(), &set_names)} }
+                }
+            }
+        }
         div { class: "stat-tiles ownq-tiles",
             for g in Group::ALL {
                 button {
@@ -222,14 +241,17 @@ pub fn ReportView(report: Report, done: bool) -> Element {
                     "data-tone": tone(g),
                     "aria-pressed": if group == Some(g) { "true" } else { "false" },
                     disabled: report.count(g) == 0,
-                    onclick: move |_| picked.set(Some(g)),
+                    onclick: move |_| {
+                        picked.set(Some((done, g)));
+                        limit.set(SHOWN);
+                    },
                     span { class: "stat-num", "{report.count(g)}" }
                     span { class: "stat-label", {tx::group(g, done)} }
                 }
             }
         }
         if let Some(g) = group {
-            h3 { class: "label ownq-group",
+            h3 { id: "ownq-import-group", class: "label ownq-group", tabindex: "-1",
                 {tx::group_title(g, done)}
                 " "
                 span { class: "num-ltr", "({count})" }
@@ -244,37 +266,34 @@ pub fn ReportView(report: Report, done: bool) -> Element {
                     p { class: "muted small", {tx::MORE_PROBLEMS} }
                 }
             } else {
-                if done {
-                    p { class: "muted small", {tx::TAP_TO_OPEN} }
-                }
+                p { class: "muted small", {tx::TAP_TO_PREVIEW} }
                 ul { class: "tap-list ownq-lines", role: "list",
-                    for l in report.lines(g).iter().take(SHOWN).cloned() {
+                    for l in report.lines(g).iter().take(limit()).cloned() {
                         li { key: "{l.category}/{l.id}",
-                            if done {
-                                button {
-                                    class: "tap tap-row",
-                                    onclick: {
-                                        let item = l.item_id.clone();
-                                        move |_| {
-                                            settings.close();
-                                            crate::bank::open_question(ui, &item);
-                                        }
-                                    },
-                                    LineBody { line: l.clone(), several }
-                                    span { class: "chev", aria_hidden: "true" }
-                                }
-                            } else {
-                                div { class: "ownq-line",
-                                    LineBody { line: l.clone(), several }
-                                }
+                            button {
+                                class: "tap tap-row",
+                                aria_haspopup: "dialog",
+                                onclick: {
+                                    let line = l.clone();
+                                    move |_| selected.set(Some(line.clone()))
+                                },
+                                LineBody { line: l.clone(), several }
+                                span { class: "chev", aria_hidden: "true" }
                             }
                         }
                     }
                 }
-                if count > SHOWN {
-                    p { class: "muted small", {tx::more(count - SHOWN)} }
+                if count > limit() {
+                    button {
+                        class: "btn btn-secondary",
+                        onclick: move |_| limit += SHOWN,
+                        {tx::more(count - limit())}
+                    }
                 }
             }
+        }
+        if let Some(line) = selected() {
+            QuestionPreview { line, done, figures, onclose: move |_| selected.set(None) }
         }
     }
 }

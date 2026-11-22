@@ -74,7 +74,9 @@ pub fn open_set(set: &str) -> String {
 
 pub const FIGURE: &str = "صورة";
 pub const VIDEO: &str = "فيديو";
-pub const TAP_TO_OPEN: &str = "دوس على أي سؤال تفتحه في البنك.";
+pub const TAP_TO_PREVIEW: &str = "دوس على أي سؤال عشان تشوفه كامل.";
+pub const PREVIEW: &str = "معاينة السؤال";
+pub const OPEN_QUESTION: &str = "افتح السؤال ده في البنك";
 pub const MOVED: &str = "اتنقل لمحاضرة تانية، فإجاباتك عليه هتبدأ من الأول.";
 
 /// A report tile: what a file does (or did) to its questions.
@@ -114,9 +116,9 @@ pub fn answer(letter: char) -> String {
     format!("الإجابة {letter}")
 }
 
-/// «و23 سؤال كمان.»: questions a report lists no more of.
+/// Show another page of the current import group.
 pub fn more(n: usize) -> String {
-    format!("و{} كمان.", count(n, &QUESTION))
+    format!("اعرض الباقي ({})", count(n, &QUESTION))
 }
 
 /// A part of a question, as «اتغيّر: …» names it.

@@ -9,6 +9,7 @@
 
 pub mod file;
 pub(crate) mod import;
+mod preview;
 pub(crate) mod report;
 #[cfg(test)]
 mod tests;
@@ -86,12 +87,16 @@ pub fn image_url(item_id: &str) -> Option<String> {
         return Some(url.clone());
     }
     let bytes = crate::store::shared().own_image(&image)?;
-    let url = format!("data:{};base64,{}", image.kind, STANDARD.encode(bytes));
+    let url = image_data_url(&image, &bytes);
     if cache.len() > 64 {
         cache.clear();
     }
     cache.insert(image.sha256.clone(), url.clone());
     Some(url)
+}
+
+fn image_data_url(image: &steps_core::ownq::Image, bytes: &[u8]) -> String {
+    format!("data:{};base64,{}", image.kind, STANDARD.encode(bytes))
 }
 
 /// Whether the question has a figure still on its way from another device.
