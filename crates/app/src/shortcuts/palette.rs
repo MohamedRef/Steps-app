@@ -353,13 +353,13 @@ fn lesson_of(lib: &Library, lecture: &str, topic: &str) -> Option<String> {
     file.lessons.iter().find(|l| l.topics.iter().any(|t| t == topic)).map(|l| l.id.clone())
 }
 
-fn follow(go: Go, mut ui: Ui, settings: SettingsNav) {
+fn follow(go: Go, ui: Ui, settings: SettingsNav) {
     open(false);
     if !matches!(go, Go::Settings | Go::Section(_)) {
         settings.close();
     }
     match go {
-        Go::Screen(screen) => ui.screen.set(screen),
+        Go::Screen(screen) => crate::navigate(ui, screen),
         Go::Tool(label) => {
             if let Some(tool) = crate::more::TOOLS.iter().find(|t| t.label == label) {
                 (tool.open)(ui);

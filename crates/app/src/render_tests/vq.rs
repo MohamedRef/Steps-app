@@ -93,6 +93,8 @@ fn unlocked_the_question_its_figure_and_its_chip_show() {
     app.tap(crate::i18n::bank::SET_STEPS);
     app.assert_lacks(tx::BANK_TITLE);
 
+    // From UWorld over Bank, quick search must show the question above it.
+    app.tap(crate::i18n::qbank::PAGE_TITLE);
     // Quick search: the question, and its video by name and link.
     search(&mut app, "vq 1");
     app.assert_has(tx::KIND);
@@ -101,6 +103,7 @@ fn unlocked_the_question_its_figure_and_its_chip_show() {
     app.assert_has("https://www.youtube.com/watch?v=Fixture_0-1");
     app.tap("VQ-0001");
     app.assert_has(testing::STEM);
+    assert!(!app.run(crate::lecture::is_open));
     let alt = tx::figure_alt("VQ-0001");
     assert!(app.html().contains("data:image/webp;base64,UklGR"), "the figure, from the sealed file");
     app.assert_has(&alt);

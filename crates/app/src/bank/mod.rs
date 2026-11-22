@@ -395,7 +395,7 @@ pub fn practise(mut ui: crate::Ui, lecture: &str, topic: Option<String>) {
         *PHASE.write() = Phase::Setup;
     }
     ui.screen.set(crate::Screen::Bank);
-    to_top();
+    crate::lecture::close_all();
 }
 
 /// Opens the bank on one set of questions (the side menu's «أسئلة MH»). A
@@ -419,6 +419,7 @@ pub fn course_changed() {
 /// progress stays: the bank shows it, and the question waits.
 pub fn open_question(mut ui: crate::Ui, id: &str) {
     ui.screen.set(crate::Screen::Bank);
+    crate::lecture::close_all();
     if matches!(*PHASE.peek(), Phase::Running(_)) {
         return;
     }
