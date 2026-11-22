@@ -159,6 +159,19 @@ fn more_holds_the_screens_off_the_phone_bar_and_the_tools() {
 }
 
 #[test]
+fn choosing_the_same_screen_from_more_dismisses_its_tool_page() {
+    let mut app = App::open(Screen::Stats);
+    app.tap("nav-more");
+    super::sheets::tap_row(&mut app, "more-row", crate::i18n::notes::LIST_TITLE);
+    assert!(app.run(crate::lecture::is_open));
+
+    app.tap("nav-more");
+    super::sheets::tap_row(&mut app, "more-row", Screen::Stats.label());
+    assert_eq!(screen(&app), "Stats");
+    assert!(!app.run(crate::lecture::is_open));
+}
+
+#[test]
 fn more_closes_by_its_button_the_backdrop_escape_or_a_second_tap() {
     let mut app = start();
     app.tap("nav-more");

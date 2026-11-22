@@ -158,8 +158,7 @@ fn follow(msg: &str, ui: Ui, settings: SettingsNav) {
         Some(Command::Go(screen)) => {
             open_sheet(false);
             settings.close();
-            let mut s = ui.screen;
-            s.set(screen);
+            crate::navigate(ui, screen);
         }
         Some(Command::Settings) => {
             open_sheet(false);

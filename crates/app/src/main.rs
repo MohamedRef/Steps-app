@@ -386,9 +386,18 @@ fn reselect(screen: Screen) {
     }
 }
 
+/// Opens a tab with the same behaviour from every navigation entry.
+fn navigate(mut ui: Ui, screen: Screen) {
+    if *ui.screen.peek() == screen {
+        reselect(screen);
+    } else {
+        ui.screen.set(screen);
+    }
+}
+
 #[component]
 fn NavButton(screen: Screen, class: &'static str) -> Element {
-    let mut ui = use_context::<Ui>();
+    let ui = use_context::<Ui>();
     // A tool page on top (المواد, مراجعك…) takes the mark (UX #583). A study
     // session Today started stays under Today (study/tab.rs).
     let active = study::tab_shown(*ui.screen.read()) == screen && more::open_tool(screen).is_none();
@@ -398,13 +407,7 @@ fn NavButton(screen: Screen, class: &'static str) -> Element {
             "aria-current": if active { "page" } else { "false" },
             "aria-label": screen.label(),
             // The tab in view, tapped again, goes back to its start.
-            onclick: move |_| {
-                if *ui.screen.peek() == screen {
-                    reselect(screen);
-                } else {
-                    ui.screen.set(screen);
-                }
-            },
+            onclick: move |_| navigate(ui, screen),
             span { class: "glyph", {icons::nav(screen)} }
             span { class: "label", {screen.label()} }
         }

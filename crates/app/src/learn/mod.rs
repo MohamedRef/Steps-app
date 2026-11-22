@@ -48,6 +48,7 @@ pub fn open(mut ui: Ui, id: &str) {
     *FROM.write() = origin;
     *OPEN.write() = Some(id.to_string());
     ui.screen.set(Screen::Learn);
+    crate::lecture::close_all();
 }
 
 /// Closes the player, back to where the lesson was opened from.
@@ -73,6 +74,7 @@ pub fn search(mut ui: Ui, q: &str) {
     forget();
     *QUERY.write() = q.to_string();
     ui.screen.set(Screen::Learn);
+    crate::lecture::close_all();
 }
 
 /// Enter a chosen course's catalogue without a stale search or selected

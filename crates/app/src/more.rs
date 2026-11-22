@@ -166,7 +166,7 @@ pub fn nav_class(screen: Screen) -> &'static str {
 /// The More tab and its sheet.
 #[component]
 pub fn More() -> Element {
-    let mut ui = use_context::<Ui>();
+    let ui = use_context::<Ui>();
     let settings = use_context::<settings::SettingsNav>();
     let mut open = use_signal(|| false);
     let current = *ui.screen.read();
@@ -203,7 +203,7 @@ pub fn More() -> Element {
                                 onclick: move |_| {
                                     open.set(false);
                                     match row {
-                                        Row::Screen(screen) => ui.screen.set(screen),
+                                        Row::Screen(screen) => crate::navigate(ui, screen),
                                         Row::Tool(t) => (t.open)(ui),
                                         Row::Settings => settings.show(None),
                                     }
