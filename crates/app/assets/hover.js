@@ -93,8 +93,12 @@
     }
     card.hidden = false;
     card.scrollTop = 0;
-    const w = card.offsetWidth, h = card.offsetHeight;
     const vw = window.innerWidth, vh = window.innerHeight;
+    // Keep the trigger reachable even when a long passage is opened near
+    // the centre of a small screen. The remaining text scrolls inside.
+    const room = Math.max(rect.top - 16, vh - rect.bottom - 16, 1);
+    card.style.maxBlockSize = full ? Math.min(room, vh * .6) + "px" : "";
+    const w = card.offsetWidth, h = card.offsetHeight;
     let left = Math.min(Math.max(8, rect.left + rect.width / 2 - w / 2), vw - w - 8);
     let top = rect.top - h - 8;
     if (top < 8) top = Math.max(8, Math.min(rect.bottom + 4, vh - h - 8));
