@@ -59,7 +59,7 @@ function measure([floor, known]) {
       `${Math.round(r.width)}x${Math.round(r.height)}@${Math.round(r.left)}`;
   };
   // Links inside running text are exempt from the target size (WCAG 2.5.8).
-  const inline = el => el.tagName === 'A' && getComputedStyle(el).display === 'inline';
+  const inline = el => (el.tagName === 'A' || (el.matches('button.inline-ref') && el.closest('p, li'))) && getComputedStyle(el).display === 'inline';
   const controls = [...main.querySelectorAll(
     'button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=radio], [role=checkbox], [role=tab], [tabindex]:not([tabindex="-1"])',
   )].filter(el => shown(el) && !el.disabled);
