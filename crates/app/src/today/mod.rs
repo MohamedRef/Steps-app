@@ -98,6 +98,11 @@ pub fn Today() -> Element {
                 // An open Study session comes first: the hero continues it,
                 // and starting another is its quiet second way (UX-33).
                 Hero { target: target.clone(), due: o.due, new_today, unseen: o.unseen, due_minutes: o.due_minutes, due_tomorrow: o.due_tomorrow, nothing: o.seen == 0 && o.unseen == 0 && o.locked == 0, finished, minutes, teach, resume: crate::study::running_progress() }
+                if let Some(t) = &target {
+                    crate::plan::LessonAgenda { plan: t.plan.clone() }
+                } else {
+                    button { class: "btn-link", onclick: move |_| crate::stats::open(ui, crate::stats::Tab::Plan), "ظبّط موعد الامتحان وخطة الدروس" }
+                }
                 crate::catchup::CatchUpCard { due: o.due, due_minutes: o.due_minutes }
                 // Each count opens what it counts.
                 div { class: "stat-tiles",

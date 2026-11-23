@@ -484,6 +484,11 @@ fn keep_open() {
 /// Once per launch: a paper the app was killed in comes back as the left
 /// paper, with "continue" and "end it now". A timed one's clock kept
 /// running, as it does after Leave.
+pub(crate) fn has_open_assignment_paper() -> bool {
+    restore_open();
+    PAUSED.peek().is_some() || matches!(*PHASE.peek(), Phase::Running(_))
+}
+
 fn restore_open() {
     if PAUSED.peek().is_some() || !matches!(*PHASE.peek(), Phase::Setup) {
         return;

@@ -215,6 +215,9 @@ pub struct Rebalance {
 /// still load.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PlanSettings {
+    /// Daily time available for lessons, review and practice together.
+    #[serde(default = "default_daily_minutes")]
+    pub daily_minutes: u32,
     /// The exam day. `None` until Mohamed sets it in the app.
     pub exam: Option<Day>,
     /// Study days of the week, indexed like [`Day::weekday`] (Saturday first).
@@ -250,9 +253,14 @@ fn default_qbank() -> u32 {
     DEFAULT_QBANK_PER_DAY
 }
 
+fn default_daily_minutes() -> u32 {
+    60
+}
+
 impl Default for PlanSettings {
     fn default() -> Self {
         Self {
+            daily_minutes: default_daily_minutes(),
             exam: None,
             // Saturday to Thursday; Friday off.
             weekdays: [true, true, true, true, true, true, false],

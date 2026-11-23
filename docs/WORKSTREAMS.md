@@ -21,3 +21,7 @@ Content is split into workstreams so parallel work never touches the same files.
 | 15 | Rapid Review (Section III's closing tables, one lecture per table) | rr (707–746) |
 
 Every lecture is written (2026-11-05); the workstreams now say who owns a course's folders when it changes. Order inside a workstream: book order, items first, then their lessons.
+
+### Daily lesson assignments
+
+Today and the exam planner share dated lesson assignments. Active systems rotate within the available daily minutes. Light and heavy days use their configured weights. Dedicated, assessment, catch-up and rest days stay available for their existing purpose. Lesson tests use relevant questions and preserve an open paper.
