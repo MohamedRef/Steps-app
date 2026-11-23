@@ -1,6 +1,9 @@
 //! The exam planner tab: Mohamed sets the exam day and his study days, and
 //! `steps_core::plan` spreads what's left over the days before it.
 
+mod agenda;
+pub(crate) use agenda::LessonAgenda;
+
 use std::rc::Rc;
 
 use dioxus::prelude::*;
@@ -208,6 +211,7 @@ pub fn Planner(data: Rc<StudyData>) -> Element {
             RebalanceCard { t }
         }
         TodayCard { p: p.clone() }
+        LessonAgenda { plan: p.clone() }
         MilestonesCard { p: p.clone() }
         LoadCard { p: p.clone(), cap: settings.review_cap }
         PaceCard { p: p.clone(), past: past_pace(&data) }
