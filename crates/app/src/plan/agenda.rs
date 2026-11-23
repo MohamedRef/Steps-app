@@ -80,7 +80,7 @@ pub(crate) fn LessonAgenda(plan: Plan) -> Element {
     let date = day.day.iso();
     let reserve = if day.focus == Focus::Rest { 0 } else { day_total(day, daily).saturating_sub(planned) };
     rsx! {
-        section { class: "card lesson-agenda",
+        crate::ui::Card { class: "lesson-agenda",
             div { class: "section-head", h2 { "واجب الدروس" }
                 label { "الوقت اليومي "
                     select { aria_label: "وقت المذاكرة في اليوم", value: "{daily}",
