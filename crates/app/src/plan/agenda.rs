@@ -21,44 +21,52 @@ fn available(day: &DayPlan, minutes: u32) -> u32 {
     day_total(day, minutes) * 2 / 3
 }
 
-#[component]
-pub(crate) fn LessonAgenda(plan: Plan) -> Element {
-    let ui = use_context::<Ui>();
-    let mut selected = use_signal(|| 0usize);
-    let mut notice = use_signal(|| None::<String>);
-    let Some(first) = plan.days.first() else { return rsx! {} };
-    let day_index = selected().min(plan.days.len() - 1);
-    let day = &plan.days[day_index];
-    let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
+fn catalog(today: steps_core::plan::Day) -> Vec<(&'static Lesson, &'static str, u32, bool)> {
     let lib = Library::get();
     let zone = crate::store::zone();
     let active = lib.program.courses.iter().any(|c| {
         crate::courses::status(c) == steps_core::program::CourseStatus::Active
             && lib.lessons.keys().any(|id| lib.program.course_for(id).is_some_and(|k| k.id == c.id))
     });
-    let lessons: Vec<_> =
-        lib.all_lessons()
-            .filter(|(lecture, lesson)| {
-                (!active
-                    || lib.program.course_for(lecture).is_none_or(|c| {
-                        crate::courses::status(c) == steps_core::program::CourseStatus::Active
-                    }))
-                    && lesson.status != steps_core::content::Status::Rejected
-            })
-            .filter_map(|(lecture, lesson)| {
-                let mark = crate::learn::mark(&lesson.id);
-                if mark.is_some_and(|m| zone.study_day(m.done_ms) < first.day) {
-                    return None;
-                }
-                let steps = lesson.steps.len().max(1);
-                let done = crate::learn::resume_step(&lesson.id).unwrap_or_default().min(steps - 1);
-                let minutes =
-                    (u64::from(lesson.minutes.max(1)) * (steps - done) as u64).div_ceil(steps as u64) as u32;
-                let course = lib.program.course_for(lecture);
-                let group = course.map_or(lecture, |c| c.short.as_str());
-                Some((lesson, group, minutes, mark.is_some()))
-            })
-            .collect();
+    lib.all_lessons()
+        .filter(|(lecture, lesson)| {
+            (!active
+                || lib
+                    .program
+                    .course_for(lecture)
+                    .is_none_or(|c| crate::courses::status(c) == steps_core::program::CourseStatus::Active))
+                && lesson.status != steps_core::content::Status::Rejected
+        })
+        .filter_map(|(lecture, lesson)| {
+            let mark = crate::learn::mark(&lesson.id);
+            if mark.is_some_and(|m| zone.study_day(m.done_ms) < today) {
+                return None;
+            }
+            let steps = lesson.steps.len().max(1);
+            let done = crate::learn::resume_step(&lesson.id).unwrap_or_default().min(steps - 1);
+            let minutes =
+                (u64::from(lesson.minutes.max(1)) * (steps - done) as u64).div_ceil(steps as u64) as u32;
+            let course = lib.program.course_for(lecture);
+            let group = course.map_or(lecture, |c| c.short.as_str());
+            Some((lesson, group, minutes, mark.is_some()))
+        })
+        .collect()
+}
+
+#[component]
+pub(crate) fn LessonAgenda(plan: Plan) -> Element {
+    let ui = use_context::<Ui>();
+    let mut selected = use_signal(|| 0usize);
+    let mut notice = use_signal(|| None::<String>);
+    let today = plan.days.first().map(|first| first.day);
+    let catalog = use_memo(use_reactive!(|(today)| today.map(catalog).unwrap_or_default()));
+    if today.is_none() {
+        return rsx! {};
+    }
+    let day_index = selected().min(plan.days.len() - 1);
+    let day = &plan.days[day_index];
+    let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
+    let lessons = catalog.read();
     let work: Vec<_> = lessons
         .iter()
         .map(|(_, group, minutes, _)| LessonWork { group: group.to_string(), minutes: *minutes })
