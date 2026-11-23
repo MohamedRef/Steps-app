@@ -63,9 +63,10 @@ pub(super) fn Sort(
             held.set(None);
         }
     };
+    let show_explanation = checked() && why.is_some();
     rsx! {
         div { class: "ls-sort",
-            "data-study-split": if checked() && why.is_some() { "columns" } else { "stack" },
+            "data-study-split": if show_explanation { "columns" } else { "stack" },
             div { class: "ls-sort-main",
                 p { class: "ls-kicker", {tx::SORT} }
                 div { class: "ls-q", Rich { text: prompt } }
