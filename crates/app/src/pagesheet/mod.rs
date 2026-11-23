@@ -6,6 +6,7 @@
 //! It opens over whatever is on screen (a lesson, a running session, a
 //! paper) and changes nothing until he picks one of its buttons.
 
+mod explain;
 use dioxus::prelude::*;
 use steps_core::review::StudyStore;
 
@@ -159,6 +160,7 @@ pub fn BookSheet() -> Element {
     // (Mohamed, 2026-10-29).
     let quote = chip_quote;
     let entry = content.lecture.as_ref().and_then(|id| lib.index.lectures.iter().find(|e| &e.id == id));
+    let explanations = explain::explains(lib, page, &scope);
     let playable = content.playable.clone();
     let n = playable.len();
     let lecture_id = content.lecture.clone();
@@ -199,6 +201,11 @@ pub fn BookSheet() -> Element {
                     }
                 } else if held {
                     p { class: "bk-quote muted", {tx::QUOTE_HELD} }
+                }
+                if !explanations.is_empty() {
+                    section { key: "{scope:?}-{page}", h3 { "الشرح في الدروس" }
+                        explain::ExplanationList { entries: explanations, held }
+                    }
                 }
                 if n + content.mcqs + content.cases > 0 {
                     p { class: "bk-made",
