@@ -156,6 +156,19 @@ fn forecast_counts_by_day() {
 }
 
 #[test]
+fn review_training_keeps_same_day_answers_in_the_next_eligible_history() {
+    let base = Scheduler::default();
+    let first = review("1", "x", T0, Grade::Again);
+    let same_day = review("2", "x", T0 + 1_000, Grade::Hard);
+    let later = review("3", "x", T0 + 2 * DAY_MS, Grade::Good);
+
+    let rows = base.training_items(&[later, first.clone(), same_day, first]);
+    assert_eq!(rows.len(), 1);
+    let ordered = rows[0].reviews.iter().map(|r| (r.rating, r.delta_t)).collect::<Vec<_>>();
+    assert_eq!(ordered, [(1, 0), (2, 0), (3, 2)]);
+}
+
+#[test]
 fn training_needs_400_reviews_and_refits_weekly() {
     let s = Scheduler::default();
     let mut log = Vec::new();
