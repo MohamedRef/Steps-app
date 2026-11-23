@@ -218,6 +218,8 @@ The Worker's own secrets (`TOKEN_SIGNING_KEY`, `ALLOWED_EMAILS`) live in Cloudfl
 
 If sign-in fails: check `STEPS_GOOGLE_CLIENT_IDS`, run Actions › Deploy Steps Cloud, then `curl https://steps-cloud.hamorefaat85.workers.dev/v1/health`. Android sign-in waiting and retries are in `crates/app/src/cloud/oauth.rs` and `engine.rs`; the return activity is `android/src/main/kotlin/app/steps/SignInReturn.kt`.
 
+The update settings and offer sheet show the package transfer in bytes and percent. Update settings also show the installed and offered builds together.
+
 ## 10. Releases, signing and updates
 
 Full detail: [RELEASE.md](RELEASE.md) and [COMPATIBILITY.md](COMPATIBILITY.md).

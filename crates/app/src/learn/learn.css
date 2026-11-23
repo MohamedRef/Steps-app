@@ -1059,3 +1059,27 @@ button.ls-soon .coll-title { color: var(--muted); }
 
 .ls-player { padding-block-end: var(--ls-scroll-room, 0px); }
 .ls-player > .ls-stage:not([hidden]) { margin-block-start: var(--ls-entry-space, 0px); }
+
+/* Use the room left by the sidebar for interactive and tabular steps. */
+.content:has(.ls-player) { container: lesson-room / inline-size; }
+@container lesson-room (min-width: 49rem) {
+  .ls-player:has(> .ls-stage:not([hidden]) :is(.ls-bins, .ls-options, .ls-table-scroll)) {
+    max-inline-size: 84rem;
+  }
+  .ls-bins {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    align-items: start;
+  }
+}
+
+.ls-sort-main { display: contents; }
+@container lesson-room (min-width: 49rem) {
+  .ls-sort:has(> .ls-why-box) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--sp-4);
+    align-items: start;
+  }
+  .ls-sort:has(> .ls-why-box) > .ls-sort-main { display: grid; gap: var(--sp-2); }
+}

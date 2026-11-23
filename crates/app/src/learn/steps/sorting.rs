@@ -65,91 +65,95 @@ pub(super) fn Sort(
     };
     rsx! {
         div { class: "ls-sort",
-            p { class: "ls-kicker", {tx::SORT} }
-            div { class: "ls-q", Rich { text: prompt } }
-            if !all_in {
-                div { class: "ls-sort-bar",
-                    p { class: "muted small", role: "status",
-                        {if held().is_some() { tx::SORT_PICKED } else { tx::SORT_HINT }}
-                    }
-                    span { class: "ls-order-count small", {tx::sort_left(left, n)} }
-                }
-                div { class: "ls-pool", dir: "ltr", lang: "en",
-                    for &c in order.iter().filter(|c| put.read()[**c].is_none()) {
-                        button {
-                            key: "c{c}",
-                            class: "ls-tile",
-                            "data-card": "{c}",
-                            "data-state": if held() == Some(c) { "picked" } else { "open" },
-                            "aria-pressed": if held() == Some(c) { "true" } else { "false" },
-                            onclick: move |_| held.set(if held() == Some(c) { None } else { Some(c) }),
-                            Line { text: cards[c].text.clone() }
+            div { class: "ls-sort-main",
+                p { class: "ls-kicker", {tx::SORT} }
+                div { class: "ls-q", Rich { text: prompt } }
+                if !all_in {
+                    div { class: "ls-sort-bar",
+                        p { class: "muted small", role: "status",
+                            {if held().is_some() { tx::SORT_PICKED } else { tx::SORT_HINT }}
                         }
+                        span { class: "ls-order-count small", {tx::sort_left(left, n)} }
                     }
-                }
-            }
-            div {
-                class: "ls-bins",
-                dir: if ltr { "ltr" } else { "auto" },
-                lang: if ltr { "en" } else { "" },
-                for (b , name) in bins.iter().enumerate() {
-                    {
-                    let count = put.read().iter().filter(|p| **p == Some(b)).count();
-                    rsx! {
-                    div {
-                        key: "b{b}",
-                        class: "ls-bin",
-                        "data-bin": "{b}",
-                        "data-armed": if held().is_some() && !checked() { "yes" } else { "no" },
-                        // The whole bin takes a held card, not only its title.
-                        onclick: move |_| drop_in(b),
-                        button { class: "ls-bin-head", disabled: held().is_none() || checked(), onclick: move |_| drop_in(b),
-                            span { class: "ls-bin-name", Line { text: name.clone() } }
-                            if count > 0 {
-                                span { class: "ls-bin-count", aria_hidden: "true", "{count}" }
+                    div { class: "ls-pool", dir: "ltr", lang: "en",
+                        for &c in order.iter().filter(|c| put.read()[**c].is_none()) {
+                            button {
+                                key: "c{c}",
+                                class: "ls-tile",
+                                "data-card": "{c}",
+                                "data-state": if held() == Some(c) { "picked" } else { "open" },
+                                "aria-pressed": if held() == Some(c) { "true" } else { "false" },
+                                onclick: move |_| held.set(if held() == Some(c) { None } else { Some(c) }),
+                                Line { text: cards[c].text.clone() }
                             }
                         }
-                        if count == 0 {
-                            p { class: "ls-bin-empty small", dir: "rtl", lang: "ar", aria_hidden: "true",
-                                {if held().is_some() && !checked() { tx::SORT_DROP } else { tx::SORT_EMPTY }}
+                    }
+                }
+                div {
+                    class: "ls-bins",
+                    dir: if ltr { "ltr" } else { "auto" },
+                    lang: if ltr { "en" } else { "" },
+                    for (b , name) in bins.iter().enumerate() {
+                        {
+                        let count = put.read().iter().filter(|p| **p == Some(b)).count();
+                        rsx! {
+                        div {
+                            key: "b{b}",
+                            class: "ls-bin",
+                            "data-bin": "{b}",
+                            "data-armed": if held().is_some() && !checked() { "yes" } else { "no" },
+                            // The whole bin takes a held card, not only its title.
+                            onclick: move |_| drop_in(b),
+                            button { class: "ls-bin-head", disabled: held().is_none() || checked(), onclick: move |_| drop_in(b),
+                                span { class: "ls-bin-name", Line { text: name.clone() } }
+                                if count > 0 {
+                                    span { class: "ls-bin-count", aria_hidden: "true", "{count}" }
+                                }
                             }
-                        }
-                        ul { class: "ls-bin-cards",
-                            for &c in order.iter().filter(|c| put.read()[**c] == Some(b)) {
-                                li { key: "in{c}",
-                                    "data-state": if !checked() { "open" } else if cards[c].bin == b { "right" } else { "wrong" },
-                                    if checked() {
-                                        span { class: "ls-chiplet-done", Line { text: cards[c].text.clone() } }
-                                    } else {
-                                        button {
-                                            class: "ls-chiplet",
-                                            "data-card": "{c}",
-                                            aria_label: "{tx::REMOVE}: {cards[c].text}",
-                                            onclick: move |e| {
-                                                // Back to the pool, without dropping a held card here.
-                                                e.stop_propagation();
-                                                set(c, None);
-                                            },
-                                            Line { text: cards[c].text.clone() }
-                                            span { class: "ls-x", aria_hidden: "true", "×" }
+                            if count == 0 {
+                                p { class: "ls-bin-empty small", dir: "rtl", lang: "ar", aria_hidden: "true",
+                                    {if held().is_some() && !checked() { tx::SORT_DROP } else { tx::SORT_EMPTY }}
+                                }
+                            }
+                            ul { class: "ls-bin-cards",
+                                for &c in order.iter().filter(|c| put.read()[**c] == Some(b)) {
+                                    li { key: "in{c}",
+                                        "data-state": if !checked() { "open" } else if cards[c].bin == b { "right" } else { "wrong" },
+                                        if checked() {
+                                            span { class: "ls-chiplet-done", Line { text: cards[c].text.clone() } }
+                                        } else {
+                                            button {
+                                                class: "ls-chiplet",
+                                                "data-card": "{c}",
+                                                aria_label: "{tx::REMOVE}: {cards[c].text}",
+                                                onclick: move |e| {
+                                                    // Back to the pool, without dropping a held card here.
+                                                    e.stop_propagation();
+                                                    set(c, None);
+                                                },
+                                                Line { text: cards[c].text.clone() }
+                                                span { class: "ls-x", aria_hidden: "true", "×" }
+                                            }
                                         }
-                                    }
-                                    if checked() && cards[c].bin != b {
-                                        span { class: "ls-should small", "→ " Line { text: bins[cards[c].bin].clone() } }
+                                        if checked() && cards[c].bin != b {
+                                            span { class: "ls-should small", "→ " Line { text: bins[cards[c].bin].clone() } }
+                                        }
                                     }
                                 }
                             }
                         }
+                        }
+                        }
                     }
-                    }
+                }
+                if checked() {
+                    p { class: if wrong == 0 { "ls-verdict good" } else { "ls-verdict bad" }, role: "status",
+                        {if wrong == 0 { tx::RIGHT.to_string() } else { tx::in_place(n - wrong, n) }}
                     }
                 }
             }
-            if checked() {
-                p { class: if wrong == 0 { "ls-verdict good" } else { "ls-verdict bad" }, role: "status",
-                    {if wrong == 0 { tx::RIGHT.to_string() } else { tx::in_place(n - wrong, n) }}
-                }
-                if let Some(w) = why { div { class: "ls-why-box", Rich { text: w } } }
+            if checked() && let Some(w) = why {
+                div { class: "ls-why-box", Rich { text: w } }
             }
         }
     }
