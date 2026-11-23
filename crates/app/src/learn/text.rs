@@ -16,19 +16,19 @@ pub fn Rich(text: String, #[props(default)] class: Option<&'static str>) -> Elem
                 match b {
                     Block::Para(s) => {
                         let d = dir(&s);
-                        rsx! { p { key: "{i}", dir: d, {super::inline_ref::line(s, source.as_ref())} } }
+                        rsx! { p { key: "{i}", dir: d, {super::inline_ref::line(s, source.as_ref(), true)} } }
                     }
                     Block::Bullets(items) => rsx! {
                         ul { key: "{i}",
                             for (j , s) in items.into_iter().enumerate() {
-                                li { key: "{j}", {super::inline_ref::line(s, source.as_ref())} }
+                                li { key: "{j}", {super::inline_ref::line(s, source.as_ref(), true)} }
                             }
                         }
                     },
                     Block::Numbered(items) => rsx! {
                         ol { key: "{i}",
                             for (j , s) in items.into_iter().enumerate() {
-                                li { key: "{j}", {super::inline_ref::line(s, source.as_ref())} }
+                                li { key: "{j}", {super::inline_ref::line(s, source.as_ref(), true)} }
                             }
                         }
                     },
@@ -41,7 +41,8 @@ pub fn Rich(text: String, #[props(default)] class: Option<&'static str>) -> Elem
 /// One line, no paragraphs (option labels, recap lines, titles).
 #[component]
 pub fn Line(text: String) -> Element {
-    runs(spans(&text))
+    let source = try_consume_context::<super::inline_ref::Source>();
+    super::inline_ref::line(spans(&text), source.as_ref(), false)
 }
 
 /// A line with no Arabic letter at all (an English paragraph or bullet) runs

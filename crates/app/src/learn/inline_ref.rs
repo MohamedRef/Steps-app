@@ -112,7 +112,7 @@ impl Source {
     }
 }
 
-pub(super) fn line(spans: Vec<Span>, source: Option<&Source>) -> Element {
+pub(super) fn line(spans: Vec<Span>, source: Option<&Source>, button: bool) -> Element {
     let Some(source) = source else {
         return super::text::runs(spans);
     };
@@ -130,9 +130,13 @@ pub(super) fn line(spans: Vec<Span>, source: Option<&Source>) -> Element {
         let hint = source.excerpt(lo, hi, &before);
         parts.push(super::text::runs(before));
         let label = matched.as_str();
-        parts.push(rsx! {
-            button { class: "inline-ref", r#type: "button", "data-inline-hint": "true", "data-peek": hint.clone(),
-                aria_label: "{label}", "aria-description": hint, bdi { "{label}" } }
+        parts.push(if button {
+            rsx! { button { class: "inline-ref", r#type: "button", "data-inline-hint": "true", "data-peek": hint.clone(),
+                aria_label: "{label}", "aria-description": hint, bdi { "{label}" } } }
+        } else {
+            // A Line is also used inside answer buttons. Keep its text valid
+            // inside a control and let the enclosing button handle activation.
+            rsx! { span { class: "inline-ref", "data-peek": hint, bdi { "{label}" } } }
         });
         end = matched.end();
     }
