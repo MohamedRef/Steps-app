@@ -78,7 +78,8 @@ fn read_zip(bytes: &[u8], out: &mut Read) {
     let mut questions: Option<(String, Vec<u8>)> = None;
     for i in 0..zip.len() {
         let Ok(mut entry) = zip.by_index(i) else { continue };
-        let name = entry.name().replace('\\', "/");
+        let Ok(name) = entry.name() else { continue };
+        let name = name.replace('\\', "/");
         let base = name.rsplit('/').next().unwrap_or(&name).to_string();
         if entry.is_dir() || name.starts_with("__MACOSX/") || base.starts_with('.') || base.starts_with("~$")
         {
