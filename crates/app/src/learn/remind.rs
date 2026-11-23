@@ -89,14 +89,16 @@ pub fn Reminders(remind: Vec<String>, here: String) -> Element {
                         Rich { text: s.text.clone(), class: "ls-remind-text ls-rich" }
                     }
                     if let Some((id, title)) = s.from.filter(|(id, _)| *id != here) {
-                        button {
-                            class: "st-link ls-remind-from",
-                            title: tx::REMIND_FROM_HINT,
-                            onclick: move |_| super::open(ui, &id),
-                            // One inline run inside the flex button (as ExplainLink).
-                            span {
-                                "📖 {tx::REMIND_FROM}: "
-                                Line { text: title }
+                        if let Some((_, lesson)) = Library::get().lesson(&id) {
+                            details { class: "ls-remind-reference",
+                                summary { class: "st-link ls-remind-from", "data-peek": lesson.hook.clone(),
+                                    span {
+                                        "📖 {tx::REMIND_FROM}: "
+                                        Line { text: title }
+                                    }
+                                }
+                                Rich { text: lesson.hook.clone() }
+                                button { class: "st-link", onclick: move |_| super::open(ui, &id), {tx::REMIND_FROM_HINT} }
                             }
                         }
                     }

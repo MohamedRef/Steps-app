@@ -39,6 +39,9 @@ pub const PAGE_ONE: &str = "صفحة";
 pub const PAGE_MANY: &str = "صفحات";
 pub const SLIDE_MANY: &str = "سلايدز";
 
+pub const NO_INLINE_QUOTE: &str = "مفيش نص من الكتاب محفوظ للمرجع ده.";
+pub const INLINE_PAGE_PASSAGES: &str = "المقاطع المحفوظة للصفحة دي";
+
 #[cfg(test)]
 mod tests {
     use super::*;

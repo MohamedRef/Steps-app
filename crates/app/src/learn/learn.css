@@ -291,6 +291,7 @@ button.ls-now { display: flex; flex-direction: column; align-items: stretch; gap
 @media (min-width: 600px) {
   :root[data-desk-focus="on"] .ls-player[data-view="steps"] {
     display: flex;
+    align-items: stretch;
     max-inline-size: 48rem;
   }
   :root[data-desk-focus="on"] .ls-player[data-view="steps"] > .ls-context {
@@ -1039,3 +1040,19 @@ button.ls-soon .coll-title { color: var(--muted); }
 .ls-remind-parts b { display: inline-block; min-inline-size: 2rem; color: var(--accent); }
 .ls-remind-text p { margin: 0; white-space: pre-line; }
 .ls-remind-from { align-self: flex-start; font-size: var(--fs-sm); }
+
+/* The space needed for sorting bins and answer choices is wider than prose.
+   Keep the reading preference and the existing context pane on wide desks. */
+@container content (min-width: 52rem) {
+  .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-bins, .ls-options, .ls-table-scroll)) {
+    --ls-col: 72rem;
+  }
+  :root[data-desk-focus="on"] .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-bins, .ls-options, .ls-table-scroll)) {
+    max-inline-size: 76rem;
+  }
+  .ls-player:not([data-read-width="narrow"]) .ls-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    align-items: start;
+  }
+}

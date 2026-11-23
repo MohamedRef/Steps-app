@@ -47,6 +47,14 @@ pub fn ItemView(
     on_grade: EventHandler<Grade>,
 ) -> Element {
     let revealed = use_context_provider(|| Revealed(Signal::new(false))).0;
+    let held = use_memo(move || !revealed());
+    use_context_provider(|| crate::learn::inline_ref::Source {
+        id: item.id.clone(),
+        book: item.src.book_id().into(),
+        page: Some(item.src.page),
+        quote: item.src.quote.clone(),
+        held: Some(held),
+    });
     use_context_provider(|| Reopened(reopened));
     use_context_provider(|| Tagging(tagging));
     // Every item starts with no taps (the item is keyed, so this runs per item).

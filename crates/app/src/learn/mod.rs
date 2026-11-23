@@ -9,6 +9,7 @@
 #[cfg(test)]
 mod browser;
 mod highlight;
+pub(crate) mod inline_ref;
 mod player;
 mod practice;
 pub mod reading;
