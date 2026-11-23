@@ -19,6 +19,8 @@
   card.hidden = true;
   document.body.appendChild(card);
 
+  let pinned = false;
+  let pressedHint = null;
   const root = document.documentElement;
   const enabled = (type) =>
     (type === "pen" ? root.dataset.penHover : root.dataset.mouseHover) !== "off";
@@ -75,11 +77,12 @@
     return state.exact[word] || state.lower[word.toLowerCase()] || null;
   }
 
-  function show(text, note, rect) {
+  function show(text, note, rect, full = false) {
+    card.classList.toggle("peek-full", full);
     card.textContent = "";
     const body = document.createElement("span");
     body.lang = "en";
-    body.dir = "ltr";
+    body.dir = "auto";
     body.textContent = text;
     card.appendChild(body);
     if (note) {
@@ -89,11 +92,12 @@
       card.appendChild(n);
     }
     card.hidden = false;
+    card.scrollTop = 0;
     const w = card.offsetWidth, h = card.offsetHeight;
     const vw = window.innerWidth, vh = window.innerHeight;
     let left = Math.min(Math.max(8, rect.left + rect.width / 2 - w / 2), vw - w - 8);
     let top = rect.top - h - 8;
-    if (top < 8) top = Math.min(rect.bottom + 8, vh - h - 8);
+    if (top < 8) top = Math.max(8, Math.min(rect.bottom + 4, vh - h - 8));
     card.style.left = left + "px";
     card.style.top = top + "px";
   }
@@ -101,6 +105,7 @@
   function hide() {
     clearTimeout(state.timer);
     card.hidden = true;
+    pinned = false;
     state.shownFor = null;
   }
 
@@ -109,7 +114,7 @@
     if (el && el.dataset.peek) {
       if (state.shownFor === el) return;
       state.shownFor = el;
-      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect());
+      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect(), el.hasAttribute("data-inline-hint") || el.classList.contains("page"));
       return;
     }
     const hit = wordAt(x, y);
@@ -124,40 +129,43 @@
   document.addEventListener("pointermove", (e) => {
     // Hover is the mouse, or a pen in range that is not touching the screen.
     const hovering = e.pointerType === "mouse" || (e.pointerType === "pen" && e.buttons === 0);
-    if (!hovering) return;
+    if (!hovering || pinned) return;
+    if (card.contains(e.target)) { clearTimeout(state.timer); return; }
     if (!enabled(e.pointerType)) return hide();
     clearTimeout(state.timer);
     const { clientX: x, clientY: y, target } = e;
     state.timer = setTimeout(() => peekAt(x, y, target), e.pointerType === "pen" ? 60 : 250);
   }, { passive: true });
-  // Touch: a tap on a glossary word or a plain data-peek element (not on
-  // a control) toggles its card.
-  let touchShown = null;
-  let lastTouch = 0;
-  document.addEventListener("pointerup", (e) => {
-    if (e.pointerType === "touch") lastTouch = Date.now();
-  }, { passive: true, capture: true });
+  // A mouse, pen or finger can pin the same hint. Native buttons such as
+  // a footer page chip keep their own action, as do rows and answer controls.
   document.addEventListener("pointerdown", (e) => {
-    touchShown = e.pointerType === "touch" ? state.shownFor : null;
+    if (card.contains(e.target)) return;
+    pressedHint = pinned ? state.shownFor : null;
     hide();
   }, { passive: true });
   document.addEventListener("click", (e) => {
-    if (!lastTouch || Date.now() - lastTouch > 800) return;
     const t = e.target;
-    if (!t || !t.closest || t.closest("button, a, input, textarea, select, summary, label, [role=button], .card-action")) return;
-    const el = t.closest("[data-peek]");
-    if (el && el.dataset.peek) {
-      if (touchShown === el) return; // the same element again: leave it closed
+    if (!t?.closest || card.contains(t) || !window.getSelection()?.isCollapsed) return;
+    const inline = t.closest("[data-inline-hint]");
+    if (!inline && t.closest("button, a, input, textarea, select, summary, label, [role=button], .card-action")) return;
+    const previous = e.detail === 0 ? (pinned ? state.shownFor : null) : pressedHint;
+    pressedHint = null;
+    const el = inline || t.closest("[data-peek]");
+    if (el?.dataset.peek) {
+      if (previous === el) return hide();
       state.shownFor = el;
-      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect());
+      pinned = true;
+      show(el.dataset.peek, el.dataset.peekNote || "", el.getBoundingClientRect(), Boolean(inline));
       return;
     }
     const hit = wordAt(e.clientX, e.clientY);
     const entry = hit && lookup(hit.word, hit.node);
     if (!entry) return;
     const key = hit.word + "@" + hit.a;
-    if (touchShown === key) return;
+    if (previous === key && state.wordNode === hit.node) return hide();
     state.shownFor = key;
+    state.wordNode = hit.node;
+    pinned = true;
     show(entry[0], entry[1] ? "" : state.unverified, hit.rect);
   });
   document.addEventListener("pointercancel", hide, { passive: true });
@@ -172,7 +180,12 @@
   document.addEventListener("pointerleave", (e) => {
     if (e.pointerType !== "touch" && e.target === root) hide();
   }, { passive: true, capture: true });
-  document.addEventListener("scroll", hide, { passive: true, capture: true });
+  document.addEventListener("scroll", (e) => {
+    if (!card.contains(e.target)) hide();
+  }, { passive: true, capture: true });
+  document.addEventListener("focusout", e => {
+    if (e.target.closest?.("[data-inline-hint]")) hide();
+  });
   window.addEventListener("blur", hide);
   // Android Back and screen changes take the peek's target away (#322).
   window.addEventListener("popstate", hide);

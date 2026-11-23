@@ -54,3 +54,6 @@ mod tests {
         assert_eq!(page_range(32, 43), "32–43");
     }
 }
+
+pub const NO_INLINE_QUOTE: &str = "مفيش نص من الكتاب محفوظ للمرجع ده.";
+pub const INLINE_PAGE_PASSAGES: &str = "المقاطع المحفوظة للصفحة دي";

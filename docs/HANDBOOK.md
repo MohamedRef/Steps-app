@@ -258,6 +258,8 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+- 2026-11-23. In wide lessons, choices and sorting bins share horizontal space in both focus and standard views. The narrow reading setting keeps its measure. Inline citations, glossary terms and cross-lesson reminders can show a hint in place. Page excerpts use the current source and stay hidden until the answer is revealed.
+
 *Last updated: 2026-11-22.*
 
 ### State

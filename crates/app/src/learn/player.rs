@@ -347,6 +347,14 @@ fn Stage(
     on_retry: EventHandler<()>,
     on_answer: EventHandler<bool>,
 ) -> Element {
+    let held = use_memo(use_reactive!(|quote_held| quote_held));
+    use_context_provider(|| super::inline_ref::Source {
+        id: seed.clone(),
+        book: steps_core::content::PRIMARY_SOURCE.into(),
+        page: step.page,
+        quote: step.quote.clone(),
+        held: Some(held),
+    });
     use_context_provider(|| StepAt(k));
     let try_done = before.is_some() && matches!(step.body, StepBody::Try { .. });
     // "حاول تاني": the step starts over as a fresh task. Practice only: the

@@ -9,25 +9,26 @@ use steps_core::lesson::{Block, Span, blocks, spans};
 #[component]
 pub fn Rich(text: String, #[props(default)] class: Option<&'static str>) -> Element {
     let blocks = blocks(&text);
+    let source = try_consume_context::<super::inline_ref::Source>();
     rsx! {
         div { class: class.unwrap_or("ls-rich"),
             for (i , b) in blocks.into_iter().enumerate() {
                 match b {
                     Block::Para(s) => {
                         let d = dir(&s);
-                        rsx! { p { key: "{i}", dir: d, {runs(s)} } }
+                        rsx! { p { key: "{i}", dir: d, {super::inline_ref::line(s, source.as_ref())} } }
                     }
                     Block::Bullets(items) => rsx! {
                         ul { key: "{i}",
                             for (j , s) in items.into_iter().enumerate() {
-                                li { key: "{j}", {runs(s)} }
+                                li { key: "{j}", {super::inline_ref::line(s, source.as_ref())} }
                             }
                         }
                     },
                     Block::Numbered(items) => rsx! {
                         ol { key: "{i}",
                             for (j , s) in items.into_iter().enumerate() {
-                                li { key: "{j}", {runs(s)} }
+                                li { key: "{j}", {super::inline_ref::line(s, source.as_ref())} }
                             }
                         }
                     },
@@ -59,7 +60,7 @@ pub fn line_dir(text: &str) -> &'static str {
     dir(&spans(text)).unwrap_or("rtl")
 }
 
-fn runs(spans: Vec<Span>) -> Element {
+pub(super) fn runs(spans: Vec<Span>) -> Element {
     if dir(&spans).is_some() {
         // All English: one isolate, its own full stop included, so a bullet
         // keeps the list's side but reads "… RNA." and never ".Genome …".

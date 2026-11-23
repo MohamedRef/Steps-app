@@ -113,7 +113,7 @@ pub fn page_content(lib: &Library, page: u32, scope: &Scope, hidden: impl Fn(&st
 }
 
 /// Whether lecture (or item) `id` counts in `scope`.
-fn in_scope(lib: &Library, scope: &Scope, id: &str) -> bool {
+pub(crate) fn in_scope(lib: &Library, scope: &Scope, id: &str) -> bool {
     match scope {
         Scope::Slides(l) => id == l,
         Scope::Book(c) => steps_core::program::course_of(id) == c && !lib.program.slides(id),
