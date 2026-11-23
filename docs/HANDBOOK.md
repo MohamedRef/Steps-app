@@ -31,6 +31,7 @@ My personal USMLE Step 1 study app, for one learner (me). Private, never in a st
 - **Lesson reading.** Entering a step centers its card when it fits and focuses it for keyboard use. Page references can expand related teaching steps inside the sheet.
 - **Shared scheduler.** The daily lesson allocator comes from a pinned [study-libs](https://github.com/MohamedRef/study-libs) revision. Steps owns the systems, available time and assessment rules passed to it.
 - **Shared update display.** The update settings and offer sheet use the pinned study-libs progress view. Steps supplies language, numeric formatting and update state.
+- **Shared UI primitives.** Cards, card actions and settings navigation rows use the pinned study-libs components. Feature classes and theme values come from the app.
 - **Lesson assignments.** Today and the exam planner use the saved exam date, daily minutes, active systems and completed lessons to show what to study on each remaining day. The schedule protects review and assessment time. Each assigned lesson can open a timed paper from its matching questions, with any open paper kept available.
 - **Also:** personal notes, my own cards, oral mode with the screen off, reminders, quick search (Ctrl/⌘+K), Anki export, backup and restore, and sync between devices.
 - **Devices:** Galaxy S24 Ultra and Tab S11 (Android APK), the Mac (Steps.app) and any browser (web app), from one Rust codebase.

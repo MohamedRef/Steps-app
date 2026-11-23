@@ -65,6 +65,7 @@ pub(super) fn Sort(
     };
     rsx! {
         div { class: "ls-sort",
+            "data-study-split": if checked() && why.is_some() { "columns" } else { "stack" },
             div { class: "ls-sort-main",
                 p { class: "ls-kicker", {tx::SORT} }
                 div { class: "ls-q", Rich { text: prompt } }
