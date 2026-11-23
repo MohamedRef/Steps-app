@@ -1063,23 +1063,21 @@ button.ls-soon .coll-title { color: var(--muted); }
 /* Use the room left by the sidebar for interactive and tabular steps. */
 .content:has(.ls-player) { container: lesson-room / inline-size; }
 @container lesson-room (min-width: 49rem) {
-  .ls-player:has(> .ls-stage:not([hidden]) :is(.ls-bins, .ls-options, .ls-table-scroll)) {
+  .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-bins, .ls-options, .ls-table-scroll)) {
     max-inline-size: 84rem;
   }
-  .ls-bins {
+  .ls-player:not([data-read-width="narrow"]) .ls-bins {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     align-items: start;
   }
 }
 
+.ls-sort { --study-split-primary: 1.3fr; --study-split-gap: var(--sp-4); }
 .ls-sort-main { display: contents; }
-@container lesson-room (min-width: 49rem) {
-  .ls-sort:has(> .ls-why-box) {
+@container lesson-room (min-width: 44rem) {
+  .ls-player:not([data-read-width="narrow"]) .ls-sort[data-study-split="columns"] > .ls-sort-main {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: var(--sp-4);
-    align-items: start;
+    gap: var(--sp-2);
   }
-  .ls-sort:has(> .ls-why-box) > .ls-sort-main { display: grid; gap: var(--sp-2); }
 }
