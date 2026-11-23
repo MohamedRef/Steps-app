@@ -199,6 +199,24 @@ pub enum ServerMsg {
 mod tests {
     use super::*;
 
+    /// Wire shapes from Steps beta v2026.11.14 at 8045d541, before the library migration.
+    #[test]
+    fn released_client_and_server_payloads_keep_their_wire_shape() {
+        for fixture in [
+            r#"{"type":"hello","protocol":1,"last_seq":14}"#,
+            r#"{"type":"push","batch":3,"ops":[{"id":"op-2","table":"notes","row_id":"example","kind":"upsert","hlc":{"wall_ms":42,"counter":1,"device":"fixture"},"payload":{"text":"Study note"}}]}"#,
+        ] {
+            study_testkit::unchanged_json::<ClientMsg>(fixture).unwrap();
+        }
+        for fixture in [
+            r#"{"type":"ops","ops":[{"seq":15,"id":"op-2","table":"notes","row_id":"example","kind":"upsert","hlc":{"wall_ms":42,"counter":1,"device":"fixture"},"payload":{"text":"Study note"}}],"more":true}"#,
+            r#"{"type":"caught_up","head_seq":15}"#,
+            r#"{"type":"ack","batch":3,"done":["op-2"],"rejected":[{"op_id":"op-3","reason":"unknown_table"}],"head_seq":15}"#,
+        ] {
+            study_testkit::unchanged_json::<ServerMsg>(fixture).unwrap();
+        }
+    }
+
     #[test]
     fn every_table_is_listed_once() {
         for (i, (name, _)) in TABLES.iter().enumerate() {

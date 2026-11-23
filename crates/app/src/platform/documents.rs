@@ -5,26 +5,7 @@
 //! report `Failed`.
 // Adapted from batna-app main: crates/app/src/platform/android.rs (save_document, save_state).
 
-use std::time::Duration;
-
-#[derive(Clone, Debug, PartialEq, Eq)]
-#[cfg_attr(not(target_os = "android"), allow(dead_code))]
-pub enum DocState {
-    /// The dialog is up (or the copy is running).
-    Busy,
-    Failed,
-    Cancelled,
-    /// Saved; the name the learner chose, when the provider tells it.
-    Saved(Option<String>),
-    /// Picked: the file's name, and the app-cache copy to read.
-    Opened {
-        name: String,
-        path: String,
-    },
-}
-
-/// How often the UI asks while a dialog is up.
-pub const POLL: Duration = Duration::from_millis(300);
+pub use study_platform::DocumentState as DocState;
 
 /// Shows "Save to" for the file at `path`, suggesting `name`.
 pub fn save(path: &str, name: &str) -> Result<(), String> {
@@ -69,12 +50,7 @@ pub fn state() -> DocState {
 
 /// Polls until the dialog finishes.
 pub async fn finished() -> DocState {
-    loop {
-        match state() {
-            DocState::Busy => crate::platform::time::sleep(POLL).await,
-            done => return done,
-        }
-    }
+    study_platform::finish_document_dialog(state, crate::platform::time::sleep).await
 }
 
 #[cfg(target_os = "android")]
@@ -155,12 +131,7 @@ mod android {
                 .l()?;
             let path = string(env, path)?;
             env.call_static_method(class, jni_str!("reset"), jni_sig!("()V"), &[])?;
-            Ok(match (code, path) {
-                (3, _) => DocState::Saved(name),
-                (5, Some(path)) => DocState::Opened { name: name.unwrap_or_default(), path },
-                (4, _) | (0, _) => DocState::Cancelled,
-                _ => DocState::Failed,
-            })
+            Ok(DocState::from_android_status(code, name, path))
         })
     }
 }
