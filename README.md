@@ -50,7 +50,7 @@ Steps has its own look: the **S** icon that climbs like a stair with a gold dot 
 
 ## Install the alpha
 
-The alpha is on GitHub: [Steps 2026.11.12](https://github.com/MohamedRef/Steps-app/releases/tag/v2026.11.12).
+The alpha is on GitHub: [Steps 2026.11.13](https://github.com/MohamedRef/Steps-app/releases/tag/v2026.11.13).
 
 - **Android (phone and tablet):** install `Steps-2026.11.11-android.apk`. It installs over a preview build signed with the same key and keeps the data.
 - **Mac:** unzip `Steps-2026.11.11-mac.zip`, move `Steps.app` to Applications, and run this once in Terminal:
