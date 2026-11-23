@@ -12,6 +12,8 @@ mod highlight;
 pub(crate) mod inline_ref;
 mod player;
 mod practice;
+mod preview;
+pub(crate) use preview::StepPreview;
 pub mod reading;
 mod remind;
 mod steps;

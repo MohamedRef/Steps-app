@@ -54,6 +54,11 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
     let sigs = use_hook(|| lesson.steps.iter().map(|s| sig(&s.body)).collect::<Vec<_>>());
     let mut attempt = use_signal(|| start.clone());
     let mut at = use_signal(|| start.at);
+    use_effect(move || {
+        if at() < n {
+            document::eval(include_str!("step-focus.js"));
+        }
+    });
     // Saves where he is now: after every response and every graded card,
     // not only on Back/Continue, since the lesson can close mid-step (the
     // page chip's lecture, the rail).
@@ -130,9 +135,9 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
                 a.at = to;
                 save_pos(&id, &a);
             }
-            document::eval(
-                "document.querySelector('.content')?.scrollTo({top: 0}); window.scrollTo({top: 0});",
-            );
+            if to == n {
+                document::eval("document.querySelector('main.content')?.scrollTo(0, 0);");
+            }
         }
     };
 
