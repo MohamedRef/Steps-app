@@ -6,6 +6,7 @@
 
 use dioxus::prelude::*;
 use steps_core::update::Channel;
+use study_update_ui::{TransferLabels, TransferProgress, TransferProgressView};
 
 use super::sheet::{SheetMode, UpdateSheetNav};
 use super::{ContentCheck, Failure, Mode, Off, Offer, Phase, Status, Updater};
@@ -17,10 +18,6 @@ pub(super) const UPDATE_CSS: &str = r#"
 .update-state { display: grid; gap: var(--sp-2); padding: var(--sp-3);
   border-radius: var(--radius); background: var(--accent-soft); }
 .update-state progress { inline-size: 100%; accent-color: var(--accent); }
-.update-transfer { display: grid; gap: .45rem; }
-.update-transfer progress { display: block; inline-size: 100%; block-size: .65rem; accent-color: var(--accent); }
-.update-transfer-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; justify-content: space-between; }
-.update-transfer bdi { font-variant-numeric: tabular-nums; }
 .update-summary > summary { cursor: pointer; inline-size: fit-content; padding-block: .35rem; }
 .update-versions { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
 .update-notes { white-space: pre-line; }
@@ -402,25 +399,16 @@ fn ContentResult(status: Status) -> Element {
 #[component]
 pub(super) fn DownloadProgress(done: u64, total: u64) -> Element {
     let (label, of, remaining_label, verify) = ("تقدّم التنزيل", "من", "فاضل", "بنتأكّد من الملف…");
-    let total = total.max(1);
-    let done = done.min(total);
-    let percent = u128::from(done) * 100 / u128::from(total);
-    let percent = percent.to_string();
-    let received = megabytes(done);
-    let size = megabytes(total);
-    let remaining = megabytes(total - done);
+    let progress = TransferProgress::new(done, total);
+    let percent = progress.percent().to_string();
     rsx! {
-        div { class: "update-transfer",
-            div { class: "update-transfer-line",
-                span { bdi { dir: "ltr", "{received}" } " {of} " bdi { dir: "ltr", "{size}" } }
-                strong { bdi { dir: "ltr", "{percent}%" } }
-            }
-            progress { aria_label: label, max: "{total}", value: "{done}" }
-            if done < total {
-                span { class: "muted small", "{remaining_label} " bdi { dir: "ltr", "{remaining}" } }
-            } else {
-                span { class: "muted small", "{verify}" }
-            }
+        TransferProgressView {
+            progress,
+            labels: TransferLabels { progress: label, of, remaining: remaining_label, verifying: verify },
+            received: megabytes(progress.received()),
+            total: megabytes(progress.total()),
+            remaining: megabytes(progress.remaining()),
+            percent,
         }
     }
 }
