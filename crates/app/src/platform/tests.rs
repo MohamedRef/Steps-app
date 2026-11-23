@@ -89,7 +89,6 @@ fn documents_are_android_only() {
     assert_eq!(documents::open(documents::BACKUP), Err("not on Android".into()));
     assert_eq!(documents::state(), DocState::Failed);
     assert_eq!(rt().block_on(documents::finished()), DocState::Failed);
-    assert!(documents::POLL < Duration::from_secs(1));
 }
 
 #[test]

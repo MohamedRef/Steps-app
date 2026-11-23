@@ -5703,9 +5703,9 @@ dependencies = [
  "rusqlite",
  "serde_json",
  "serde_yaml_ng",
- "sha1 0.10.7",
  "sha2",
  "steps-core",
+ "study-anki",
  "tempfile",
  "zip",
 ]
@@ -5747,6 +5747,9 @@ dependencies = [
  "steps-anki",
  "steps-core",
  "steps-protocol",
+ "study-platform",
+ "study-shell",
+ "study-storage",
  "study-ui",
  "study-update-ui",
  "tempfile",
@@ -5777,6 +5780,8 @@ dependencies = [
  "serde_yaml_ng",
  "steps-protocol",
  "study-lesson-scheduler",
+ "study-review",
+ "study-update-verify",
  "thiserror 2.0.21",
 ]
 
@@ -5787,6 +5792,8 @@ dependencies = [
  "proptest",
  "serde",
  "serde_json",
+ "study-sync",
+ "study-testkit",
 ]
 
 [[package]]
@@ -5871,14 +5878,62 @@ dependencies = [
 ]
 
 [[package]]
+name = "study-anki"
+version = "0.1.0"
+source = "git+https://github.com/MohamedRef/study-libs?rev=d60b723ec20c76465be782c4144ad8bfc0cd9b04#d60b723ec20c76465be782c4144ad8bfc0cd9b04"
+dependencies = [
+ "rusqlite",
+ "serde_json",
+ "sha1 0.10.7",
+ "sha2",
+]
+
+[[package]]
 name = "study-lesson-scheduler"
 version = "0.1.0"
-source = "git+https://github.com/MohamedRef/study-libs?rev=91ab5ebf8cf0361a792a7fc169505b49fe5a9120#91ab5ebf8cf0361a792a7fc169505b49fe5a9120"
+source = "git+https://github.com/MohamedRef/study-libs?rev=d60b723ec20c76465be782c4144ad8bfc0cd9b04#d60b723ec20c76465be782c4144ad8bfc0cd9b04"
+
+[[package]]
+name = "study-platform"
+version = "0.1.0"
+source = "git+https://github.com/MohamedRef/study-libs?rev=d60b723ec20c76465be782c4144ad8bfc0cd9b04#d60b723ec20c76465be782c4144ad8bfc0cd9b04"
+
+[[package]]
+name = "study-review"
+version = "0.1.0"
+source = "git+https://github.com/MohamedRef/study-libs?rev=d60b723ec20c76465be782c4144ad8bfc0cd9b04#d60b723ec20c76465be782c4144ad8bfc0cd9b04"
+
+[[package]]
+name = "study-shell"
+version = "0.1.0"
+source = "git+https://github.com/MohamedRef/study-libs?rev=d60b723ec20c76465be782c4144ad8bfc0cd9b04#d60b723ec20c76465be782c4144ad8bfc0cd9b04"
+
+[[package]]
+name = "study-storage"
+version = "0.1.0"
+source = "git+https://github.com/MohamedRef/study-libs?rev=d60b723ec20c76465be782c4144ad8bfc0cd9b04#d60b723ec20c76465be782c4144ad8bfc0cd9b04"
+dependencies = [
+ "rusqlite",
+]
+
+[[package]]
+name = "study-sync"
+version = "0.1.0"
+source = "git+https://github.com/MohamedRef/study-libs?rev=d60b723ec20c76465be782c4144ad8bfc0cd9b04#d60b723ec20c76465be782c4144ad8bfc0cd9b04"
+
+[[package]]
+name = "study-testkit"
+version = "0.1.0"
+source = "git+https://github.com/MohamedRef/study-libs?rev=d60b723ec20c76465be782c4144ad8bfc0cd9b04#d60b723ec20c76465be782c4144ad8bfc0cd9b04"
+dependencies = [
+ "serde",
+ "serde_json",
+]
 
 [[package]]
 name = "study-ui"
 version = "0.2.0"
-source = "git+https://github.com/MohamedRef/study-libs?rev=91ab5ebf8cf0361a792a7fc169505b49fe5a9120#91ab5ebf8cf0361a792a7fc169505b49fe5a9120"
+source = "git+https://github.com/MohamedRef/study-libs?rev=d60b723ec20c76465be782c4144ad8bfc0cd9b04#d60b723ec20c76465be782c4144ad8bfc0cd9b04"
 dependencies = [
  "dioxus",
 ]
@@ -5886,9 +5941,20 @@ dependencies = [
 [[package]]
 name = "study-update-ui"
 version = "0.1.0"
-source = "git+https://github.com/MohamedRef/study-libs?rev=91ab5ebf8cf0361a792a7fc169505b49fe5a9120#91ab5ebf8cf0361a792a7fc169505b49fe5a9120"
+source = "git+https://github.com/MohamedRef/study-libs?rev=d60b723ec20c76465be782c4144ad8bfc0cd9b04#d60b723ec20c76465be782c4144ad8bfc0cd9b04"
 dependencies = [
  "dioxus",
+]
+
+[[package]]
+name = "study-update-verify"
+version = "0.1.0"
+source = "git+https://github.com/MohamedRef/study-libs?rev=d60b723ec20c76465be782c4144ad8bfc0cd9b04#d60b723ec20c76465be782c4144ad8bfc0cd9b04"
+dependencies = [
+ "base64 0.22.1",
+ "ed25519-dalek",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

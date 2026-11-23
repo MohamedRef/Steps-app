@@ -164,9 +164,7 @@ fn key_column(conn: &Connection, table: &str) -> rusqlite::Result<Option<String>
     Ok((keys.len() == 1).then(|| keys[0].clone()))
 }
 
-fn meta_get(conn: &Connection, key: &str) -> rusqlite::Result<Option<String>> {
-    conn.query_row("SELECT value FROM meta WHERE key = ?1", [key], |r| r.get(0)).optional()
-}
+use study_storage::read_meta as meta_get;
 
 fn meta_set(conn: &Connection, key: &str, value: &str) -> rusqlite::Result<()> {
     conn.execute(

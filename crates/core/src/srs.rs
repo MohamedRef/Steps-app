@@ -14,8 +14,7 @@ use crate::review::{Grade, LoggedReview, ReviewEvent};
 
 const DAY_MS: i64 = 86_400_000;
 const MIN_SHORT_INTERVAL_MS: i64 = 10 * 60_000;
-/// Below this many training reviews, personal parameters are noise; keep the defaults.
-pub const MIN_REVIEWS_TO_OPTIMIZE: usize = 400;
+pub use study_review::MIN_REVIEWS_TO_OPTIMIZE;
 /// Personal parameters are refitted at most once a week.
 pub const REFIT_EVERY_MS: i64 = 7 * DAY_MS;
 /// Reviews before 4 am still count for the day before, like Anki.
@@ -345,22 +344,11 @@ impl Scheduler {
         self.fold_log(log, |e, _| by_item.entry(e.event.item_id.as_str()).or_default().push(&e.event));
         let mut items = Vec::new();
         for evs in by_item.values() {
-            let reviews: Vec<FSRSReview> = evs
-                .iter()
-                .enumerate()
-                .map(|(i, e)| FSRSReview {
-                    rating: e.grade.rating(),
-                    delta_t: if i == 0 {
-                        0
-                    } else {
-                        (self.day.day(e.at_ms) - self.day.day(evs[i - 1].at_ms)).max(0) as u32
-                    },
-                })
-                .collect();
-            // Same-day repeats are short-term steps FSRS can't fit, as in Anki.
-            for end in (2..=reviews.len()).filter(|&end| reviews[end - 1].delta_t > 0) {
-                items.push(FSRSItem { reviews: reviews[..end].to_vec() });
-            }
+            let reviews = evs.iter().map(|e| (self.day.day(e.at_ms), e.grade.rating()));
+            items.extend(
+                study_review::training_prefixes(reviews, |rating, delta_t| FSRSReview { rating, delta_t })
+                    .map(|reviews| FSRSItem { reviews }),
+            );
         }
         items
     }

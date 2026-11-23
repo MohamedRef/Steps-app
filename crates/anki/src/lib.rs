@@ -20,11 +20,13 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::io::Write as _;
 
-use rusqlite::{Connection, MAIN_DB, params};
+#[cfg(test)]
+use rusqlite::Connection;
 use serde_json::{Value, json};
-use sha1::Sha1;
 use sha2::{Digest, Sha256};
 use steps_core::content::{Body, Item, Lecture, OutlineEntry, Status};
+use study_anki::{CollectionNote, encode_collection};
+pub use study_anki::{guid_for, stable_id};
 
 /// Same CSS as make_apkg.py; Anki's night mode adds `.nightMode`.
 const CSS: &str = ".card{font-family:system-ui,sans-serif;font-size:18px;line-height:1.5;text-align:left;color:#1d2420;background:#fff}
@@ -368,13 +370,6 @@ fn list(items: &[String]) -> String {
     format!("<ol>{lis}</ol>")
 }
 
-/// make_apkg.py's `mid()`: the first 8 hex digits of the name's SHA-1.
-pub fn stable_id(name: &str) -> i64 {
-    let digest = Sha1::digest(name.as_bytes());
-    i64::from(u32::from_be_bytes([digest[0], digest[1], digest[2], digest[3]]))
-}
-
-/// genanki's `guid_for`: the first 8 bytes of SHA-256, in Anki's base91.
 /// The order a note shows its options in (`order[shown] = original index`):
 /// the bank's rule (`steps_core::exam::option_order`), seeded by the note id,
 /// so the book's key isn't always A and a re-import keeps the same order.
@@ -382,37 +377,6 @@ pub fn option_order(note_id: &str, options: &[String]) -> Vec<usize> {
     let digest = Sha256::digest(note_id.as_bytes());
     let seed = u64::from_be_bytes(digest[..8].try_into().unwrap());
     steps_core::exam::option_order(options, &mut steps_core::exam::Rng::new(seed))
-}
-
-pub fn guid_for(value: &str) -> String {
-    const TABLE: &[u8] =
-        b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&()*+,-./:;<=>?@[]^_`{|}~";
-    let digest = Sha256::digest(value.as_bytes());
-    let mut n = u64::from_be_bytes(digest[..8].try_into().unwrap());
-    let mut out = Vec::new();
-    while n > 0 {
-        out.push(TABLE[(n % TABLE.len() as u64) as usize]);
-        n /= TABLE.len() as u64;
-    }
-    out.reverse();
-    String::from_utf8(out).unwrap()
-}
-
-/// Anki's duplicate check: the first 8 hex digits of the SHA-1 of the
-/// first field without HTML.
-fn checksum(field: &str) -> i64 {
-    let mut text = String::new();
-    let mut in_tag = false;
-    for ch in field.chars() {
-        match ch {
-            '<' => in_tag = true,
-            '>' if in_tag => in_tag = false,
-            c if !in_tag => text.push(c),
-            _ => {}
-        }
-    }
-    let digest = Sha1::digest(text.trim().as_bytes());
-    i64::from(u32::from_be_bytes([digest[0], digest[1], digest[2], digest[3]]))
 }
 
 fn model_json(model: Model, deck: i64, now_s: i64) -> Value {
@@ -463,108 +427,23 @@ fn model_json(model: Model, deck: i64, now_s: i64) -> Value {
     })
 }
 
-fn deck_json(id: i64, name: &str, desc: &str, now_s: i64) -> Value {
-    json!({
-        "collapsed": false, "conf": 1, "desc": desc, "dyn": 0, "extendNew": 0, "extendRev": 50,
-        "id": id, "mod": now_s, "name": name, "usn": -1,
-        "lrnToday": [0, 0], "newToday": [0, 0], "revToday": [0, 0], "timeToday": [0, 0]
-    })
-}
-
-const SCHEMA: &str = "
-CREATE TABLE col (id integer primary key, crt integer not null, mod integer not null, scm integer not null,
-  ver integer not null, dty integer not null, usn integer not null, ls integer not null, conf text not null,
-  models text not null, decks text not null, dconf text not null, tags text not null);
-CREATE TABLE notes (id integer primary key, guid text not null, mid integer not null, mod integer not null,
-  usn integer not null, tags text not null, flds text not null, sfld integer not null, csum integer not null,
-  flags integer not null, data text not null);
-CREATE TABLE cards (id integer primary key, nid integer not null, did integer not null, ord integer not null,
-  mod integer not null, usn integer not null, type integer not null, queue integer not null, due integer not null,
-  ivl integer not null, factor integer not null, reps integer not null, lapses integer not null, left integer not null,
-  odue integer not null, odid integer not null, flags integer not null, data text not null);
-CREATE TABLE revlog (id integer primary key, cid integer not null, usn integer not null, ease integer not null,
-  ivl integer not null, lastIvl integer not null, factor integer not null, time integer not null, type integer not null);
-CREATE TABLE graves (usn integer not null, oid integer not null, type integer not null);
-CREATE INDEX ix_notes_usn on notes (usn);
-CREATE INDEX ix_cards_usn on cards (usn);
-CREATE INDEX ix_revlog_usn on revlog (usn);
-CREATE INDEX ix_cards_nid on cards (nid);
-CREATE INDEX ix_cards_sched on cards (did, queue, due);
-CREATE INDEX ix_revlog_cid on revlog (cid);
-CREATE INDEX ix_notes_csum on notes (csum);
-";
-
-/// genanki's collection config and default deck options.
-const CONF: &str = r#"{"activeDecks":[1],"addToCur":true,"collapseTime":1200,"curDeck":1,"curModel":null,"dueCounts":true,"estTimes":true,"newBury":true,"newSpread":0,"nextPos":1,"sortBackwards":false,"sortType":"noteFld","timeLim":0}"#;
-const DCONF: &str = r#"{"1":{"autoplay":true,"id":1,"lapse":{"delays":[10],"leechAction":0,"leechFails":8,"minInt":1,"mult":0},"maxTaken":60,"mod":0,"name":"Default","new":{"bury":true,"delays":[1,10],"initialFactor":2500,"ints":[1,4,7],"order":1,"perDay":20,"separate":true},"replayq":true,"rev":{"bury":true,"ease4":1.3,"fuzz":0.05,"ivlFct":1,"maxIvl":36500,"minSpace":1,"perDay":100},"timer":0,"usn":0}}"#;
-
-/// The deck as `.apkg` bytes. Note and card ids start at `now_ms`, as Anki's
-/// own do. Built in memory, so it needs no temp directory (Android has none
-/// that is writable by default).
+/// The deck as `.apkg` bytes with Steps models and ordered notes.
 pub fn to_apkg(deck: &Deck, now_ms: i64) -> Result<Vec<u8>, String> {
     let s = |e: &dyn std::fmt::Display| e.to_string();
-    let now_s = now_ms / 1000;
-    let collection = {
-        let mut db = Connection::open_in_memory().map_err(|e| s(&e))?;
-        db.execute_batch(SCHEMA).map_err(|e| s(&e))?;
-
-        let first_deck = deck.decks.last().map(|d| d.0).unwrap_or(1);
-        let models: BTreeMap<String, Value> = [Model::Basic, Model::Cloze]
-            .into_iter()
-            .map(|m| (m.id().to_string(), model_json(m, first_deck, now_s)))
-            .collect();
-        let mut decks = BTreeMap::new();
-        decks.insert("1".to_string(), deck_json(1, "Default", "", now_s));
-        for (id, name, desc) in &deck.decks {
-            decks.insert(id.to_string(), deck_json(*id, name, desc, now_s));
-        }
-        db.execute(
-            "INSERT INTO col VALUES (1, ?1, ?2, ?2, 11, 0, 0, 0, ?3, ?4, ?5, ?6, '{}')",
-            params![
-                now_s - now_s % 86_400,
-                now_ms,
-                CONF,
-                serde_json::to_string(&models).unwrap(),
-                serde_json::to_string(&decks).unwrap(),
-                DCONF
-            ],
-        )
-        .map_err(|e| s(&e))?;
-
-        let tx = db.unchecked_transaction().map_err(|e| s(&e))?;
-        let mut next_id = now_ms;
-        let mut due = 0;
-        for note in &deck.notes {
-            let nid = next_id;
-            next_id += 1;
-            tx.execute(
-                "INSERT INTO notes VALUES (?1, ?2, ?3, ?4, -1, ?5, ?6, ?7, ?8, 0, '')",
-                params![
-                    nid,
-                    note.guid,
-                    note.model.id(),
-                    now_s,
-                    format!(" {} ", note.tags.join(" ")),
-                    note.fields.join("\x1f"),
-                    note.fields[0],
-                    checksum(&note.fields[0]),
-                ],
-            )
-            .map_err(|e| s(&e))?;
-            for ord in note.card_ords() {
-                // New cards come in book order: `due` is their position.
-                due += 1;
-                tx.execute(
-                    "INSERT INTO cards VALUES (?1, ?2, ?3, ?4, ?5, -1, 0, 0, ?6, 0, 0, 0, 0, 0, 0, 0, 0, '')",
-                    params![next_id, nid, note.deck, ord, now_s, due],
-                )
-                .map_err(|e| s(&e))?;
-                next_id += 1;
-            }
-        }
-        tx.commit().map_err(|e| s(&e))?;
-        db.serialize(MAIN_DB).map_err(|e| s(&e))?.to_vec()
-    };
+    let first_deck = deck.decks.last().map(|d| d.0).unwrap_or(1);
+    let models = [Model::Basic, Model::Cloze]
+        .into_iter()
+        .map(|model| (model.id().to_string(), model_json(model, first_deck, now_ms / 1000)))
+        .collect();
+    let notes = deck.notes.iter().map(|note| CollectionNote {
+        guid: &note.guid,
+        model_id: note.model.id(),
+        deck_id: note.deck,
+        fields: &note.fields,
+        tags: &note.tags,
+        card_ordinals: note.card_ords(),
+    });
+    let collection = encode_collection(&models, &deck.decks, notes, now_ms)?;
 
     let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
     let deflated =

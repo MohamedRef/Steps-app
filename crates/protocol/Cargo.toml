@@ -9,10 +9,12 @@ publish.workspace = true
 # Tiny on purpose: Steps Cloud's Worker build links it, and the Worker must
 # stay small. No content, no FSRS.
 [dependencies]
+study-sync.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 
 [dev-dependencies]
+study-testkit.workspace = true
 # Property tests for the HLC order and merge convergence (test-only, so the
 # Worker build stays small).
 proptest = "1"
