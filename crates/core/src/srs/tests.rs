@@ -50,7 +50,7 @@ fn again_is_a_lapse_only_after_learning() {
     let b = s.apply(&a, Grade::Again, T0 + DAY_MS);
     assert_eq!(b.lapses, 1);
     // A short interval is at least ten minutes.
-    assert!(a.due_ms.unwrap() - T0 >= MIN_SHORT_INTERVAL_MS);
+    assert!(a.due_ms.unwrap() - T0 >= 10 * 60_000);
 }
 
 #[test]

@@ -18,14 +18,13 @@
 //! `unverified`, `draft` for unmerged lectures, and the item's own tags.
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::io::Write as _;
 
 #[cfg(test)]
 use rusqlite::Connection;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use steps_core::content::{Body, Item, Lecture, OutlineEntry, Status};
-use study_anki::{CollectionNote, encode_collection};
+use study_anki::{CollectionNote, encode_collection, write_apkg};
 pub use study_anki::{guid_for, stable_id};
 
 /// Same CSS as make_apkg.py; Anki's night mode adds `.nightMode`.
@@ -429,7 +428,6 @@ fn model_json(model: Model, deck: i64, now_s: i64) -> Value {
 
 /// The deck as `.apkg` bytes with Steps models and ordered notes.
 pub fn to_apkg(deck: &Deck, now_ms: i64) -> Result<Vec<u8>, String> {
-    let s = |e: &dyn std::fmt::Display| e.to_string();
     let first_deck = deck.decks.last().map(|d| d.0).unwrap_or(1);
     let models = [Model::Basic, Model::Cloze]
         .into_iter()
@@ -445,14 +443,7 @@ pub fn to_apkg(deck: &Deck, now_ms: i64) -> Result<Vec<u8>, String> {
     });
     let collection = encode_collection(&models, &deck.decks, notes, now_ms)?;
 
-    let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
-    let deflated =
-        zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
-    zip.start_file("collection.anki2", deflated).map_err(|e| s(&e))?;
-    zip.write_all(&collection).map_err(|e| s(&e))?;
-    zip.start_file("media", deflated).map_err(|e| s(&e))?;
-    zip.write_all(b"{}").map_err(|e| s(&e))?;
-    Ok(zip.finish().map_err(|e| s(&e))?.into_inner())
+    write_apkg(&collection, [])
 }
 
 #[cfg(test)]

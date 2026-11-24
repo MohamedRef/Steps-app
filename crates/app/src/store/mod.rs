@@ -243,10 +243,7 @@ impl Store {
     /// browser kept (`platform::web`), and migrated like a file would be.
     #[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))] // web, and tests
     pub fn from_snapshot(bytes: &[u8]) -> Result<Self> {
-        let mut conn = Connection::open_in_memory()?;
-        if !bytes.is_empty() {
-            conn.deserialize_read_exact(rusqlite::MAIN_DB, bytes, bytes.len(), false)?;
-        }
+        let conn = study_storage::open_snapshot(bytes)?;
         Self::init(conn, None, None)
     }
 
@@ -255,9 +252,7 @@ impl Store {
     #[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))] // web, and tests
     pub fn snapshot(&self) -> Result<(u64, Vec<u8>)> {
         let mut conn = self.conn.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let changes = conn.total_changes();
-        let bytes = conn.serialize(rusqlite::MAIN_DB)?.to_vec();
-        Ok((changes, bytes))
+        Ok(study_storage::snapshot(&mut conn)?)
     }
 
     /// SQLite's count of rows changed since this connection opened.
