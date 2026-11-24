@@ -56,6 +56,7 @@ pub mod stats;
 pub mod scores;
 
 pub mod calendar;
+pub mod lesson_cards;
 pub mod plan;
 
 pub mod table;

@@ -269,6 +269,8 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+2026-11-24. Today groups assigned lessons by course in curriculum order, shows the next unfinished lesson, and folds extra lessons into each course card. The shared study-ui component presents compact mobile rows, theme-aware scrolling and subject headings, localized minute badges, and optional quizzes.
+
 2026-11-24. Progress shows the study calendar from recorded activity through the planned exam. Today stays on today's items. Unfinished lessons are redistributed as the study day rolls over.
 
 The WebView Back stack and Settings keyboard boundary use study-shell (2026-11-24). Steps owns its screen policy and native Android bridge.
