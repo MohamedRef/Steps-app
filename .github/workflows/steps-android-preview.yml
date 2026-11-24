@@ -106,10 +106,19 @@ jobs:
           fetch-depth: 0
       # A preview carries the latest release's version (Cargo.toml's before
       # the first calendar release) and its own build (docs/RELEASE.md §1).
+      - name: Compute calendar version
+        id: calendar_version
+        uses: MohamedRef/study-libs/.github/actions/release-version@dab3e6d8a3c9055eb8064d7bc7ed7a9c542103d8
+        with:
+          mode: preview
+          stamp: 'true'
       - name: Preview version into Cargo.toml
+        env:
+          VERSION: ${{ steps.calendar_version.outputs.version }}
+          BUILD: ${{ steps.calendar_version.outputs.build }}
         run: |
-          read -r version build < <(scripts/version.sh preview)
-          scripts/version.sh apply "$version"
+          version="$VERSION"
+          build="$BUILD"
           echo "Steps $version (build $build)"
       - uses: ./.github/actions/rust
         with:
@@ -171,12 +180,14 @@ jobs:
           fi
           chmod 600 ~/.steps-preview-update/secret
       - name: Preview build identity
+        env:
+          BUILD: ${{ steps.calendar_version.outputs.build }}
         run: |
           {
             echo "STEPS_UPDATE_CHANNEL=preview"
             echo "STEPS_UPDATE_KEY=$(grep -v '^#' ~/.steps-preview-update/key.pub | head -1)"
             # main's commit count, the same scale as releases (#110)
-            echo "STEPS_BUILD=$(scripts/version.sh preview | cut -d' ' -f2)"
+            echo "STEPS_BUILD=$BUILD"
             echo "STEPS_COMMIT=${GITHUB_SHA::7}"
           } >> "$GITHUB_ENV"
 
