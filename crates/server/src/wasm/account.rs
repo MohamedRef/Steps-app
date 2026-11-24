@@ -10,12 +10,12 @@ use worker::{
     WebSocketPair, console_error, durable_object,
 };
 
-use super::do_sql::DoSql;
 use super::{api_error, now_ms, random_hex};
 use crate::devices::{Devices, RefreshError};
 use crate::hub::{Conn, Hub};
 use crate::internal::{AccountLoginState, DEVICE_HEADER, Expiry, LoginName, Refresh, Register, Revoke};
 use crate::login::AccountLogin;
+use study_sql::durable::DoSql;
 
 /// Close code sent to a signed-out device.
 const CLOSE_REVOKED: u16 = 4001;

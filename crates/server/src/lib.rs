@@ -14,7 +14,7 @@ pub mod google;
 pub mod hub;
 pub mod internal;
 pub mod login;
-pub mod sql;
+pub use study_sql as sql;
 pub mod tokens;
 
 #[cfg(target_arch = "wasm32")]
