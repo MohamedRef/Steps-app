@@ -179,6 +179,7 @@ fn Progress(data: std::rc::Rc<StudyData>) -> Element {
     let settings = use_context::<crate::settings::SettingsNav>();
     rsx! {
         period::PeriodHead { data: data.clone() }
+        crate::plan::LessonCalendar { data: data.clone() }
         // Tablet landscape and the Mac: the totals and the weakest topics side by side.
         div { class: "tab-cols", "data-align": "stretch",
             div { class: "tab-main",
