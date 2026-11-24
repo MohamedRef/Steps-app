@@ -218,11 +218,10 @@ fn options_that_name_others_stay_in_order() {
 
 #[test]
 fn numeric_options_go_smallest_first() {
-    let s = |v: &[&str]| v.iter().map(|x| x.to_string()).collect::<Vec<_>>();
-    assert_eq!(numeric_order(&s(&["500/mm³", "100/mm³", "≥ 250/mm³", "1,000/mm³"])), Some(vec![1, 2, 0, 3]));
-    assert_eq!(numeric_order(&s(&["1.1 g/dL", "0.5 g/dL"])), Some(vec![1, 0]));
-    assert_eq!(numeric_order(&s(&["Class A", "5"])), None);
-    assert_eq!(numeric_order(&s(&["Above 20 ng/ml", "above 10 ng/ml", "Less than 5"])), Some(vec![2, 1, 0]));
+    let options = ["500/mm³", "100/mm³", "≥ 250/mm³", "1,000/mm³"].map(str::to_owned);
+    let mut rng = Rng::new(1);
+    assert_eq!(option_order(&options, &mut rng), [1, 2, 0, 3]);
+    assert_eq!(rng.next_u64(), Rng::new(1).next_u64());
 }
 
 #[test]

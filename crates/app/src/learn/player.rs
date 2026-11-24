@@ -56,7 +56,7 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
     let mut at = use_signal(|| start.at);
     use_effect(move || {
         if at() < n {
-            document::eval(include_str!("step-focus.js"));
+            document::eval(study_ui::MEDICAL_STEP_FOCUS_JS);
         }
     });
     // Saves where he is now: after every response and every graded card,

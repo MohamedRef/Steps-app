@@ -216,62 +216,7 @@ impl Question {
     }
 }
 
-/// The order to show `options` in: `order[shown] = original index`.
-/// Numeric options go smallest first, options that point at other options
-/// keep the book's order, and the rest are shuffled. The Anki export uses it
-/// too, seeded per note.
-pub fn option_order(options: &[String], rng: &mut Rng) -> Vec<usize> {
-    let mut order: Vec<usize> = (0..options.len()).collect();
-    if let Some(sorted) = numeric_order(options) {
-        order = sorted;
-    } else if shufflable(options) {
-        rng.shuffle(&mut order);
-    }
-    order
-}
-
-/// Options that all start with a number ("250/mm³", "< 1.1 g/dL") read best
-/// smallest first, as exam papers print them.
-fn numeric_order(options: &[String]) -> Option<Vec<usize>> {
-    let values: Vec<f64> = options.iter().map(|o| leading_number(o)).collect::<Option<_>>()?;
-    let mut order: Vec<usize> = (0..options.len()).collect();
-    order.sort_by(|&a, &b| values[a].total_cmp(&values[b]));
-    Some(order)
-}
-
-fn leading_number(o: &str) -> Option<f64> {
-    let o = o.trim_start();
-    // "Above 10 ng/ml", "Less than 2": the comparison word goes like `>`.
-    let o = ["above ", "below ", "over ", "under ", "more than ", "less than "]
-        .iter()
-        .find_map(|w| o.get(..w.len()).filter(|p| p.eq_ignore_ascii_case(w)).map(|_| &o[w.len()..]))
-        .unwrap_or(o);
-    let o = o.trim_start_matches(|c: char| c.is_whitespace() || "<>≤≥=~".contains(c));
-    let end = o.find(|c: char| !(c.is_ascii_digit() || c == '.' || c == ',')).unwrap_or(o.len());
-    o[..end].replace(',', "").parse().ok()
-}
-
-/// Options that point at other options ("All of the above", "Both A and B")
-/// only make sense in the book's order.
-pub fn shufflable(options: &[String]) -> bool {
-    !options.iter().any(|o| {
-        let o = o.trim().to_ascii_lowercase();
-        o.contains("of the above")
-            || o.contains("of these")
-            || matches!(o.as_str(), "both" | "neither" | "none")
-            || o.starts_with("both ")
-            || o.starts_with("neither ")
-            || refers_by_letter(&o)
-    })
-}
-
-/// "A and C", "A, B or D": an option made only of option letters.
-fn refers_by_letter(o: &str) -> bool {
-    let words: Vec<&str> = o.split(|c: char| !c.is_ascii_alphanumeric()).filter(|w| !w.is_empty()).collect();
-    words.len() >= 2
-        && words.iter().any(|w| matches!(*w, "and" | "or"))
-        && words.iter().all(|w| matches!(*w, "a" | "b" | "c" | "d" | "e" | "and" | "or" | "only"))
-}
+pub use study_assessment::{Rng, option_order, shufflable};
 
 /// A practice set from the bank: the filtered questions in random order,
 /// at most `count` of them.
@@ -541,35 +486,6 @@ impl History {
     pub fn marks_on(&self, questions: &[Question], answers: &mut [Answer]) {
         for (q, a) in questions.iter().zip(answers) {
             a.flagged = self.marked.contains(&q.id);
-        }
-    }
-}
-
-/// A small seeded generator (SplitMix64), so papers are reproducible in
-/// tests and core stays free of platform randomness.
-#[derive(Debug, Clone)]
-pub struct Rng(u64);
-
-impl Rng {
-    pub fn new(seed: u64) -> Self {
-        Self(seed)
-    }
-
-    pub fn next_u64(&mut self) -> u64 {
-        self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
-        let mut z = self.0;
-        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
-        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
-        z ^ (z >> 31)
-    }
-
-    pub fn below(&mut self, n: usize) -> usize {
-        (self.next_u64() % n as u64) as usize
-    }
-
-    pub fn shuffle<T>(&mut self, xs: &mut [T]) {
-        for i in (1..xs.len()).rev() {
-            xs.swap(i, self.below(i + 1));
         }
     }
 }

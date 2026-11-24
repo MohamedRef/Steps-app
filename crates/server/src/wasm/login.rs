@@ -3,11 +3,11 @@
 
 use worker::{DurableObject, Env, Method, Request, Response, Result, State, durable_object};
 
-use super::do_sql::DoSql;
 use super::{api_error, now_ms};
 use crate::internal::{LoginCheck, LoginClear, LoginSet};
 use crate::login::{Login as Store, parse_key};
 use steps_protocol::cloud::ErrorCode;
+use study_sql::durable::DoSql;
 
 #[durable_object]
 pub struct Login {
