@@ -51,7 +51,8 @@ jobs:
             exit 0
           fi
           day="$(date -u +%Y-%m-%d)"
-          branch="qbank/sync-$day"
+          # A rerun must not overwrite a branch already containing a refresh.
+          branch="qbank/sync-$day-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
