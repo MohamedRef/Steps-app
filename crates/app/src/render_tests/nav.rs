@@ -16,8 +16,6 @@ use super::lecture::screen;
 use crate::i18n::nav as tx;
 use crate::{AppAt, Screen};
 
-const BACK_JS: &str = include_str!("../../assets/system-back.js");
-
 thread_local! {
     /// Messages the back script sends to Rust, oldest first.
     static INBOX: RefCell<VecDeque<String>> = const { RefCell::new(VecDeque::new()) };
@@ -60,7 +58,7 @@ impl Evaluator for Script {
 
 impl Document for TestDocument {
     fn eval(&self, js: String) -> Eval {
-        let back = js == BACK_JS;
+        let back = js == crate::back::back_script();
         SCRIPTS.with_borrow_mut(|s| s.push(js));
         let owner = UnsyncStorage::owner();
         let ev = owner.insert(Box::new(Script { back }) as Box<dyn Evaluator>);
