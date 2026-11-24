@@ -229,6 +229,8 @@ The update settings and offer sheet show the package transfer in bytes and perce
 
 Full detail: [RELEASE.md](RELEASE.md) and [COMPATIBILITY.md](COMPATIBILITY.md).
 
+CI computes and applies calendar versions through the pinned study-libs release-version action. Local builds can still use `scripts/version.sh`.
+
 **Versions** (since 2026-11-09, docs/RELEASE.md §1): a release is `YEAR.MONTH.N` (`2026.11.1`), worked out by `scripts/version.sh release` from this month's `v*` tags; nobody bumps `Cargo.toml` (it stays `2026.11.0`; CI writes the real version in with `scripts/version.sh apply`). The channel (alpha, beta, stable) is picked when the Release workflow runs. Build number = commit count on `main`, one counter for previews and releases; Android `versionCode` = `20000000 + build` and may never go down. Settings › About shows `2026.11.1 · بناء 812`. `steps-tools update guard` refuses versions that aren't newer. Before that: `1.0.0-alpha.1` to `1.0.0-alpha.3`.
 
 **Permanent keys. Never make them again:** a new keystore forces uninstalling Steps on every device, and a new update key strands every installed build.

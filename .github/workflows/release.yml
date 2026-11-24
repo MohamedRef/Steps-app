@@ -85,13 +85,21 @@ jobs:
         with:
           key: release-tools
           save-if: false
+      - name: Compute calendar version
+        id: calendar_version
+        uses: MohamedRef/study-libs/.github/actions/release-version@dab3e6d8a3c9055eb8064d7bc7ed7a9c542103d8
+        with:
+          mode: release
       - name: Release version and its channels
         id: v
         env:
+          VERSION: ${{ steps.calendar_version.outputs.version }}
+          BUILD: ${{ steps.calendar_version.outputs.build }}
           DRY_RUN: ${{ inputs.dry_run }}
           CHANNEL: ${{ inputs.channel }}
         run: |
-          read -r v build < <(scripts/version.sh release)
+          v="$VERSION"
+          build="$BUILD"
           channels="$(cargo run -q -p steps-tools -- update channels --version "$v" --channel "${CHANNEL:-alpha}" | tr '\n' ' ')"
           [ -n "${channels// }" ] || { echo "::error::$v belongs on no channel"; exit 1; }
           # Refuse the -alpha.0 placeholder and a version that isn't newer
@@ -173,7 +181,10 @@ jobs:
       # The release's version in the build (versionName, the app's label);
       # never committed.
       - name: Release version into Cargo.toml
-        run: scripts/version.sh apply "${{ needs.prepare.outputs.version }}"
+        uses: MohamedRef/study-libs/.github/actions/release-version@dab3e6d8a3c9055eb8064d7bc7ed7a9c542103d8
+        with:
+          mode: apply
+          version: ${{ needs.prepare.outputs.version }}
       - uses: ./.github/actions/rust
         with:
           targets: aarch64-linux-android
@@ -252,7 +263,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Release version into Cargo.toml
-        run: scripts/version.sh apply "${{ needs.prepare.outputs.version }}"
+        uses: MohamedRef/study-libs/.github/actions/release-version@dab3e6d8a3c9055eb8064d7bc7ed7a9c542103d8
+        with:
+          mode: apply
+          version: ${{ needs.prepare.outputs.version }}
       - uses: ./.github/actions/rust
         with:
           components: llvm-tools
