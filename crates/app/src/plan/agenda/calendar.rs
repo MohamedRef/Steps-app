@@ -9,7 +9,7 @@ use steps_core::lesson::Lesson;
 #[component]
 pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Element {
     use std::collections::BTreeMap;
-    use steps_core::plan::Day;
+    use steps_core::plan::{Day, Focus};
     use study_ui::{CalendarDay, StudyCalendar, calendar_months};
 
     let ui = use_context::<Ui>();
