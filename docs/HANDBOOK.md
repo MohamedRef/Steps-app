@@ -267,6 +267,8 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+The WebView Back stack and Settings keyboard boundary use study-shell (2026-11-24). Steps owns its screen policy and native Android bridge.
+
 The shared Dioxus and CSS audit lives in study-testkit (2026-11-24). Steps retains its CSS class policy and screen-specific tests.
 
 - 2026-11-23. In wide lessons, choices and sorting bins share horizontal space in both focus and standard views. The narrow reading setting keeps its measure. Inline citations, glossary terms and cross-lesson reminders can show a hint in place. Page excerpts use the current source and stay hidden until the answer is revealed.
