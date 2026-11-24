@@ -255,6 +255,7 @@ fn AppAt(start: Screen, children: Element) -> Element {
         style { {SHAPE_CSS.text()} }
         style { {PARTS_CSS.text()} }
         style { {study_ui::LESSON_LAYOUT_CSS} }
+        style { {study_ui::AGENDA_CSS} }
         style { {APPEARANCE_CSS.text()} }
         style { {sheet::CSS.text()} }
         style { {FROST_CSS.text()} }
