@@ -13,5 +13,5 @@ pub fn remaining(lessons: u32, minutes: u32) -> String {
 
 pub fn reference(slides: bool, start: u32, end: u32) -> String {
     let unit = if slides { "سلايد" } else { "ص" };
-    if start == end { format!("{unit} {start}") } else { format!("{unit} {start}–{end}") }
+    if start == end { format!("{unit} {start}") } else { format!("{unit} \u{2066}{start}–{end}\u{2069}") }
 }
