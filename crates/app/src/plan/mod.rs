@@ -2,7 +2,7 @@
 //! `steps_core::plan` spreads what's left over the days before it.
 
 mod agenda;
-pub(crate) use agenda::LessonAgenda;
+pub(crate) use agenda::{LessonAgenda, LessonCalendar};
 
 use std::rc::Rc;
 

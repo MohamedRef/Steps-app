@@ -1,7 +1,9 @@
 //! Named lesson assignments for Today and the exam planner.
+mod calendar;
 use crate::{Screen, Ui, content::Library};
+pub(crate) use calendar::LessonCalendar;
 use dioxus::prelude::*;
-use steps_core::assignments::{Agenda, DayBudget, LessonWork, agenda, unfinished_lesson_minutes};
+use steps_core::assignments::{Agenda, DayBudget, LessonWork, agendas};
 use steps_core::lesson::Lesson;
 use steps_core::plan::{DayPlan, Focus, Plan};
 use study_ui::{
@@ -37,8 +39,8 @@ fn catalog(today: steps_core::plan::Day) -> Vec<LessonEntry> {
             if mark.is_some_and(|m| zone.study_day(m.done_ms) < today) {
                 return None;
             }
-            let done = crate::learn::resume_step(&lesson.id).unwrap_or_default();
-            let minutes = unfinished_lesson_minutes(lesson.minutes, lesson.steps.len(), done);
+            // Use the full estimate for a stable daily lineup as a lesson is opened or completed.
+            let minutes = lesson.minutes.max(1);
             let course = lib.program.course_for(lecture);
             let group = course.map_or(lecture, |c| c.short.as_str());
             Some((lesson, group, minutes, mark.is_some()))
@@ -48,7 +50,7 @@ fn catalog(today: steps_core::plan::Day) -> Vec<LessonEntry> {
 
 type LessonEntry = (&'static Lesson, &'static str, u32, bool);
 
-fn lesson_agenda(plan: &Plan, lessons: &[LessonEntry], daily: u32, selected: usize) -> Option<Agenda> {
+fn lesson_agendas(plan: &Plan, lessons: &[LessonEntry], daily: u32) -> Vec<Agenda> {
     let work: Vec<_> = lessons
         .iter()
         .map(|(_, group, minutes, _)| LessonWork { group: group.to_string(), minutes: *minutes })
@@ -62,7 +64,7 @@ fn lesson_agenda(plan: &Plan, lessons: &[LessonEntry], daily: u32, selected: usi
             practice: day.focus != Focus::Rest,
         })
         .collect();
-    agenda(&work, &budgets, selected, |index| lessons[index].3)
+    agendas(&work, &budgets, |index| lessons[index].3)
 }
 
 #[component]
@@ -74,7 +76,8 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] today_view: bool) -> El
     let catalog = use_memo(use_reactive!(|(today)| today.map(catalog).unwrap_or_default()));
     let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
     let lessons = catalog.read();
-    let Some(agenda) = lesson_agenda(&plan, &lessons, daily, selected()) else { return rsx! {} };
+    let calendar = lesson_agendas(&plan, &lessons, daily);
+    let Some(agenda) = calendar.get(selected().min(calendar.len().saturating_sub(1))) else { return rsx! {} };
     let day_index = agenda.index;
     let day = &plan.days[day_index];
     let rows = &agenda.portions;
@@ -106,7 +109,7 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] today_view: bool) -> El
                 time_value: crate::i18n::count::count(minutes_left, &crate::i18n::count::MINUTE),
             } },
             controls: rsx! {
-                if plan.days.len() > 1 || !today_view {
+                if !today_view && plan.days.len() > 1 {
                     AgendaSelect { label: "يوم الخطة", value: day_index, options: day_options,
                         on_select: move |i| {
                             selected.set(i);
