@@ -413,11 +413,17 @@ fn PlanHero(t: DailyTarget, due: usize, due_minutes: u32) -> Element {
     let Some(day) = t.today().cloned() else { return rsx! {} };
     let goal = t.new_goal();
     let left = t.new_left();
-    // Reviews: what he has answered today plus what is still due.
-    let target_total = goal + t.done.reviews + due as u32;
-    let done_total = t.done.new.min(goal) + t.done.reviews;
-    let pct = (done_total * 100).checked_div(target_total);
-    let minutes = due_minutes + (left * NEW_ITEM_SECS).div_ceil(60);
+    let progress = steps_core::assignments::review_progress(
+        goal,
+        t.done.new,
+        t.done.reviews,
+        due as u32,
+        due_minutes,
+        NEW_ITEM_SECS,
+    );
+    let (done_total, target_total) = (progress.done, progress.target);
+    let pct = progress.percent;
+    let minutes = progress.minutes_left;
     let tight = match t.plan.status {
         // Inside the final window the hero already says mocks and weak topics.
         PlanStatus::Tight { fix, later_exam, .. } => {
