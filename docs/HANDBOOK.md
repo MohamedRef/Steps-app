@@ -269,6 +269,10 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+2026-11-24. The lesson disclosure opens more assignments in place. Lesson titles and the lesson quiz have separate actions.
+
+2026-11-24. The release gate filters Nightly and Mac workflow results locally after looking up the release commit, because the Actions status filter can omit successful runs.
+
 2026-11-24. Today groups assigned lessons by course in curriculum order, shows the next unfinished lesson, and folds extra lessons into each course card. The shared study-ui component presents compact mobile rows, theme-aware scrolling and subject headings, localized minute badges, and optional quizzes.
 
 2026-11-24. Progress shows the study calendar from recorded activity through the planned exam. Today stays on today's items. Unfinished lessons are redistributed as the study day rolls over.
