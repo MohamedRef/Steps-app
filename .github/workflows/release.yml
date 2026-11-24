@@ -134,7 +134,9 @@ jobs:
         run: |
           ok=true
           for wf in nightly.yml mac.yml; do
-            if [ -z "$(gh run list --workflow "$wf" --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq '.[].databaseId')" ]; then
+            # The Actions status filter can omit completed runs returned by the commit lookup.
+            if ! runs="$(gh run list --workflow "$wf" --commit "$GITHUB_SHA" --limit 100 --json headSha,status,conclusion)" ||
+               ! jq -e --arg sha "$GITHUB_SHA" 'any(.[]; .headSha == $sha and .status == "completed" and .conclusion == "success")' <<<"$runs" >/dev/null; then
               echo "::error::$wf has no green run on ${GITHUB_SHA::7}: run it (Actions › Run workflow on main) and release once it passes (docs/RELEASE.md §4)."
               ok=false
             fi
