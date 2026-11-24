@@ -13,7 +13,6 @@ use crate::zone::Zone;
 use crate::review::{Grade, LoggedReview, ReviewEvent};
 
 const DAY_MS: i64 = 86_400_000;
-const MIN_SHORT_INTERVAL_MS: i64 = 10 * 60_000;
 pub use study_review::MIN_REVIEWS_TO_OPTIMIZE;
 /// Personal parameters are refitted at most once a week.
 pub const REFIT_EVERY_MS: i64 = 7 * DAY_MS;
@@ -222,11 +221,9 @@ impl Scheduler {
     /// Under a day: due after the exact interval (at least 10 min).
     /// Otherwise: due at the start of his day `interval` days later.
     fn due_after(&self, at_ms: i64, interval_days: f32) -> i64 {
-        if interval_days < 1.0 {
-            at_ms + ((interval_days * DAY_MS as f32) as i64).max(MIN_SHORT_INTERVAL_MS)
-        } else {
-            let days = interval_days.round() as i64;
-            self.day.day_start_ms(self.day.day(at_ms) + days)
+        match study_review::review_delay(interval_days) {
+            study_review::ReviewDelay::Millis(millis) => at_ms + millis,
+            study_review::ReviewDelay::StudyDays(days) => self.day.day_start_ms(self.day.day(at_ms) + days),
         }
     }
 

@@ -272,6 +272,12 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 *Last updated: 2026-11-24.*
 
 ### State
+- 2026-11-24. Use shared SQLite snapshot encoding and Mac bundle staging. Keep schema migrations, update policy and signing checks with the app.
+
+- 2026-11-24. Write Anki archives with the shared collection and media packager. Keep the app's deck hierarchy, note models, identities and content mapping.
+
+- 2026-11-24. Pin the common Dioxus renderer, use shared settings search, and compute FSRS review intervals with the shared rounding rule. Keep local study clocks and serialized ratings.
+
 - 2026-11-24. Use shared Worker SQL and the pinned Dioxus installer. Assessment and Anki use common seeded option ordering, and the lesson player uses shared focus behavior. Settings use the shared navigation surface.
 
 - **Latest release:** `2026.11.15` (beta, build 443), with the shared study-libs integration. <https://github.com/MohamedRef/Steps-app/releases/tag/v2026.11.15>
