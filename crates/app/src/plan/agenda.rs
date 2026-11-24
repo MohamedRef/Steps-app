@@ -4,7 +4,7 @@ use dioxus::prelude::*;
 use steps_core::assignments::{Agenda, DayBudget, LessonWork, agenda, unfinished_lesson_minutes};
 use steps_core::lesson::Lesson;
 use steps_core::plan::{DayPlan, Focus, Plan};
-use study_ui::{AgendaLessonRow, AgendaOverview, AgendaSelect, LessonAgendaCard};
+use study_ui::{AgendaDays, AgendaLessonRow, AgendaOverview, AgendaSelect, LessonAgendaCard};
 
 fn day_total(day: &DayPlan, minutes: u32) -> u32 {
     match super::SETTINGS.read().day_loads[day.day.weekday()] {
@@ -64,7 +64,7 @@ fn lesson_agenda(plan: &Plan, lessons: &[LessonEntry], daily: u32, selected: usi
 }
 
 #[component]
-pub(crate) fn LessonAgenda(plan: Plan) -> Element {
+pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] today_view: bool) -> Element {
     let ui = use_context::<Ui>();
     let mut selected = use_signal(|| 0usize);
     let mut notice = use_signal(|| None::<String>);
@@ -82,6 +82,7 @@ pub(crate) fn LessonAgenda(plan: Plan) -> Element {
     let focus = super::focus_label(day.focus);
     let date = day.day.iso();
     let reserve = agenda.practice_minutes;
+    let days_label = if day_index == 0 { "أيام تانية".to_string() } else { date.clone() };
     rsx! {
         LessonAgendaCard { class: "lesson-agenda", title: "واجب الدروس",
             overview: rsx! { AgendaOverview {
@@ -91,14 +92,18 @@ pub(crate) fn LessonAgenda(plan: Plan) -> Element {
                 time_value: crate::i18n::count::count(minutes_left, &crate::i18n::count::MINUTE),
             } },
             controls: rsx! {
-                AgendaSelect { label: "يوم الخطة", value: day_index, on_select: move |i| {
-                    selected.set(i);
-                    notice.set(None);
-                },
-                    for (i, d) in plan.days.iter().enumerate() {
-                        option { value: "{i}", selected: day_index == i,
-                            if i == 0 { "النهارده · " }
-                            "{d.day.iso()} · {super::focus_label(d.focus)}"
+                if plan.days.len() > 1 || !today_view {
+                    AgendaDays { label: days_label, always_visible: !today_view,
+                        AgendaSelect { label: "يوم الخطة", value: day_index, on_select: move |i| {
+                            selected.set(i);
+                            notice.set(None);
+                        },
+                            for (i, d) in plan.days.iter().enumerate() {
+                                option { value: "{i}", selected: day_index == i,
+                                    if i == 0 { "النهارده · " }
+                                    "{d.day.iso()} · {super::focus_label(d.focus)}"
+                                }
+                            }
                         }
                     }
                 }

@@ -99,7 +99,7 @@ pub fn Today() -> Element {
                 // and starting another is its quiet second way (UX-33).
                 Hero { target: target.clone(), due: o.due, new_today, unseen: o.unseen, due_minutes: o.due_minutes, due_tomorrow: o.due_tomorrow, nothing: o.seen == 0 && o.unseen == 0 && o.locked == 0, finished, minutes, teach, resume: crate::study::running_progress() }
                 if let Some(t) = &target {
-                    crate::plan::LessonAgenda { plan: t.plan.clone() }
+                    crate::plan::LessonAgenda { plan: t.plan.clone(), today_view: true }
                 } else {
                     button { class: "btn-link", onclick: move |_| crate::stats::open(ui, crate::stats::Tab::Plan), "ظبّط موعد الامتحان وخطة الدروس" }
                 }
@@ -467,7 +467,7 @@ fn PlanHero(t: DailyTarget, due: usize, due_minutes: u32) -> Element {
                         e.stop_propagation();
                         crate::stats::open(ui, crate::stats::Tab::Plan)
                     },
-                    study_ui::StudyProgress { done: pct, total: 100, label: tx::RING_LABEL, ring: true }
+                    study_ui::StudyProgress { done: u64::from(pct), total: 100, label: tx::RING_LABEL, ring: true }
                     span { class: "ring-caption", bdi { {tx::ring_caption(done_total, target_total)} } }
                 }
             }
@@ -609,7 +609,7 @@ fn Progress(lecture: LectureProgress) -> Element {
                 span { class: "num", "{number}" }
                 span { class: "tap-row-main",
                     bdi { class: "lecture-title", dir: "ltr", "{lecture.title}" }
-                    study_ui::StudyProgress { done: lecture.seen, total: lecture.total }
+                    study_ui::StudyProgress { done: lecture.seen as u64, total: lecture.total as u64 }
                     span { class: "muted small", "{course} · {tx::started(lecture.seen, lecture.total)}" }
                 }
                 if lecture.due > 0 {
