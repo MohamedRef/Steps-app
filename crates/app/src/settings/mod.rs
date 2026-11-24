@@ -21,7 +21,8 @@ use dioxus::prelude::*;
 
 use crate::i18n::settings as tx;
 use crate::look::{Css, css};
-use crate::ui::{ActionRow, Card};
+use crate::ui::ActionRow;
+use study_ui::{SettingsGroup, SettingsIndex};
 
 const SETTINGS_CSS: Css = css!("assets/settings.css");
 
@@ -234,7 +235,7 @@ const GROUPS: [(&str, &[Section]); 3] = [
 fn SectionList(current: Section) -> Element {
     let nav = use_context::<SettingsNav>();
     let mut section = nav.section;
-    let mut query = nav.query;
+    let query = nav.query;
     let updates = crate::update::view::use_update_status().read().clone();
     let filtered: Vec<Section> =
         Section::ALL.into_iter().filter(|s| s.applies() && s.matches(&query.read())).collect();
@@ -250,38 +251,29 @@ fn SectionList(current: Section) -> Element {
         }
     };
     rsx! {
-        aside { class: "settings-index",
-            div { class: "settings-tools",
-                input {
-                    class: "settings-search", r#type: "search",
-                    aria_label: tx::SEARCH, placeholder: tx::SEARCH,
-                    value: "{query}", oninput: move |event| query.set(event.value()),
-                }
-            }
-            nav { class: "settings-sections", aria_label: tx::SECTIONS,
-                for (title, members) in GROUPS {
-                    {
-                        let shown: Vec<Section> = members.iter().copied().filter(|s| filtered.contains(s)).collect();
-                        rsx! {
-                            if !shown.is_empty() {
-                                div { key: "{title}", class: "section-head", h2 { {title} } }
-                                Card { class: "grouped",
-                                    for s in shown {
-                                        ActionRow {
-                                            key: "{s.id()}", title: s.title(), detail: detail(s),
-                                            selected: current == s, icon: crate::icons::section(s.id()),
-                                            onclick: move |_| section.set(Some(s)),
-                                        }
+        SettingsIndex {
+            query,
+            search_label: tx::SEARCH,
+            sections_label: tx::SECTIONS,
+            empty_label: tx::NO_RESULTS,
+            clear_label: tx::CLEAR_SEARCH,
+            is_empty: filtered.is_empty(),
+            clear_class: Some("btn btn-secondary".to_owned()),
+            for (title, members) in GROUPS {
+                {
+                    let shown: Vec<Section> = members.iter().copied().filter(|s| filtered.contains(s)).collect();
+                    rsx! {
+                        if !shown.is_empty() {
+                            SettingsGroup { key: "{title}", title: title,
+                                for s in shown {
+                                    ActionRow {
+                                        key: "{s.id()}", title: s.title(), detail: detail(s),
+                                        selected: current == s, icon: crate::icons::section(s.id()),
+                                        onclick: move |_| section.set(Some(s)),
                                     }
                                 }
                             }
                         }
-                    }
-                }
-                if filtered.is_empty() {
-                    div { class: "settings-empty", role: "status",
-                        p { {tx::NO_RESULTS} }
-                        button { r#type: "button", class: "btn btn-secondary", onclick: move |_| query.set(String::new()), {tx::CLEAR_SEARCH} }
                     }
                 }
             }

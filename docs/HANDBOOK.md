@@ -272,7 +272,7 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 *Last updated: 2026-11-24.*
 
 ### State
-- 2026-11-24. Use shared Worker SQL and the pinned Dioxus installer. Assessment and Anki use common seeded option ordering, and the lesson player uses shared focus behavior.
+- 2026-11-24. Use shared Worker SQL and the pinned Dioxus installer. Assessment and Anki use common seeded option ordering, and the lesson player uses shared focus behavior. Settings use the shared navigation surface.
 
 - **Latest release:** `2026.11.15` (beta, build 443), with the shared study-libs integration. <https://github.com/MohamedRef/Steps-app/releases/tag/v2026.11.15>
 - **Dependency security (2026-11-24):** the lockfile updates `cookie` to 0.18.3 and `url` to 2.5.9 for RUSTSEC-2026-0594 and RUSTSEC-2026-0592, and moves to the patched Calamine/Quick-XML, ZIP, and RSA releases for question imports, Anki exports, and Google token verification.
