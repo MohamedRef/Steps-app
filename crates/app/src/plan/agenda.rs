@@ -7,7 +7,7 @@ use steps_core::assignments::{Agenda, DayBudget, LessonWork, agendas};
 use steps_core::lesson::Lesson;
 use steps_core::plan::{DayPlan, Focus, Plan};
 use study_ui::{
-    AgendaLessonRow, AgendaOption, AgendaOverview, AgendaSelect, LessonAgendaCard, agenda_duration_options,
+    AgendaOption, AgendaSelect, CompactLessonCards, LessonAgendaCard, LessonCardItem, agenda_duration_options,
 };
 
 fn day_total(day: &DayPlan, minutes: u32) -> u32 {
@@ -67,6 +67,39 @@ fn lesson_agendas(plan: &Plan, lessons: &[LessonEntry], daily: u32) -> Vec<Agend
     agendas(&work, &budgets, |index| lessons[index].3)
 }
 
+use crate::i18n::lesson_cards as tx;
+
+fn agenda_summary(agenda: &Agenda) -> String {
+    tx::remaining(agenda.lessons_left, agenda.minutes_left)
+}
+
+fn agenda_cards(agenda: &Agenda, lessons: &[LessonEntry]) -> Vec<LessonCardItem> {
+    agenda
+        .portions
+        .iter()
+        .map(|portion| {
+            let (lesson, group_title, estimate, done) = lessons[portion.lesson];
+            let group = steps_core::program::course_of(&lesson.id);
+            let [first, last] = lesson.pages;
+            let slides = Library::get()
+                .program
+                .course_for(&lesson.id)
+                .is_some_and(|course| course.source == steps_core::program::Source::Slides);
+            LessonCardItem {
+                id: lesson.id.clone(),
+                group: group.to_owned(),
+                group_title: group_title.to_owned(),
+                title: lesson.title.clone(),
+                duration: crate::i18n::today::minutes_short(portion.minutes),
+                reference: tx::reference(slides, first, last),
+                note: if portion.minutes < estimate { tx::PART.to_owned() } else { String::new() },
+                done,
+                order: portion.lesson,
+            }
+        })
+        .collect()
+}
+
 #[component]
 pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] today_view: bool) -> Element {
     let ui = use_context::<Ui>();
@@ -82,10 +115,8 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] today_view: bool) -> El
     let day = &plan.days[day_index];
     let rows = &agenda.portions;
     let remaining = agenda.unassigned_minutes;
-    let lessons_left = agenda.lessons_left;
-    let minutes_left = agenda.minutes_left;
+    let summary = agenda_summary(agenda);
     let focus = super::focus_label(day.focus);
-    let date = day.day.iso();
     let reserve = agenda.practice_minutes;
     let day_options = plan
         .days
@@ -102,12 +133,7 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] today_view: bool) -> El
     });
     rsx! {
         LessonAgendaCard { class: "lesson-agenda", title: "واجب الدروس",
-            overview: rsx! { AgendaOverview {
-                lessons_label: "الدروس المتبقية",
-                lessons_value: lessons_left.to_string(),
-                time_label: "وقت الدروس المتبقي",
-                time_value: crate::i18n::count::count(minutes_left, &crate::i18n::count::MINUTE),
-            } },
+            overview: rsx! { p { class: "small muted", "{summary}" } },
             controls: rsx! {
                 if !today_view && plan.days.len() > 1 {
                     AgendaSelect { label: "يوم الخطة", value: day_index, options: day_options,
@@ -127,27 +153,19 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] today_view: bool) -> El
                 }
             },
             if !rows.is_empty() {
-                ul { class: "tap-list study-agenda-list", aria_label: "الدروس المطلوبة",
-                    for p in rows {
+                CompactLessonCards {
+                    items: agenda_cards(agenda, &lessons),
+                    more_label: tx::MORE,
+                    done_label: tx::DONE,
+                    test_label: "اختبار الدرس".to_owned(),
+                    on_open: move |id: String| crate::learn::open(ui, &id),
+                    on_test: move |id: String| {
+                        if let Some((_, lesson)) = Library::get().lesson(&id)
+                            && !start_quiz(ui, lesson)
                         {
-                            let (lesson,group,estimate,done) = lessons[p.lesson];
-                            let id = lesson.id.as_str();
-                            let portion = p.minutes;
-                            let slice = portion < estimate;
-                            rsx! { AgendaLessonRow { key: "{date}-{id}", title: lesson.title.clone(),
-                                title_class: "btn-link", test_class: "btn btn-secondary", test_label: "اختبار الدرس",
-                                on_open: move |_| crate::learn::open(ui,id),
-                                detail: rsx! {
-                                span { class: "small muted", "{group} · {portion} د"
-                                    if slice { " · جزء من الدرس" }
-                                    if done { " · خلصته ✓" }
-                                } },
-                                on_test: move |_| {
-                                    if !start_quiz(ui,lesson) { notice.set(Some(format!("مفيش أسئلة اختيار من متعدد مرتبطة بدرس «{}» لسه.",lesson.title))); }
-                                },
-                            }}
+                            notice.set(Some(format!("مفيش أسئلة اختيار من متعدد مرتبطة بدرس «{}» لسه.", lesson.title)));
                         }
-                    }
+                    },
                 }
             } else if day.focus == Focus::Learn {
                 p { "مفيش درس جديد مطلوب في اليوم ده." }
