@@ -34,7 +34,7 @@ My personal USMLE Step 1 study app, for one learner (me). Private, never in a st
 - **Shared UI primitives.** Cards, card actions and settings navigation rows use the pinned study-libs components. Feature classes and theme values come from the app.
 - **Shared infrastructure.** The pinned study-libs revision supplies updater signature checks, sync retry timing, FSRS training history and Anki collection encoding. Steps keeps the update schema and key, reconnect lifecycle, note models and ZIP policy.
 - **Shared shell and platform contracts.** The library owns sheet snapping, document picker states, sync metadata reads and the JSON wire contract test helper. The app keeps the native providers, schema and routing.
-- **Lesson assignments.** Today and the exam planner use the saved exam date, daily minutes, active systems and completed lessons to show what to study on each remaining day. The schedule protects review and assessment time. Each assigned lesson can open a timed paper from its matching questions, with any open paper kept available.
+- **Lesson assignments.** Today and the exam planner use the saved exam date, daily minutes, active systems and completed lessons to show what to study on each remaining day. The schedule protects review and assessment time. Progress uses the shared monthly calendar to show the names of planned lessons, recorded completions and answers, the protected review time, and the exam date. Each assigned lesson can open a timed paper from its matching questions, with any open paper kept available.
 - **Also:** personal notes, my own cards, oral mode with the screen off, reminders, quick search (Ctrl/⌘+K), Anki export, backup and restore, and sync between devices.
 - **Devices:** Galaxy S24 Ultra and Tab S11 (Android APK), the Mac (Steps.app) and any browser (web app), from one Rust codebase.
 - **Language:** the UI is Egyptian Arabic, right to left. Medical content is English, wrapped in `<bdi>` inside Arabic text. Code, comments, commits and docs are English.
@@ -268,6 +268,8 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-11-24. Progress shows the study calendar from recorded activity through the planned exam. Today stays on today's items. Unfinished lessons are redistributed as the study day rolls over.
 
 The WebView Back stack and Settings keyboard boundary use study-shell (2026-11-24). Steps owns its screen policy and native Android bridge.
 
