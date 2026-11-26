@@ -63,7 +63,9 @@
 .ls-rich li::marker { color: var(--accent); }
 /* **bold** is a term, set in weight only; ==key== is one of the step's few
    key terms and gets the marker (docs/LESSONS.md). */
-.ls-rich strong, .ls-mn-hook strong { font-weight: 700; color: var(--text); }
+/* Terms are many per step, so they take 500 in full ink: enough to find, quiet enough
+   that the step's ==key== pill is the one thing that stands out. */
+.ls-rich strong, .ls-mn-hook strong { font-weight: 500; color: var(--text); }
 /* Every lesson text, Line ones too (options, cards, cells, recap): never
    the browser's yellow, which is unreadable at night (#321). */
 mark {
@@ -882,6 +884,10 @@ button.ls-soon .coll-title { color: var(--muted); }
 }
 .ls-tools { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-block: var(--sp-2) 0; }
 .ls-tools .abd-open { min-block-size: var(--target, 48px); }
+/* Search and the dictionary chip on one row; the field takes the rest. */
+.ls-tools.ls-find { flex-wrap: nowrap; align-items: center; margin-block: 0; }
+.ls-find .ls-search { flex: 1 1 auto; min-inline-size: 0; }
+.ls-find .abd-open { flex: none; }
 
 /* ---------- reading: text size, line spacing, line width ----------
    learn/reading.rs; values adapted from kabar-app main:
