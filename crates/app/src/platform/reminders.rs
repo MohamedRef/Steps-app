@@ -71,7 +71,8 @@ pub fn request_permission() {
 pub fn open_notification_settings() {
     #[cfg(target_os = "android")]
     report(android::activity_call("openNotificationSettings"));
-    #[cfg(target_os = "macos")]
+    // UI tests exercise the button without opening macOS System Settings.
+    #[cfg(all(target_os = "macos", not(test)))]
     let _ = std::process::Command::new("open")
         .arg("x-apple.systempreferences:com.apple.Notifications-Settings.extension")
         .spawn();

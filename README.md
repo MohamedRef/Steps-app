@@ -4,7 +4,7 @@ Steps is my USMLE Step 1 study app. I built it for one learner, me, and it is pr
 
 It is made for short, focused sessions: spaced repetition (FSRS), Step 1 style vignette questions with an explanation for every option, lessons that explain the why in Egyptian Arabic, step-by-step equation drills, timed blocks and an Anki export. It works offline on my phone (S24 Ultra), my tablet (Tab S11), my Mac and in any browser, and keeps them in sync.
 
-The current version is **2026.11.11**, on the alpha channel.
+[![Current beta](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2FMohamedRef%2FSteps-app%2Freleases%2Fdownload%2Fsteps-beta%2Fupdate.json&query=%24.version&label=beta)](https://github.com/MohamedRef/Steps-app/releases/tag/steps-beta)
 
 ## What I study from
 
@@ -48,12 +48,12 @@ Steps has its own look: the **S** icon that climbs like a stair with a gold dot 
 
 **Steps Cloud** keeps my progress the same on every device. It runs on Cloudflare's free plan. I sign in with Google, or with a username and password on a device that doesn't have my Gmail (a borrowed laptop, for example). Everything also works offline, and a full backup can be exported from Settings › بياناتك.
 
-## Install the alpha
+## Install the beta
 
-The alpha is on GitHub: [Steps 2026.11.13](https://github.com/MohamedRef/Steps-app/releases/tag/v2026.11.13).
+Open the [beta downloads](https://github.com/MohamedRef/Steps-app/releases/tag/steps-beta) and pick the files for the version shown above.
 
-- **Android (phone and tablet):** install `Steps-2026.11.11-android.apk`. It installs over a preview build signed with the same key and keeps the data.
-- **Mac:** unzip `Steps-2026.11.11-mac.zip`, move `Steps.app` to Applications, and run this once in Terminal:
+- **Android (phone and tablet):** install `steps-<version>-android-arm64.apk`. It installs over a preview build signed with the same key and keeps the data.
+- **Mac:** unzip `Steps-<version>-macos-arm64.app.zip`, move `Steps.app` to Applications, and run this once in Terminal:
   `xattr -dr com.apple.quarantine /Applications/Steps.app`
 - **Web:** open <https://steps-web.hamorefaat85.workers.dev>, then "Add to Home Screen" or "Install app" if you like.
 

@@ -1,5 +1,7 @@
 # Steps releases
 
+Current beta for Android and Mac [![Current beta](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fgithub.com%2FMohamedRef%2FSteps-app%2Freleases%2Fdownload%2Fsteps-beta%2Fupdate.json&query=%24.version&label=beta)](https://github.com/MohamedRef/Steps-app/releases/tag/steps-beta)
+
 Steps is for one learner, on his own devices: the Galaxy S24 Ultra, the Galaxy
 Tab S11 and the Mac. A release is a signed APK sideloaded onto both Galaxy
 devices, plus a Steps.app built on the Mac. There are no store listings and no

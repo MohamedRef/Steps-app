@@ -11,6 +11,7 @@
     <link rel="icon" type="image/png" sizes="256x256" href="icon-256.png" />
     <link rel="apple-touch-icon" href="icon-256.png" />
     <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="./web-update.css" />
     <style>
       html, body { margin: 0; min-height: 100%; background: #f3f6f9; color: #193348; }
       @media (prefers-color-scheme: dark) { html, body { background: #11202b; color: #eef4f8; } }
@@ -32,6 +33,8 @@
     </div>
     <noscript>Steps needs JavaScript and WebAssembly.</noscript>
     <script type="module">
+      import { watchWebUpdates, showWebUpdate } from "./web-update.mjs";
+      watchWebUpdates(navigator.serviceWorker, () => showWebUpdate("نسخة أحدث من Steps وصلت."));
       // The content pack downloads alongside the wasm; the app waits for it.
       globalThis.stepsPack = fetch("./content.pack").then((r) => {
         if (!r.ok) throw new Error("content.pack: HTTP " + r.status);
@@ -40,10 +43,6 @@
       import init from "./steps.js";
       init({ module_or_path: "./steps_bg.wasm" })
         .then(() => globalThis.stepsPack)
-        .then(() => {
-          // Once this visit has everything, keep it on the device for the next.
-          if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
-        })
         .catch((e) => {
           document.querySelector("#boot img").style.animation = "none";
           const msg = document.getElementById("boot-msg");

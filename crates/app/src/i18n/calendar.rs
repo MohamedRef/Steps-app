@@ -2,6 +2,8 @@
 pub const TITLE: &str = "تقويم المذاكرة";
 pub const PREVIOUS: &str = "الشهر اللي فات";
 pub const NEXT: &str = "الشهر الجاي";
+pub const PREVIOUS_WEEK: &str = "الأسبوع اللي فات";
+pub const NEXT_WEEK: &str = "الأسبوع الجاي";
 pub const TODAY: &str = "النهارده";
 pub const PLANNED: &str = "مخطط";
 pub const COMPLETED: &str = "اتعمل";
