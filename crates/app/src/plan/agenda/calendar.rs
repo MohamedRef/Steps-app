@@ -10,7 +10,7 @@ use steps_core::lesson::Lesson;
 pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Element {
     use std::collections::BTreeMap;
     use steps_core::plan::{Day, Focus};
-    use study_ui::{CalendarDay, StudyCalendar, calendar_months};
+    use study_ui::{CalendarDay, CalendarLesson, StudyCalendar, calendar_months};
 
     let ui = use_context::<Ui>();
     let today = data.clock.today();
@@ -55,7 +55,7 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
         |date| {
             let day = Day(date);
             let (year, month, number) = day.ymd();
-            (number == 1, day.weekday(), format!("{year:04}-{month:02}"))
+            (number == 1, day.weekday(), format!("{} {year}", crate::i18n::plan::MONTHS[month as usize - 1]))
         },
         |date| {
             let day = Day(date);
@@ -65,7 +65,9 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
                 day_plan(day).map_or((0, false), |(p, a)| (a.portions.len(), p.focus != Focus::Rest));
             let phase =
                 if deadline { tx::EXAM } else { day_plan(day).map_or("", |(p, _)| focus_label(p.focus)) };
+            let minutes = day_plan(day).map_or(0, |(_, agenda)| agenda.scheduled_minutes());
             CalendarDay {
+                workload: (minutes > 0).then(|| format!("{minutes} د")),
                 date,
                 number: day.ymd().2.to_string(),
                 label: tx::cell(&day.iso(), phase, assigned, done, reviewed),
@@ -76,25 +78,25 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
         },
     );
     let (done, reviewed) = counts(date);
-    let iso = date.iso();
+    let heading = super::super::long_date(date);
     rsx! {
         StudyCalendar {
             title: tx::TITLE, months,
             weekdays: ["سبت", "أحد", "اتنين", "تلات", "أربع", "خميس", "جمعة"].map(str::to_owned),
             today: today.0, selected, previous: tx::PREVIOUS, next: tx::NEXT,
             today_label: tx::TODAY, planned_label: tx::PLANNED, completed_label: tx::COMPLETED, deadline_label: tx::EXAM,
-            h3 { bdi { "{iso}" } if settings.exam == Some(date) { {tx::EXAM_DAY} } }
+            h3 { bdi { "{heading}" } if settings.exam == Some(date) { {tx::EXAM_DAY} } }
             if let Some((p, agenda)) = day_plan(date) {
                 p { "{focus_label(p.focus)}" }
                 if !agenda.portions.is_empty() {
-                    ul { class: "study-agenda-preview", aria_label: tx::ASSIGNED,
+                    ul { class: "study-calendar-lessons", aria_label: tx::ASSIGNED,
                         for portion in &agenda.portions {
                             {
                                 let (lesson, group, _, finished) = lessons[portion.lesson];
-                                rsx! { li { key: "{lesson.id}",
-                                    button { class: "btn-link", onclick: move |_| crate::learn::open(ui, &lesson.id),
-                                        bdi { "{lesson.title}" } }
-                                    small { bdi { "{group} · {portion.minutes} د" } if finished { " · خلصته ✓" } }
+                                rsx! { CalendarLesson { key: "{lesson.id}", title: lesson.title.clone(),
+                                    group: group.to_owned(), duration: format!("{} د", portion.minutes),
+                                    completed_label: finished.then(|| crate::i18n::lesson_cards::DONE.to_owned()),
+                                    on_open: move |_| crate::learn::open(ui, &lesson.id),
                                 } }
                             }
                         }
@@ -107,7 +109,7 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
             if date <= today {
                 p { {tx::actual(done, reviewed)} }
                 if let Some(lessons) = completed.get(&date) {
-                    ul { class: "study-agenda-preview", aria_label: tx::FINISHED,
+                    ul { class: "study-calendar-finished", aria_label: tx::FINISHED,
                         for lesson in lessons {
                             li { key: "{lesson.id}", bdi { "{lesson.title}" } }
                         }
