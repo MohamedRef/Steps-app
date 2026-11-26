@@ -16,6 +16,7 @@ use steps_core::program::{Course, CourseStatus};
 
 pub use focus::{CourseChip, Picker};
 pub use map::Map;
+pub(crate) use map::open_course_lessons;
 
 use crate::content::Library;
 use crate::look::{Css, css};

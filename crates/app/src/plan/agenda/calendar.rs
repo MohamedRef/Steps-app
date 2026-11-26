@@ -10,7 +10,7 @@ use steps_core::lesson::Lesson;
 pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Element {
     use std::collections::BTreeMap;
     use steps_core::plan::{Day, Focus};
-    use study_ui::{CalendarDay, CalendarLesson, StudyCalendar, calendar_months};
+    use study_ui::{CalendarDay, CalendarLessonGroups, StudyCalendar, calendar_months};
 
     let ui = use_context::<Ui>();
     let today = data.clock.today();
@@ -89,16 +89,12 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
             if let Some((p, agenda)) = day_plan(date) {
                 p { "{focus_label(p.focus)}" }
                 if !agenda.portions.is_empty() {
-                    ul { class: "study-calendar-lessons", aria_label: tx::ASSIGNED,
-                        for portion in &agenda.portions {
-                            {
-                                let (lesson, group, _, finished) = lessons[portion.lesson];
-                                rsx! { CalendarLesson { key: "{lesson.id}", title: lesson.title.clone(),
-                                    group: group.to_owned(), duration: format!("{} د", portion.minutes),
-                                    completed_label: finished.then(|| crate::i18n::lesson_cards::DONE.to_owned()),
-                                    on_open: move |_| crate::learn::open(ui, &lesson.id),
-                                } }
-                            }
+                    div { role: "group", aria_label: tx::ASSIGNED,
+                        CalendarLessonGroups {
+                            items: super::agenda_cards(agenda, &lessons),
+                            done_label: crate::i18n::lesson_cards::DONE,
+                            on_group: move |id: String| crate::courses::open_course_lessons(ui, &id),
+                            on_open: move |id: String| crate::learn::open(ui, &id),
                         }
                     }
                 }
@@ -111,7 +107,12 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
                 if let Some(lessons) = completed.get(&date) {
                     ul { class: "study-calendar-finished", aria_label: tx::FINISHED,
                         for lesson in lessons {
-                            li { key: "{lesson.id}", bdi { "{lesson.title}" } }
+                            li { key: "{lesson.id}",
+                                button { r#type: "button", class: "study-calendar-lesson",
+                                    onclick: { let id = lesson.id.clone(); move |_| crate::learn::open(ui, &id) },
+                                    bdi { "{lesson.title}" }
+                                }
+                            }
                         }
                     }
                 }
