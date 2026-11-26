@@ -151,7 +151,7 @@ On Linux the desktop app needs `libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev li
 | `settings-browser.yml`, `android-webview-regression.yml` | daily + by hand | Settings browser check; Android WebView renderer-loss tests |
 | `daily.yml` | after every CI run | starts each platform workflow above that hasn't run on `main` for 20 hours (QBank sync: a week), and opens "Nightly checks have not run for 36 hours" when that happens |
 | `alerts.yml` | after platform and deploy runs | opens "<workflow> failed on main" and closes it when the next run passes |
-| `web-deploy.yml` | after green CI on `main`, when app or content changed | deploys the web app to `https://steps-web.hamorefaat85.workers.dev` |
+| `web-deploy.yml` | after green CI on `main`, when app or content changed, and after a release | deploys the web app to `https://steps-web.hamorefaat85.workers.dev` |
 | `cloud-deploy.yml` | after green CI on `main`, when `crates/server` or `crates/protocol` changed; or by hand | deploys Steps Cloud and checks sign-in answers |
 | `qbank-sync.yml` | weekly, through `daily.yml` | refreshes B&B videos and UWorld ids; opens a PR when they change ([QBANK.md](QBANK.md)) |
 | `release.yml` (Release) | by hand only | §10 |

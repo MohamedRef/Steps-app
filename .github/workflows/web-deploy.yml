@@ -10,7 +10,7 @@ name: Deploy Steps web
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: [CI]
+    workflows: [CI, Release]
     types: [completed]
     branches: [main]
 
@@ -32,12 +32,14 @@ jobs:
     if: >-
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push')
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       ((github.event.workflow_run.name == 'CI' && github.event.workflow_run.event == 'push') ||
+        (github.event.workflow_run.name == 'Release' && github.event.workflow_run.event == 'workflow_dispatch')))
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
       # The commit CI passed on (a hand-started run: the newest main).
-      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      SHA: ${{ (github.event.workflow_run.name == 'CI' && github.event.workflow_run.head_sha) || github.sha }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -51,20 +53,38 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          RELEASE_SHA: ${{ github.event.workflow_run.name == 'Release' && github.event.workflow_run.head_sha || '' }}
         run: |
           if [ "$GITHUB_EVENT_NAME" != workflow_run ]; then
             echo "go=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if [ -n "$RELEASE_SHA" ]; then
+            # A dry run publishes no calendar tag. When main advanced, keep
+            # its CI gate and never roll the site back to an older release.
+            go=false
+            if [[ -n "$(git tag --points-at "$RELEASE_SHA" --list 'v[0-9]*')" ]] &&
+               { [[ "$SHA" = "$RELEASE_SHA" ]] || [[ -n "$(gh run list --workflow ci.yml --commit "$SHA" --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')" ]]; }; then
+              go=true
+            fi
+            echo "go=$go" >> "$GITHUB_OUTPUT"; exit 0
           fi
           last="$(gh run list --workflow web-deploy.yml --branch main --status success --limit 1 \
             --json headSha --jq '.[0].headSha // empty' || true)"
           if [ -n "$last" ] && git cat-file -e "$last^{commit}" 2>/dev/null \
             && git diff --quiet "$last" "$SHA" -- crates/app crates/core crates/protocol crates/anki \
-              content assets web scripts/web Cargo.lock .github/workflows/web-deploy.yml; then
+              content assets web scripts/web Cargo.toml Cargo.lock rust-toolchain.toml .github/workflows/web-deploy.yml; then
             echo "Nothing the web app shows changed since ${last::7}: no deploy."
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Stamp the web app with its calendar version
+        id: calendar_version
+        if: steps.due.outputs.go == 'true'
+        uses: MohamedRef/study-libs/.github/actions/release-version@dab3e6d8a3c9055eb8064d7bc7ed7a9c542103d8
+        with:
+          mode: preview
+          stamp: 'true'
       - uses: ./.github/actions/rust
         if: steps.due.outputs.go == 'true'
         with:
@@ -101,6 +121,7 @@ jobs:
         env:
           # The Web OAuth client id (public; docs/WEB.md). Empty: the web
           # app builds without Google sign-in.
+          STEPS_BUILD: ${{ steps.calendar_version.outputs.build }}
           STEPS_WEB_GOOGLE_CLIENT_ID: ${{ vars.STEPS_WEB_GOOGLE_CLIENT_ID }}
         run: scripts/web/build.sh
       - name: Check the Cloudflare token

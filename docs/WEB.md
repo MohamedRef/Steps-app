@@ -52,7 +52,7 @@ Now:
 
 Simulated phone (4× slower CPU): the first visit downloads everything
 (~8 s on 30 Mbps); every open after that takes ~3.5 s, whatever the network.
-A new deploy shows on the open after the one that fetched it.
+A running tab offers to reopen after installing a new deploy.
 
 ## Sync
 
@@ -99,3 +99,5 @@ cargo install wasm-bindgen-cli@<version in Cargo.lock> --locked   # once
 just web          # dev build, http://localhost:8080
 just web-release  # what Cloudflare serves (wasm-opt runs if installed)
 ```
+
+The README badge reads the beta feed. The web build picks up new release tags after publication. Open tabs check for a new build every five minutes while visible and when returning to the app. The learner chooses when to reload.

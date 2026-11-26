@@ -1,5 +1,7 @@
 # Run Steps
 
+[Current beta downloads for Android and Mac](https://github.com/MohamedRef/Steps-app/releases/tag/steps-beta). For a development build, follow the steps below.
+
 ## Mac (desktop)
 1. Install Rust (`curl https://sh.rustup.rs -sSf | sh`) and `just` (`brew install just`). The first `cargo` call in the repo installs the version pinned in `rust-toolchain.toml`.
 2. Clone the repo: `git clone https://github.com/MohamedRef/Steps-app && cd Steps-app` (Steps's code is on `main`).

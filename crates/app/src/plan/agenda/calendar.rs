@@ -84,10 +84,13 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
             title: tx::TITLE, months,
             weekdays: ["سبت", "أحد", "اتنين", "تلات", "أربع", "خميس", "جمعة"].map(str::to_owned),
             today: today.0, selected, previous: tx::PREVIOUS, next: tx::NEXT,
+            week_navigation: [tx::PREVIOUS_WEEK.to_owned(), tx::NEXT_WEEK.to_owned()],
             today_label: tx::TODAY, planned_label: tx::PLANNED, completed_label: tx::COMPLETED, deadline_label: tx::EXAM,
-            h3 { bdi { "{heading}" } if settings.exam == Some(date) { {tx::EXAM_DAY} } }
+            div { class: "study-calendar-day-heading",
+                h3 { bdi { "{heading}" } if settings.exam == Some(date) { {tx::EXAM_DAY} } }
+                if let Some((p, _)) = day_plan(date) { small { "{focus_label(p.focus)}" } }
+            }
             if let Some((p, agenda)) = day_plan(date) {
-                p { "{focus_label(p.focus)}" }
                 if !agenda.portions.is_empty() {
                     ul { class: "study-calendar-lessons", aria_label: tx::ASSIGNED,
                         for portion in &agenda.portions {
