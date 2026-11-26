@@ -160,7 +160,8 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] today_view: bool) -> El
                     more_label: tx::MORE,
                     done_label: tx::DONE,
                     test_label: "اختبار الدرس".to_owned(),
-                    on_open: move |id: String| crate::learn::open(ui, &id),
+                    on_group: move |id: String| crate::courses::open_course_lessons(ui, &id),
+                on_open: move |id: String| crate::learn::open(ui, &id),
                     on_test: move |id: String| {
                         if let Some((_, lesson)) = Library::get().lesson(&id)
                             && !start_quiz(ui, lesson)

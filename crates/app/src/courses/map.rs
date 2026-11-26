@@ -146,7 +146,7 @@ pub fn Map() -> Element {
 }
 
 /// Browse the selected course's lectures and lessons, not References.
-fn open_course_lessons(mut ui: crate::Ui, id: &str) {
+pub(crate) fn open_course_lessons(mut ui: crate::Ui, id: &str) {
     super::focus::set(Some(id.to_string()));
     crate::learn::reset_course_browse();
     crate::lecture::close_all();
