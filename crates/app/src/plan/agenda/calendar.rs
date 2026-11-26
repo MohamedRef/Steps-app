@@ -109,7 +109,8 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
                         for lesson in lessons {
                             li { key: "{lesson.id}",
                                 button { r#type: "button", class: "study-calendar-lesson",
-                                    onclick: move |_| crate::learn::open(ui, &lesson.id), bdi { "{lesson.title}" }
+                                    onclick: { let id = lesson.id.clone(); move |_| crate::learn::open(ui, &id) },
+                                    bdi { "{lesson.title}" }
                                 }
                             }
                         }
