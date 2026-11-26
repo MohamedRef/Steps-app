@@ -136,20 +136,21 @@ other and keeps the data.
 2. Nothing to bump: the Release workflow works out the version
    (`scripts/version.sh release`). Before you press Release, on the
    commit of `main` it will build (#341, #342):
-   - **Nightly checks**, **Mac** and **Android preview APK** are green
-     (start them from Actions › Run workflow if they haven't run on it;
-     `daily.yml` usually has). The real Release refuses a commit without a
-     green Nightly checks and Mac run.
-   - **Release with "Dry run" ticked** (the default) is green: it builds,
-     signs and checks the APK and Steps.app exactly as the real run does and
-     publishes nothing, so a Mac signing problem shows up before a version
-     number is spent.
+   - **Nightly checks**, **Mac** and **Android preview APK** are best green
+     (`daily.yml` usually has run them). Since 2026-11-26 (Mohamed: one
+     release flow for Batna, Kabar and Steps) the Release only warns when
+     Nightly checks or Mac has no green run on the commit; it builds and
+     checks both platforms itself.
+   - Optional: **Release with "Dry run" ticked** builds, signs and checks
+     the APK and Steps.app exactly as the real run does and publishes
+     nothing, so a Mac signing problem shows up before a version number is
+     spent.
    - The web app (`https://steps-web.hamorefaat85.workers.dev`) shows
      sign-in under الإعدادات › المزامنة. Web and Steps Cloud deploy by
      themselves after green CI on `main`; nothing to press for them.
    - Settings › المزامنة signs in on one device.
 3. Actions › Release › Run workflow, pick the channel (alpha unless
-   Mohamed says beta or stable), with "Dry run" **unticked**. It builds the content pack, the
+   Mohamed says beta or stable). "Dry run" is unticked by default. It builds the content pack, the
    release APK (Linux) and Steps.app (macOS runner), signs them with the
    keys above, bakes in Steps Cloud and the Google client (sync), and
    publishes:

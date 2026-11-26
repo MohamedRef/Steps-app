@@ -246,8 +246,8 @@ CI computes and applies calendar versions through the pinned study-libs release-
 
 **Release day:**
 1. A PR sets the new `version` in `Cargo.toml` with its `changes/` line; merge it.
-2. On that commit of `main`: Nightly checks, Mac and Android preview are green (start them by hand if needed), and Actions › Release with "Dry run" ticked is green.
-3. Actions › Release with "Dry run" unticked. It builds the content pack, the signed APK and Steps.app, and publishes the `steps-v<version>` release (`steps-<version>.apk`, `Steps-<version>-mac.zip`) and the signed channel feed (`steps-alpha`, …).
+2. On that commit of `main`: Nightly checks, Mac and Android preview are best green (the Release only warns if Nightly or Mac didn't run green on it; since 2026-11-26 the flow matches Batna and Kabar). A dry run (tick "Dry run") is optional.
+3. Actions › Release (publishes by default; "Dry run" unticked). It builds the content pack, the signed APK and Steps.app, and publishes the `steps-v<version>` release (`steps-<version>.apk`, `Steps-<version>-mac.zip`) and the signed channel feed (`steps-alpha`, …).
 4. Web and Cloud deploy by themselves after green CI on `main`.
 5. Update the README's version and links, and §12 here.
 
@@ -268,6 +268,8 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-11-26. The Release workflow publishes by default and only warns when Nightly checks or Mac has no green run on the commit, the same flow as Batna and Kabar (Mohamed); "Dry run" stays as an option.
 
 2026-11-26. UI review follow-ups: the welcome and Today use Steps' own stair-to-the-summit drawing and Step 1 / First Aid copy, the session-length chips sit in one even row, the summit dot no longer covers the days-left pill, a self-assessment day's start opens Scores to log the result, and a day with no new lessons says so instead of "خلّصت الدروس". Lesson terms are set at weight 500 so the key pill is the one stand-out, and the Lessons search and abbreviations chip share one row.
 

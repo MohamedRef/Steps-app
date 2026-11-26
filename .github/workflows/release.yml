@@ -10,8 +10,9 @@ name: Release
 # - a release of its own (`v<version>`) with Steps-<version>-android.apk,
 #   Steps-<version>-mac.zip and SHA256SUMS.txt for installing by hand.
 #
-# Dry run by default: it builds, signs and checks the APK and Steps.app and
-# publishes nothing; untick "Dry run" for the real release (#341).
+# A run publishes, like Batna's and Kabar's (Mohamed, 2026-11-26: one
+# release flow for all three apps). Tick "Dry run" to only build, sign and
+# check the APK and Steps.app and publish nothing (#341).
 # By hand only (Actions › Release › Run workflow), and from main only:
 # nothing is released unless Mohamed says go, and never from a branch that
 # hasn't been reviewed and merged (#104). The keys come from repo secrets that
@@ -39,7 +40,7 @@ on:
         description: "Dry run: build and sign the APK and Steps.app, publish nothing (#341)"
         type: boolean
         required: false
-        default: true
+        default: false
 
 concurrency:
   group: release
@@ -124,24 +125,22 @@ jobs:
           echo "channels=$channels" >> "$GITHUB_OUTPUT"
           echo "build=$build" >> "$GITHUB_OUTPUT"
           echo "Steps $v (build $build) → $channels"
-      # A real release ships only a commit that passed the platform checks
-      # (#341): Nightly checks (Android, web, Worker, coverage) and Mac.
-      - name: Nightly checks and Mac passed on this commit
+      # Nightly checks (Android, web, Worker, coverage) and Mac on this
+      # commit (#341). Since 2026-11-26 a missing or red run only warns, as in
+      # Batna and Kabar: the release builds and checks both platforms itself.
+      - name: Nightly checks and Mac on this commit (warning only)
         if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          ok=true
           for wf in nightly.yml mac.yml; do
             # The Actions status filter can omit completed runs returned by the commit lookup.
             if ! runs="$(gh run list --workflow "$wf" --commit "$GITHUB_SHA" --limit 100 --json headSha,status,conclusion)" ||
                ! jq -e --arg sha "$GITHUB_SHA" 'any(.[]; .headSha == $sha and .status == "completed" and .conclusion == "success")' <<<"$runs" >/dev/null; then
-              echo "::error::$wf has no green run on ${GITHUB_SHA::7}: run it (Actions › Run workflow on main) and release once it passes (docs/RELEASE.md §4)."
-              ok=false
+              echo "::warning::$wf has no green run on ${GITHUB_SHA::7} (docs/RELEASE.md §4)."
             fi
           done
-          $ok
       - name: Every key is there
         env:
           HAVE_UPDATE: ${{ secrets.STEPS_UPDATE_SECRET != '' }}
