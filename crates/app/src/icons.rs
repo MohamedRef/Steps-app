@@ -163,9 +163,10 @@ pub fn chevron(next: bool) -> Element {
     stroke(if next { "M15 5l-7 7 7 7" } else { "M9 5l7 7-7 7" })
 }
 
-/// Today's greeting: a pulse line.
-pub fn pulse() -> Element {
-    stroke("M3 12h4l2-5 4 10 2-5h6")
+/// Steps' own mark for the welcome and Today: a stair climbing to the summit
+/// dot, so the app never borrows Batna's pulse line.
+pub fn summit() -> Element {
+    stroke("M3 19h4v-4h4v-4h4V7h3M20.5 4.5h.01")
 }
 
 /// "Go" on a start button. The app is right to left, so it points left.

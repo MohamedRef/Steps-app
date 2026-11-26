@@ -3,6 +3,8 @@ use super::count::{LESSON, MINUTE, count};
 pub const MORE: &str = "باقي الدروس";
 pub const DONE: &str = "خلصته";
 pub const PART: &str = "جزء من الدرس";
+/// A plan day with no new lessons in it (self-assessment, catch-up, rest).
+pub const NONE_TODAY: &str = "مفيش دروس جديدة في اليوم ده";
 
 pub fn remaining(lessons: u32, minutes: u32) -> String {
     if lessons == 0 {

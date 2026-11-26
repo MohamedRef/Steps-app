@@ -131,6 +131,8 @@ pub fn plan_reviews_only(due: usize) -> String {
 }
 pub const MINUTES_HINT: &str = "شوف الحمل في الأيام الجاية";
 pub const OPEN_NEXT_LESSON: &str = "افتح الدرس الجاي";
+/// The start on a self-assessment day: it opens Scores to log the result.
+pub const LOG_SCORE: &str = "سجّل نتيجة التقييم";
 // New cards from a lecture he has had no lesson from yet: the lesson leads
 // and its cards follow (#747).
 pub const TEACH_HEAD: &str = "الدرس الأول، وبعده كروته.";
