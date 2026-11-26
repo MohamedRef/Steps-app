@@ -74,7 +74,7 @@ pub fn Today() -> Element {
                         p { class: "page-eyebrow", {tx::EYEBROW} }
                         h1 { {headline} }
                     }
-                    span { class: "td-art", aria_hidden: "true", {crate::icons::pulse()} }
+                    span { class: "td-art", aria_hidden: "true", {crate::icons::summit()} }
                 }
                 // The session length: the start button below uses it, and
                 // it stays his default (the first-run answer).
@@ -280,17 +280,20 @@ fn Hero(
                     r#type: "button",
                     onclick: move |e: MouseEvent| {
                         e.stop_propagation();
-                        open_recommended(ui, session_first, cta_next.as_deref(), minutes);
+                        open_recommended(ui, session_first, cta_next.as_deref(), minutes, false);
                     },
                     {other}
                 }
             }
         };
     }
+    // A self-assessment day: the one job is the NBME form and its score, so
+    // the start logs the result instead of opening a lesson.
+    let mock_day = target.as_ref().and_then(|t| t.today()).is_some_and(|day| day.focus == Focus::Mock);
     rsx! {
         crate::ui::Card {
             class: "hero card-action td-hero",
-            onclick: move |_| open_recommended(ui, session_first, next.as_deref(), minutes),
+            onclick: move |_| open_recommended(ui, session_first, next.as_deref(), minutes, mock_day),
             div { class: "hero-meta",
                 span { {if target.is_some() { tx::HERO_KICKER_PLAN } else if due > 0 { tx::HERO_KICKER } else { tx::HERO_KICKER_NEW }} }
                 match target.clone() {
@@ -339,9 +342,11 @@ fn Hero(
                 r#type: "button",
                 onclick: move |e: MouseEvent| {
                     e.stop_propagation();
-                    open_recommended(ui, session_first, cta_next.as_deref(), minutes);
+                    open_recommended(ui, session_first, cta_next.as_deref(), minutes, mock_day);
                 },
-                if let Some(m) = lesson_minutes {
+                if mock_day {
+                    {tx::LOG_SCORE}
+                } else if let Some(m) = lesson_minutes {
                     {tx::start_lesson(m)}
                 } else if ready {
                     {tx::start_session(minutes)}
@@ -357,7 +362,7 @@ fn Hero(
                     r#type: "button",
                     onclick: move |e: MouseEvent| {
                         e.stop_propagation();
-                        open_recommended(ui, true, None, minutes);
+                        open_recommended(ui, true, None, minutes, false);
                     },
                     {tx::cards_anyway(minutes)}
                 }
@@ -368,8 +373,12 @@ fn Hero(
 
 /// The whole-card tap and visible button share one route and study budget:
 /// the session when `session` leads, else the lesson `next`.
-fn open_recommended(mut ui: Ui, session: bool, next: Option<&str>, minutes: u32) {
-    if session {
+/// `mock` is a self-assessment day: the one job is the NBME form, so the
+/// start opens the scores tab to log it instead of a lesson.
+fn open_recommended(mut ui: Ui, session: bool, next: Option<&str>, minutes: u32, mock: bool) {
+    if mock {
+        crate::stats::open(ui, crate::stats::Tab::Scores);
+    } else if session {
         *crate::study::START.write() = Some(crate::study::Start { lectures: None, items: None, minutes });
         ui.screen.set(Screen::Study);
     } else if let Some(id) = next {

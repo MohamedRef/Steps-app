@@ -21,10 +21,11 @@
 /* ---------- session length ---------- */
 /* Every length is at least a full 48dp target, in every surface style
    (appearance.css sizes the level chips by --tap). */
-.td-time { display: flex; align-items: flex-end; flex-wrap: wrap; gap: var(--sp-2); --tap: max(var(--target, 48px), 3rem); }
+.td-time { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); --tap: max(var(--target, 48px), 3rem); }
 .td-time-q { align-self: center; font-size: var(--fs-sm); color: var(--muted); margin-inline-end: auto; }
-/* The lengths rise like steps: each longer session stands a little taller.
-   The shortest is a full 48dp target, every label centred (UX-16). */
+/* One height for every length: chips that rose like steps read as a broken
+   row (UI review 2026-11-26), so the stair lives in the hero's mark instead.
+   Each is a full 48dp target, every label centred (UX-16). */
 .td-chip {
   min-inline-size: max(var(--target, 48px), 3rem);
   min-block-size: var(--tap);
@@ -39,9 +40,6 @@
   font-size: var(--fs-sm);
   cursor: pointer;
 }
-.td-chip:nth-of-type(2) { min-block-size: calc(var(--tap) + 0.4rem); }
-.td-chip:nth-of-type(3) { min-block-size: calc(var(--tap) + 0.8rem); }
-.td-chip:nth-of-type(4) { min-block-size: calc(var(--tap) + 1.2rem); }
 .td-chip[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
 .td-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 

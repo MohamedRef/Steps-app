@@ -259,7 +259,7 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 - **Icon:** a bold petrol **S** that turns like a stair, with a gold summit dot. Sources `assets/src/icon/*.svg` and `web/icon.svg`; `just icons` re-exports the PNGs (`pip install cairosvg pillow`). The same mark is the CSS `--mark` and appears in the update sheet.
 - **Font:** **Readex Pro**, bundled in `assets/fonts/readex-pro` and loaded by `crates/app/src/fonts.rs`.
-- **Shape:** rising-step chips, a hero with a staircase and a gold summit, cards on a solid "ledge", a docked bottom bar with a top marker, the mark before the "Steps" wordmark.
+- **Shape:** even session-length chips (they rose like steps until 2026-11-26 and read as a broken row), a hero with a staircase and a gold summit whose corner the first two lines keep clear, a stair-to-the-summit drawing on the welcome and Today (`icons::summit`, never Batna's pulse), cards on a solid "ledge", a docked bottom bar with a top marker, the mark before the "Steps" wordmark.
 - **Themes (10, plus three that follow the device):** صبح, بترولي, أسود AMOLED, سهر (amber, no blue), سكرَب, سيبيا, نيلي, تباين عالي, مذاكرة and مذاكرة خافت; plus زي الجهاز, زي الجهاز وبالليل أسود and مذاكرة زي الجهاز. Code in `crates/core/src/theme.rs`, where every colour pair is tested for WCAG AA. Theme ids never change. Each theme has a key-term pill colour (`--key`, `--key-ink`) for `==key==` in lessons.
 - **Styles (10):** درجات (the default), خط رفيع, من غير حدود, فواصل, خط جانبي, رمادي فاتح, أبيض وأسود, خطوط, ملوّن, زجاج مصنفر. Code in `crates/app/src/prefs.rs` (`Appearance`), `crates/app/assets/appearance.css` and `crates/app/assets/frost.css`. زجاج مصنفر (Frost, id `frost`) is Steps' own glass: matte frosted cards on a brand ledge over a terrace of the theme's colour with a gold summit glow, and a docked frosted bar; a stored `liquid-glass` loads as Frost.
 - **Sounds:** Steps' own, synthesized by `scripts/assets/synth_sounds.py` (`pip install numpy`, ffmpeg on PATH) into `assets/sounds/`: a right answer is a light footstep up (`step-1..3`: wooden steps, two plucked tines, a soft hop) and the end of a session is reaching the top (`summit-1..3`: a short climb opening onto a held chord). No samples, so no licence; about -18 LUFS. Played by `crates/app/src/sounds.rs`, picked in Settings › Study. A device preference, never synced.
@@ -268,6 +268,8 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-11-26. UI review follow-ups: the welcome and Today use Steps' own stair-to-the-summit drawing and Step 1 / First Aid copy, the session-length chips sit in one even row, the summit dot no longer covers the days-left pill, a self-assessment day's start opens Scores to log the result, and a day with no new lessons says so instead of "خلّصت الدروس".
 
 2026-11-24. The lesson disclosure opens more assignments in place. Lesson titles and the lesson quiz have separate actions.
 

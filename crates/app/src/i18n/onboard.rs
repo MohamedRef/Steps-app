@@ -28,8 +28,9 @@ pub fn progress(n: usize, of: usize) -> String {
 pub const LATER: &str = "بعد كده";
 pub const CONTINUE: &str = "كمّل";
 pub const HAVE_ACCOUNT: &str = "بتذاكر على Steps قبل كده؟ ادخل على حسابك";
-pub const WELCOME_TITLE: &str = "مذاكرة تناسب يومك.";
-pub const WELCOME_BODY: &str = "درس قصير، محاولة تفتكر، ومراجعة تثبّت الفهم.";
+pub const WELCOME_TITLE: &str = "خطوة بخطوة لحد \u{2068}Step 1\u{2069}.";
+pub const WELCOME_BODY: &str =
+    "درس قصير من \u{2068}First Aid\u{2069}، محاولة تفتكر، وأسئلة زي الامتحان تثبّت الفهم.";
 pub const WELCOME_NOTE: &str = "الفهم والتذكّر وتدريب الأسئلة، كل واحد له مكانه. والكتاب هو المرجع في الامتحان.";
 pub const TIME_TITLE: &str = "خلّي البداية على قد وقتك.";
 pub const TIME_BODY: &str = "كل جلسة صغيرة وتخلص. تقدر تغيّر ده بعدين.";

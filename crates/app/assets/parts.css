@@ -70,6 +70,10 @@
 .hero .chip { background: color-mix(in srgb, var(--on-accent) 14%, transparent); border-color: transparent; color: inherit; }
 .btn-on-hero { background: var(--surface); border-color: var(--surface); color: var(--accent); font-weight: 700; min-block-size: var(--tap-lg); }
 .hero > * { position: relative; }
+/* The mark's corner is kept clear: the first two lines (the meta row with
+   its days-left pill, then the title) stop short of it, so the summit dot
+   never lands on a word (UI review 2026-11-26). */
+.hero > :nth-child(-n + 2) { padding-inline-end: calc(3.75rem + var(--sp-2)); }
 /* The Steps mark climbs in the corner, its summit dot lit: decoration
    only, no image. */
 .hero::before, .hero::after { content: ""; position: absolute; pointer-events: none; }

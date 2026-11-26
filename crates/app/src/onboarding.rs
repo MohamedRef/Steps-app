@@ -20,7 +20,7 @@ const CSS: &str = r#"
 .onboard-body { display: flex; flex-direction: column; gap: var(--sp-3); }
 .onboard-body h1 { font-size: 1.55rem; font-weight: 600; line-height: 1.6; margin: 0; }
 .onboard-body p { margin: 0; }
-/* A quiet picture: the app's pulse in a soft panel with faint rings. */
+/* A quiet picture: the app's stair to the summit in a soft panel with faint rings. */
 .onboard-art { position: relative; overflow: hidden; display: grid; place-items: center; block-size: 10rem;
   border-radius: var(--radius-sheet, 22px); background: var(--accent-soft); color: var(--accent-ink); }
 .onboard-art::before, .onboard-art::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid var(--line);
@@ -251,7 +251,7 @@ fn Questions() -> Element {
 
     let body = match current {
         Step::Welcome => rsx! {
-            div { class: "onboard-art", aria_hidden: "true", {crate::icons::pulse()} }
+            div { class: "onboard-art", aria_hidden: "true", {crate::icons::summit()} }
             h1 { {tx::WELCOME_TITLE} }
             p { class: "muted", {tx::WELCOME_BODY} }
             p { class: "note", {tx::WELCOME_NOTE} }

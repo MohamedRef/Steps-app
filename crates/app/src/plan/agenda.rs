@@ -117,7 +117,13 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] today_view: bool) -> El
     let day = &plan.days[day_index];
     let rows = &agenda.portions;
     let remaining = agenda.unassigned_minutes;
-    let summary = agenda_summary(agenda);
+    // A day without new lessons (a self-assessment, catch-up or rest day)
+    // says so, instead of "you finished the lessons" before any was due.
+    let summary = if rows.is_empty() && day.focus != Focus::Learn {
+        tx::NONE_TODAY.to_owned()
+    } else {
+        agenda_summary(agenda)
+    };
     let focus = super::focus_label(day.focus);
     let reserve = agenda.practice_minutes;
     let day_options = plan
