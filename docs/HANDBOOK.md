@@ -269,6 +269,8 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+2026-11-28. The oral think timer counts the time that really passed (unpaused) instead of summing 100 ms ticks, which ran late on a busy device and failed the Mac run's `an_enumeration_asks_what_else_after_the_think_time` test.
+
 2026-11-26. The Release workflow publishes by default and only warns when Nightly checks or Mac has no green run on the commit, the same flow as Batna and Kabar (Mohamed); "Dry run" stays as an option.
 
 2026-11-26. UI review follow-ups: the welcome and Today use Steps' own stair-to-the-summit drawing and Step 1 / First Aid copy, the session-length chips sit in one even row, the summit dot no longer covers the days-left pill, a self-assessment day's start opens Scores to log the result, and a day with no new lessons says so instead of "خلّصت الدروس". Lesson terms are set at weight 500 so the key pill is the one stand-out, and the Lessons search and abbreviations chip share one row.
