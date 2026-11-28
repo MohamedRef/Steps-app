@@ -438,3 +438,10 @@ manifest` and `sign` into a folder with a test key, serve it with
 `python3 -m http.server`, and run a debug build with
 `STEPS_UPDATE_URL=http://127.0.0.1:8000 STEPS_UPDATE_KEY=<public key>
 STEPS_UPDATE_PLATFORM=android-arm64 STEPS_BUILD=1`.
+
+### Release signing change, 2026-11-28
+
+The first build using the new Android certificate and update verification key requires a manual installation. Export the existing Android data before uninstalling. The macOS bundle uses a new per-app self-signed certificate with the same common name. Verify the new fingerprints before installing.
+
+- Android release certificate SHA-256: `4a34940adf2a0f2be63482a2986061e4e9fd2d69af809bce59b19abe0e56e27b`
+- macOS signing certificate SHA-256: `5fb6935e95556ba32ca335b338b7398cb2a734c3e3b52221186bcc5ba60d0f99`
