@@ -611,17 +611,24 @@ async fn countdown(
     live: impl Fn() -> bool,
 ) -> bool {
     const TICK: Duration = Duration::from_millis(100);
+    // Unpaused time since the countdown began, carried across seconds.
+    let mut ran = Duration::ZERO;
+    let mut last = Instant::now();
     for n in (1..=secs).rev() {
         phase.set(show(n));
-        let mut ran = Duration::ZERO;
-        while ran < Duration::from_secs(1) {
+        let due = Duration::from_secs(u64::from(secs - n + 1));
+        while ran < due {
             crate::platform::time::sleep(TICK).await;
             if !live() {
                 return false;
             }
+            // Count the time that really passed, not the ticks: a busy or
+            // throttled device wakes late, and summed ticks would drift.
+            let now = Instant::now();
             if !*paused.peek() {
-                ran += TICK;
+                ran += now - last;
             }
+            last = now;
         }
     }
     true
