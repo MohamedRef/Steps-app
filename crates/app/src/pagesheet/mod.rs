@@ -250,6 +250,7 @@ pub fn BookSheet() -> Element {
                                     let lecture_id = lecture_id.clone();
                                     let ids = weak_ids.clone();
                                     move |_| {
+                                        crate::returns::leave(ui);
                                         *crate::study::START.write() = Some(crate::study::Start {
                                             lectures: lecture_id.clone().map(|l| vec![l]),
                                             items: Some(ids.clone()),
@@ -278,6 +279,7 @@ pub fn BookSheet() -> Element {
                         onclick: {
                             let lecture_id = lecture_id.clone();
                             move |_| {
+                                crate::returns::leave(ui);
                                 *crate::study::START.write() = Some(crate::study::Start {
                                     lectures: lecture_id.clone().map(|l| vec![l]),
                                     items: Some(playable.clone()),

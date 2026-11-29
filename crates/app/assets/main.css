@@ -352,6 +352,13 @@ input[type="file"]::file-selector-button {
 }
 /* Redrawn when a content update switches in (main.rs); adds no box. */
 .content-rev { display: contents; }
+/* "Back to where I was" (returns.rs, study_ui::ReturnBar) sticks to the top
+   of the scroller after a jump; the bars that stick there too (a lesson's
+   progress, a session's or a paper's head) sit just under it. */
+.content:has(> .study-return) { --return-h: calc(52px + var(--sp-2)); }
+.content:has(> .study-return) .ls-bar { top: var(--return-h); }
+.content:has(> .study-return) .st-progress,
+.content:has(> .study-return) .run-sticky { inset-block-start: calc(var(--return-h) - var(--sp-4)); }
 @media (min-width: 840px) {
   /* The window is the canvas (it was a 60rem column hugging the start
      side, which left half a Mac window empty). Content is centred, so any

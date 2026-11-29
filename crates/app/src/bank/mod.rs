@@ -193,6 +193,12 @@ pub enum Phase {
     Done { paper: Paper, outcome: Outcome },
 }
 
+/// A paper is running or its results are on show: a spot to come back to
+/// after a jump (`returns.rs`).
+pub fn in_paper() -> bool {
+    !matches!(*PHASE.peek(), Phase::Setup)
+}
+
 // Globals, so a paper survives switching tabs mid-exam.
 pub static PHASE: GlobalSignal<Phase> = Signal::global(|| Phase::Setup);
 pub static HISTORY: GlobalSignal<History> = Signal::global(History::default);
@@ -387,6 +393,7 @@ fn merge_papers(mut papers: Vec<Outcome>) -> Vec<Outcome> {
 /// Opens the bank's setup narrowed to a lecture (or one of its topics), ready
 /// to start. A paper in progress stays on screen; the filters wait for the next.
 pub fn practise(mut ui: crate::Ui, lecture: &str, topic: Option<String>) {
+    crate::returns::leave(ui);
     // Another course's lecture brings its course into view, or its
     // questions wouldn't be in the pool.
     crate::courses::focus::follow(lecture);

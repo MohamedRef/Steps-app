@@ -34,6 +34,7 @@ pub const REFERENCES: &str = "references";
 /// Opens a lecture's page over the current screen, on top of any page
 /// already open there.
 pub fn open(ui: Ui, id: &str) {
+    crate::returns::leave(ui);
     let screen = *ui.screen.peek();
     let mut open = OPEN.write();
     match open.as_mut() {
@@ -50,6 +51,7 @@ pub fn open(ui: Ui, id: &str) {
 
 /// Opens the references list (More › المراجع) over the current screen.
 pub fn open_references(ui: Ui) {
+    crate::returns::leave(ui);
     *OPEN.write() = Some((vec![REFERENCES.to_string()], *ui.screen.peek()));
     to_top();
 }
@@ -64,6 +66,17 @@ pub fn close() {
         }
     }
     drop(open);
+    to_top();
+}
+
+/// The pages open over `screen`, for "back to where I was" (`returns.rs`).
+pub fn spot(screen: Screen) -> Option<(Vec<String>, Screen)> {
+    OPEN.peek().clone().filter(|(stack, on)| *on == screen && !stack.is_empty())
+}
+
+/// Puts back pages left by a jump, over `on` (`returns.rs`).
+pub fn reopen(stack: Vec<String>, on: Screen) {
+    *OPEN.write() = Some((stack, on));
     to_top();
 }
 
@@ -121,6 +134,7 @@ pub fn topic_session(data: &StudyData, lecture: &str, topic: Option<String>) -> 
 /// Starts a study session: on exactly `items` when given, else on the
 /// lecture with the usual time budget.
 fn start(mut ui: Ui, lecture: &str, items: Option<Vec<String>>) {
+    crate::returns::leave(ui);
     // Over Study itself the screen doesn't change, so close the pages here.
     close_all();
     *crate::study::START.write() = Some(crate::study::Start {

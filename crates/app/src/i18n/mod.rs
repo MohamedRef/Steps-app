@@ -92,6 +92,7 @@ pub mod update;
 pub mod sound;
 
 pub mod remind;
+pub mod returns;
 
 pub mod onboard;
 

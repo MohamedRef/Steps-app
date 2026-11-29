@@ -46,13 +46,60 @@ fn lesson_origin(current: Screen, has_open_lesson: bool, previous: Screen) -> Sc
     if has_open_lesson && current == Screen::Learn { previous } else { current }
 }
 
-/// Opens a lesson from anywhere (Today, a study item, the planner).
+/// Opens a lesson from anywhere (Today, a study item, the planner). A jump
+/// from a spot with progress in it leaves a way back (`returns.rs`).
 pub fn open(mut ui: Ui, id: &str) {
+    crate::returns::leave(ui);
     let origin = lesson_origin(*ui.screen.peek(), OPEN.peek().is_some(), *FROM.peek());
     *FROM.write() = origin;
     *OPEN.write() = Some(id.to_string());
     ui.screen.set(Screen::Learn);
     crate::lecture::close_all();
+}
+
+/// A step to open the next lesson at, taken once by the player.
+static AT: GlobalSignal<Option<usize>> = Signal::global(|| None);
+/// Bumped by [`open_at`] so the player remounts even when that lesson is
+/// already open.
+static JUMP: GlobalSignal<u64> = Signal::global(|| 0);
+
+/// Opens lesson `id` at step `step` (0-based): "back to where I was"
+/// (`returns.rs`). His saved place stays as it is until he moves on.
+/// Adapted from batna-app main: crates/app/src/learn/mod.rs.
+pub fn open_at(ui: Ui, id: &str, step: usize) {
+    *AT.write() = Some(step);
+    *JUMP.write() += 1;
+    open(ui, id);
+}
+
+/// The step `open_at` asked for, once.
+fn take_at() -> Option<usize> {
+    AT.write().take()
+}
+
+/// The lesson in the player, the step on show and its number of steps, for
+/// "back to where I was" (`returns.rs`). Set by the player.
+static SHOWN: GlobalSignal<Option<(String, usize, usize)>> = Signal::global(|| None);
+
+/// The open lesson and its step, while he is part-way through it (not on
+/// its end screen).
+pub fn spot() -> Option<(String, usize)> {
+    let open = OPEN.peek().clone()?;
+    let (id, at, n) = SHOWN.peek().clone()?;
+    (id == open && at < n).then_some((id, at))
+}
+
+/// Subscribes the caller to moves inside the player and to the open lesson.
+pub fn spot_rev() -> (Option<String>, Option<(String, usize, usize)>) {
+    (OPEN.read().clone(), SHOWN.read().clone())
+}
+
+/// The player shows step `at` of `n` in lesson `id`.
+fn shown(id: &str, at: usize, n: usize) {
+    let next = Some((id.to_string(), at, n));
+    if *SHOWN.peek() != next {
+        *SHOWN.write() = next;
+    }
 }
 
 /// Closes the player, back to where the lesson was opened from.
@@ -239,7 +286,8 @@ pub fn Learn() -> Element {
         style { {study_ui::LESSON_CONTEXT_CSS} }
         match open.and_then(|id| Library::get().lesson(&id).map(|(lec, l)| (lec, l.clone()))) {
             Some((lecture, lesson)) => rsx! {
-                player::Player { lesson, lecture_title: Library::get().title(&lecture.lecture).to_string() }
+                // Keyed, so another lesson (or a jump back) starts afresh.
+                player::Player { key: "{lesson.id}#{JUMP()}", lesson, lecture_title: Library::get().title(&lecture.lecture).to_string() }
             },
             None => rsx! { LessonList {} },
         }

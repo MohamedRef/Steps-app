@@ -269,6 +269,17 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+2026-11-29. «ارجع للي كنت فيه»: a jump from a lesson part-way (its step), a running review
+session or its summary, a question paper or its results, an open case or a lecture page
+(«اشرحهولي», a lecture chip, a page sheet's study buttons) leaves a way back. The page it opens
+shows a bar stuck to the top of the scroller, naming the spot (lesson title and «خطوة k من n»);
+it reopens that spot exactly (`learn::open_at`, ported from Batna), chained jumps go back one at
+a time, × lets them go, and it hides once he is back on the spot. Order and bar are shared
+(`study_shell::ReturnTrail`, `study_ui::ReturnBar`, study-libs #49); `crates/app/src/returns.rs`
+says what a spot is and how to reopen it, and every open function calls `returns::leave` first.
+The lesson player is now keyed by lesson, so moving to another lesson starts it afresh.
+Tests: `render_tests::learn::a_jump_out_of_a_lesson_offers_the_way_back_to_its_step`, `returns::tests`.
+
 2026-11-29. Copying selected text gives plain text everywhere (`study_shell::plain_copy_script`,
 study-libs #48): a `copy` handler writes only `text/plain` (the WebView's styled HTML pasted as a
 picture in some Mac apps); the desktop right-click menu (with Copy) is back, shown only over a
@@ -315,7 +326,7 @@ The shared Dioxus and CSS audit lives in study-testkit (2026-11-24). Steps retai
 
 - 2026-11-23. In wide lessons, choices and sorting bins share horizontal space in both focus and standard views. The narrow reading setting keeps its measure. Inline citations, glossary terms and cross-lesson reminders can show a hint in place. Page excerpts use the current source and stay hidden until the answer is revealed.
 
-*Last updated: 2026-11-24.*
+*Last updated: 2026-11-29.*
 
 ### State
 - 2026-11-24. Use shared SQLite snapshot encoding and Mac bundle staging. Keep schema migrations, update policy and signing checks with the app.
