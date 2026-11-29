@@ -14,6 +14,25 @@ pub const SLIDE_SHORT: &str = "سلايد";
 
 pub const CLOSE: &str = "اقفل الدرس";
 pub const PROGRESS_LABEL: &str = "موضعك في الدرس";
+pub const READER_LECTURE: &str = "المحاضرة";
+pub const READER_TODAY: &str = "النهارده";
+pub const READER_NO_ASSIGNMENTS: &str = "مفيش دروس مجدولة";
+pub fn reader_lesson_position(lesson: usize, total: usize) -> String {
+    format!("درس {lesson} من {total}")
+}
+pub fn reader_lessons_left(left: usize) -> String {
+    format!("فاضل {left}")
+}
+pub fn reader_progress_label(
+    position: &str,
+    scope: &str,
+    counts: Option<(usize, usize)>,
+    detail: &str,
+    next: &str,
+) -> String {
+    let progress = counts.map_or_else(String::new, |(done, total)| format!("، {}", done_of(done, total)));
+    format!("{position}، {scope}{progress}، {detail}. دوس عشان تعرض تقدّم {next}.")
+}
 pub const NAV_REQUIRED: &str = "كمّل المطلوب في الخطوة دي أو اختار «عدّي الخطوة دي» عشان تكمل.";
 pub const VIEW_TITLE: &str = "شكل الدرس";
 pub const VIEW_STEPS: &str = "خطوات";

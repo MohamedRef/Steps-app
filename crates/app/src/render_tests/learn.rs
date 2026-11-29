@@ -819,6 +819,11 @@ fn the_list_opens_the_next_lesson_and_keeps_its_place() {
     app.tap("ls-lec-go");
     assert_eq!(app.run(|| crate::learn::OPEN.peek().clone()), Some(l.id.clone()));
     app.assert_has(&format!("1/{}", l.steps.len()));
+    app.tap("study-lesson-context");
+    app.assert_has(tx::READER_TODAY);
+    app.assert_has(&format!("1/{}", l.steps.len()));
+    app.tap("study-lesson-context");
+    app.assert_has(tx::READER_LECTURE);
     // One step on, then closed: the list says where it stands.
     if !app.can_tap(tx::SKIP) {
         next(&mut app);
