@@ -116,6 +116,10 @@ mark {
 /* App-specific progress and actions within the shared curriculum tree. */
 .ls-catalog-tools { inline-size: min(100%, 38rem); margin-inline: auto; flex-shrink: 0; }
 .study-curriculum { flex-shrink: 0; }
+/* Under the open lecture: its progress, then Continue + lecture page, with the sort at the far end. */
+.ls-tree-lessons > li.ls-lec { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem var(--sp-3); padding: var(--sp-1) .55rem var(--sp-2); }
+.ls-tree-lessons > li.ls-lec .ls-tree-progress { order: -1; inline-size: 100%; }
+.ls-tree-lessons > li.ls-lec .view-bar { margin-inline-start: auto; }
 .ls-tree-lecture-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); }
 .ls-tree-lecture-actions :is(.ls-lec-go, .ls-lec-page), .ls-tree-more {
   min-block-size: var(--tap); font-size: var(--fs-sm);
