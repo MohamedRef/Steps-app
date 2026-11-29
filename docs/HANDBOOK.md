@@ -269,6 +269,10 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+2026-11-29. The Lessons tree reads by one accent rail instead of stacked fills
+(study-libs #45): subjects are large rows over a hairline, the open lecture has an
+accent bar, and each lesson has a node coloured by its `data-state`.
+
 2026-11-29. The reader shows the current lesson's position and switches between
 lecture completion and Today's lesson completion. Arabic and English paragraphs
 use explicit reading direction and tighter default line spacing.
