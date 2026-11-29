@@ -278,6 +278,7 @@ fn AppAt(start: Screen, children: Element) -> Element {
         style { {PARTS_CSS.text()} }
         style { {study_ui::LESSON_LAYOUT_CSS} }
         style { {study_ui::AGENDA_CSS} }
+        style { {study_ui::FOCUS_CSS} }
         style { {APPEARANCE_CSS.text()} }
         style { {sheet::CSS.text()} }
         style { {FROST_CSS.text()} }
@@ -291,7 +292,7 @@ fn AppAt(start: Screen, children: Element) -> Element {
             // and scroll position stay mounted (assets/frost.css).
             "data-appearance": ui.prefs.read().appearance.as_str(),
             "data-focus": if *ui.focus.read() { "true" } else { "false" },
-            header { class: "topbar",
+            header { class: "topbar", "data-study-chrome": "true",
                 div { class: "brand",
                     span { class: "brand-name", {i18n::app::NAME} }
                     span { class: "brand-tag", {i18n::app::TAGLINE} }
@@ -312,7 +313,7 @@ fn AppAt(start: Screen, children: Element) -> Element {
                     }
                 }
             }
-            nav { class: "nav", aria_label: i18n::nav::LABEL,
+            nav { class: "nav", "data-study-chrome": "true", aria_label: i18n::nav::LABEL,
                 // From 600px the top bar goes and the name heads the rail or
                 // sidebar, so the screen gets the full height (nav.css).
                 div { class: "nav-brand", aria_hidden: "true",

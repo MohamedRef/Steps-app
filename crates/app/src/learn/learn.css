@@ -295,20 +295,20 @@ button.ls-now { display: flex; flex-direction: column; align-items: stretch; gap
 /* Focus mode (desk.css): one centred reading column, the lesson's name a
    quiet line over the step, Back and Continue right under it. */
 @media (min-width: 600px) {
-  :root[data-desk-focus="on"] .ls-player[data-view="steps"] {
+  :root[data-study-focus="on"] .ls-player[data-view="steps"] {
     display: flex;
     align-items: stretch;
     max-inline-size: 48rem;
   }
-  :root[data-desk-focus="on"] .ls-player[data-view="steps"] > .ls-context {
+  :root[data-study-focus="on"] .ls-player[data-view="steps"] > .ls-context {
     position: static;
     padding: 0;
     background: none;
     border: 0;
   }
-  :root[data-desk-focus="on"] .ls-player[data-view="steps"] > .ls-context .ls-context-title { font-size: var(--fs-md); color: var(--muted); }
-  :root[data-desk-focus="on"] .ls-player[data-view="steps"] > .qb-strip { display: none; }
-  :root[data-desk-focus="on"] .ls-player > .ls-nav { margin-block-start: 0; }
+  :root[data-study-focus="on"] .ls-player[data-view="steps"] > .ls-context .ls-context-title { font-size: var(--fs-md); color: var(--muted); }
+  :root[data-study-focus="on"] .ls-player[data-view="steps"] > .qb-strip { display: none; }
+  :root[data-study-focus="on"] .ls-player > .ls-nav { margin-block-start: 0; }
 }
 
 /* Focus: a lesson takes the whole phone screen. The app bar and the tab
@@ -908,6 +908,12 @@ button.ls-slot:hover { border-color: var(--accent); }
 .ls-read { flex: none; }
 /* Open, the bar rises over the sticky footer, so the popover covers it. */
 .ls-bar:has(.ls-read-pop) { z-index: 40; }
+/* The focus button joins the bar on phones too: on the narrowest screens
+   the bar tightens and drops the "3/12" count (the step meter shows it). */
+@media (max-width: 379.98px) {
+  .ls-bar:has(.study-focus-toggle) { gap: var(--sp-2); }
+  .ls-bar:has(.study-focus-toggle) .ls-count { display: none; }
+}
 .ls-read-aa {
   inline-size: var(--target);
   block-size: var(--target);
@@ -1055,7 +1061,7 @@ button.ls-slot:hover { border-color: var(--accent); }
   .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-bins, .ls-options, .ls-table-scroll)) {
     --ls-col: 72rem;
   }
-  :root[data-desk-focus="on"] .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-bins, .ls-options, .ls-table-scroll)) {
+  :root[data-study-focus="on"] .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-bins, .ls-options, .ls-table-scroll)) {
     max-inline-size: 76rem;
   }
   .ls-player:not([data-read-width="narrow"]) .ls-options {
