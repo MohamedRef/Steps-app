@@ -1089,3 +1089,19 @@ button.ls-slot:hover { border-color: var(--accent); }
     gap: var(--sp-2);
   }
 }
+
+/* A step with extras (its reminders): on a wide pane the step and its
+   extras sit side by side (study_ui::LESSON_LAYOUT_CSS) instead of one long
+   column. The narrow reading width keeps one column. Narrow panes keep the
+   flow as before: the wrappers add no box of their own. */
+.ls-stage-main, .ls-stage-aside { display: contents; }
+@container lesson-room (min-width: 44rem) {
+  .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden])[data-study-split="columns"]) {
+    max-inline-size: 84rem;
+  }
+  .ls-player:not([data-read-width="narrow"]) .ls-stage[data-study-split="columns"] > .ls-stage-main {
+    display: grid;
+    gap: var(--sp-3);
+    align-content: start;
+  }
+}

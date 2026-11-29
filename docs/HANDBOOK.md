@@ -269,6 +269,12 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+2026-11-29. On a wide lesson pane (44rem and up: tablet landscape, the Mac, wide web) a step
+with reminders (تحشيشة) shows them in a side column beside the step instead of under it
+(`study_ui::lesson_split`, `data-study-split-part="aside"`, study-libs #51); narrow panes and the
+narrow reading width keep one column. Player: `learn/player.rs` `Stage` (`.ls-stage-main`,
+`.ls-stage-aside`).
+
 2026-11-29. «ارجع للي كنت فيه»: a jump from a lesson part-way (its step), a running review
 session or its summary, a question paper or its results, an open case or a lecture page
 («اشرحهولي», a lecture chip, a page sheet's study buttons) leaves a way back. The page it opens
