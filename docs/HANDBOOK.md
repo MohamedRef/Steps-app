@@ -269,6 +269,13 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+2026-11-29. Focus mode on every platform and width: the focus button (F) is the shared
+`study_ui::FocusToggle` (study-libs #50) on phone, tablet, Mac and web, in lessons and running
+study. On, it hides everything marked `data-study-chrome` (sidebar, rail, top bar) while a screen
+shows the button (`study_ui::FOCUS_CSS`, `:root[data-study-focus]`), a lesson keeps its centred
+reading column (learn.css), and on Android the status and navigation bars hide too
+(`platform::system_bars::use_immersive`, `SystemBars.immersive`). Saved per device as `desk_focus`.
+
 2026-11-29. «ارجع للي كنت فيه»: a jump from a lesson part-way (its step), a running review
 session or its summary, a question paper or its results, an open case or a lecture page
 («اشرحهولي», a lecture chip, a page sheet's study buttons) leaves a way back. The page it opens

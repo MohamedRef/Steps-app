@@ -34,6 +34,27 @@ pub fn device_dark() -> Option<bool> {
     None
 }
 
+/// Focus mode on Android: the status and navigation bars hide while the
+/// calling component (the focus button of an open lesson or study screen)
+/// is mounted and focus is on; a swipe from the edge shows them for a
+/// moment. They come back when focus goes off or the task closes. Nothing
+/// on the Mac or the web, where hiding the app's own chrome is the whole
+/// of focus.
+pub fn use_immersive(on: bool) {
+    use dioxus::prelude::*;
+    use_effect(use_reactive!(|on| immersive(on)));
+    use_drop(|| immersive(false));
+}
+
+fn immersive(on: bool) {
+    #[cfg(target_os = "android")]
+    if let Err(e) = android::immersive(on) {
+        crate::diag::report!("Focus bars: {e}");
+    }
+    #[cfg(not(target_os = "android"))]
+    let _ = on;
+}
+
 #[cfg(target_os = "android")]
 mod android {
     use jni::objects::JClassLoader;
@@ -87,6 +108,30 @@ mod android {
                 &[JValue::Object(activity)],
             )?
             .z()
+        })
+    }
+
+    /// `SystemBars.immersive(activity, on)`.
+    pub fn immersive(on: bool) -> Result<(), String> {
+        with_activity(|env, activity| {
+            let loader = env
+                .call_method(
+                    activity,
+                    jni_str!("getClassLoader"),
+                    jni_sig!("()Ljava/lang/ClassLoader;"),
+                    &[],
+                )?
+                .l()?;
+            let loader = env.cast_local::<JClassLoader>(loader)?;
+            let class =
+                LoaderContext::Loader(&loader).load_class(env, jni_str!("app.steps.SystemBars"), true)?;
+            env.call_static_method(
+                &class,
+                jni_str!("immersive"),
+                jni_sig!("(Landroid/app/Activity;Z)V"),
+                &[JValue::Object(activity), JValue::Bool(on)],
+            )
+            .map(drop)
         })
     }
 }

@@ -295,20 +295,20 @@ button.ls-now { display: flex; flex-direction: column; align-items: stretch; gap
 /* Focus mode (desk.css): one centred reading column, the lesson's name a
    quiet line over the step, Back and Continue right under it. */
 @media (min-width: 600px) {
-  :root[data-desk-focus="on"] .ls-player[data-view="steps"] {
+  :root[data-study-focus="on"] .ls-player[data-view="steps"] {
     display: flex;
     align-items: stretch;
     max-inline-size: 48rem;
   }
-  :root[data-desk-focus="on"] .ls-player[data-view="steps"] > .ls-context {
+  :root[data-study-focus="on"] .ls-player[data-view="steps"] > .ls-context {
     position: static;
     padding: 0;
     background: none;
     border: 0;
   }
-  :root[data-desk-focus="on"] .ls-player[data-view="steps"] > .ls-context .ls-context-title { font-size: var(--fs-md); color: var(--muted); }
-  :root[data-desk-focus="on"] .ls-player[data-view="steps"] > .qb-strip { display: none; }
-  :root[data-desk-focus="on"] .ls-player > .ls-nav { margin-block-start: 0; }
+  :root[data-study-focus="on"] .ls-player[data-view="steps"] > .ls-context .ls-context-title { font-size: var(--fs-md); color: var(--muted); }
+  :root[data-study-focus="on"] .ls-player[data-view="steps"] > .qb-strip { display: none; }
+  :root[data-study-focus="on"] .ls-player > .ls-nav { margin-block-start: 0; }
 }
 
 /* Focus: a lesson takes the whole phone screen. The app bar and the tab
@@ -1055,7 +1055,7 @@ button.ls-slot:hover { border-color: var(--accent); }
   .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-bins, .ls-options, .ls-table-scroll)) {
     --ls-col: 72rem;
   }
-  :root[data-desk-focus="on"] .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-bins, .ls-options, .ls-table-scroll)) {
+  :root[data-study-focus="on"] .ls-player:not([data-read-width="narrow"]):has(> .ls-stage:not([hidden]) :is(.ls-bins, .ls-options, .ls-table-scroll)) {
     max-inline-size: 76rem;
   }
   .ls-player:not([data-read-width="narrow"]) .ls-options {
