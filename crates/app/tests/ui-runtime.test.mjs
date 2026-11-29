@@ -310,14 +310,14 @@ test('a book quote stays open while a finger scrolls it, then closes a little af
   h.fire('pointercancel', { target: inside, pointerType: 'touch' });
   h.fire('scroll', { target: h.card });
   assert.equal(h.visible(), true, 'scrolling inside keeps the card');
-  h.advance(5000);
+  h.advance(1500);
   assert.equal(h.visible(), true, 'still open just after letting go');
   h.fire('pointerdown', { target: inside, pointerType: 'touch' });
   h.advance(10000);
   assert.equal(h.visible(), true, 'a finger resting on the card keeps it open');
   h.fire('pointerup', { target: inside, pointerType: 'touch' });
-  h.advance(6000);
-  assert.equal(h.visible(), false, 'closes a few seconds after the finger lifts');
+  h.advance(2000);
+  assert.equal(h.visible(), false, 'closes two seconds after the finger lifts');
 });
 
 test('a tap outside closes the book quote at once', () => {

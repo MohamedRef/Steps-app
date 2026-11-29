@@ -29,7 +29,7 @@
   // little after that finger lifts.
   let held = false;
   let lingerTimer = 0;
-  const LINGER_MS = 6000;
+  const LINGER_MS = 2000;
   const root = document.documentElement;
   const enabled = (type) =>
     (type === "pen" ? root.dataset.penHover : root.dataset.mouseHover) !== "off";
