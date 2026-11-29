@@ -73,6 +73,18 @@ fn agenda_summary(agenda: &Agenda) -> String {
     tx::remaining(agenda.lessons_left, agenda.minutes_left)
 }
 
+/// Completion of the same named lessons shown on Today.
+pub(crate) fn today_lesson_progress() -> Option<(usize, usize)> {
+    let review = try_consume_context::<crate::store::Review>()?;
+    let target = super::target_now(&*review.backend.borrow())?;
+    let today = target.plan.days.first()?;
+    let lessons = catalog(today.day);
+    let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
+    let agenda = lesson_agendas(&target.plan, &lessons, daily).into_iter().next()?;
+    let total = agenda.portions.len();
+    (total > 0).then(|| (total.saturating_sub(agenda.lessons_left as usize), total))
+}
+
 fn agenda_cards(agenda: &Agenda, lessons: &[LessonEntry]) -> Vec<LessonCardItem> {
     agenda
         .portions

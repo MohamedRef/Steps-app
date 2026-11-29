@@ -269,6 +269,10 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+2026-11-29. The reader shows the current lesson's position and switches between
+lecture completion and Today's lesson completion. Arabic and English paragraphs
+use explicit reading direction and tighter default line spacing.
+
 2026-11-29. The Lessons index uses the shared curriculum tree. Subjects open their
 lectures inline, and each lecture keeps its lessons and their First Aid page
 ranges together. A lesson opens its player and the lecture page is a separate action.

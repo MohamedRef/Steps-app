@@ -54,11 +54,12 @@
    4. source chips and meta: muted.
    adapted from batna-app main: crates/app/src/learn/learn.css */
 .ls-rich {
-  display: flex; flex-direction: column; gap: var(--sp-3); font-size: calc(1.05rem * var(--ls-scale, 1)); line-height: calc(1.95 * var(--ls-space, 1));
+  display: flex; flex-direction: column; gap: var(--sp-3); font-size: calc(1.05rem * var(--ls-scale, 1)); line-height: calc(1.72 * var(--ls-space, 1));
   color: color-mix(in oklab, var(--text) 84%, var(--surface));
 }
 .ls-h, .ls-q { color: var(--text); }
 .ls-rich p { margin: 0; }
+.ls-rich p[dir="ltr"] { text-align: start; }
 .ls-rich ul, .ls-rich ol { margin: 0; padding-inline-start: 1.4rem; display: grid; gap: var(--sp-2); }
 .ls-rich li::marker { color: var(--accent); }
 /* **bold** is a term, set in weight only; ==key== is one of the step's few
@@ -224,6 +225,7 @@ button.ls-now { display: flex; flex-direction: column; align-items: stretch; gap
 .ls-count { flex: none; font-variant-numeric: tabular-nums; }
 /* Name the lesson and keep its English lecture label separate. */
 .ls-context { display: flex; flex-direction: column; gap: var(--sp-1); min-inline-size: 0; }
+.ls-context.study-lesson-heading { display: grid; }
 /* The lesson name is context, the step heading below is what to read: the
    name is smaller and muted so the eye lands on the step first. */
 .ls-context-title { margin: 0; font-size: var(--fs-md); font-weight: 600; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
@@ -949,7 +951,7 @@ button.ls-slot:hover { border-color: var(--accent); }
   border-radius: var(--radius);
   background: var(--bg);
   font-size: calc(1.05rem * var(--ls-scale, 1));
-  line-height: calc(1.95 * var(--ls-space, 1));
+  line-height: calc(1.72 * var(--ls-space, 1));
 }
 .ls-read-sizes [data-size] .ls-read-glyph { line-height: 1; font-weight: 700; }
 .ls-read-sizes [data-size="s"] .ls-read-glyph { font-size: 0.85rem; }

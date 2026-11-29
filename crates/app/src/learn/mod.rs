@@ -236,6 +236,7 @@ pub fn Learn() -> Element {
         style { {crate::study::STUDY_CSS.text()} }
         style { {CSS.text()} }
         style { {study_ui::CURRICULUM_CSS} }
+        style { {study_ui::LESSON_CONTEXT_CSS} }
         match open.and_then(|id| Library::get().lesson(&id).map(|(lec, l)| (lec, l.clone()))) {
             Some((lecture, lesson)) => rsx! {
                 player::Player { lesson, lecture_title: Library::get().title(&lecture.lecture).to_string() }
