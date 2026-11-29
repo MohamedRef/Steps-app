@@ -8,7 +8,7 @@ use crate::i18n::learn as tx;
 use crate::parts::{ViewBar, sort_by};
 use dioxus::prelude::*;
 use steps_core::program::course_of;
-use study_ui::{CurriculumBranch, CurriculumTree};
+use study_ui::{CurriculumBranch, CurriculumProgress, CurriculumTree};
 
 #[derive(Clone, Default, PartialEq, Eq)]
 pub(super) enum Selection {
@@ -35,6 +35,20 @@ pub(super) fn selection(preferred: Option<String>) -> (Option<String>, Option<St
     }
 }
 
+/// A lecture's place in its course, in book order, whatever the list's sort.
+fn number(lib: &Library, id: &str) -> Option<usize> {
+    let course = course_of(id);
+    lib.index.lectures.iter().filter(|e| course_of(&e.id) == course).position(|e| e.id == id).map(|i| i + 1)
+}
+
+/// Lessons done and written in these lectures.
+fn tally<'a>(lib: &Library, ids: impl IntoIterator<Item = &'a str>) -> (usize, usize) {
+    ids.into_iter()
+        .filter_map(|id| lib.lessons.get(id))
+        .flat_map(|f| f.lessons.iter())
+        .fold((0, 0), |(d, n), l| (d + usize::from(super::mark(&l.id).is_some()), n + 1))
+}
+
 #[component]
 pub(super) fn Catalog(course: Option<String>, lecture: Option<String>, next_id: Option<String>) -> Element {
     let ui = use_context::<Ui>();
@@ -55,10 +69,17 @@ pub(super) fn Catalog(course: Option<String>, lecture: Option<String>, next_id: 
                 {
                     let id = group.id.clone();
                     let active = course.as_ref() == Some(&id);
+                    let lectures = group.rows.len();
+                    let (done, total) = tally(lib, group.rows.iter().map(|e| e.id.as_str()));
                     rsx! {
                         CurriculumBranch { key: "{id}",
                             label: rsx! { "{group.short()}" },
                             expanded: Some(active),
+                            progress: rsx! {
+                                CurriculumProgress { done, total,
+                                    label: rsx! { {tx::lectures_n(lectures)} " · " {tx::done_of(done, total)} }
+                                }
+                            },
                             onclick: move |_| *BROWSE.write() = if active { Selection::Closed } else { Selection::Course(id.clone()) },
                             if active {
                                 ul {
@@ -69,8 +90,15 @@ pub(super) fn Catalog(course: Option<String>, lecture: Option<String>, next_id: 
                                             let has_lessons = lib.lessons.get(&id).is_some_and(|f| !f.lessons.is_empty());
                                             let active = lecture.as_ref() == Some(&id);
                                             let shown_id = id.clone();
+                                            let (done, total) = tally(lib, [entry.id.as_str()]);
                                             rsx! {
                                                 CurriculumBranch { key: "{entry.id}",
+                                                    number: number(lib, &entry.id),
+                                                    progress: rsx! {
+                                                        CurriculumProgress { done, total,
+                                                            label: rsx! { {tx::lessons_n(total)} " · " {tx::done_of(done, total)} }
+                                                        }
+                                                    },
                                                     label: rsx! {
                                                         bdi { dir: "ltr", lang: "en", "{entry.title}" }
                                                         if !has_lessons {

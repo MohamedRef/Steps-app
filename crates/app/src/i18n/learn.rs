@@ -162,6 +162,10 @@ pub fn lessons_n(n: usize) -> String {
         _ => format!("{n} درس"),
     }
 }
+/// "20 محاضرة": a course's lecture count.
+pub fn lectures_n(n: usize) -> String {
+    super::count::count(n, &super::count::LECTURE)
+}
 /// "2 من 5 خلّصتهم".
 pub fn done_of(done: usize, total: usize) -> String {
     format!("{done} من {total} خلّصتهم")

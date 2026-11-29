@@ -514,10 +514,6 @@ fn Shown(id: String, next_id: Option<String>) -> Element {
                         {tx::LECTURE_PAGE}
                     }
                 }
-                p { class: "small muted ls-tree-progress",
-                    {tx::lessons_n(n)} " · "
-                    {tx::done_of(d, n)}
-                }
                 ViewBar { of: LESSONS_VIEW, sort_only: true }
             }
         }
