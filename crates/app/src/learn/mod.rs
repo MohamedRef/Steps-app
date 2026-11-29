@@ -19,6 +19,7 @@ mod remind;
 mod steps;
 mod text;
 pub use text::Rich;
+mod tree;
 
 use dioxus::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -84,7 +85,8 @@ pub fn search(mut ui: Ui, q: &str) {
 /// lecture; completion data and saved list-view preferences remain intact.
 pub(crate) fn reset_course_browse() {
     forget();
-    *SHOWN.write() = None;
+    *tree::BROWSE.write() = tree::Selection::Automatic;
+    *tree::FULL_LECTURE.write() = None;
     QUERY.write().clear();
 }
 
@@ -233,6 +235,7 @@ pub fn Learn() -> Element {
     rsx! {
         style { {crate::study::STUDY_CSS.text()} }
         style { {CSS.text()} }
+        style { {study_ui::CURRICULUM_CSS} }
         match open.and_then(|id| Library::get().lesson(&id).map(|(lec, l)| (lec, l.clone()))) {
             Some((lecture, lesson)) => rsx! {
                 player::Player { lesson, lecture_title: Library::get().title(&lecture.lecture).to_string() }
@@ -242,9 +245,6 @@ pub fn Learn() -> Element {
     }
 }
 
-/// The lecture the list shows: the one picked under "other lectures", else
-/// the one with the next lesson. Kept while the app runs.
-static SHOWN: GlobalSignal<Option<String>> = Signal::global(|| None);
 /// What the search box holds, kept when a lesson opens and closes.
 static QUERY: GlobalSignal<String> = Signal::global(String::new);
 
@@ -343,17 +343,14 @@ fn LessonList() -> Element {
     // lecture is picked a card leads back to it.
     let resume = left_off(in_view().map(|(_, l)| l));
     let resume_lecture = resume.map(|l| lecture_of(&l.id).to_string());
-    let shown = SHOWN()
-        .filter(|id| lib.lessons.contains_key(id) && focus::shows(id))
-        .or(resume_lecture)
-        .or(next_lecture)
-        .or_else(|| {
-            lib.index
-                .lectures
-                .iter()
-                .find(|e| lib.lessons.contains_key(&e.id) && focus::shows(&e.id))
-                .map(|e| e.id.clone())
-        });
+    let preferred = resume_lecture.or(next_lecture).or_else(|| {
+        lib.index
+            .lectures
+            .iter()
+            .find(|e| lib.lessons.contains_key(&e.id) && focus::shows(&e.id))
+            .map(|e| e.id.clone())
+    });
+    let (course, lecture) = tree::selection(preferred);
     let query = QUERY();
     let q = query.trim().to_lowercase();
     rsx! {
@@ -395,29 +392,25 @@ fn LessonList() -> Element {
         }
         if !q.is_empty() {
             Results { q: q.clone(), next_id: next_id.clone() }
-        } else if let Some(shown) = shown {
-            if let Some(l) = resume.filter(|l| lecture_of(&l.id) != shown) {
+        } else {
+            if let Some(l) = resume.filter(|l| Some(lecture_of(&l.id)) != lecture.as_deref()) {
                 Resume { id: l.id.clone() }
             }
-            Shown { id: shown.clone(), next_id: next_id.clone() }
-            p { class: "note small", {tx::UNVERIFIED_NOTE} }
+            if total > 0 {
+                p { class: "note small", {tx::UNVERIFIED_NOTE} }
+            } else if focus::current().is_some() {
+                p { class: "note", {tx::COURSE_NO_LESSONS} }
+            }
             if done == total && total > 0 {
                 p { class: "ls-verdict good", {tx::ALL_LESSONS_DONE} }
             }
-            div { class: "section-head", h2 { {tx::OTHER_LECTURES} } }
-            Others { shown: shown.clone() }
-        } else {
-            // The course in view has lectures but no lessons yet: its
-            // lectures still open their pages (book pages, cards).
-            p { class: "note", {tx::COURSE_NO_LESSONS} }
-            Others { shown: String::new() }
+            tree::Catalog { course, lecture, next_id }
         }
     }
 }
 
-/// The other lectures' cards: the screen's view switcher picks cards, rows
-/// or one line each, and the order.
-pub(crate) const LECTURES_VIEW: Collection = Collection {
+/// The curriculum tree's lecture order.
+const LECTURES_VIEW: Collection = Collection {
     key: "lessons.lectures",
     layout: Layout::DEFAULT,
     sorts: &[Sort::Book, Sort::Left, Sort::Name],
@@ -438,103 +431,14 @@ pub(crate) const LECTURE_PAGE_VIEW: Collection = Collection {
     groups: false,
 };
 
-/// Every lecture but the shown one. One with lessons moves to the top when
-/// picked; one not written yet opens its page (the book's pages and cards).
-#[component]
-fn Others(shown: String) -> Element {
-    let ui = use_context::<Ui>();
-    let lib = Library::get();
-    let pick = LECTURES_VIEW.pick();
-    let mut others: Vec<_> =
-        lib.index.lectures.iter().filter(|e| e.id != shown && crate::courses::focus::shows(&e.id)).collect();
-    let left =
-        |id: &str| lib.lessons.get(id).is_some_and(|f| f.lessons.iter().any(|l| mark(&l.id).is_none()));
-    sort_by(&mut others, pick.sort, |e| left(&e.id), |_| false, |e| e.title.clone());
-    rsx! {
-        ViewBar { of: LECTURES_VIEW }
-        for group in lib.by_course(others, |e| e.id.as_str()) {
-            crate::parts::CourseHead { key: "{group.id}", short: group.short().to_string(), title: group.title().to_string() }
-            ul { class: "coll ls-others", "data-layout": pick.layout.as_str(),
-                for entry in group.rows {
-                    {
-                        let id = entry.id.clone();
-                        let code = crate::content::lecture_no(&entry.id);
-                        match lib.lessons.get(&entry.id) {
-                            Some(file) => {
-                                let n = file.lessons.len();
-                                let d = file.lessons.iter().filter(|l| mark(&l.id).is_some()).count();
-                                let started = file.lessons.iter().any(|l| resume_step(&l.id).is_some());
-                                rsx! {
-                                    li { key: "{entry.id}",
-                                        button {
-                                            class: "coll-btn ls-other",
-                                            title: tx::SHOW_LECTURE,
-                                            onclick: move |_| {
-                                                *SHOWN.write() = Some(id.clone());
-                                                document::eval(r#"document.querySelector("main.content")?.scrollTo(0, 0);"#);
-                                            },
-                                            span { class: "coll-lead",
-                                                span { class: "coll-badge", "data-tone": if d == n && n > 0 { "good" } else { "" }, "{code}" }
-                                            }
-                                            span { class: "coll-main",
-                                                bdi { class: "coll-title", dir: "ltr", "{entry.title}" }
-                                                span { class: "coll-sub",
-                                                    BookPages { id: entry.id.clone(), pages: entry.pages }
-                                                    " · "
-                                                    {tx::lessons_n(n)}
-                                                    " · "
-                                                    {tx::done_of(d, n)}
-                                                    if started {
-                                                        " · "
-                                                        span { class: "ls-started", {tx::LESSON_STARTED} }
-                                                    }
-                                                }
-                                                span { class: "coll-extra", Meter { done: d, total: n } }
-                                            }
-                                            span { class: "coll-end coll-when-compact",
-                                                crate::parts::Count { done: d, total: n }
-                                            }
-                                            span { class: "chev", aria_hidden: "true" }
-                                        }
-                                    }
-                                }
-                            }
-                            None => rsx! {
-                                li { key: "{entry.id}",
-                                    button {
-                                        class: "coll-btn ls-other ls-soon",
-                                        title: tx::OPEN_LECTURE,
-                                        onclick: move |_| crate::lecture::open(ui, &id),
-                                        span { class: "coll-lead",
-                                            span { class: "coll-badge", "data-tone": "quiet", "{code}" }
-                                        }
-                                        span { class: "coll-main",
-                                            bdi { class: "coll-title", dir: "ltr", "{entry.title}" }
-                                            span { class: "coll-sub",
-                                                BookPages { id: entry.id.clone(), pages: entry.pages }
-                                                " · "
-                                                {tx::OPEN_LECTURE}
-                                            }
-                                        }
-                                        span { class: "coll-end", span { class: "chip", {tx::WRITING} } }
-                                        span { class: "chev", aria_hidden: "true" }
-                                    }
-                                }
-                            },
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
 /// Where a lecture or lesson sits in its source: "صفحات 1–22" in the
 /// book, or "سلايدز 1–53" for a slide-deck course.
 #[component]
-pub(crate) fn BookPages(id: String, pages: [u32; 2]) -> Element {
+pub(crate) fn BookPages(id: String, pages: [u32; 2], #[props(default)] short: bool) -> Element {
     let [first, last] = pages;
-    let (label, range) = crate::i18n::book::pages_span(first, last, Library::get().program.slides(&id));
+    let slides = Library::get().program.slides(&id);
+    let (label, range) = crate::i18n::book::pages_span(first, last, slides);
+    let label = if short { if slides { tx::SLIDE_SHORT } else { tx::PAGE_SHORT } } else { label };
     rsx! {
         span { class: "ls-nowrap ls-pages",
             "{label} "
@@ -559,81 +463,61 @@ fn Meter(done: usize, total: usize) -> Element {
     }
 }
 
-/// The picked lecture: a header with its progress and the way into its
-/// next lesson, then every lesson as a row.
+/// The expanded lecture's lessons and actions, underneath its own heading.
 #[component]
 fn Shown(id: String, next_id: Option<String>) -> Element {
     let ui = use_context::<Ui>();
     let lib = Library::get();
     let Some(file) = lib.lessons.get(&id) else { return rsx! {} };
-    let title = lib.title(&id).to_string();
-    let kicker = tx::lecture_n(lib.course_short(&id), &crate::content::lecture_no(&id));
     let n = file.lessons.len();
     let d = file.lessons.iter().filter(|l| mark(&l.id).is_some()).count();
-    let pct = (d * 100).checked_div(n).unwrap_or(0);
-    // This lecture's way in: the lesson left part-way most recently, else
-    // the first unfinished.
     let go = left_off(&file.lessons).or_else(|| file.lessons.iter().find(|l| mark(&l.id).is_none()));
     let go_at = go.and_then(|l| resume_step(&l.id)).zip(go.map(|l| l.steps.len()));
-    let go_id = go.map(|l| l.id.clone());
-    let cta_id = go_id.clone();
-    let next = next_id.as_deref();
-    let pick = LESSONS_VIEW.pick();
-    let rows = numbered(&file.lessons, pick.sort);
+    let rows = numbered(&file.lessons, LESSONS_VIEW.pick().sort);
+    let show_all = tree::FULL_LECTURE.read().as_deref() == Some(id.as_str());
+    const PREVIEW_LEN: usize = 4;
+    let visible = if show_all { n } else { PREVIEW_LEN };
     rsx! {
-        // The card and its explicit keyboard CTA open the same next lesson,
-        // without double activation from button event bubbling.
-        crate::ui::Card {
-            class: if go_id.is_some() { "card-flat card-action ls-lec" } else { "card-flat ls-lec" },
-            onclick: move |_| if let Some(g) = &go_id { open(ui, g) },
-            div { class: "ls-lec-meta",
-                span { "{kicker}" }
-                button {
-                    class: "btn-link ls-lec-page",
-                    onclick: { let id = id.clone(); move |e: MouseEvent| { e.stop_propagation(); crate::lecture::open(ui, &id) } },
-                    {tx::LECTURE_PAGE}
-                    span { class: "chev", aria_hidden: "true" }
-                }
+        ul { class: "ls-tree-lessons",
+            for (number, lesson) in rows.into_iter().take(visible) {
+                LessonRow { key: "{lesson.id}", n: number, lesson: lesson.clone(), next: next_id.clone(), tree: true }
             }
-            h2 { bdi { dir: "ltr", "{title}" } }
-            p { class: "small ls-lec-sub",
-                {tx::lessons_n(n)}
-                if let Some(e) = lib.index.lectures.iter().find(|e| e.id == id) {
-                    " · "
-                    BookPages { id: id.clone(), pages: e.pages }
-                }
-            }
-            Meter { done: d, total: n }
-            div { class: "ls-lec-caption small",
-                span { {tx::done_of(d, n)} }
-                bdi { dir: "ltr", "{pct}%" }
-            }
-            if let Some(l) = go {
-                button {
-                    class: "btn btn-primary ls-lec-go",
-                    r#type: "button",
-                    onclick: move |e: MouseEvent| {
-                        e.stop_propagation();
-                        if let Some(id) = &cta_id {
-                            open(ui, id);
-                        }
-                    },
-                    span { class: "ls-btn-label",
-                        {if go_at.is_some() || d > 0 { tx::CONTINUE } else { tx::START_FIRST }}
-                        " · "
-                        text::Line { text: l.title.clone() }
+            if n > PREVIEW_LEN {
+                li {
+                    button {
+                        r#type: "button",
+                        class: "btn-link ls-tree-more",
+                        aria_expanded: show_all.to_string(),
+                        onclick: { let id = id.clone(); move |_| *tree::FULL_LECTURE.write() = (!show_all).then(|| id.clone()) },
+                        {if show_all { tx::TREE_LESS.to_owned() } else { tx::tree_more(n - PREVIEW_LEN) }}
                     }
-                    {crate::icons::arrow_go()}
-                }
-                if let Some((at, steps)) = go_at {
-                    span { class: "small ls-lec-at", {tx::resume_at(at + 1, steps)} }
                 }
             }
-        }
-        ViewBar { of: LESSONS_VIEW }
-        ol { class: "coll ls-rows", "data-layout": pick.layout.as_str(),
-            for (n , l) in rows {
-                LessonRow { key: "{l.id}", n, lesson: l.clone(), next: next.map(str::to_string) }
+            li { class: "ls-lec",
+                div { class: "ls-tree-lecture-actions",
+                    if let Some(l) = go {
+                        button {
+                            class: "btn-link ls-lec-go",
+                            r#type: "button",
+                            onclick: { let id = l.id.clone(); move |_| open(ui, &id) },
+                            {if go_at.is_some() || d > 0 { tx::CONTINUE } else { tx::START_FIRST }}
+                        }
+                        if let Some((at, steps)) = go_at {
+                            span { class: "small ls-lec-at", {tx::resume_at(at + 1, steps)} }
+                        }
+                    }
+                    button {
+                        r#type: "button",
+                        class: "btn-link ls-lec-page",
+                        onclick: move |_| crate::lecture::open(ui, &id),
+                        {tx::LECTURE_PAGE}
+                    }
+                }
+                p { class: "small muted ls-tree-progress",
+                    {tx::lessons_n(n)} " · "
+                    {tx::done_of(d, n)}
+                }
+                ViewBar { of: LESSONS_VIEW, sort_only: true }
             }
         }
     }
@@ -699,6 +583,9 @@ fn Results(q: String, next_id: Option<String>) -> Element {
         .collect();
     let layout = LESSONS_VIEW.pick().layout;
     rsx! {
+        if !groups.is_empty() {
+            ViewBar { of: LESSONS_VIEW }
+        }
         if groups.is_empty() {
             p { class: "note", role: "status", {tx::no_match(&q)} }
             if crate::courses::focus::current().is_some() {
@@ -734,7 +621,7 @@ fn Results(q: String, next_id: Option<String>) -> Element {
 /// One lesson as a row: number (or a tick), title and hook, and its state
 /// in words with the time it takes.
 #[component]
-fn LessonRow(n: usize, lesson: Lesson, next: Option<String>) -> Element {
+fn LessonRow(n: usize, lesson: Lesson, next: Option<String>, #[props(default)] tree: bool) -> Element {
     let ui = use_context::<Ui>();
     let st = state(&lesson, next.as_deref());
     let steps = lesson.steps.len();
@@ -750,6 +637,30 @@ fn LessonRow(n: usize, lesson: Lesson, next: Option<String>) -> Element {
         State::Current { .. } | State::Next => "strong",
         State::New => "quiet",
     };
+    if tree {
+        return rsx! {
+            li { class: "ls-item ls-tree-item", "data-state": key, "data-lesson": "{id}",
+                study_ui::CurriculumLesson {
+                    onclick: { let id = id.clone(); move |_| open(ui, &id) },
+                    label: rsx! {
+                        text::Line { text: lesson.title.clone() }
+                        if matches!(st, State::Done(_)) {
+                            span { class: "ls-tree-check", aria_hidden: "true", {crate::icons::check()} }
+                        }
+                        span { class: "ls-tree-a11y",
+                            match st {
+                                State::Done(m) => rsx! { "{tx::STATE_DONE} " if m.asked > 0 { "{m.right}/{m.asked} " } },
+                                State::Current { at } => rsx! { {tx::step_of(at + 1, steps)} },
+                                State::Next => rsx! { {tx::STATE_NEXT} },
+                                State::New => rsx! { {tx::STATE_NEW} },
+                            }
+                        }
+                    },
+                    reference: rsx! { BookPages { id: id.clone(), pages: lesson.pages, short: true } },
+                }
+            }
+        };
+    }
     rsx! {
         li { class: "ls-item", "data-state": key,
             button { class: "coll-btn", onclick: move |_| open(ui, &id),

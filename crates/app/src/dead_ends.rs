@@ -26,7 +26,6 @@ const TAPPABLE: &[&str] = &[
     "recap-line",
     "recap-week",
     "lec-way",
-    "ls-soon",
     "ls-card-btn",
     "case-row",
     "review-item",
@@ -47,11 +46,10 @@ const TAPPABLE: &[&str] = &[
     // Redesign stat tiles (assets/parts.css): each opens what it counts.
     "stat-tile",
     // The 2026-10-29 redesign: Today's session-length chips and plan pill,
-    // its lesson card, and the lessons list's other-lecture cards.
+    // and its lesson card.
     "td-chip",
     "td-pill",
     "ls-now",
-    "ls-other",
     // List screens' items in every layout (parts.css .coll): cards, rows
     // and compact lines are the same button.
     "coll-btn",
@@ -186,7 +184,7 @@ fn every_view_of_a_list_opens_its_items() {
     let mut files = Vec::new();
     sources(&Path::new(env!("CARGO_MANIFEST_DIR")).join("src"), &mut files);
     let mut bad = Vec::new();
-    let mut lists = 0;
+    let mut expected = std::collections::BTreeSet::from(["case-list", "ls-cards", "ls-rows", "refs-list"]);
     for (path, src) in &files {
         if path.ends_with("dead_ends.rs") {
             continue;
@@ -196,7 +194,9 @@ fn every_view_of_a_list_opens_its_items() {
             if !f.classes.iter().any(|c| c == "coll") {
                 continue;
             }
-            lists += 1;
+            for class in &f.classes {
+                expected.remove(class.as_str());
+            }
             let block = lines[f.line - 1..f.end].join("\n");
             if !lines[f.line - 1].contains("\"data-layout\"") {
                 bad.push(format!("{path}:{}: a .coll list without the screen's data-layout", f.line));
@@ -223,7 +223,7 @@ fn every_view_of_a_list_opens_its_items() {
             bad.push(format!("parts.css draws no `{}` layout", layout.as_str()));
         }
     }
-    assert!(lists >= 6, "the scanner should see the list screens' .coll lists, saw {lists}");
+    assert!(expected.is_empty(), "the scanner missed these view-switchable lists: {expected:?}");
     assert!(bad.is_empty(), "list views that can't open their items:\n{}", bad.join("\n"));
 }
 

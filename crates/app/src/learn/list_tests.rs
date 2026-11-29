@@ -15,16 +15,6 @@ fn search_finds_lessons_by_title_topic_and_lecture() {
 }
 
 #[test]
-fn selected_lecture_cta_is_directly_keyboard_operable() {
-    let source = include_str!("mod.rs");
-    let shown = source.split("fn Shown(").nth(1).unwrap().split("pub(crate) fn numbered").next().unwrap();
-    let cta = shown.split("class: \"btn btn-primary ls-lec-go\"").nth(1).unwrap();
-    assert!(cta.contains("r#type: \"button\""));
-    assert!(cta.contains("e.stop_propagation();"));
-    assert!(cta.contains("open(ui, id);"));
-}
-
-#[test]
 fn following_next_lesson_keeps_starting_screen() {
     assert_eq!(lesson_origin(Screen::Learn, true, Screen::Today), Screen::Today);
     assert_eq!(lesson_origin(Screen::Learn, true, Screen::Study), Screen::Study);
@@ -38,20 +28,6 @@ fn left_off_is_the_latest_start_and_book_order_breaks_ties() {
     assert_eq!(latest([("a", 0), ("b", 0)]), Some("a"));
     assert_eq!(latest::<&str>([]), None);
     assert_eq!(lecture_of("cvs.L04.lesson1"), "cvs.L04");
-}
-
-#[test]
-fn resume_card_only_leads_back_from_another_lecture() {
-    let source = include_str!("mod.rs");
-    let list = source
-        .split("fn LessonList(")
-        .nth(1)
-        .unwrap()
-        .split("pub(crate) const LECTURES_VIEW")
-        .next()
-        .unwrap();
-    assert!(list.contains("resume.filter(|l| lecture_of(&l.id) != shown)"));
-    assert!(list.contains(".or(resume_lecture)"));
 }
 
 #[test]

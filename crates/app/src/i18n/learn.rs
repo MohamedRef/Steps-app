@@ -9,6 +9,8 @@ pub const NEW: &str = "جديد";
 pub const EXPLAIN: &str = "اشرحهولي";
 pub const EXPLAIN_HINT: &str = "افتح الدرس اللي بيشرح السؤال ده";
 pub const OPEN_LECTURE: &str = "افتح المحاضرة";
+pub const PAGE_SHORT: &str = "ص";
+pub const SLIDE_SHORT: &str = "سلايد";
 
 pub const CLOSE: &str = "اقفل الدرس";
 pub const PROGRESS_LABEL: &str = "موضعك في الدرس";
@@ -133,10 +135,6 @@ pub const CLEAR_SEARCH: &str = "امسح البحث";
 pub fn no_match(q: &str) -> String {
     format!("مفيش درس فيه «{q}». جرّب كلمة تانية أو اسم المحاضرة بالإنجليزي.")
 }
-/// `قلب › المحاضرة 3`: the course, then the lecture's number in it.
-pub fn lecture_n(course: &str, n: &str) -> String {
-    format!("{course} › المحاضرة {n}")
-}
 pub fn lessons_n(n: usize) -> String {
     match n {
         1 => "درس واحد".to_string(),
@@ -150,11 +148,13 @@ pub fn done_of(done: usize, total: usize) -> String {
     format!("{done} من {total} خلّصتهم")
 }
 pub const LECTURE_PAGE: &str = "صفحة المحاضرة";
-pub const OTHER_LECTURES: &str = "محاضرات تانية";
+pub const TREE_LESS: &str = "عرض أقل";
+pub fn tree_more(count: usize) -> String {
+    format!("باقي الدروس ({count})")
+}
 pub const COURSE_NO_LESSONS: &str =
     "دروس المادة دي لسه بتتكتب. محاضراتها تحت، وكل واحدة بتفتح صفحتها بالكروت وصفحات الكتاب.";
 pub const SEARCH_ALL_COURSES: &str = "دوّر في كل المواد";
-pub const SHOW_LECTURE: &str = "اعرض دروس المحاضرة دي";
 pub const STATE_CURRENT: &str = "كمّل";
 pub const STATE_NEXT: &str = "الجاي";
 pub const STATE_NEW: &str = "جديد";
@@ -168,7 +168,6 @@ pub const NEXT_KICKER: &str = "الدرس الجاي";
 /// The Lessons list's card back to the lesson left part-way.
 pub const LEFT_OFF_KICKER: &str = "كمّل من حيث وقفت";
 /// After a lecture's lesson counts, when one of them is part-way.
-pub const LESSON_STARTED: &str = "فيه درس بدأته";
 /// Under the picked lecture's Continue button: "هتكمّل من خطوة 4 من 9".
 pub fn resume_at(at: usize, n: usize) -> String {
     format!("هتكمّل من خطوة {at} من {n}")
