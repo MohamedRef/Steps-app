@@ -908,6 +908,12 @@ button.ls-slot:hover { border-color: var(--accent); }
 .ls-read { flex: none; }
 /* Open, the bar rises over the sticky footer, so the popover covers it. */
 .ls-bar:has(.ls-read-pop) { z-index: 40; }
+/* The focus button joins the bar on phones too: on the narrowest screens
+   the bar tightens and drops the "3/12" count (the step meter shows it). */
+@media (max-width: 379.98px) {
+  .ls-bar:has(.study-focus-toggle) { gap: var(--sp-2); }
+  .ls-bar:has(.study-focus-toggle) .ls-count { display: none; }
+}
 .ls-read-aa {
   inline-size: var(--target);
   block-size: var(--target);
