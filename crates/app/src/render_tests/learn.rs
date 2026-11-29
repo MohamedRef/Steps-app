@@ -252,7 +252,7 @@ fn stage(app: &App) -> usize {
         .walk()
         .into_iter()
         .find(|&n| {
-            app.page.attr(n, "class").is_some_and(|c| c.contains("ls-stage"))
+            app.page.attr(n, "class").is_some_and(|c| c.split_whitespace().any(|t| t == "ls-stage"))
                 && app.page.attr(n, "hidden") != Some("true")
         })
         .unwrap_or_else(|| panic!("no step on screen:\n{}", app.text()))

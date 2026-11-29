@@ -386,27 +386,36 @@ fn Stage(
     let can_retry =
         if per_part { before.is_some() && !fresh() } else { checked || (answered_before && !fresh()) };
     let texts = use_hook(|| step.shown_text());
+    // Wide screens set the step's extras (its reminders) beside it instead of
+    // under it (study_ui::LESSON_LAYOUT_CSS).
+    let has_aside = !try_done && !step.remind.is_empty();
     rsx! {
         crate::ui::Card { element: crate::ui::CardElement::Article, class: "ls-stage", tabindex: "-1", hidden: !current, "data-kind": step.body.kind(), "data-n": k + 1,
-            if try_done {
-                div { class: "ls-try-done",
-                    p { class: "ls-kicker", {tx::TRY} }
-                    p { {tx::TRY_DONE} }
-                }
-            } else if before.is_some() && !fresh() {
-                AnsweredBefore { body: step.body.clone() }
-            } else {
-                for r in std::iter::once(round()) {
-                    StepView { key: "{r}", body: step.body.clone(), seed: seed.clone(), on_answer }
+            "data-study-split": study_ui::lesson_split(has_aside),
+            div { class: "ls-stage-main",
+                if try_done {
+                    div { class: "ls-try-done",
+                        p { class: "ls-kicker", {tx::TRY} }
+                        p { {tx::TRY_DONE} }
+                    }
+                } else if before.is_some() && !fresh() {
+                    AnsweredBefore { body: step.body.clone() }
+                } else {
+                    for r in std::iter::once(round()) {
+                        StepView { key: "{r}", body: step.body.clone(), seed: seed.clone(), on_answer }
+                    }
                 }
             }
             // A تحشيشة this topic already has, from this lesson or another.
-            if !try_done && !step.remind.is_empty() {
-                super::remind::Reminders { remind: step.remind.clone(), here: seed.split('#').next().unwrap_or_default().to_string() }
+            if has_aside {
+                div { class: "ls-stage-aside", "data-study-split-part": "aside",
+                    super::remind::Reminders { remind: step.remind.clone(), here: seed.split('#').next().unwrap_or_default().to_string() }
+                }
             }
             if can_retry && !try_done {
                 button {
                     class: "icon-button ls-retry",
+                    "data-study-split-part": "full",
                     aria_label: tx::RETRY,
                     title: tx::RETRY,
                     onclick: move |_| {
@@ -418,7 +427,7 @@ fn Stage(
                 }
             }
             // The page chip, with the step's abbreviations and his note beside it.
-            footer { class: "ls-src",
+            footer { class: "ls-src", "data-study-split-part": "full",
                 crate::abbrsheet::AbbrChip { course: course.clone(), texts: texts.clone() }
                 if let Some(page) = step.page {
                     crate::hover::BookPage {
