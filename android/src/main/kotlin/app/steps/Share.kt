@@ -131,12 +131,8 @@ class ShareActivity : Activity() {
         }
     }
 
-    /** Same intent the launcher uses: resumes the existing task instead of restarting the app. */
-    private fun openSteps() {
-        val launch = packageManager.getLaunchIntentForPackage(packageName) ?: return
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
-        startActivity(launch)
-    }
+    /** Resumes the running Steps instead of starting a second copy of its screen (StepsFront). */
+    private fun openSteps() = StepsFront.bring(this)
 
     private companion object {
         const val TAG = "StepsShare"

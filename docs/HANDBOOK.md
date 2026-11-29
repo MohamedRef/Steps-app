@@ -221,7 +221,7 @@ GitHub Actions settings (Settings › Secrets and variables › Actions). Names 
 
 The Worker's own secrets (`TOKEN_SIGNING_KEY`, `ALLOWED_EMAILS`) live in Cloudflare; the first deploy made the signing key. `crates/server/wrangler.toml` keeps `GOOGLE_CLIENT_IDS` empty on purpose, because the deploy passes it from the variable and would overwrite a dashboard edit.
 
-If sign-in fails: check `STEPS_GOOGLE_CLIENT_IDS`, run Actions › Deploy Steps Cloud, then `curl https://steps-cloud.hamorefaat85.workers.dev/v1/health`. Android sign-in waiting and retries are in `crates/app/src/cloud/oauth.rs` and `engine.rs`; the return activity is `android/src/main/kotlin/app/steps/SignInReturn.kt`.
+If sign-in fails: check `STEPS_GOOGLE_CLIENT_IDS`, run Actions › Deploy Steps Cloud, then `curl https://steps-cloud.hamorefaat85.workers.dev/v1/health`. Android sign-in waiting and retries are in `crates/app/src/cloud/oauth.rs` and `engine.rs`; the return activity is `android/src/main/kotlin/app/steps/SignInReturn.kt`. It, Share and the update-notice tap bring the running Steps forward through `StepsFront.kt` (the task that holds `MainActivity`, which is `singleTop`), never the bare launcher intent: after a manual install the installer's task does not match it, and a second `MainActivity` in one process crashes the app (seen in Kabar v2026.11.25, 2026-11-29). Settings diagnostics also show the last Java crash and the last Rust panic (`last-panic.txt` in the data folder).
 
 The update settings and offer sheet show the package transfer in bytes and percent. Update settings also show the installed and offered builds together.
 
@@ -268,6 +268,8 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-11-29. Back to Steps after Google sign-in, Share and the update-notice tap no longer start a second Steps screen (it crashed Kabar after a manual install): `StepsFront` moves the running task forward and `MainActivity` is `singleTop`. Diagnostics keep the last Java crash and Rust panic for the next start.
 
 2026-11-28. The oral think timer counts the time that really passed (unpaused) instead of summing 100 ms ticks, which ran late on a busy device and failed the Mac run's `an_enumeration_asks_what_else_after_the_think_time` test.
 
