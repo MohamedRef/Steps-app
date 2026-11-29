@@ -42,7 +42,7 @@ pub fn Chrome() -> Element {
         let p = *ui.prefs.read();
         let on_off = |on: bool| if on { "on" } else { "off" };
         document::eval(&format!(
-            "const r = document.documentElement, d = r.dataset; d.navStyle = {:?}; d.penHover = {:?}; d.mouseHover = {:?}; d.deskFocus = {:?}; {}",
+            "const r = document.documentElement, d = r.dataset; d.navStyle = {:?}; d.penHover = {:?}; d.mouseHover = {:?}; d.studyFocus = {:?}; {}",
             p.nav_style.as_str(),
             on_off(p.pen_hover),
             on_off(p.mouse_hover),
@@ -139,27 +139,23 @@ pub fn Panes(
     }
 }
 
-/// Focus mode for the Mac and the tablet: one press hides the sidebar (and
-/// a lesson's side column) while a lesson or a study card is open, so the
-/// task gets the whole window. Kept per device; F or
-/// the button again brings everything back. Phones already give a task the
-/// whole screen, so the button shows from 600dp only (desk.css). Idea from
-/// batna-app main: crates/app/src/desk/mod.rs (#741).
+/// Focus mode, on every platform and width (shared `study_ui::FocusToggle`):
+/// while a lesson or a study card is open, one press (or F) hides the
+/// sidebar, rail and top bar, and on Android the status and navigation bars
+/// too, so only the task is left; a lesson goes back to one centred reading
+/// column. Kept per device; pressed again, everything comes back.
 #[component]
 pub fn FocusToggle() -> Element {
     let ui = use_context::<Ui>();
     let on = ui.prefs.read().desk_focus;
-    let label = if on { tx::FOCUS_LEAVE } else { tx::FOCUS_ENTER };
+    crate::platform::system_bars::use_immersive(on);
     rsx! {
-        button {
-            r#type: "button",
-            class: "desk-focus",
-            aria_pressed: if on { "true" } else { "false" },
-            "aria-keyshortcuts": "F",
-            aria_label: label,
-            title: "{label} (F)",
-            onclick: move |_| ui.update_prefs(|p| p.desk_focus = !p.desk_focus),
-            {if on { crate::icons::focus_leave() } else { crate::icons::focus_enter() }}
+        study_ui::FocusToggle {
+            on,
+            enter: tx::FOCUS_ENTER,
+            leave: tx::FOCUS_LEAVE,
+            shortcut: "F".to_string(),
+            ontoggle: move |v: bool| ui.update_prefs(|p| p.desk_focus = v),
         }
     }
 }
@@ -270,6 +266,6 @@ mod tests {
             assert!(RESIZE_JS.contains(needed), "resize.js needs {needed}");
         }
         let css = DESK_CSS.text();
-        assert!(css.contains("var(--desk-split, 60%)") && css.contains("data-desk-focus=\"on\""));
+        assert!(css.contains("var(--desk-split, 60%)") && css.contains("data-study-focus"));
     }
 }
