@@ -269,6 +269,10 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+2026-11-29. Lectures in the Lessons tree show their book-order number, and the open
+subject and lecture show a progress bar with done of total lessons and a percentage
+(study-libs #46).
+
 2026-11-29. The Lessons tree reads by one accent rail instead of stacked fills
 (study-libs #45): subjects are large rows over a hairline, the open lecture has an
 accent bar, and each lesson has a node coloured by its `data-state`.
