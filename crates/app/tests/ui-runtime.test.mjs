@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import vm from 'node:vm';
+import { readFileSync } from 'node:fs';
 import sharedShell from './system-back.test.cjs';
 
 
@@ -214,4 +215,117 @@ test('Settings traps Tab, handles Escape and restores inert background', () => {
   h.mutation();
   assert.equal(h.outside.inert, false);
   assert.equal(h.document.activeElement, h.previous);
+});
+
+function hoverHarness() {
+  const source = readFileSync(new URL('../assets/hover.js', import.meta.url), 'utf8');
+  const handlers = {};
+  const timers = new Map();
+  let nextTimer = 1;
+  let now = 0;
+  const node = (parent = null, extra = {}) => ({
+    parentElement: parent,
+    nodeType: 1,
+    dataset: {},
+    style: {},
+    children: [],
+    classList: {
+      set: new Set(),
+      toggle(name, on) { on ? this.set.add(name) : this.set.delete(name); },
+      contains(name) { return this.set.has(name); },
+    },
+    setAttribute() {},
+    appendChild(child) { child.parentElement = this; this.children.push(child); return child; },
+    set textContent(_) { this.children = []; },
+    contains(other) {
+      for (let n = other; n; n = n.parentElement) if (n === this) return true;
+      return false;
+    },
+    closest(selector) {
+      for (let n = this; n; n = n.parentElement) if (n.matches?.(selector)) return n;
+      return null;
+    },
+    getBoundingClientRect: () => ({ top: 400, bottom: 420, left: 100, right: 140, width: 40, height: 20 }),
+    offsetWidth: 300,
+    offsetHeight: 200,
+    ...extra,
+  });
+  const root = node();
+  const body = node(root);
+  const chip = node(body, {
+    matches: (s) => s.includes('[data-inline-hint]') || s.includes('[data-peek]') || s.includes('button'),
+  });
+  chip.dataset.peek = 'Acute HBV serology\nHBsAg';
+  chip.dataset.inlineHint = 'true';
+  chip.classList.set.add('inline-ref');
+  const outside = node(body);
+  const window = {
+    innerWidth: 1000,
+    innerHeight: 800,
+    getSelection: () => ({ isCollapsed: true }),
+    addEventListener: (event, handler) => { handlers['window:' + event] = handler; },
+  };
+  const document = {
+    documentElement: root,
+    body,
+    createElement: () => node(),
+    addEventListener: (event, handler) => { handlers[event] = handler; },
+  };
+  vm.runInNewContext(source, {
+    window,
+    document,
+    Node: { TEXT_NODE: 3 },
+    setTimeout: (fn, ms) => { const id = nextTimer++; timers.set(id, { fn, at: now + ms }); return id; },
+    clearTimeout: (id) => timers.delete(id),
+  });
+  const card = body.children.find((c) => c.className === 'peek');
+  const fire = (event, fields) => handlers[event]?.({ detail: 1, clientX: 0, clientY: 0, ...fields });
+  return {
+    card,
+    chip,
+    outside,
+    fire,
+    visible: () => window.__stepsHover.visible(),
+    advance(ms) {
+      now += ms;
+      for (const [id, t] of [...timers]) if (t.at <= now) { timers.delete(id); t.fn(); }
+    },
+    tapChip() {
+      fire('pointerdown', { target: chip, pointerType: 'touch' });
+      fire('pointerup', { target: chip, pointerType: 'touch' });
+      fire('click', { target: chip });
+    },
+  };
+}
+
+test('a book quote stays open while a finger scrolls it, then closes a little after', () => {
+  const h = hoverHarness();
+  h.tapChip();
+  assert.equal(h.visible(), true, 'tapping the page chip opens its quotes');
+  const inside = h.card.children[0];
+  // Touch the card and start scrolling: the browser cancels the pointer and
+  // focus leaves the chip. Neither closes the card.
+  h.fire('pointerdown', { target: inside, pointerType: 'touch' });
+  h.fire('focusout', { target: h.chip, relatedTarget: null });
+  h.fire('pointercancel', { target: inside, pointerType: 'touch' });
+  h.fire('scroll', { target: h.card });
+  assert.equal(h.visible(), true, 'scrolling inside keeps the card');
+  h.advance(5000);
+  assert.equal(h.visible(), true, 'still open just after letting go');
+  h.fire('pointerdown', { target: inside, pointerType: 'touch' });
+  h.advance(10000);
+  assert.equal(h.visible(), true, 'a finger resting on the card keeps it open');
+  h.fire('pointerup', { target: inside, pointerType: 'touch' });
+  h.advance(6000);
+  assert.equal(h.visible(), false, 'closes a few seconds after the finger lifts');
+});
+
+test('a tap outside closes the book quote at once', () => {
+  const h = hoverHarness();
+  h.tapChip();
+  h.fire('pointerdown', { target: h.outside, pointerType: 'touch' });
+  assert.equal(h.visible(), false);
+  h.tapChip();
+  h.fire('pointercancel', { target: h.outside, pointerType: 'touch' });
+  assert.equal(h.visible(), false, 'a page scroll that starts outside still closes it');
 });

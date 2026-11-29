@@ -9,6 +9,10 @@
 // the same card, and the next tap or a scroll hides it (no dead
 // highlighted words on the phone). The book page chip is a button that
 // opens its own sheet.
+// A finger or pen on the card itself keeps it open while it scrolls a long
+// passage (the browser cancels the pointer when a scroll starts, and focus
+// may leave the chip). After the finger lifts it stays a few seconds more,
+// and a tap anywhere else closes it at once.
 // Adapted from batna-app main: crates/app/assets/reader.js (pointer plumbing).
 (() => {
   if (window.__stepsHover) return;
@@ -21,6 +25,11 @@
 
   let pinned = false;
   let pressedHint = null;
+  // A finger or pen is down on the card; and the timer that closes it a
+  // little after that finger lifts.
+  let held = false;
+  let lingerTimer = 0;
+  const LINGER_MS = 6000;
   const root = document.documentElement;
   const enabled = (type) =>
     (type === "pen" ? root.dataset.penHover : root.dataset.mouseHover) !== "off";
@@ -108,6 +117,8 @@
 
   function hide() {
     clearTimeout(state.timer);
+    clearTimeout(lingerTimer);
+    held = false;
     card.hidden = true;
     pinned = false;
     state.shownFor = null;
@@ -143,7 +154,11 @@
   // A mouse, pen or finger can pin the same hint. Native buttons such as
   // a footer page chip keep their own action, as do rows and answer controls.
   document.addEventListener("pointerdown", (e) => {
-    if (card.contains(e.target)) return;
+    if (card.contains(e.target)) {
+      clearTimeout(lingerTimer);
+      held = e.pointerType !== "mouse";
+      return;
+    }
     pressedHint = pinned ? state.shownFor : null;
     hide();
   }, { passive: true });
@@ -172,7 +187,21 @@
     pinned = true;
     show(entry[0], entry[1] ? "" : state.unverified, hit.rect);
   });
-  document.addEventListener("pointercancel", hide, { passive: true });
+  // Lifting a finger that was on the card starts the short linger. A cancel
+  // there is the browser taking over to scroll the card, not a dismissal.
+  function release(e) {
+    if (!held) return false;
+    held = false;
+    if (!card.hidden) {
+      clearTimeout(lingerTimer);
+      lingerTimer = setTimeout(hide, LINGER_MS);
+    }
+    return true;
+  }
+  document.addEventListener("pointerup", release, { passive: true });
+  document.addEventListener("pointercancel", (e) => {
+    if (!release(e) && !card.contains(e.target)) hide();
+  }, { passive: true });
   // The pen lifting out of range, or the mouse leaving the window: the
   // pointer goes out to nothing. pointerleave doesn't bubble, so it is caught
   // on the way down, and only for the page itself, so crossing from one
@@ -188,6 +217,7 @@
     if (!card.contains(e.target)) hide();
   }, { passive: true, capture: true });
   document.addEventListener("focusout", e => {
+    if (held || card.contains(e.relatedTarget)) return;
     if (e.target.closest?.("[data-inline-hint]")) hide();
   });
   window.addEventListener("blur", hide);
