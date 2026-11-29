@@ -30,8 +30,25 @@ static OPEN: GlobalSignal<Option<String>> = Signal::global(|| None);
 
 /// Open the Cases screen on its due items (#242): due items sit first.
 pub fn open_due(mut ui: crate::Ui) {
+    crate::returns::leave(ui);
     *OPEN.write() = None;
     ui.screen.set(crate::Screen::Cases);
+}
+
+/// The case open now, for "back to where I was" (`returns.rs`).
+pub fn spot() -> Option<String> {
+    OPEN.peek().clone()
+}
+
+/// Opens it again where it was (its run is kept).
+pub fn reopen(mut ui: crate::Ui, id: String) {
+    *OPEN.write() = Some(id);
+    ui.screen.set(crate::Screen::Cases);
+}
+
+/// The open case's first line, to name the spot.
+pub fn spot_title(id: &str) -> Option<String> {
+    find_item(id).map(|(_, item)| first_line(item))
 }
 
 #[component]

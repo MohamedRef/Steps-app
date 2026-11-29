@@ -56,6 +56,7 @@ mod recap;
 mod reminders;
 #[cfg(test)]
 mod render_tests;
+mod returns;
 mod settings;
 mod sheet;
 mod shortcuts;
@@ -341,6 +342,8 @@ fn AppAt(start: Screen, children: Element) -> Element {
             main { class: "content", "data-screen": "{current:?}",
                 if !*settings.open.read() { persistence::SaveNotice {} }
                 update::view::UpdateBanner {}
+                // After a jump: one way back to the spot he left (returns.rs).
+                returns::ReturnBar {}
                 if current == Screen::Today {
                     update::view::ContentNote {}
                 }

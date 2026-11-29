@@ -1099,3 +1099,46 @@ fn reading_choices_restyle_the_lesson_and_stay_on_this_device() {
     assert!(!app.has(tx::READ_SPACING));
     app.assert_has(&format!("1/{}", lesson().steps.len()));
 }
+
+/// A link out of the open lesson, to its lecture page (a page chip's
+/// lecture, «اشرحهولي» and the rest call the same open functions).
+#[allow(non_snake_case)]
+fn Jumper() -> Element {
+    let ui = use_context::<crate::Ui>();
+    let lecture = first_lesson().0;
+    rsx! { button { class: "t-jump", onclick: move |_| crate::lecture::open(ui, &lecture), "jump" } }
+}
+
+fn jump_root() -> Element {
+    rsx! { AppAt { start: Screen::Learn, Jumper {} } }
+}
+
+#[test]
+fn a_jump_out_of_a_lesson_offers_the_way_back_to_its_step() {
+    let (lec, l) = first_lesson();
+    let n = l.steps.len();
+    let mut app = mount(jump_root);
+    assert!(!app.can_tap("study-return-go"), "nothing to go back to yet");
+    app.tap("ls-lec-go");
+    if app.can_tap(tx::SKIP) {
+        app.tap(tx::SKIP);
+    } else {
+        next(&mut app);
+    }
+    app.assert_has(&format!("2/{n}"));
+    app.tap("t-jump");
+    assert_eq!(app.run(|| crate::lecture::shown(Screen::Learn)), Some(lec.clone()));
+    app.assert_has(crate::i18n::returns::BACK);
+    app.assert_has(&tx::step_of(2, n));
+    // Back lands on the very step he left, and the bar goes.
+    app.tap("study-return-go");
+    assert_eq!(app.run(|| crate::lecture::shown(Screen::Learn)), None);
+    assert_eq!(app.run(|| crate::learn::OPEN.peek().clone()), Some(l.id.clone()));
+    app.assert_has(&format!("2/{n}"));
+    assert!(!app.can_tap("study-return-go"));
+    // × lets the way back go.
+    app.tap("t-jump");
+    app.tap("study-return-close");
+    assert!(!app.can_tap("study-return-go"));
+    assert_eq!(app.run(|| crate::lecture::shown(Screen::Learn)), Some(lec));
+}
