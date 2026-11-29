@@ -205,7 +205,7 @@ pub fn sort_by<T>(
 /// The view switcher above a list: the order (a small menu, when the
 /// screen offers more than one) and the three layouts as icon buttons.
 #[component]
-pub fn ViewBar(of: Collection) -> Element {
+pub fn ViewBar(of: Collection, #[props(default)] sort_only: bool) -> Element {
     let pick = of.pick();
     let mut menu = use_signal(|| false);
     let several = of.sorts.len() > 1 || of.groups;
@@ -259,16 +259,18 @@ pub fn ViewBar(of: Collection) -> Element {
                     }
                 }
             }
-            div { class: "view-seg", role: "radiogroup", aria_label: tx::LAYOUT_TITLE,
-                for l in Layout::ALL {
-                    button {
-                        key: "{l:?}",
-                        role: "radio",
-                        "aria-checked": if pick.layout == l { "true" } else { "false" },
-                        aria_label: l.label(),
-                        title: l.label(),
-                        onclick: move |_| of.set(ViewPick { layout: l, ..of.pick() }),
-                        {l.icon()}
+            if !sort_only {
+                div { class: "view-seg", role: "radiogroup", aria_label: tx::LAYOUT_TITLE,
+                    for l in Layout::ALL {
+                        button {
+                            key: "{l:?}",
+                            role: "radio",
+                            "aria-checked": if pick.layout == l { "true" } else { "false" },
+                            aria_label: l.label(),
+                            title: l.label(),
+                            onclick: move |_| of.set(ViewPick { layout: l, ..of.pick() }),
+                            {l.icon()}
+                        }
                     }
                 }
             }

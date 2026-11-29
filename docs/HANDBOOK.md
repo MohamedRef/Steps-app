@@ -269,6 +269,10 @@ Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.
 
 ## 12. State, roadmap and known issues
 
+2026-11-29. The Lessons index uses the shared curriculum tree. Subjects open their
+lectures inline, and each lecture keeps its lessons and their First Aid page
+ranges together. A lesson opens its player and the lecture page is a separate action.
+
 2026-11-29. Back to Steps after Google sign-in, Share and the update-notice tap no longer start a second Steps screen (it crashed Kabar after a manual install): `StepsFront` moves the running task forward and `MainActivity` is `singleTop`. Diagnostics keep the last Java crash and Rust panic for the next start.
 
 2026-11-28. The oral think timer counts the time that really passed (unpaused) instead of summing 100 ms ticks, which ran late on a busy device and failed the Mac run's `an_enumeration_asks_what_else_after_the_think_time` test.

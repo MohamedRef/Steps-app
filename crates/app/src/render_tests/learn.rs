@@ -783,14 +783,14 @@ fn assert_shows(app: &App, words: &str) {
     assert!(loose(&app.text()).contains(&loose(words)), "the page should show {words:?}:\n{}", app.text());
 }
 
-/// Taps the row of a lesson by its hook.
+/// Taps the player's lesson link in the curriculum.
 fn tap_lesson(app: &mut App, l: &Lesson) {
     let n = app
         .page
         .walk()
         .into_iter()
         .filter(|&n| app.page.nodes[n].listeners.contains(&"click"))
-        .filter(|&n| loose(&app.page.text(n)).contains(&loose(&l.hook)))
+        .filter(|&n| loose(&app.page.text(n)).contains(&loose(&l.title)))
         .min_by_key(|&n| app.page.text(n).len())
         .unwrap_or_else(|| panic!("no row for {}:\n{}", l.id, app.listing("click")));
     app.fire("click", dioxus_html::EventData::Mouse(Default::default()), n);
@@ -871,7 +871,7 @@ fn search_finds_lessons_and_says_when_nothing_matches() {
     app.assert_has(&tx::no_match("zzzz-no-such-lesson"));
     app.tap(tx::CLEAR_SEARCH);
     app.assert_lacks(&tx::no_match("zzzz-no-such-lesson"));
-    app.assert_has(tx::OTHER_LECTURES);
+    assert!(app.can_tap("study-curriculum-heading"));
 }
 
 #[test]
@@ -882,7 +882,10 @@ fn a_course_without_lessons_still_lists_its_lectures() {
     app.assert_has(tx::COURSE_NO_LESSONS);
     app.assert_has(tx::WRITING);
     // A lecture not written yet opens its page (book pages, cards).
-    app.tap("ls-soon");
+    let lib = Library::get();
+    let entry =
+        lib.index.lectures.iter().find(|entry| steps_core::program::course_of(&entry.id) == course).unwrap();
+    app.tap(&entry.title);
     assert!(app.run(crate::lecture::is_open));
 }
 
@@ -899,16 +902,22 @@ fn searching_one_course_offers_every_course() {
 }
 
 #[test]
-fn another_lecture_and_the_lecture_page_open_from_the_list() {
-    let (lec, _) = first_lesson();
+fn the_curriculum_lecture_toggles_in_place_and_has_a_separate_page() {
+    let (lec, lesson) = first_lesson();
     let mut app = learn();
     // The picked lecture's page.
     app.tap(tx::LECTURE_PAGE);
     assert!(app.run(crate::lecture::is_open));
     app.assert_has(Library::get().title(&lec));
     app.tap(crate::i18n::lecture::BACK);
-    // "Other lectures" rows: one with lessons moves up; one without opens its page.
-    app.tap("ls-other");
+    // Its heading folds the lessons, then reveals the rows in the same place.
+    let title = Library::get().title(&lec);
+    app.tap(title);
+    assert!(!app.can_tap("study-curriculum-lesson"));
+    app.tap(title);
+    assert!(app.can_tap("study-curriculum-lesson"));
+    tap_lesson(&mut app, &lesson);
+    assert_eq!(app.run(|| crate::learn::OPEN.peek().clone()), Some(lesson.id));
     assert_eq!(super::lecture::screen(&app), "Learn");
 }
 
@@ -983,13 +992,11 @@ fn a_view_saved_elsewhere_comes_back_on_reload() {
 }
 
 #[test]
-fn other_lectures_sort_by_what_is_left() {
+fn the_curriculum_sorts_lectures_by_what_is_left() {
     let mut app = learn();
-    // The second view bar is the other lectures'.
-    app.tap_nth("view-sort-btn", 1);
+    app.tap_nth("view-sort-btn", 0);
     app.tap(crate::i18n::views::SORT_LEFT);
-    app.assert_has(tx::OTHER_LECTURES);
-    app.assert_has(tx::WRITING);
+    assert!(app.can_tap("study-curriculum-heading"));
 }
 
 #[test]

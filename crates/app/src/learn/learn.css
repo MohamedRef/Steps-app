@@ -112,31 +112,31 @@ mark {
 }
 .ls-search-clear:focus-visible { outline: 2px solid var(--accent); }
 
-/* The picked lecture's header: a soft card, its whole face opens the next lesson. */
-.ls-lec { gap: var(--sp-1); background: var(--accent-soft); }
-.ls-lec h2 { margin: 0; font-family: var(--font-latin); font-size: var(--fs-xl); font-weight: 700; line-height: 1.4; }
-.ls-lec-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--muted); }
-.ls-lec-page { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); font-weight: 600; min-block-size: var(--tap); }
-.ls-lec-sub { color: var(--muted); }
-.ls-lec-caption { display: flex; justify-content: space-between; color: var(--muted); }
-.ls-lec-go { margin-block-start: var(--sp-2); gap: var(--sp-2); justify-content: center; }
-.ls-lec-go .icon { flex: none; inline-size: 1.1rem; block-size: 1.1rem; }
-@media (max-width: 599px) { .ls-lec-go { inline-size: 100%; } }
-/* The step the Continue button reopens at, under it. */
+/* App-specific progress and actions within the shared curriculum tree. */
+.ls-catalog-tools { inline-size: min(100%, 38rem); margin-inline: auto; flex-shrink: 0; }
+.study-curriculum { flex-shrink: 0; }
+.ls-tree-lecture-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); }
+.ls-tree-lecture-actions :is(.ls-lec-go, .ls-lec-page), .ls-tree-more {
+  min-block-size: var(--tap); font-size: var(--fs-sm);
+}
 .ls-lec-at { color: var(--muted); }
-@media (min-width: 600px) { .ls-lec-go { align-self: start; } }
+.ls-tree-progress { margin: 0; }
+.ls-tree-check { display: inline-flex; color: var(--good); margin-inline-start: .35rem; vertical-align: middle; }
+.ls-tree-check .icon { inline-size: .85rem; block-size: .85rem; }
+.ls-tree-item[data-state="current"] .study-curriculum-label { color: var(--accent); }
+.ls-tree-a11y {
+  position: absolute; inline-size: 1px; block-size: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 
 /* The shared .progress line, spaced and on a tinted card. */
 .ls-meter { display: block; margin-block: var(--sp-1); }
 .ls-meter > .progress-fill { display: block; }
-.ls-lec .ls-meter { background: color-mix(in srgb, var(--muted) 18%, transparent); }
 
 /* Lesson rows (the shared .coll layouts): number (a tick when done), title
    and hook, state in words. Natural height: the screen is a flex column, and a clipped list would
    otherwise shrink to nothing. */
-.ls-rows, .ls-lec, .ls-others, .ls-group, .ls-search, .ls-resume { flex-shrink: 0; margin: 0; }
-/* A lecture with a lesson part-way says so in its subline. */
-.ls-started { color: var(--accent); font-weight: 600; }
+.ls-rows, .ls-group, .ls-search, .ls-resume { flex-shrink: 0; margin: 0; }
 .ls-search { flex: none; }
 /* A lesson's state word takes its tone. */
 .ls-state { font-weight: 700; }
@@ -866,8 +866,6 @@ button.ls-slot:hover { border-color: var(--accent); }
 .ls-summary-actions button.primary { align-self: stretch; }
 @media (prefers-reduced-motion: reduce) { .ls-confetti, .ls-mn-key { animation: none; transition: none; } }
 /* Unwritten lectures open the lecture's page: a dashed card, quiet text. */
-.coll[data-layout="cards"] button.ls-soon { background: none; border-style: dashed; }
-button.ls-soon .coll-title { color: var(--muted); }
 
 /* ---------- Stepped (lesson player) ----------
    appearance.css draws the shared parts; the player's tiles stand on the
