@@ -256,9 +256,8 @@ class UpdateTapActivity : Activity() {
         super.onCreate(savedInstanceState)
         UpdateNotice.putTap(this, intent.getStringExtra(UpdateNotice.EXTRA_TAP) ?: "open")
         UpdateNotice.clear(this)
-        packageManager.getLaunchIntentForPackage(packageName)
-            ?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
-            ?.let { startActivity(it) }
+        // Never a second Steps screen: see StepsFront.
+        StepsFront.bring(this)
         finish()
     }
 }

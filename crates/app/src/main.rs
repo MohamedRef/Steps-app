@@ -133,6 +133,11 @@ impl Screen {
 
 fn main() {
     diag::install_panic_hook();
+    // A panic that ends this run is reported on the next start (diag.rs).
+    if let Some(dir) = prefs::data_dir() {
+        let _ = std::fs::create_dir_all(&dir);
+        diag::keep_panics_in(&dir);
+    }
     // Mac, automatic updates: a verified Steps.app staged last time goes in
     // before the window opens (and Steps reopens as the new version).
     #[cfg(target_os = "macos")]

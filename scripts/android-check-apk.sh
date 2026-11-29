@@ -7,7 +7,7 @@
 # When a chunk adds a Kotlin class that Rust calls by name, add it to CLASSES.
 set -euo pipefail
 APK="${1:-}"
-CLASSES=(app/steps/Haptics app/steps/OralService app/steps/OralBridge app/steps/ReminderBridge app/steps/ReminderReceiver app/steps/UpdateInstaller app/steps/UpdateInstallReceiver app/steps/Documents app/steps/DocumentActivity app/steps/ShareActivity app/steps/PendingShare app/steps/UpdateNotice app/steps/UpdateCheckJob app/steps/UpdateTapActivity app/steps/SignInReturnActivity)
+CLASSES=(app/steps/Haptics app/steps/OralService app/steps/OralBridge app/steps/ReminderBridge app/steps/ReminderReceiver app/steps/UpdateInstaller app/steps/UpdateInstallReceiver app/steps/Documents app/steps/DocumentActivity app/steps/ShareActivity app/steps/PendingShare app/steps/UpdateNotice app/steps/UpdateCheckJob app/steps/UpdateTapActivity app/steps/SignInReturnActivity app/steps/StepsFront)
 
 # Failures become annotations on GitHub, where job logs are hard to reach.
 fail() {
@@ -45,6 +45,8 @@ if command -v aapt2 >/dev/null; then
   grep -q "app.steps.ShareActivity" <<<"$manifest" || fail "The merged manifest lost ShareActivity (android/src/main/AndroidManifest.xml)."
   grep -q "app.steps.DocumentActivity" <<<"$manifest" || fail "The merged manifest lost DocumentActivity (android/src/main/AndroidManifest.xml)."
   grep -q "app.steps.SignInReturnActivity" <<<"$manifest" || fail "The merged manifest lost SignInReturnActivity (android/src/main/AndroidManifest.xml)."
+  # singleTop is 1. A second MainActivity in one process crashes Steps.
+  grep -qE 'launchMode\([^)]*\)=(1|\(type 0x10\)0x1)( |$)' <<<"$manifest" || fail "MainActivity lost launchMode=singleTop: a second Steps screen would crash the app."
   grep -q "app.steps.UpdateCheckJob" <<<"$manifest" || fail "The merged manifest lost UpdateCheckJob (android/src/main/AndroidManifest.xml)."
   echo "Merged manifest: glue permissions present"
 fi
