@@ -110,9 +110,16 @@ pub fn hero_body(due: usize, new: usize) -> String {
         _ => "نبدأ باللي محتاج تثبيت، وبعده الجديد على قد وقتك.".to_string(),
     }
 }
+pub const START_TODAY_LESSONS: &str = "ابدأ مذاكرة الدروس";
+pub const START_REVIEW_SESSION: &str = "ابدأ الجلسة";
+
+pub fn review_start_detail(minutes: u32) -> String {
+    format!("{} · كروت ومراجعة", super::count::count(minutes, &super::count::MINUTE))
+}
+
 /// "ابدأ الجلسة · 10 دقايق".
 pub fn start_session(minutes: u32) -> String {
-    format!("ابدأ الجلسة · {}", super::count::count(minutes, &super::count::MINUTE))
+    format!("{START_REVIEW_SESSION} · {}", super::count::count(minutes, &super::count::MINUTE))
 }
 /// The label beside the big minutes digit: "دقايق" or "دقيقة" to match it.
 pub fn minutes_all(n: u32) -> String {

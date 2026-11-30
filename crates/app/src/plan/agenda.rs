@@ -73,6 +73,15 @@ fn agenda_summary(agenda: &Agenda) -> String {
     tx::remaining(agenda.lessons_left, agenda.minutes_left)
 }
 
+pub(crate) fn use_next_today_lesson(plan: Option<&Plan>) -> Option<&'static Lesson> {
+    let today = plan.and_then(|plan| plan.days.first()).map(|first| first.day);
+    let catalog = use_memo(use_reactive!(|(today)| today.map(catalog).unwrap_or_default()));
+    let lessons = catalog.read();
+    let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
+    let first = lesson_agendas(plan?, &lessons, daily).into_iter().next()?;
+    first.next_lesson.map(|index| lessons[index].0)
+}
+
 /// Completion of the same named lessons shown on Today.
 pub(crate) fn today_lesson_progress() -> Option<(usize, usize)> {
     let review = try_consume_context::<crate::store::Review>()?;

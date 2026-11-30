@@ -3,6 +3,7 @@
 //! the day with nothing left, and the exam plan's day (learn, rest, final
 //! window).
 
+use dioxus::prelude::ReadableExt;
 use steps_core::plan::{Day, PlanSettings};
 use steps_core::review::Grade;
 use steps_core::srs::ReviewSettings;
@@ -194,6 +195,23 @@ fn an_exam_plan_leads_with_todays_target() {
     // The days-left pill opens the plan.
     app.tap(&tx::exam_in(120));
     assert!(on(&app, Screen::Stats));
+}
+
+#[test]
+fn planned_lesson_and_timed_review_start_independently() {
+    let exam = today().plus(120);
+    let mut app = planned(PlanSettings { exam: Some(exam), weekdays: [true; 7], ..Default::default() });
+    app.tap(tx::START_TODAY_LESSONS);
+    assert!(in_a_lesson(&app));
+    let lesson = app.run(|| crate::learn::OPEN.peek().clone()).expect("the planned lesson opens");
+    let (_, lesson) = crate::content::Library::get().lesson(&lesson).unwrap();
+    app.tap_tab(Screen::Today);
+    app.assert_has(&format!("title=\"{}\"", lesson.title));
+    app.tap(&tx::minutes_short(5));
+    app.assert_has(&tx::review_start_detail(5));
+    app.tap(tx::START_REVIEW_SESSION);
+    assert!(on(&app, Screen::Study));
+    app.assert_has(crate::i18n::study::END);
 }
 
 #[test]
