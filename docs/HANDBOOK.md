@@ -257,6 +257,8 @@ CI computes and applies calendar versions through the pinned study-libs release-
 
 Steps has its own look, chosen by me on 2026-11-05. Full design system: [DESIGN.md](DESIGN.md).
 
+On a day with assigned lessons, Today uses the shared study-start cards for the first unfinished lesson and the timed card session. An open session resumes in place. Self-assessment days keep their score entry.
+
 - **Icon:** a bold petrol **S** that turns like a stair, with a gold summit dot. Sources `assets/src/icon/*.svg` and `web/icon.svg`; `just icons` re-exports the PNGs (`pip install cairosvg pillow`). The same mark is the CSS `--mark` and appears in the update sheet.
 - **Font:** **Readex Pro**, bundled in `assets/fonts/readex-pro` and loaded by `crates/app/src/fonts.rs`.
 - **Shape:** even session-length chips (they rose like steps until 2026-11-26 and read as a broken row), a hero with a staircase and a gold summit whose corner the first two lines keep clear, a stair-to-the-summit drawing on the welcome and Today (`icons::summit`, never Batna's pulse), cards on a solid "ledge", a docked bottom bar with a top marker, the mark before the "Steps" wordmark.

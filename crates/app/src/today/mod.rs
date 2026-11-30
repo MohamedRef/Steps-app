@@ -245,6 +245,29 @@ fn Hero(
     let cta_next = next.clone();
     let session_first = ready && teach.is_none();
     let lesson_minutes = teach.as_ref().map(|(_, m)| *m);
+    let mock_day = target.as_ref().and_then(|t| t.today()).is_some_and(|day| day.focus == Focus::Mock);
+    let planned = crate::plan::use_next_today_lesson(target.as_ref().map(|t| &t.plan)).filter(|_| !mock_day);
+    let starts = planned.map(|lesson| {
+        let lesson = study_ui::StudyStartAction {
+            label: tx::START_TODAY_LESSONS.into(),
+            detail: lesson.title.clone(),
+            on_open: EventHandler::new(move |()| crate::learn::open(ui, &lesson.id)),
+        };
+        let review = if let Some((index, total)) = resume {
+            Some(study_ui::StudyStartAction {
+                label: tx::RESUME_SESSION.into(),
+                detail: format!("{index} / {total}"),
+                on_open: EventHandler::new(move |()| ui.screen.set(Screen::Study)),
+            })
+        } else {
+            ready.then(|| study_ui::StudyStartAction {
+                label: tx::START_REVIEW_SESSION.into(),
+                detail: tx::review_start_detail(minutes),
+                on_open: EventHandler::new(move |()| open_recommended(ui, true, None, minutes, false)),
+            })
+        };
+        (lesson, review)
+    });
     if let Some((index, total)) = resume {
         // Starting a new session ends the open one, so it is the quiet way
         // and says so; a lesson leaves the session open.
@@ -265,6 +288,9 @@ fn Hero(
                     bdi { class: "num-ltr td-resume-pos", "{index} / {total}" }
                     " · {tx::RESUME_BODY}"
                 }
+                if let Some((lesson, review)) = starts {
+                    study_ui::StudyStartActions { lesson, review }
+                } else {
                 button {
                     class: "btn btn-lg btn-on-hero td-go",
                     r#type: "button",
@@ -284,16 +310,19 @@ fn Hero(
                     },
                     {other}
                 }
+                }
             }
         };
     }
     // A self-assessment day: the one job is the NBME form and its score, so
     // the start logs the result instead of opening a lesson.
-    let mock_day = target.as_ref().and_then(|t| t.today()).is_some_and(|day| day.focus == Focus::Mock);
+    let has_lesson_start = starts.is_some();
     rsx! {
         crate::ui::Card {
-            class: "hero card-action td-hero",
-            onclick: move |_| open_recommended(ui, session_first, next.as_deref(), minutes, mock_day),
+            class: if has_lesson_start { "hero td-hero" } else { "hero card-action td-hero" },
+            onclick: (!has_lesson_start).then(|| EventHandler::new(move |_| {
+                open_recommended(ui, session_first, next.as_deref(), minutes, mock_day);
+            })),
             div { class: "hero-meta",
                 span { {if target.is_some() { tx::HERO_KICKER_PLAN } else if due > 0 { tx::HERO_KICKER } else { tx::HERO_KICKER_NEW }} }
                 match target.clone() {
@@ -311,8 +340,10 @@ fn Hero(
                     None => rsx! {},
                 }
             }
+            if let Some((lesson, review)) = starts {
+                study_ui::StudyStartActions { lesson, review }
+            }
             if let Some(t) = target.clone() {
-                // The plan's day says what today holds; the start follows it.
                 PlanHero { t, due, due_minutes }
             } else if teach.is_some() {
                 h2 { {tx::TEACH_HEAD} }
@@ -337,6 +368,7 @@ fn Hero(
                 }
             }
             // A direct keyboard action; prevent also firing the full-card click.
+            if !has_lesson_start {
             button {
                 class: "btn btn-lg btn-on-hero td-go",
                 r#type: "button",
@@ -366,6 +398,7 @@ fn Hero(
                     },
                     {tx::cards_anyway(minutes)}
                 }
+            }
             }
         }
     }
@@ -710,9 +743,10 @@ mod hierarchy_tests {
     fn visible_hero_button_has_its_own_non_bubbling_click_handler() {
         let source = include_str!("mod.rs");
         let hero = source.split("fn Hero(").nth(1).unwrap().split("fn unseen_ids(").next().unwrap();
-        assert!(hero.contains("onclick: move |_| open_recommended("));
+        assert!(hero.contains("onclick: (!has_lesson_start).then("));
         assert!(hero.contains("r#type: \"button\""));
-        assert!(hero.contains("e.stop_propagation();\n                    open_recommended("));
+        assert!(hero.contains("e.stop_propagation();"));
+        assert!(hero.contains("open_recommended(ui, session_first, cta_next.as_deref(), minutes, mock_day)"));
     }
 
     #[test]
