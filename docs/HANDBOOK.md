@@ -156,6 +156,7 @@ On Linux the desktop app needs `libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev li
 | `qbank-sync.yml` | weekly, through `daily.yml` | refreshes B&B videos and UWorld ids; opens a PR when they change ([QBANK.md](QBANK.md)) |
 | `release.yml` (Release) | by hand only | §10 |
 
+- Every apt install (nightly WebKitGTK libraries, `faketime`) goes through the shared study-libs action `.github/actions/apt-install` (pinned by commit), which moves apt to the first Ubuntu mirror that answers when the runner's own mirror or security.ubuntu.com is down (the 2026-11-30 nightly failed that way).
 - Every job installs Rust with `.github/actions/rust` (the version in `rust-toolchain.toml`, plus only its own `targets` and `components`), never a floating `stable`.
 - A PR waits only on CI and the screens check.
 - A newer push to a branch cancels its older run, on `main` too.
@@ -270,6 +271,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-11-30. `ed25519-dalek` 3 (with study-libs `update-verify` on the same version) moves the lockfile to `curve25519-dalek` 5.1.0 for RUSTSEC-2026-0620, and nightly apt installs use the shared mirror-fallback action.
 
 2026-11-29. On a wide lesson pane (44rem and up: tablet landscape, the Mac, wide web) a step
 with reminders (تحشيشة) shows them in a side column beside the step instead of under it
