@@ -213,8 +213,15 @@
   document.addEventListener("pointerleave", (e) => {
     if (e.pointerType !== "touch" && e.target === root) hide();
   }, { passive: true, capture: true });
+  // A scroll inside the card is him reading it: once the finger has let
+  // go (or the browser cancelled it to scroll), each scroll starts the
+  // linger again, so a long drag or a fling never closes it mid-read.
   document.addEventListener("scroll", (e) => {
-    if (!card.contains(e.target)) hide();
+    if (!card.contains(e.target)) { hide(); return; }
+    if (!held && !card.hidden) {
+      clearTimeout(lingerTimer);
+      lingerTimer = setTimeout(hide, LINGER_MS);
+    }
   }, { passive: true, capture: true });
   document.addEventListener("focusout", e => {
     if (held || card.contains(e.relatedTarget)) return;

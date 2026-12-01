@@ -119,7 +119,7 @@ fn agenda_cards(agenda: &Agenda, lessons: &[LessonEntry]) -> Vec<LessonCardItem>
                 group_title: group_title.to_owned(),
                 title: lesson.title.clone(),
                 minutes: portion.minutes.to_string(),
-                minute_unit: "د".into(),
+                minute_unit: tx::MINUTE_UNIT.into(),
                 duration: crate::i18n::count::count(portion.minutes, &crate::i18n::count::MINUTE),
                 reference: tx::reference(slides, first, last),
                 note: if portion.minutes < estimate { tx::PART.to_owned() } else { String::new() },
