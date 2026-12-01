@@ -10,6 +10,7 @@
 mod browser;
 mod highlight;
 pub(crate) mod inline_ref;
+pub mod last;
 mod player;
 mod practice;
 mod preview;
@@ -166,6 +167,7 @@ fn save_mark(id: &str, m: Mark) {
 /// Re-reads the marks and the lesson view (after a sync or a restore).
 pub fn reload() {
     *MARKS_REV.write() += 1;
+    last::reload();
     let fresh = load_view();
     if *VIEW.peek() != fresh {
         *VIEW.write() = fresh;

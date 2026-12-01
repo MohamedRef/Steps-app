@@ -400,3 +400,27 @@ fn a_plan_with_new_items_started_says_how_many_are_left() {
     let text = app.text();
     assert!(text.contains(tx::NEW_LEFT_1) || text.contains(tx::NEW_DONE), "{text}");
 }
+
+#[test]
+fn todays_lesson_button_reopens_the_lesson_left_part_way_on_any_device() {
+    let exam = today().plus(120);
+    let mut app = planned(PlanSettings { exam: Some(exam), weekdays: [true; 7], ..Default::default() });
+    // Another device left this lesson at step 3; the rotation would pick another.
+    let (_, away) = crate::content::Library::get().all_lessons().last().unwrap();
+    let place =
+        steps_core::assignments::LastPlace { lesson: away.id.clone(), step: 3, finished: false, at_ms: 1 };
+    crate::learn::last::set_for_test(Some(&place.encode()));
+    app.run(crate::learn::last::reload);
+    app.assert_has(&away.title);
+    app.tap(tx::START_TODAY_LESSONS);
+    assert!(in_a_lesson(&app));
+    assert_eq!(app.run(|| crate::learn::OPEN.peek().clone()).as_deref(), Some(away.id.as_str()));
+    // Finished there: the day's rotation picks the next lesson again.
+    app.tap_tab(Screen::Today);
+    let done = steps_core::assignments::LastPlace { finished: true, ..place };
+    crate::learn::last::set_for_test(Some(&done.encode()));
+    app.run(crate::learn::last::reload);
+    app.tap(tx::START_TODAY_LESSONS);
+    assert_ne!(app.run(|| crate::learn::OPEN.peek().clone()).as_deref(), Some(away.id.as_str()));
+    crate::learn::last::set_for_test(None);
+}
