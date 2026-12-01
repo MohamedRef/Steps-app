@@ -24,8 +24,9 @@ use crate::{Screen, Ui};
 /// A place a jump can come back to.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Spot {
-    /// A lesson open in the player at this step (0-based).
-    Lesson { id: String, step: usize },
+    /// A lesson open in the player at this step (0-based), and the screen
+    /// its × goes back to, which reopening it must not change.
+    Lesson { id: String, step: usize, from: Screen },
     /// Lecture pages (the last one on top) open over a screen.
     Page { stack: Vec<String>, on: Screen },
     /// A case open on the Cases screen.
@@ -48,7 +49,9 @@ pub fn here(ui: Ui) -> Option<Spot> {
         return Some(Spot::Page { stack, on });
     }
     match screen {
-        Screen::Learn => crate::learn::spot().map(|(id, step)| Spot::Lesson { id, step }),
+        Screen::Learn => {
+            crate::learn::spot().map(|(id, step)| Spot::Lesson { id, step, from: crate::learn::from() })
+        }
         Screen::Study if crate::study::in_session() => Some(Spot::Screen(Screen::Study)),
         Screen::Bank if crate::bank::in_paper() => Some(Spot::Screen(Screen::Bank)),
         Screen::Cases => crate::case::spot().map(Spot::Case),
@@ -77,9 +80,11 @@ pub fn go_back(ui: Ui) {
 fn reopen(mut ui: Ui, spot: Spot) {
     crate::gopage::close();
     match spot {
-        Spot::Lesson { id, step } => {
+        Spot::Lesson { id, step, from } => {
             crate::lecture::close_all();
             crate::learn::open_at(ui, &id, step);
+            // Opening from the screen he jumped to would make × go there.
+            crate::learn::set_from(from);
         }
         Spot::Page { stack, on } => {
             ui.screen.set(on);
@@ -100,7 +105,7 @@ fn reopen(mut ui: Ui, spot: Spot) {
 fn place(spot: &Spot) -> String {
     let lib = Library::get();
     match spot {
-        Spot::Lesson { id, step } => match lib.lesson(id) {
+        Spot::Lesson { id, step, .. } => match lib.lesson(id) {
             Some((_, l)) => format!("{} · {}", l.title, crate::i18n::learn::step_of(step + 1, l.steps.len())),
             None => id.clone(),
         },
@@ -159,7 +164,7 @@ mod tests {
     fn each_spot_is_named_the_way_he_knows_it() {
         let lib = Library::get();
         let (lecture, lesson) = lib.all_lessons().next().expect("a lesson");
-        let named = place(&Spot::Lesson { id: lesson.id.clone(), step: 0 });
+        let named = place(&Spot::Lesson { id: lesson.id.clone(), step: 0, from: Screen::Today });
         assert!(named.starts_with(lesson.title.as_str()), "{named}");
         assert!(named.ends_with(&crate::i18n::learn::step_of(1, lesson.steps.len())), "{named}");
         let page = Spot::Page { stack: vec![lecture.to_string()], on: Screen::Bank };
@@ -170,6 +175,9 @@ mod tests {
         assert_eq!(place(&Spot::Screen(Screen::Bank)), tx::BANK);
         assert_eq!(place(&Spot::Screen(Screen::Oral)), Screen::Oral.label());
         assert_eq!(place(&Spot::Case("nope.L1.x".into())), tx::CASE);
-        assert_eq!(place(&Spot::Lesson { id: "nope.L1.x".into(), step: 0 }), "nope.L1.x");
+        assert_eq!(
+            place(&Spot::Lesson { id: "nope.L1.x".into(), step: 0, from: Screen::Today }),
+            "nope.L1.x"
+        );
     }
 }
