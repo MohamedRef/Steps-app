@@ -272,6 +272,9 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-01. The focus button is its icon alone on every width (study-libs #55, Mohamed); its label
+stays the accessible name and tooltip.
+
 2026-11-30. `ed25519-dalek` 3 (with study-libs `update-verify` on the same version) moves the lockfile to `curve25519-dalek` 5.1.0 for RUSTSEC-2026-0620, and nightly apt installs use the shared mirror-fallback action.
 
 2026-11-29. On a wide lesson pane (44rem and up: tablet landscape, the Mac, wide web) a step
