@@ -272,6 +272,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-01. The code is under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); First Aid quotes, book figure crops and third-party files keep their own licences (`ATTRIBUTION.md`).
+
 2026-12-01. The focus button is its icon alone on every width (study-libs #55, Mohamed); its label
 stays the accessible name and tooltip.
 
