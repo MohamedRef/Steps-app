@@ -205,7 +205,7 @@ Full detail: [CLOUD.md](CLOUD.md) and [WEB.md](WEB.md) § Sync.
 
 - **What:** a Rust Cloudflare Worker (`crates/server`) on the free plan, named `steps-cloud`, at `https://steps-cloud.hamorefaat85.workers.dev`. One Durable Object per account is the sync hub; one per username handles password sign-in. Sign-in is Google (only my Gmail) or a username and password (stretched with Argon2id on the device; the server stores only a salted hash). Steps issues its own 15-minute access tokens and 60-day rotating refresh tokens.
 - **Synced tables:** `review_events`, `item_status`, `settings`, `own_cards`, `notes`, `self_assessments`, `own_questions`, `own_images` (`steps_protocol::sync::TABLES`; a new table must be added there). Newer per-feature data (highlights, UWorld misses, question-bank tests, the bank's marked questions) are synced settings. When `steps_protocol::sync` changes, deploy the hub before installing the new app.
-- **Last place:** the lesson and step on show, or the lesson just finished, is the synced setting `study.last` (`study_lesson_scheduler::LastPlace`, `crates/app/src/learn/last.rs`). The player writes it on opening a lesson, every step and saved answer, and finishing, and each write pushes the outbox at once (`cloud::push_now`). Going to the back or leaving the page pushes too (`study_sync::FOREGROUND_JS`). Today's «ابدأ مذاكرة الدروس» reopens a lesson left part-way on any device at its saved step; after a finished one the day's rotation picks the next lesson (`continue_lesson`, Mohamed 2026-12-01).
+- **Last place:** the lesson and step on show, or the lesson just finished, is the synced setting `study.last` (`study_lesson_scheduler::LastPlace`, `crates/app/src/learn/last.rs`). The player writes it on opening a lesson, every step and saved answer, and finishing, and each write pushes the outbox at once (`cloud::push_now`). Going to the back or leaving the page pushes too (`study_sync::FOREGROUND_JS`). Today's «ابدأ مذاكرة الدروس» reopens a lesson left part-way on any device at its saved step; after a finished one the day's rotation picks the next lesson (`continue_lesson`, Mohamed 2026-12-01). A lesson opened at a step only to look (a book page, «اشرحهولي») doesn't write the place on opening; moving on or answering there does.
 - **Google Cloud:** project "Steps" (`steps-513803`), consent screen in Testing mode with my Gmail as test user. Two OAuth clients: "Steps desktop" (Desktop app type, used by the Mac and Android with PKCE and a loopback redirect) and a Web client for the web app. On Android the sign-in page returns to the app through `app.steps://signed-in`, and the code is exchanged only while Steps is in front.
 - **Cloudflare:** my free account, `workers.dev` subdomain `hamorefaat85`.
 
@@ -272,6 +272,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-12-01. A lesson opened from a book page or «اشرحهولي» only to look no longer becomes the last place Today reopens.
 
 2026-12-01. Today's lesson button reopens the lesson left part-way on any device at its step; the place syncs at once and as the app goes to the back (§9 Last place, study-libs #56).
 
