@@ -41,7 +41,7 @@ jobs:
       # The commit CI passed on (a hand-started run: the newest main).
       SHA: ${{ (github.event.workflow_run.name == 'CI' && github.event.workflow_run.head_sha) || github.sha }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ env.SHA }}
           persist-credentials: false
@@ -89,7 +89,7 @@ jobs:
         if: steps.due.outputs.go == 'true'
         with:
           targets: wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
         if: steps.due.outputs.go == 'true'
         with:
           key: web-deploy
@@ -144,7 +144,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           set -o pipefail
-          npx -y wrangler@4 deploy 2>&1 | tee deploy.log
+          npx -y wrangler@4.169.1 deploy 2>&1 | tee deploy.log
           url="$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1 || true)"
           rm -f deploy.log
           { echo "### Steps web is deployed (${SHA::7})"; if [ -n "$url" ]; then echo "Open: $url"; fi; } >> "$GITHUB_STEP_SUMMARY"
