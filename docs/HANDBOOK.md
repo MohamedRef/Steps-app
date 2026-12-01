@@ -275,6 +275,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 2026-12-01. A lesson opened from a book page or «اشرحهولي» only to look no longer becomes the last place Today reopens.
 
+2026-12-01. Fixes from the Batna review trial (Batna issues #1538, #1539, #1541, #1542), ported here: the page quote card's linger restarts on each scroll inside it, a lesson reopened by «ارجع للي كنت فيه» keeps its × destination (`returns::Spot::Lesson.from`), study calendar labels use `i18n::count`, and the minutes unit lives in i18n.
+
 2026-12-01. The code is under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); First Aid quotes, book figure crops and third-party files keep their own licences (`ATTRIBUTION.md`).
 
 2026-12-01. Today's lesson button reopens the lesson left part-way on any device at its step; the place syncs at once and as the app goes to the back (§9 Last place, study-libs #56).

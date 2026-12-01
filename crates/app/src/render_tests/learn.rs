@@ -1106,7 +1106,18 @@ fn reading_choices_restyle_the_lesson_and_stay_on_this_device() {
 fn Jumper() -> Element {
     let ui = use_context::<crate::Ui>();
     let lecture = first_lesson().0;
-    rsx! { button { class: "t-jump", onclick: move |_| crate::lecture::open(ui, &lecture), "jump" } }
+    rsx! {
+        button { class: "t-jump", onclick: move |_| crate::lecture::open(ui, &lecture), "jump" }
+        button {
+            class: "t-bank",
+            onclick: move |_| {
+                crate::returns::leave(ui);
+                let mut screen = ui.screen;
+                screen.set(Screen::Bank);
+            },
+            "bank"
+        }
+    }
 }
 
 fn jump_root() -> Element {
@@ -1141,4 +1152,25 @@ fn a_jump_out_of_a_lesson_offers_the_way_back_to_its_step() {
     app.tap("study-return-close");
     assert!(!app.can_tap("study-return-go"));
     assert_eq!(app.run(|| crate::lecture::shown(Screen::Learn)), Some(lec));
+}
+
+#[test]
+fn going_back_to_a_lesson_keeps_where_its_close_button_goes() {
+    // Batna issue #1539: reopening the lesson from
+    // another screen used to make that screen the lesson's origin.
+    let (_, l) = first_lesson();
+    let n = l.steps.len();
+    let mut app = mount(jump_root);
+    app.tap("ls-lec-go");
+    if app.can_tap(tx::SKIP) {
+        app.tap(tx::SKIP);
+    } else {
+        next(&mut app);
+    }
+    let from = app.run(crate::learn::from);
+    app.tap("t-bank");
+    app.tap("study-return-go");
+    assert_eq!(app.run(|| crate::learn::OPEN.peek().clone()), Some(l.id.clone()));
+    app.assert_has(&format!("2/{n}"));
+    assert_eq!(app.run(crate::learn::from), from);
 }
