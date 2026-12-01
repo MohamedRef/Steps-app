@@ -43,6 +43,9 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
     crate::hover::use_course_hover(lesson.id.split('.').next().unwrap_or_default());
     let n = lesson.steps.len();
     let id = lesson.id.clone();
+    // Opened at a step only to look (a book page, «اشرحهولي»): that isn't
+    // where he is studying, so it doesn't become his last place.
+    let peek = use_hook(|| super::AT.peek().is_some());
     // The saved attempt, restored before any step decides Check or Continue.
     let start = use_hook(|| {
         let now = crate::store::now_ms();
@@ -64,7 +67,7 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
     use_hook({
         let (id, first) = (id.clone(), start.at);
         move || {
-            if first < n {
+            if first < n && !peek {
                 super::last::put(&id, first, false);
             }
         }
