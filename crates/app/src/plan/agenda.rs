@@ -3,7 +3,7 @@ mod calendar;
 use crate::{Screen, Ui, content::Library};
 pub(crate) use calendar::LessonCalendar;
 use dioxus::prelude::*;
-use steps_core::assignments::{Agenda, DayBudget, LessonWork, agendas};
+use steps_core::assignments::{Agenda, Continue, DayBudget, LessonWork, agendas, continue_lesson};
 use steps_core::lesson::Lesson;
 use steps_core::plan::{DayPlan, Focus, Plan};
 use study_ui::{
@@ -79,7 +79,14 @@ pub(crate) fn use_next_today_lesson(plan: Option<&Plan>) -> Option<&'static Less
     let lessons = catalog.read();
     let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
     let first = lesson_agendas(plan?, &lessons, daily).into_iter().next()?;
-    first.next_lesson.map(|index| lessons[index].0)
+    // The lesson he left part-way on any device comes first, at its step;
+    // after a finished one, the day's own rotation (adapted from batna-app
+    // main: crates/app/src/plan/agenda.rs).
+    let last = crate::learn::last::get();
+    match continue_lesson(Some(&first), last.as_ref(), crate::learn::last::unfinished)? {
+        Continue::Resume => crate::learn::last::left_part_way(),
+        Continue::Start(index) => Some(lessons[index].0),
+    }
 }
 
 /// Completion of the same named lessons shown on Today.
