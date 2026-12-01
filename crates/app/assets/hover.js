@@ -29,6 +29,9 @@
   // little after that finger lifts.
   let held = false;
   let lingerTimer = 0;
+  // True only while a finger or pen release has the card counting down:
+  // a mouse wheel over a hovered or pinned card never starts the linger.
+  let lingering = false;
   const LINGER_MS = 2000;
   const root = document.documentElement;
   const enabled = (type) =>
@@ -118,6 +121,7 @@
   function hide() {
     clearTimeout(state.timer);
     clearTimeout(lingerTimer);
+    lingering = false;
     held = false;
     card.hidden = true;
     pinned = false;
@@ -156,6 +160,7 @@
   document.addEventListener("pointerdown", (e) => {
     if (card.contains(e.target)) {
       clearTimeout(lingerTimer);
+      lingering = false;
       held = e.pointerType !== "mouse";
       return;
     }
@@ -194,6 +199,7 @@
     held = false;
     if (!card.hidden) {
       clearTimeout(lingerTimer);
+      lingering = true;
       lingerTimer = setTimeout(hide, LINGER_MS);
     }
     return true;
@@ -214,11 +220,12 @@
     if (e.pointerType !== "touch" && e.target === root) hide();
   }, { passive: true, capture: true });
   // A scroll inside the card is him reading it: once the finger has let
-  // go (or the browser cancelled it to scroll), each scroll starts the
-  // linger again, so a long drag or a fling never closes it mid-read.
+  // go (or the browser cancelled it to scroll), each scroll restarts the
+  // linger, so a long drag or a fling never closes it mid-read. A mouse
+  // wheel starts no linger: the card stays until the pointer leaves.
   document.addEventListener("scroll", (e) => {
     if (!card.contains(e.target)) { hide(); return; }
-    if (!held && !card.hidden) {
+    if (lingering && !held && !card.hidden) {
       clearTimeout(lingerTimer);
       lingerTimer = setTimeout(hide, LINGER_MS);
     }
