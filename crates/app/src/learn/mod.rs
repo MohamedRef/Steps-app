@@ -42,6 +42,17 @@ pub static OPEN: GlobalSignal<Option<String>> = Signal::global(|| std::env::var(
 /// Where the open lesson was opened from: closing it goes back there.
 static FROM: GlobalSignal<Screen> = Signal::global(|| Screen::Learn);
 
+/// Where closing the open lesson goes, for "back to where I was"
+/// (`returns.rs`), which keeps it with the spot.
+pub fn from() -> Screen {
+    *FROM.peek()
+}
+
+/// Puts back where closing the lesson goes, after a return reopened it.
+pub fn set_from(screen: Screen) {
+    *FROM.write() = screen;
+}
+
 /// Following another lesson should keep the original return destination.
 fn lesson_origin(current: Screen, has_open_lesson: bool, previous: Screen) -> Screen {
     if has_open_lesson && current == Screen::Learn { previous } else { current }

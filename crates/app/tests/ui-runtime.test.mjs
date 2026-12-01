@@ -320,6 +320,37 @@ test('a book quote stays open while a finger scrolls it, then closes a little af
   assert.equal(h.visible(), false, 'closes two seconds after the finger lifts');
 });
 
+test('a long touch scroll inside the book quote never closes it mid-scroll', () => {
+  // Batna issue #1538: the linger used to start at pointercancel,
+  // so the card closed under a finger still scrolling it.
+  const h = hoverHarness();
+  h.tapChip();
+  const inside = h.card.children[0];
+  h.fire('pointerdown', { target: inside, pointerType: 'touch' });
+  h.fire('pointercancel', { target: inside, pointerType: 'touch' });
+  for (let i = 0; i < 8; i++) {
+    h.advance(1000);
+    h.fire('scroll', { target: h.card });
+  }
+  assert.equal(h.visible(), true, 'eight seconds of scrolling keeps it open');
+  h.advance(2000);
+  assert.equal(h.visible(), false, 'closes a little after the scrolling stops');
+});
+
+test('a mouse wheel inside a pinned book quote never closes it', () => {
+  // A mouse wheel used to restart the linger, closing a pinned card two
+  // seconds after the last tick with the pointer still on it.
+  const h = hoverHarness();
+  h.fire('click', { target: h.chip });
+  assert.equal(h.visible(), true, 'a click pins the quote');
+  for (let i = 0; i < 4; i++) {
+    h.fire('scroll', { target: h.card });
+    h.advance(1000);
+  }
+  h.advance(10000);
+  assert.equal(h.visible(), true, 'wheel scrolling keeps the pinned card open');
+});
+
 test('a tap outside closes the book quote at once', () => {
   const h = hoverHarness();
   h.tapChip();
