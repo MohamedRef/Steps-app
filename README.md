@@ -64,3 +64,7 @@ After the first install, new versions and new lectures arrive by themselves, and
 Start with **[docs/HANDBOOK.md](docs/HANDBOOK.md)**: the whole project on one page (the rules I work by, how it is built, tested, merged and released, and where things stand right now), with links to every other doc.
 
 — Mohamed Refaat
+
+## License
+
+The code in this repository is under the [MIT License](LICENSE). It does not cover the textbook material: quotes from the book in `content/` and book figure crops (`book: true`) stay with their copyright holders, used here for personal study. Fonts, sounds, datasets and other third-party files listed in [ATTRIBUTION.md](ATTRIBUTION.md) keep their own licences.

@@ -273,6 +273,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-01. The code is under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); First Aid quotes, book figure crops and third-party files keep their own licences (`ATTRIBUTION.md`).
+
 2026-12-01. Today's lesson button reopens the lesson left part-way on any device at its step; the place syncs at once and as the app goes to the back (§9 Last place, study-libs #56).
 
 2026-12-01. The focus button is its icon alone on every width (study-libs #55, Mohamed); its label
