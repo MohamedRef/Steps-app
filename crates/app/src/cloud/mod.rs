@@ -47,7 +47,7 @@ pub struct GoogleClient {
 const DEFAULT_CLOUD_URL: &str = "https://steps-cloud.hamorefaat85.workers.dev";
 #[cfg(test)]
 pub use ui::Cloud;
-pub use ui::{SyncSection, ago, use_provide_cloud};
+pub use ui::{SyncSection, ago, push_now, use_provide_cloud};
 
 /// Where Steps Cloud is and which Google client signs in. Set at build time
 /// from `.env` (`STEPS_CLOUD_URL`, `STEPS_GOOGLE_CLIENT_ID`,

@@ -238,10 +238,9 @@ fn Hero(
     let ready = due + new_today > 0;
     // The card's one job: start the session, or with nothing due, the next
     // lesson. Before a lecture's first cards, its lesson.
-    let next = teach
-        .as_ref()
-        .map(|(id, _)| id.clone())
-        .or_else(|| crate::learn::next_lesson(&[]).map(|l| l.id.clone()));
+    let next = teach.as_ref().map(|(id, _)| id.clone()).or_else(|| {
+        crate::learn::last::left_part_way().or_else(|| crate::learn::next_lesson(&[])).map(|l| l.id.clone())
+    });
     let cta_next = next.clone();
     let session_first = ready && teach.is_none();
     let lesson_minutes = teach.as_ref().map(|(_, m)| *m);
