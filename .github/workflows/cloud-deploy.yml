@@ -56,7 +56,7 @@ jobs:
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         if: steps.ready.outputs.go == 'true'
         with:
           ref: ${{ env.SHA }}
@@ -88,7 +88,7 @@ jobs:
         if: steps.due.outputs.go == 'true'
         with:
           targets: wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         if: steps.due.outputs.go == 'true'
         with:
           key: steps-cloud-deploy
@@ -98,7 +98,7 @@ jobs:
         if: steps.due.outputs.go == 'true'
         run: |
           cargo binstall -y --force worker-build@0.8
-          npm install -g wrangler@4
+          npm install -g wrangler@4.169.1
 
       # wrangler.toml keeps GOOGLE_CLIENT_IDS empty; the ids come from the
       # repo variable on every deploy (a dashboard edit would be overwritten).

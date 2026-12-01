@@ -35,8 +35,9 @@ jobs:
     # a runner for 6 hours.
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
+          persist-credentials: false
           # The merge commit and its first parent, for the What's new check.
           fetch-depth: 2
       - name: No build output, book text or huge files in git
@@ -78,7 +79,7 @@ jobs:
             true
           fi
       - uses: ./.github/actions/rust
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo fmt --all --check
@@ -115,7 +116,7 @@ jobs:
             grep -E 'STUDY_(CHECKPOINT_MARKER|REPLAY)_BASELINE' study-cost.log | sort || true
             echo '~~~'
           } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
       - name: Android Back navigation controller regression tests

@@ -273,6 +273,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-01. CI: the GitHub Actions in `.github/` are pinned to full commit SHAs (tag in a comment), checkouts that need no git credentials set `persist-credentials: false`, and wrangler is pinned to 4.169.1 (code-scanning findings). Bump a pin by replacing the SHA and its comment together.
+
 2026-12-01. A lesson opened from a book page or «اشرحهولي» only to look no longer becomes the last place Today reopens.
 
 2026-12-01. Fixes from the Batna review trial (Batna issues #1538, #1539, #1541, #1542), ported here: the page quote card's linger restarts on each scroll inside it, a lesson reopened by «ارجع للي كنت فيه» keeps its × destination (`returns::Spot::Lesson.from`), study calendar labels use `i18n::count`, and the minutes unit lives in i18n.
