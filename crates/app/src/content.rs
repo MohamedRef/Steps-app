@@ -65,7 +65,9 @@ impl Library {
         match *lib {
             Some(l) => l,
             None => {
-                let l: &'static Library = Box::leak(Box::new(Library::load()));
+                let (l, look) = Library::open();
+                set_look(look);
+                let l: &'static Library = Box::leak(Box::new(l));
                 *lib = Some(l);
                 l
             }
@@ -76,14 +78,15 @@ impl Library {
     /// with the VQ key just kept or forgotten). Screens built from the old
     /// one must be shown again afterwards.
     pub fn reload() {
-        let fresh: &'static Library = Box::leak(Box::new(Library::load()));
-        #[cfg(test)]
-        OWN.with(|own| own.set(Some(fresh)));
-        #[cfg(not(test))]
-        {
-            *LIB.write().unwrap_or_else(|e| e.into_inner()) = Some(fresh);
-        }
-        GENERATION.fetch_add(1, Ordering::SeqCst);
+        Library::prepare().install();
+    }
+
+    /// The slow half of [`Library::reload`] (reading, hashing and decoding
+    /// the pack: seconds on a phone), safe on any thread, so the UI thread
+    /// stays free for taps meanwhile. [`Prepared::install`] puts it in use.
+    pub fn prepare() -> Prepared {
+        let (library, look) = Library::open();
+        Prepared { library, look }
     }
 
     /// Changes each time the library is replaced.
@@ -101,7 +104,8 @@ impl Library {
         LIB.read().unwrap_or_else(|e| e.into_inner()).is_some()
     }
 
-    fn load() -> Library {
+    /// The newest pack's library and its stylesheets.
+    fn open() -> (Library, BTreeMap<String, String>) {
         // A newer pack from the update feed wins (checked and decoded
         // there); else the embedded one, which build.rs wrote from types
         // it just parsed, so it can't fail.
@@ -114,11 +118,6 @@ impl Library {
             .unwrap_or_else(|| Pack::decode(built_in).expect("built-in content pack"));
         let program = pack.program_or_fallback();
         let Pack { index, lectures, lessons, look, sealed, sources, .. } = pack;
-        // The stylesheets are the whole process's, and tests set them on their own.
-        #[cfg(not(test))]
-        crate::look::set(look);
-        #[cfg(test)]
-        drop(look);
         let lectures = lectures.into_iter().map(|l| (l.lecture.clone(), l));
         let lessons = lessons.into_iter().map(|l| (l.lecture.clone(), l));
         // Screen tests need a lecture still being written ("بتتكتب"); with
@@ -137,7 +136,7 @@ impl Library {
         let vq = crate::vq::open_into(&sealed, crate::vq::vault::load().as_ref(), &mut lectures);
         // And the questions he added from a file, from the synced store.
         let mine = crate::ownq::open_into(crate::store::shared().own_questions(), &mut lectures);
-        Library { index, lectures, lessons, program, sources, vq, mine }
+        (Library { index, lectures, lessons, program, sources, vq, mine }, look)
     }
 
     /// Every lesson in book order, with its lecture id.
@@ -161,6 +160,36 @@ impl Library {
     pub fn title<'a>(&'a self, id: &'a str) -> &'a str {
         let indexed = self.index.lectures.iter().find(|e| e.id == id).map(|e| e.title.as_str());
         indexed.or_else(|| self.lectures.get(id).map(|l| l.title.as_str())).unwrap_or(id)
+    }
+}
+
+/// The stylesheets are the whole process's, and tests set them on their own.
+fn set_look(look: BTreeMap<String, String>) {
+    #[cfg(not(test))]
+    crate::look::set(look);
+    #[cfg(test)]
+    drop(look);
+}
+
+/// A library opened by [`Library::prepare`], not in use yet.
+pub struct Prepared {
+    library: Library,
+    look: BTreeMap<String, String>,
+}
+
+impl Prepared {
+    /// Puts it in use: a pointer swap, quick on the UI thread. Screens
+    /// built from the old library must be shown again afterwards.
+    pub fn install(self) {
+        set_look(self.look);
+        let fresh: &'static Library = Box::leak(Box::new(self.library));
+        #[cfg(test)]
+        OWN.with(|own| own.set(Some(fresh)));
+        #[cfg(not(test))]
+        {
+            *LIB.write().unwrap_or_else(|e| e.into_inner()) = Some(fresh);
+        }
+        GENERATION.fetch_add(1, Ordering::SeqCst);
     }
 }
 

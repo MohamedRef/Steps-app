@@ -1257,28 +1257,33 @@ fn serve_gated(dir: PathBuf, gate: std::sync::mpsc::Receiver<()>) -> String {
     use std::io::{BufRead as _, BufReader};
     let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
     let url = format!("http://{}", listener.local_addr().unwrap());
+    let gate = std::sync::Arc::new(std::sync::Mutex::new(gate));
     std::thread::spawn(move || {
+        // One thread a request: the gated pack doesn't hold up the others.
         for stream in listener.incoming().flatten() {
-            let mut reader = BufReader::new(stream);
-            let mut line = String::new();
-            if reader.read_line(&mut line).is_err() {
-                continue;
-            }
-            let path = line.split_whitespace().nth(1).unwrap_or("/").trim_start_matches('/').to_owned();
-            loop {
-                let mut h = String::new();
-                if reader.read_line(&mut h).is_err() || h.trim().is_empty() {
-                    break;
+            let (dir, gate) = (dir.clone(), gate.clone());
+            std::thread::spawn(move || {
+                let mut reader = BufReader::new(stream);
+                let mut line = String::new();
+                if reader.read_line(&mut line).is_err() {
+                    return;
                 }
-            }
-            if path.ends_with(".pack") {
-                let _ = gate.recv();
-            }
-            let mut stream = reader.into_inner();
-            let body = fs::read(dir.join(&path)).unwrap_or_default();
-            let head =
-                format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len());
-            let _ = stream.write_all(head.as_bytes()).and_then(|()| stream.write_all(&body));
+                let path = line.split_whitespace().nth(1).unwrap_or("/").trim_start_matches('/').to_owned();
+                loop {
+                    let mut h = String::new();
+                    if reader.read_line(&mut h).is_err() || h.trim().is_empty() {
+                        break;
+                    }
+                }
+                if path.ends_with(".pack") {
+                    let _ = gate.lock().unwrap().recv();
+                }
+                let mut stream = reader.into_inner();
+                let body = fs::read(dir.join(&path)).unwrap_or_default();
+                let head =
+                    format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n", body.len());
+                let _ = stream.write_all(head.as_bytes()).and_then(|()| stream.write_all(&body));
+            });
         }
     });
     url
@@ -1340,4 +1345,67 @@ fn a_check_cut_while_locked_is_tried_again_when_steps_is_back_in_front() {
     let asked = seen.lock().unwrap().len();
     u.resumed(false);
     assert_eq!(seen.lock().unwrap().len(), asked, "nothing failed, nothing fetched");
+}
+
+/// Mohamed, 2026-12-02: while new lessons downloaded, every button on
+/// Settings › Updates stopped answering. A tap on «نزّلها» downloads the
+/// app at once, and «دوّر على تحديث» looks again, pack or no pack.
+#[test]
+fn taps_work_while_the_content_pack_downloads() {
+    let pack = Pack::new(crate::content::Library::get().index.clone(), Vec::new()).encode();
+    let signer = ed25519_dalek::SigningKey::from_bytes(&[14; 32]);
+    let feed = pack_feed(&signer, 45, Some(41), &pack, Vec::new());
+    fs::write(feed.path().join("steps-0.1.0-b41-android-arm64.apk"), b"not-a-apk").unwrap();
+    let (open, gate) = std::sync::mpsc::channel();
+    let url = serve_gated(feed.path().to_path_buf(), gate);
+    let info = BuildInfo { key: Some(signer.verifying_key()), ..build("0.1.0", 40, true) };
+    let (u, _data) = updater(&url, info);
+    u.set_mode(Mode::Notify);
+    let check = std::thread::spawn(move || u.check(false));
+    let mut waited = 0;
+    while u.status().content_check != Some(ContentCheck::Fetching) {
+        assert!(waited < 500, "the pack download never started");
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        waited += 1;
+    }
+    // The tap is taken, not dropped: the build downloads (the fixture's
+    // bytes then fail their signed hash, which is the download's answer).
+    u.download();
+    assert!(
+        matches!(u.status().phase, Phase::Ready(_) | Phase::Failed { why: Failure::Verify(_), .. }),
+        "{:?}",
+        u.status().phase
+    );
+    u.check(false);
+    assert_eq!(u.status().content_check, Some(ContentCheck::Fetching), "the pack still on its way");
+    open.send(()).unwrap();
+    check.join().unwrap();
+    assert_eq!(u.status().content_check, Some(ContentCheck::New));
+}
+
+/// The pack opens off the UI thread (`use_content_switch`); a pack that
+/// another one replaced meanwhile isn't put in use.
+#[test]
+fn a_prepared_pack_goes_in_only_while_it_is_still_the_newest() {
+    let pack = Pack::new(crate::content::Library::get().index.clone(), Vec::new()).encode();
+    let signer = ed25519_dalek::SigningKey::from_bytes(&[15; 32]);
+    let feed = pack_feed(&signer, 45, Some(40), &pack, Vec::new());
+    let url = serve(feed.path().to_path_buf());
+    let info = BuildInfo { key: Some(signer.verifying_key()), ..build("0.1.0", 40, true) };
+    let (u, data) = updater(&url, info);
+    u.check(false);
+    assert!(u.status().content_waiting);
+    let prepared = u.prepare_content().expect("opened");
+    assert!(u.status().content_waiting, "opening it changes nothing yet");
+    let record = data.path().join("updates").join(PACK_INFO);
+    let kept = fs::read_to_string(&record).unwrap();
+    let mut other: serde_json::Value = serde_json::from_str(&kept).unwrap();
+    other["sha256"] = "00".repeat(32).into();
+    fs::write(&record, other.to_string()).unwrap();
+    assert!(!u.finish_content(prepared));
+    assert!(u.status().content_waiting, "still waiting for the newest");
+    fs::write(&record, kept).unwrap();
+    assert!(u.finish_content(u.prepare_content().unwrap()));
+    assert!(!u.status().content_waiting);
+    assert_eq!(u.status().content_build, 45);
 }

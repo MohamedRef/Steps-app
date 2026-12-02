@@ -273,6 +273,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-02. Settings › Updates stays usable while new lessons come in (Mohamed, from Batna #1553). A waiting content pack (and a library reopened for his own questions) is read, hashed and decoded off the UI thread (`study_platform::off_thread`, `Updater::prepare_content`, `content::Library::prepare`) and only swapped in at a calm moment (`finish_content`, dropped if a newer pack came meanwhile); `pack_settled` runs on its own thread. The content download has its own lock (`content_job`), so «نزّلها», «دوّر على تحديث» and install wait for a running check instead of dropping the tap, and a channel pick stops the old channel's content download at its next read (`content_epoch`, `get_limited_until`) and then checks the new channel. study-platform is pinned to study-libs main `00b7eae` (study-libs #61).
+
 2026-12-02. The MH bank says when this device holds the sealed MH questions locked (no key kept here, or the key went missing): «فيه N سؤال MH مقفولين…» with a button to Settings › بياناتك, instead of showing only his own MH questions (`bank/setup.rs` `MhLocked`). On Android a Keystore that can't read the kept key is now noted in the diagnostics (`vq/vault.rs`). Cause: a phone showed 5 MH questions (his own) after its key stopped loading; the pack still carried all 1314.
 
 2026-12-02. An inline page citation that names a figure ("figure", شكل, صورة, رسمة just before it, «بص على شكل ص 289») shows the lesson figures drawn for that First Aid page (book crops first, else the drawn SVGs; up to 3) above the text in its card (`inline_ref::figures`, `data-peek-figs` in `hover.js`; Mohamed, from Batna #1549).

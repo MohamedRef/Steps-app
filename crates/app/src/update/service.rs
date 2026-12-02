@@ -2,6 +2,14 @@
 
 use super::*;
 
+fn try_lock_unpoisoned(mutex: &Mutex<()>) -> Option<std::sync::MutexGuard<'_, ()>> {
+    match mutex.try_lock() {
+        Ok(guard) => Some(guard),
+        Err(std::sync::TryLockError::Poisoned(e)) => Some(e.into_inner()),
+        Err(std::sync::TryLockError::WouldBlock) => None,
+    }
+}
+
 /// Whether a feed pack with digest `sha` is exactly the content this app
 /// has built in: CI builds the pack before the APK and bakes its digest in
 /// as `STEPS_BUILTIN_CONTENT`. Only while no downloaded pack is in use, so a
@@ -86,6 +94,8 @@ impl Updater {
             retry_after: Duration::from_secs(20),
             tx,
             job: Mutex::new(()),
+            content_job: Mutex::new(()),
+            content_epoch: AtomicU64::new(0),
         }
     }
 
@@ -151,7 +161,10 @@ impl Updater {
         if due {
             self.check_with(auto, wifi);
         } else if auto && let Phase::Available(_) = s.phase {
-            self.download();
+            // Not behind a job already running: the next step comes soon.
+            if let Some(_job) = try_lock_unpoisoned(&self.job) {
+                self.download_now();
+            }
         }
     }
 
@@ -163,7 +176,7 @@ impl Updater {
     pub fn resumed(&'static self, metered: bool) {
         // A check or download still in flight fails within `STALL` if its
         // connection was cut; wait for it, then look at how it ended.
-        drop(self.job.lock());
+        drop(self.job.lock().unwrap_or_else(PoisonError::into_inner));
         let s = self.status();
         if s.off.is_some() || s.prefs.mode == Mode::Off {
             return;
@@ -231,7 +244,13 @@ impl Updater {
     }
 
     pub(super) fn check_with(&self, download: bool, content: bool) {
-        let Ok(_job) = self.job.try_lock() else { return };
+        let Some(job) = try_lock_unpoisoned(&self.job) else { return };
+        self.check_locked(job, download, content);
+    }
+
+    fn check_locked<'a>(&'a self, job: std::sync::MutexGuard<'a, ()>, download: bool, content: bool) {
+        // A channel switch from here on makes this check's content stale.
+        let epoch = self.content_epoch.load(Ordering::SeqCst);
         if self.status().off.is_some() {
             return;
         }
@@ -275,12 +294,17 @@ impl Updater {
                 None
             }
         };
-        if content {
-            let found = self.refresh_content(&m);
+        // The feed is read: the app's answer stands, and a tap on
+        // "download" or "check" may start now instead of waiting for the
+        // content pack below.
+        drop(job);
+        if content && let Some(_content) = try_lock_unpoisoned(&self.content_job) {
+            let found = self.refresh_content(&m, epoch);
             self.tx.send_modify(|s| s.content_check = Some(found));
         }
-        if let Some(offer) = to_download {
-            self.download_locked(offer);
+        if to_download.is_some() {
+            let _job = self.job.lock().unwrap_or_else(PoisonError::into_inner);
+            self.download_now();
         }
     }
 
@@ -335,7 +359,13 @@ impl Updater {
     /// Downloads the feed's content pack when it differs from the one in
     /// use, checks it decodes, and keeps it for the next start. Failures
     /// are only reported: the pack built into the app keeps working.
-    pub(super) fn refresh_content(&self, m: &UpdateManifest) -> ContentCheck {
+    ///
+    /// `epoch` is the channel epoch the feed was read at: a channel switch
+    /// since then stops it (the feed is the old channel's).
+    fn refresh_content(&self, m: &UpdateManifest, epoch: u64) -> ContentCheck {
+        if self.content_epoch.load(Ordering::SeqCst) != epoch {
+            return ContentCheck::Failed;
+        }
         let current = load_pack_info(&self.dir).and_then(|i| i.origin());
         let asset = match content_update(&self.installed(), m, current.as_ref()) {
             Ok(Some(a)) => a.clone(),
@@ -379,7 +409,8 @@ impl Updater {
                 None => {
                     self.tx.send_modify(|s| s.content_check = Some(ContentCheck::Fetching));
                     let url = format!("{}/{}", self.feed_url(), asset.file);
-                    let bytes = get_limited(&url, asset.size, Duration::from_secs(10 * 60))
+                    let stop = || self.content_epoch.load(Ordering::SeqCst) != epoch;
+                    let bytes = get_limited_until(&url, asset.size, Duration::from_secs(10 * 60), &stop)
                         .map_err(|f| (false, format!("{f:?}")))?;
                     check_download(&asset, bytes.len() as u64, &sha256_hex(&bytes))
                         .map_err(|e| (false, e.to_string()))?;
@@ -470,12 +501,33 @@ impl Updater {
     /// library and the stylesheets switch over, and "What's new" says what
     /// came. Returns whether anything changed; screens must then be shown
     /// again.
+    #[cfg(test)]
     pub fn apply_content(&self) -> bool {
+        self.prepare_content().is_some_and(|p| self.finish_content(p))
+    }
+
+    /// Opens the waiting pack (the slow half of a live content switch).
+    /// Runs off the UI thread (`use_content_switch`), so every button stays
+    /// usable while it works. `None` when nothing waits.
+    pub fn prepare_content(&self) -> Option<PreparedContent> {
         if !self.status().content_waiting {
+            return None;
+        }
+        let pack = pack_in_use(&self.dir, &self.info)?;
+        Some(PreparedContent { pack, library: crate::content::Library::prepare() })
+    }
+
+    /// The quick half: puts a prepared pack in use, unless another one
+    /// came since (then it is dropped and `false`; the next tick prepares
+    /// the newer one).
+    pub fn finish_content(&self, prepared: PreparedContent) -> bool {
+        let PreparedContent { pack, library } = prepared;
+        let still = self.status().content_waiting
+            && pack_in_use(&self.dir, &self.info).is_some_and(|now| now.sha256 == pack.sha256);
+        if !still {
             return false;
         }
-        let Some(pack) = pack_in_use(&self.dir, &self.info) else { return false };
-        crate::content::Library::reload();
+        library.install();
         let s = self.status();
         let before = s.content_key().unwrap_or_else(|| s.app_key());
         self.tx.send_modify(|s| {
@@ -494,8 +546,17 @@ impl Updater {
     }
 
     /// Downloads the offered build (a tap in "tell me first" mode).
+    ///
+    /// Runs on its own thread, so it waits for a check or download already
+    /// running instead of dropping the tap, then looks at the phase again
+    /// (a finished download is not fetched twice).
     pub fn download(&'static self) {
-        let Ok(_job) = self.job.try_lock() else { return };
+        let _job = self.job.lock().unwrap_or_else(PoisonError::into_inner);
+        self.download_now();
+    }
+
+    /// Downloads the offer still standing; the caller holds `job`.
+    fn download_now(&self) {
         if let Phase::Available(offer) | Phase::Failed { offer: Some(offer), .. } = self.status().phase {
             self.download_locked(offer);
         }
@@ -656,7 +717,7 @@ impl Updater {
 
     /// Installs the ready download (a tap, or a calm moment in Auto mode).
     pub fn install(&'static self) {
-        let Ok(_job) = self.job.try_lock() else { return };
+        let _job = self.job.lock().unwrap_or_else(PoisonError::into_inner);
         let offer = match self.status().phase {
             Phase::Ready(o)
             | Phase::NeedsPermission(o)
@@ -685,15 +746,31 @@ impl Updater {
     }
 
     /// Switches channel (preview, alpha, beta, stable) and looks again.
+    ///
+    /// The pick shows at once; a content download still running for the
+    /// old channel stops at its next read, and a check or download in
+    /// flight is waited for instead of swallowing the new channel's check.
     pub fn set_channel(&'static self, channel: Channel) {
         if self.status().channel == channel {
             return;
         }
         self.update_prefs(|p| p.channel = Some(channel));
+        self.content_epoch.fetch_add(1, Ordering::SeqCst);
+        let job = self.job.lock().unwrap_or_else(PoisonError::into_inner);
+        let content_job = self.content_job.lock().unwrap_or_else(PoisonError::into_inner);
+        if self.status().channel != channel {
+            // Another pick came while this one waited: that one checks.
+            return;
+        }
+        self.tx.send_modify(|s| {
+            s.content_waiting = false;
+            s.content_check = None;
+        });
         self.clear_downloads(None);
         self.set_phase(Phase::Idle);
+        drop(content_job);
         let auto = self.status().prefs.mode == Mode::Auto;
-        std::thread::spawn(move || self.check(auto));
+        self.check_locked(job, auto, true);
     }
 
     pub fn dismiss(&self) {
