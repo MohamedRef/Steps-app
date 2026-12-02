@@ -142,9 +142,16 @@
    keeps one row per line. The peek can't scroll, so a long one is cut here;
    a tap on the chip opens the page sheet with all of it. */
 .peek { max-block-size: calc(100vh - 16px); }
-.peek > span:first-child { white-space: pre-wrap; overflow: hidden; display: -webkit-box;
+.peek > .peek-text { white-space: pre-wrap; overflow: hidden; display: -webkit-box;
   -webkit-box-orient: vertical; -webkit-line-clamp: 14; line-clamp: 14; }
 .peek-note { font-family: var(--font); opacity: 0.75; }
+/* The figure a citation names ("بص على شكل ص 5"), above its words: a
+   book crop on white like the page, a drawn figure in the lesson's colours. */
+.peek-img, .peek-svg { display: block; inline-size: 100%; flex: none;
+  border-radius: calc(var(--radius) / 2); margin-block-end: var(--sp-1); }
+.peek-img { block-size: auto; background: #fff; }
+.peek-svg { box-sizing: border-box; padding: var(--sp-1); background: var(--bg); color: var(--text); }
+.peek-svg svg { display: block; inline-size: 100%; block-size: auto; max-block-size: 40vh; }
 [data-peek]:not([data-peek=""]) { text-decoration: underline dotted; text-underline-offset: 3px; }
 /* A chip that opens a sheet is plainly a button; and on touch an answered
    option's why is printed under it, so neither needs the hover underline. */
@@ -373,7 +380,7 @@ kbd {
   overscroll-behavior: contain;
   pointer-events: auto;
 }
-.peek.peek-full > span:first-child { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; }
+.peek.peek-full > .peek-text { display: block; overflow: visible; -webkit-line-clamp: unset; line-clamp: unset; }
 button.inline-ref {
   display: inline; padding: 0 .15em; min-inline-size: 0; min-block-size: 0;
   border: 0; background: transparent; font: inherit; color: var(--accent);
