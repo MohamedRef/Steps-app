@@ -279,14 +279,11 @@ fn in_view(set: Set, pool: &[exam::Mcq]) -> Set {
 fn MhLocked(n: usize) -> Element {
     let settings = use_context::<crate::settings::SettingsNav>();
     rsx! {
-        crate::ui::Card { class: "bank-mh-locked",
+        // The whole card leads to the key (the button's click bubbles up).
+        crate::ui::Card { class: "card-action bank-mh-locked",
+            onclick: move |_| settings.show(Some(crate::settings::Section::Data)),
             p { {crate::i18n::vq::locked_here(n)} }
-            button {
-                class: "btn btn-secondary",
-                r#type: "button",
-                onclick: move |_| settings.show(Some(crate::settings::Section::Data)),
-                {crate::i18n::vq::TO_KEY}
-            }
+            button { class: "btn btn-secondary", r#type: "button", {crate::i18n::vq::TO_KEY} }
         }
     }
 }
