@@ -273,6 +273,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-02. An inline page citation that names a figure ("figure", شكل, صورة, رسمة just before it, «بص على شكل ص 289») shows the lesson figures drawn for that First Aid page (book crops first, else the drawn SVGs; up to 3) above the text in its card (`inline_ref::figures`, `data-peek-figs` in `hover.js`; Mohamed, from Batna #1549).
+
 2026-12-01. CI: the GitHub Actions in `.github/` are pinned to full commit SHAs (tag in a comment), checkouts that need no git credentials set `persist-credentials: false`, and wrangler is pinned to 4.169.1 (code-scanning findings). Bump a pin by replacing the SHA and its comment together.
 
 2026-12-01. A lesson opened from a book page or «اشرحهولي» only to look no longer becomes the last place Today reopens.
