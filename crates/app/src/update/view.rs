@@ -786,6 +786,11 @@ pub fn use_content_switch(ui: Ui) {
                 }
                 let Some(u) = super::get() else { continue };
                 let waiting = status.peek().as_ref().is_some_and(|s| s.content_waiting);
+                // Nothing waits any more (a channel switch): a pack opened
+                // for it is a whole extra library in memory, so it goes.
+                if !waiting {
+                    ready = None;
+                }
                 if waiting && ready.is_none() {
                     ready = study_platform::off_thread("steps-content", move || u.prepare_content())
                         .await
