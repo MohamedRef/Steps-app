@@ -21,6 +21,16 @@ pub const OPEN: &str = "افتح";
 pub const FORGET: &str = "اقفل على الجهاز ده";
 pub const DEVICE_ONLY: &str =
     "المفتاح بيتحفظ على الجهاز ده بس: مش في النسخة الاحتياطية ولا في المزامنة، فكل جهاز بيتفتح لوحده.";
+/// The MH bank, while this device holds none of the sealed questions open:
+/// «فيه 1314 سؤال MH مقفولين على الجهاز ده…».
+pub fn locked_here(n: usize) -> String {
+    format!(
+        "فيه {} MH مقفولين على الجهاز ده، لأن مفتاح MH مش عليه. هما موجودين في المحتوى؛ اكتب المفتاح تاني وهيرجعوا كلهم.",
+        count(n, &QUESTION)
+    )
+}
+/// The button under it: Settings › بياناتك, where the key card is.
+pub const TO_KEY: &str = "اكتب مفتاح MH";
 pub const SAID_EMPTY: &str = "الزق المفتاح الأول.";
 pub const SAID_NOT_A_KEY: &str = "ده مش شكل مفتاح MH: المفتاح 52 حرف ورقم في مجموعات من 4. انسخه تاني كله.";
 pub const SAID_OTHER_KEY: &str =

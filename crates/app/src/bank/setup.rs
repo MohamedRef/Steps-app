@@ -273,6 +273,21 @@ fn in_view(set: Set, pool: &[exam::Mcq]) -> Set {
     if pool.iter().any(|q| set.holds(q)) { set } else { Set::Steps }
 }
 
+/// The MH questions the pack carries sealed but this device didn't open:
+/// how many, and the way to the key in Settings › بياناتك.
+#[component]
+fn MhLocked(n: usize) -> Element {
+    let settings = use_context::<crate::settings::SettingsNav>();
+    rsx! {
+        // The whole card leads to the key (the button's click bubbles up).
+        crate::ui::Card { class: "card-action bank-mh-locked",
+            onclick: move |_| settings.show(Some(crate::settings::Section::Data)),
+            p { {crate::i18n::vq::locked_here(n)} }
+            button { class: "btn btn-secondary", r#type: "button", {crate::i18n::vq::TO_KEY} }
+        }
+    }
+}
+
 fn set_name(set: &Set) -> String {
     match set {
         Set::Steps => tx::SET_STEPS.to_string(),
@@ -331,6 +346,7 @@ pub fn Setup() -> Element {
 
     let mode = *MODE.read();
     let advanced = *ADVANCED.read() && mode != Mode::Mock;
+    let mh_locked = if lib.vq.opened() == 0 { lib.vq.sealed } else { 0 };
     // Steps' own questions or the VQ bank's, never both on one paper.
     let sets = sets(&all);
     let mut filter = FILTER.read().clone();
@@ -444,6 +460,12 @@ pub fn Setup() -> Element {
                             }
                         }
                     }
+                }
+                // The MH set in view while this device can't open the sealed
+                // MH questions (no key here, or the key went missing): say how
+                // many wait and lead to the key, never just a smaller count.
+                if set == Set::Vq && mh_locked > 0 {
+                    MhLocked { n: mh_locked }
                 }
                 div { class: "segmented bank-modes", role: "radiogroup", "aria-label": tx::MODE_LABEL,
                     for (m, name, hint) in MODES {

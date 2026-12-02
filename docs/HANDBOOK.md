@@ -273,6 +273,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-02. The MH bank says when this device holds the sealed MH questions locked (no key kept here, or the key went missing): «فيه N سؤال MH مقفولين…» with a button to Settings › بياناتك, instead of showing only his own MH questions (`bank/setup.rs` `MhLocked`). On Android a Keystore that can't read the kept key is now noted in the diagnostics (`vq/vault.rs`). Cause: a phone showed 5 MH questions (his own) after its key stopped loading; the pack still carried all 1314.
+
 2026-12-02. An inline page citation that names a figure ("figure", شكل, صورة, رسمة just before it, «بص على شكل ص 289») shows the lesson figures drawn for that First Aid page (book crops first, else the drawn SVGs; up to 3) above the text in its card (`inline_ref::figures`, `data-peek-figs` in `hover.js`; Mohamed, from Batna #1549).
 
 2026-12-01. Explanations UWorld style, as in Batna: an open `mcq` may carry `objective:` (the one point it teaches, English) and a `case` step `why_options:` (one line per option; `validate` refuses an empty objective or a count that isn't the step's options). The objective shows through the same `vq::Objective` as a VQ question's (an open item's first, then the sealed one, then his own), a step's why lines after its pick with «الخلاصة» over its `why`, and both reach the Anki back. The why list and the objective are study-libs' `study_ui::{WhyList, Objective}` (`EXPLANATION_CSS`, loaded in `main.rs`), shared with Batna; study-ui is pinned to study-libs main `5f0a70d` (study-libs #59).
