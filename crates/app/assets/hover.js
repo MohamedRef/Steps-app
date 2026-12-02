@@ -105,7 +105,7 @@
         img.className = "peek-img";
         img.alt = "";
         img.src = fig;
-        img.onload = () => { if (!card.hidden) place(rect, full); };
+        img.onload = () => { if (!card.hidden && img.parentElement === card) place(rect, full); };
         card.appendChild(img);
       } else if (fig.trimStart().startsWith("<svg")) {
         // Lesson content from the app's own pack, styled like its lesson figure.
