@@ -182,7 +182,20 @@ pub fn CasePlayer(item_id: String, on_back: EventHandler) -> Element {
                                         if steps[k].answer == Some(p) { {tx::RIGHT} } else { {tx::WRONG} }
                                     }
                                 }
+                                // UWorld style when the step has them: why each
+                                // option is right or wrong, then its teaching point.
+                                if let Some(p) = run.picked.filter(|_| !steps[k].why_options.is_empty()) {
+                                    study_ui::WhyList {
+                                        lines: why_lines(&steps[k], &order, p),
+                                        right: tx::MARK_RIGHT,
+                                        wrong: tx::MARK_YOURS,
+                                        class: "case-why-list",
+                                    }
+                                }
                                 div { class: "case-why",
+                                    if run.picked.is_some() && !steps[k].why_options.is_empty() {
+                                        h3 { class: "case-why-head", {tx::TEACHING_POINT} }
+                                    }
                                     bdi { lang: "en", "{steps[k].why}" }
                                     BookPage { page, quote: item.src.quote.clone(), of: item.id.clone() }
                                 }
@@ -239,6 +252,26 @@ pub fn CasePlayer(item_id: String, on_back: EventHandler) -> Element {
             }
         }
     }
+}
+/// One why line per option of an answered step, in the order shown: the
+/// right one ✓, his wrong pick ✗. Adapted from batna-app main:
+/// crates/app/src/case/player.rs.
+pub(super) fn why_lines(
+    step: &steps_core::content::CaseStep,
+    order: &[usize],
+    picked: usize,
+) -> Vec<study_ui::WhyLine> {
+    order
+        .iter()
+        .enumerate()
+        .filter_map(|(pos, &i)| {
+            Some(study_ui::WhyLine {
+                key: option_key(pos).to_string(),
+                mark: study_ui::WhyMark::of(step.answer == Some(i), picked == i),
+                text: step.why_options.get(i)?.clone(),
+            })
+        })
+        .collect()
 }
 /// One finished step in the recap.
 #[derive(Clone, Debug, PartialEq)]

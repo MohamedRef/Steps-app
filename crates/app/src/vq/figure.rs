@@ -75,19 +75,24 @@ pub fn Figure(item_id: String) -> Element {
 }
 
 /// The question's educational objective, after the why lines of its
-/// explanation; nothing when it has none. English, as the bank wrote it.
+/// explanation; nothing when it has none. English, as it was written: an
+/// open item's `objective`, a VQ question's from its sealed file, or one of
+/// his own. Drawn by `study_ui::Objective`, shared with Batna.
 #[component]
 pub fn Objective(item_id: String) -> Element {
     let lib = Library::get();
-    let text =
-        lib.vq.objective(&item_id).or_else(|| lib.mine.get(&item_id).and_then(|q| q.objective.as_deref()));
-    let Some(text) = text.map(str::to_owned) else { return rsx! {} };
+    let lecture = steps_core::program::lecture_of(&item_id);
+    let open = lib
+        .lectures
+        .get(lecture)
+        .and_then(|l| l.items.iter().find(|i| i.id == item_id))
+        .and_then(|i| i.body.objective().map(str::to_owned));
+    let text = open
+        .or_else(|| lib.vq.objective(&item_id).map(str::to_owned))
+        .or_else(|| lib.mine.get(&item_id).and_then(|q| q.objective.clone()));
+    let Some(text) = text else { return rsx! {} };
     rsx! {
-        style { {CSS.text()} }
-        aside { class: "note vq-objective", lang: "en", dir: "ltr",
-            h3 { class: "vq-objective-head", bdi { {tx::OBJECTIVE} } }
-            p { bdi { "{text}" } }
-        }
+        study_ui::Objective { heading: tx::OBJECTIVE, text, class: "vq-objective", lang: "en", dir: "ltr" }
     }
 }
 

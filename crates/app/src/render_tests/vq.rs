@@ -122,16 +122,16 @@ fn unlocked_the_question_its_figure_and_its_chip_show() {
     app.assert_has(tx::OBJECTIVE);
     app.assert_has(testing::OBJECTIVE);
     let html = app.html();
-    let whys = html.find(r#"class="q-why-list""#).expect("the why lines");
-    let objective = html.find(r#"class="note vq-objective""#).expect("the objective");
+    let whys = html.find(r#"class="study-why q-why-list""#).expect("the why lines");
+    let objective = html.find(r#"class="note study-objective vq-objective""#).expect("the objective");
     assert!(whys < objective, "the objective comes after the why lines");
-    assert!(html.contains(r#"class="note vq-objective" lang="en" dir="ltr""#), "{html}");
+    assert!(html.contains(r#"class="note study-objective vq-objective" lang="en" dir="ltr""#), "{html}");
     assert!(app.html().contains(r#"class="chip vq-chip""#), "the VQ-0001 chip");
     app.assert_has("VQ-0001");
     // The video after the objective: its title opens it, its link is there
     // to read and copy.
     let html = app.html();
-    let objective = html.find(r#"class="note vq-objective""#).unwrap();
+    let objective = html.find(r#"class="note study-objective vq-objective""#).unwrap();
     let video = html.find(r#"class="note vq-video""#).expect("the video");
     assert!(objective < video, "the video comes after the objective");
     app.assert_has(tx::VIDEO);

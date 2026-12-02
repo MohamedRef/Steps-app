@@ -20,6 +20,8 @@ pub const RECAP: &str = "مراجعة تفكيرك";
 pub const YOURS: &str = "إجابتك:";
 pub const MARK_RIGHT: &str = "الصح";
 pub const MARK_YOURS: &str = "اختيارك";
+/// Over a step's teaching point, after the why line of each option.
+pub const TEACHING_POINT: &str = "الخلاصة";
 pub const RIGHT: &str = "صح، برافو.";
 pub const WRONG: &str = "مش دي. الإجابة الصح متعلّمة.";
 pub const CORRECT_WAS: &str = "الصح:";

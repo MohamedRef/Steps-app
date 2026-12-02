@@ -195,3 +195,43 @@ print(notes, cards, orphans, sorted(m["name"] for m in models.values()), names, 
         "11 13 0 ['Steps Basic', 'Steps Cloze'] ['Default', 'Steps', 'Steps::L04 Pathology'] cvs.L04.001"
     );
 }
+
+#[test]
+fn the_back_carries_the_objective_and_a_case_step_s_why_per_option() {
+    let mut lec = fixture();
+    let mut mcq_id = String::new();
+    let mut case_id = String::new();
+    for item in &mut lec.items {
+        match &mut item.body {
+            Body::Mcq { objective, .. } if mcq_id.is_empty() => {
+                *objective = Some("Beck triad <3> means tamponade.".into());
+                mcq_id = item.id.clone();
+            }
+            Body::Case { steps, .. } if case_id.is_empty() => {
+                let s = steps.iter_mut().find(|s| !s.options.is_empty()).unwrap();
+                s.why_options = s.options.iter().map(|o| format!("Because of {o}.")).collect();
+                case_id = item.id.clone();
+            }
+            _ => {}
+        }
+    }
+    let deck = build(std::slice::from_ref(&lec), &Options::default());
+    let mcq = &deck.notes.iter().find(|n| n.fields[4] == mcq_id).unwrap().fields[1];
+    assert!(
+        mcq.ends_with(r#"<div class="objective"><b>Educational objective:</b> Beck triad &lt;3&gt; means tamponade.</div>"#),
+        "{mcq}"
+    );
+    let step = deck
+        .notes
+        .iter()
+        .filter(|n| n.fields[4].starts_with(&format!("{case_id}#s")))
+        .map(|n| n.fields[1].clone())
+        .find(|b| b.contains("Because of"))
+        .expect("a step with why lines");
+    assert!(step.contains(r#"<div class="why"><b>A</b>: Because of"#), "{step}");
+    // Without them the back stays as it was.
+    let plain = build(std::slice::from_ref(&fixture()), &Options::default());
+    assert!(
+        plain.notes.iter().all(|n| !n.fields[1].contains("objective") && !n.fields[1].contains("Because of"))
+    );
+}

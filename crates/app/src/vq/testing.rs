@@ -60,6 +60,7 @@ pub fn question() -> Item {
             options: options.iter().map(|o| o.to_string()).collect(),
             answer: 0,
             why: options.iter().map(|o| format!("Why {o}.")).collect(),
+            objective: None,
         },
         topic: lecture.topics.first().map(|t| t.id.clone()),
         src: Source { book: Some("vq".into()), page: 1, quote: None },

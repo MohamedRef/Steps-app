@@ -267,3 +267,31 @@ fn a_question_bank_mcq_keeps_its_own_options() {
     let msgs: Vec<String> = lecture(&l, &Context::default()).iter().map(|p| p.to_string()).collect();
     assert_eq!(msgs.iter().filter(|m| m.contains("4 or 5 options")).count(), 4, "{msgs:#?}");
 }
+
+#[test]
+fn an_objective_says_something_and_why_options_cover_every_option() {
+    let l = lec(&format!(
+        "{HEAD}items:
+  - {{ id: cvs.L04.001, kind: mcq, stem: s, options: [Tamponade, MI, PE, Dissection], answer: 0, why: [a, b, c, d], objective: 'Beck triad means tamponade.', src: {{ page: 317 }}, status: unverified }}
+  - {{ id: cvs.L04.002, kind: mcq, stem: s, options: [Tamponade, MI, PE, Dissection], answer: 0, why: [a, b, c, d], objective: ' ', src: {{ page: 317 }}, status: unverified }}
+  - id: cvs.L04.003
+    kind: case
+    stem: A 62-year-old man with tearing chest pain.
+    steps:
+      - {{ question: Diagnosis?, options: [Dissection, MI], answer: 0, why: Tearing pain to the back, why_options: [Tearing pain, No ST change] }}
+      - {{ question: Next?, options: [CT, Echo], answer: 0, why: CT angiography, why_options: [Only one] }}
+    src: {{ page: 305 }}
+    status: unverified
+"
+    ));
+    assert!(matches!(&l.items[0].body, Body::Mcq { objective: Some(o), .. } if o.starts_with("Beck")));
+    let msgs: Vec<String> = lecture(&l, &Context::default()).iter().map(|p| p.to_string()).collect();
+    assert_eq!(
+        msgs,
+        [
+            "cvs.L04.002: mcq objective is empty; write it or leave it out",
+            "cvs.L04.003: case step 2 needs one `why_options` line per option",
+        ],
+        "{msgs:#?}"
+    );
+}

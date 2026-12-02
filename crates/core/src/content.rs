@@ -78,6 +78,12 @@ pub enum Body {
         options: Vec<String>,
         answer: usize,
         why: Vec<String>,
+        /// The educational objective: the one point the question teaches,
+        /// shown with the explanation (UWorld style; adapted from batna-app
+        /// main: crates/core/src/content.rs). A VQ question keeps its own in
+        /// its sealed file (`sealed`).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        objective: Option<String>,
     },
     /// "Mention / Enumerate": recall `pass` of the `points`.
     Enumerate {
@@ -115,6 +121,14 @@ pub enum Body {
 }
 
 impl Body {
+    /// An MCQ's educational objective, when it has one.
+    pub fn objective(&self) -> Option<&str> {
+        match self {
+            Self::Mcq { objective, .. } => objective.as_deref(),
+            _ => None,
+        }
+    }
+
     pub fn kind(&self) -> &'static str {
         match self {
             Self::Card { .. } => "card",
@@ -166,7 +180,7 @@ pub fn allowed_keys(kind: &str) -> Option<&'static [&'static str]> {
     Some(match kind {
         "card" => &["front", "back"],
         "cloze" => &["text", "extra"],
-        "mcq" => &["stem", "options", "answer", "why"],
+        "mcq" => &["stem", "options", "answer", "why", "objective"],
         "enumerate" => &["prompt", "points", "pass", "hook"],
         "essay" => &["prompt", "outline"],
         "case" => &["stem", "steps"],
@@ -196,6 +210,10 @@ pub struct CaseStep {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub answer: Option<usize>,
     pub why: String,
+    /// Why each option is right or wrong, one line per option, when the step
+    /// has options. `why` stays the step's teaching point.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub why_options: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -379,6 +397,7 @@ mod tests {
             options: vec!["Smooth endoplasmic reticulum".into(), "Rough endoplasmic reticulum".into()],
             answer: 1,
             why: vec![String::new(), String::new()],
+            objective: None,
         };
         assert!(mcq.topic_gives_away("Rough endoplasmic reticulum"));
         assert!(!mcq.topic_gives_away("Golgi apparatus"));

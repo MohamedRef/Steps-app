@@ -146,7 +146,7 @@ fn body_problems(body: &Body, qbank: bool) -> Vec<String> {
                 }
             }
         },
-        Body::Mcq { stem, options, answer, why } => {
+        Body::Mcq { stem, options, answer, why, objective } => {
             if empty(stem) {
                 p.push("mcq stem is empty".into());
             }
@@ -160,6 +160,9 @@ fn body_problems(body: &Body, qbank: bool) -> Vec<String> {
             }
             if why.len() != options.len() {
                 p.push("mcq needs one `why` line per option".into());
+            }
+            if objective.as_deref().is_some_and(empty) {
+                p.push("mcq objective is empty; write it or leave it out".into());
             }
             let distinct: BTreeSet<&str> = options.iter().map(|o| o.trim()).collect();
             if distinct.len() != options.len() {
@@ -199,6 +202,9 @@ fn body_problems(body: &Body, qbank: bool) -> Vec<String> {
                 }
                 if empty(&s.why) {
                     p.push(format!("case step {} needs `why`", i + 1));
+                }
+                if !s.why_options.is_empty() && s.why_options.len() != s.options.len() {
+                    p.push(format!("case step {} needs one `why_options` line per option", i + 1));
                 }
             }
         }

@@ -200,3 +200,36 @@ fn numeric_step_options_go_smallest_first() {
     let o = opts(&["Above 30", "Above 10", "Above 20"]);
     assert_eq!(option_order(&o, 3, 1), [1, 2, 0]);
 }
+
+#[test]
+fn a_step_with_why_options_explains_every_option_in_the_order_shown() {
+    use steps_core::content::CaseStep;
+    use study_ui::WhyMark;
+    let step = CaseStep {
+        reveal: None,
+        question: "Most likely cause?".into(),
+        options: opts(&["Mitral regurgitation", "Aortic stenosis", "Tricuspid regurgitation"]),
+        answer: Some(0),
+        why: "An apical holosystolic murmur is mitral regurgitation.".into(),
+        why_options: opts(&[
+            "Apical, holosystolic, radiating to the axilla.",
+            "Crescendo-decrescendo at the right upper sternal border.",
+            "Left lower sternal border, louder on inspiration.",
+        ]),
+    };
+    // Shown C, A, B; he picked aortic stenosis (written 1).
+    let lines = player::why_lines(&step, &[2, 0, 1], 1);
+    let keys: Vec<_> = lines.iter().map(|l| (l.key.as_str(), l.mark)).collect();
+    assert_eq!(keys, [("A", WhyMark::Other), ("B", WhyMark::Right), ("C", WhyMark::Picked)]);
+    assert_eq!(lines[1].text, "Apical, holosystolic, radiating to the axilla.");
+    let html = dioxus::ssr::render_element(rsx! {
+        study_ui::WhyList { lines, right: tx::MARK_RIGHT, wrong: tx::MARK_YOURS, class: "case-why-list" }
+    });
+    assert!(
+        html.contains(&format!("✓ {}", tx::MARK_RIGHT)) && html.contains(&format!("✗ {}", tx::MARK_YOURS)),
+        "{html}"
+    );
+    // Without why_options nothing is listed: the step keeps its `why` alone.
+    let plain = CaseStep { why_options: Vec::new(), ..step };
+    assert!(player::why_lines(&plain, &[0, 1, 2], 0).is_empty());
+}
