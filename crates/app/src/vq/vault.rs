@@ -66,8 +66,18 @@ mod imp {
             .ok()
     }
 
+    /// None when nothing is kept; a Keystore that can't read what it kept
+    /// (its key invalidated, say) is noted in the diagnostics, so a bank
+    /// that suddenly shows fewer MH questions has a reason on record.
     pub fn load() -> Option<String> {
-        entry()?.get_password().ok()
+        match entry()?.get_password() {
+            Ok(text) => Some(text),
+            Err(keyring_core::Error::NoEntry) => None,
+            Err(e) => {
+                crate::diag::report!("reading the VQ key failed: {e}");
+                None
+            }
+        }
     }
 
     pub fn save(text: &str) -> bool {

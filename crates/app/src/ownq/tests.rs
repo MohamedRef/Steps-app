@@ -120,6 +120,13 @@ fn questions_filed_under_mh_join_the_mh_bank_itself() {
     let sets = steps_core::exam::Set::present(&steps_core::exam::mcqs(&lectures));
     assert_eq!(sets, [steps_core::exam::Set::Steps, steps_core::exam::Set::Vq], "no second MH set");
     app.assert_has(&i18n::bank::questions(1));
+    // Without the key here, the sealed MH questions are said to wait, with
+    // the way to the key, never just a smaller count (Mohamed, 2026-12-02).
+    let bank = &Library::get().vq;
+    assert!(bank.sealed > 0 && bank.opened() == 0, "the fixture's sealed questions stay locked");
+    app.assert_has(&i18n::vq::locked_here(bank.sealed));
+    app.tap(i18n::vq::TO_KEY);
+    app.assert_has(i18n::vq::TITLE);
     // A lecture that isn't one says which the course has.
     let wrong = check("w.json", json.replace("imm.L04", "imm.L08").as_bytes());
     assert_eq!(wrong.problems.len(), 1);
