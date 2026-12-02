@@ -38,6 +38,13 @@ pub use model::{
     ContentCheck, Failure, Mode, Notice, Off, Offer, Phase, Prefs, Status, build_number, notice,
 };
 
+/// A waiting content pack opened off the UI thread
+/// ([`Updater::prepare_content`]), put in use by [`Updater::finish_content`].
+pub struct PreparedContent {
+    pack: PackInfo,
+    library: crate::content::Prepared,
+}
+
 pub mod bundle;
 pub mod changelog;
 pub mod sheet;
@@ -47,7 +54,8 @@ use std::fs;
 #[cfg_attr(target_arch = "wasm32", allow(unused_imports))] // the downloads (native only)
 use std::io::{Read as _, Write as _};
 use std::path::{Path, PathBuf};
-use std::sync::{Mutex, OnceLock};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Mutex, OnceLock, PoisonError};
 use std::time::Duration;
 use web_time::{SystemTime, UNIX_EPOCH};
 
@@ -117,6 +125,14 @@ pub struct Updater {
     tx: watch::Sender<Status>,
     /// One check, download or install at a time.
     job: Mutex<()>,
+    /// The content pack's download, apart from `job`: a tap on "download"
+    /// or "check" never waits for megabytes of lessons (adapted from
+    /// batna-app main: `crates/app/src/update/mod.rs`).
+    content_job: Mutex<()>,
+    /// Bumped by a channel switch: a content download still running for
+    /// the old channel stops at its next read instead of holding the
+    /// switch back for minutes.
+    content_epoch: AtomicU64,
 }
 
 /// The one updater of this process. On Android the background job may open
@@ -531,18 +547,51 @@ fn get_small(url: &str) -> Result<Vec<u8>, Failure> {
 /// The body, cut one byte past `limit` (so a caller can tell it was longer).
 #[cfg(not(target_arch = "wasm32"))]
 fn get_limited(url: &str, limit: u64, timeout: Duration) -> Result<Vec<u8>, Failure> {
+    get_limited_until(url, limit, timeout, &|| false)
+}
+
+/// [`get_limited`] that gives up (a network failure) as soon as `stop`
+/// says so, checked between reads.
+#[cfg(not(target_arch = "wasm32"))]
+fn get_limited_until(
+    url: &str,
+    limit: u64,
+    timeout: Duration,
+    stop: &dyn Fn() -> bool,
+) -> Result<Vec<u8>, Failure> {
     let mut res = agent(url, timeout).get(url).call().map_err(|_| Failure::Network)?;
     if res.status().as_u16() != 200 {
         return Err(Failure::Network);
     }
     let mut bytes = Vec::new();
-    res.body_mut().as_reader().take(limit + 1).read_to_end(&mut bytes).map_err(|_| Failure::Network)?;
-    Ok(bytes)
+    let mut reader = res.body_mut().as_reader().take(limit + 1);
+    let mut buf = vec![0u8; 64 * 1024];
+    loop {
+        if stop() {
+            return Err(Failure::Network);
+        }
+        match reader.read(&mut buf) {
+            Ok(0) => return Ok(bytes),
+            Ok(n) => bytes.extend_from_slice(&buf[..n]),
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+            Err(_) => return Err(Failure::Network),
+        }
+    }
 }
 
 /// The web build never updates itself: each deploy is the newest build.
 #[cfg(target_arch = "wasm32")]
 fn get_limited(_url: &str, _limit: u64, _timeout: Duration) -> Result<Vec<u8>, Failure> {
+    Err(Failure::Network)
+}
+
+#[cfg(target_arch = "wasm32")]
+fn get_limited_until(
+    _url: &str,
+    _limit: u64,
+    _timeout: Duration,
+    _stop: &dyn Fn() -> bool,
+) -> Result<Vec<u8>, Failure> {
     Err(Failure::Network)
 }
 
