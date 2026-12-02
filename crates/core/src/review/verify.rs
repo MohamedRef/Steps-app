@@ -139,7 +139,7 @@ pub fn editable_fields(body: &Body) -> Vec<(&'static str, FieldValue)> {
         Body::Cloze { text, extra } => {
             vec![("text", t(text)), ("extra", t(extra.as_deref().unwrap_or("")))]
         }
-        Body::Mcq { stem, options, answer, why } => vec![
+        Body::Mcq { stem, options, answer, why, .. } => vec![
             ("stem", t(stem)),
             ("options", l(options)),
             ("answer", FieldValue::Index(*answer)),

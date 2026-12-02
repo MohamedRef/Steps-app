@@ -56,6 +56,7 @@ fn case() -> StepBody {
                 options: vec!["ECG".into(), "CT".into()],
                 answer: Some(0),
                 why: "".into(),
+                why_options: vec![],
             },
             CaseStep {
                 reveal: None,
@@ -63,6 +64,7 @@ fn case() -> StepBody {
                 options: vec![],
                 answer: None,
                 why: "".into(),
+                why_options: vec![],
             },
         ],
     }

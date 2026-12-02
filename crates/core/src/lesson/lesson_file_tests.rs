@@ -397,6 +397,7 @@ fn each_step_kind_has_its_own_rules() {
         options,
         answer,
         why: "".into(),
+        why_options: vec![],
     };
     has(
         StepBody::Case { stem: "S".into(), steps: vec![cs(vec!["a".into()], Some(3))] },

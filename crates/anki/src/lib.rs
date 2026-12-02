@@ -263,17 +263,16 @@ pub fn notes_for(item: &Item, lec: &Lecture, deck: i64, approved: bool) -> Vec<N
             tags: tags.clone(),
             guid: guid_for(id),
         }],
-        Body::Mcq { stem, options: opts, answer, why } => {
+        Body::Mcq { stem, options: opts, answer, why, objective } => {
             let order = option_order(id, opts);
-            let why: String = order
-                .iter()
-                .enumerate()
-                .filter_map(|(shown, &i)| Some((shown, why.get(i)?)))
-                .map(|(shown, w)| format!(r#"<div class="why"><b>{}</b>: {}</div>"#, letter(shown), esc(w)))
-                .collect();
+            let why = why_lines(&order, why);
             vec![basic(
                 format!("{}<br><br>{}", esc(stem), options(opts, &order)),
-                format!("<b>{}</b><br>{why}", shown_letter(&order, *answer)),
+                format!(
+                    "<b>{}</b><br>{why}{}",
+                    shown_letter(&order, *answer),
+                    objective_html(objective.as_deref())
+                ),
                 "",
             )]
         }
@@ -319,7 +318,7 @@ pub fn notes_for(item: &Item, lec: &Lecture, deck: i64, approved: bool) -> Vec<N
                         esc(&step.question),
                         options(&step.options, &order)
                     ),
-                    format!("{answer}{}", esc(&step.why)),
+                    format!("{answer}{}{}", esc(&step.why), why_lines(&order, &step.why_options)),
                     &format!("#s{n}"),
                 ));
             }
@@ -362,6 +361,27 @@ pub fn esc(s: &str) -> String {
         }
     }
     out
+}
+
+/// One `why` line per option, in the order the note shows them (UWorld
+/// style: why each option is right or wrong). Empty when there are none.
+/// Adapted from batna-app main: crates/anki/src/lib.rs.
+fn why_lines(order: &[usize], why: &[String]) -> String {
+    let letter = |i: usize| LETTERS.get(i).map(|&b| b as char).unwrap_or('?');
+    order
+        .iter()
+        .enumerate()
+        .filter_map(|(shown, &i)| Some((shown, why.get(i)?)))
+        .map(|(shown, w)| format!(r#"<div class="why"><b>{}</b>: {}</div>"#, letter(shown), esc(w)))
+        .collect()
+}
+
+/// An MCQ's educational objective after its why lines; empty when it has none.
+fn objective_html(objective: Option<&str>) -> String {
+    match objective.map(str::trim).filter(|o| !o.is_empty()) {
+        Some(o) => format!(r#"<div class="objective"><b>Educational objective:</b> {}</div>"#, esc(o)),
+        None => String::new(),
+    }
 }
 
 fn list(items: &[String]) -> String {

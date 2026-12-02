@@ -118,6 +118,9 @@ impl OwnQuestion {
                 options: self.options.clone(),
                 answer: self.answer,
                 why,
+                // His objective stays on his question (`lib.mine`), so the
+                // item's fingerprint is what it was.
+                objective: None,
             },
             topic: self.topic.clone(),
             src: Source { book: Some(TAG.to_string()), page: self.page.unwrap_or(0), quote: None },

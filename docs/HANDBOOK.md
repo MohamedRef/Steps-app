@@ -273,6 +273,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-01. Explanations UWorld style, as in Batna: an open `mcq` may carry `objective:` (the one point it teaches, English) and a `case` step `why_options:` (one line per option; `validate` refuses an empty objective or a count that isn't the step's options). The objective shows through the same `vq::Objective` as a VQ question's (an open item's first, then the sealed one, then his own), a step's why lines after its pick with «الخلاصة» over its `why`, and both reach the Anki back. The why list and the objective are study-libs' `study_ui::{WhyList, Objective}` (`EXPLANATION_CSS`, loaded in `main.rs`), shared with Batna; study-ui is pinned to the study-libs branch commit `434ba43` until that PR merges, then to its main commit.
+
 2026-12-01. CI: the GitHub Actions in `.github/` are pinned to full commit SHAs (tag in a comment), checkouts that need no git credentials set `persist-credentials: false`, and wrangler is pinned to 4.169.1 (code-scanning findings). Bump a pin by replacing the SHA and its comment together.
 
 2026-12-01. A lesson opened from a book page or «اشرحهولي» only to look no longer becomes the last place Today reopens.

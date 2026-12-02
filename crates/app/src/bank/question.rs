@@ -1,8 +1,8 @@
 //! One MCQ on screen: stem (with his highlights, `stem.rs`), its figure when
 //! it has one (VQ questions, `crate::vq`), options he can strike out, and
 //! once revealed the verdict, the right answer, why each option is right or
-//! wrong, a VQ question's educational objective, the lecture and topic, the
-//! book page (or `VQ-0001`), the ✓ / ✎ / ✗ check and any guideline update.
+//! wrong (`study_ui::WhyList`), the educational objective (`vq::Objective`),
+//! the lecture and topic, the book page (or `VQ-0001`), the ✓ / ✎ / ✗ check and any guideline update.
 //! The explanation sits under the question, and beside it on the full 72rem
 //! canvas (`desk::Panes`, bank.css).
 
@@ -144,26 +144,20 @@ pub fn QuestionView(
     }
     // The explanation: why for every option (wide windows), the objective,
     // the book page or the VQ number, the ✓ / ✎ / ✗ check and any update.
+    let lines: Vec<study_ui::WhyLine> = rows
+        .iter()
+        .map(|(_, letter, _, reason, state, _)| study_ui::WhyLine {
+            key: letter.to_string(),
+            mark: why_mark(state),
+            text: reason.clone(),
+        })
+        .collect();
     let secondary = rsx! {
         crate::ui::Card { element: crate::ui::CardElement::Div, class: "q-explain",
             h2 { class: "q-explain-head", {tx::EXPLANATION} }
             // One of his own questions may have no why lines: its explanation
-            // stands on its own below.
-            if rows.iter().any(|r| !r.3.is_empty()) {
-            ol { class: "q-why-list", lang: "en", dir: "ltr",
-                for (orig, letter, _, reason, state, _) in rows {
-                    li { key: "{orig}", "data-state": if matches!(state, "correct" | "missed") { "right" } else { state },
-                        span { class: "q-letter", "{letter}" }
-                        if matches!(state, "correct" | "missed") {
-                            span { class: "q-why-mark", lang: "ar", dir: "rtl", "✓ {tx::RIGHT}" }
-                        } else if state == "wrong" {
-                            span { class: "q-why-mark", lang: "ar", dir: "rtl", "✗ {tx::YOUR_ANSWER}" }
-                        }
-                        span { "{reason}" }
-                    }
-                }
-            }
-            }
+            // stands on its own below. The list is study_ui's, shared with Batna.
+            study_ui::WhyList { lines, right: tx::RIGHT, wrong: tx::YOUR_ANSWER, class: "q-why-list" }
             // One of his own questions: its explanation. Then a VQ question's,
             // or his, educational objective, and the video that explains it.
             crate::ownq::Explanation { item_id: item.id.clone() }
@@ -244,6 +238,15 @@ fn mark(reveal: bool, state: &str) -> Option<(char, &'static str)> {
     }
 }
 
+/// An option's line in the explanation, from its `button.answer` state.
+fn why_mark(state: &str) -> study_ui::WhyMark {
+    match state {
+        "correct" | "missed" => study_ui::WhyMark::Right,
+        "wrong" => study_ui::WhyMark::Picked,
+        _ => study_ui::WhyMark::Other,
+    }
+}
+
 /// The shared `button.answer` state (docs/DESIGN.md): a draft is
 /// "selected"; once revealed the right option is "correct" when he picked
 /// it and "missed" when he didn't, and his wrong pick is "wrong".
@@ -259,7 +262,7 @@ fn answer_state(reveal: bool, right: bool, picked: bool) -> &'static str {
 
 #[cfg(test)]
 mod tests {
-    use super::answer_state;
+    use super::{answer_state, why_mark};
 
     #[test]
     fn answer_states_follow_the_shared_part() {
@@ -269,6 +272,15 @@ mod tests {
         assert_eq!(answer_state(true, true, false), "missed");
         assert_eq!(answer_state(true, false, true), "wrong");
         assert_eq!(answer_state(true, false, false), "");
+    }
+
+    #[test]
+    fn the_right_answer_and_a_wrong_pick_get_their_marks() {
+        use study_ui::WhyMark;
+        assert_eq!(why_mark("correct"), WhyMark::Right);
+        assert_eq!(why_mark("missed"), WhyMark::Right);
+        assert_eq!(why_mark("wrong"), WhyMark::Picked);
+        assert_eq!(why_mark(""), WhyMark::Other);
     }
 }
 
