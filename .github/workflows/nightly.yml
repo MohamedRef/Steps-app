@@ -114,16 +114,18 @@ jobs:
           key: later-dates
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: Every test, 37 hours on (past midnight) and 400 days on (another year)
+        id: later_date_tests
         run: scripts/test-later-dates.sh '+37h' '+400d'
       - name: Open an issue when a test depends on today's date
-        if: failure() && github.event_name == 'schedule'
+        # Setup/build failures remain visible in Actions but don't prove a test failed.
+        if: failure() && github.event_name == 'schedule' && steps.later_date_tests.outputs.test_failure == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           title="Nightly: a test depends on today's date"
           if [ -z "$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
             gh issue create -R "$GITHUB_REPOSITORY" --title "$title" \
-              --body "A test failed with the clock moved forward on ${GITHUB_SHA::7}: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Use dates relative to now (or a fixed clock) in that test (docs/RUN.md § Tests and coverage)."
+              --body "A test failed with the clock moved forward on ${GITHUB_SHA::7}: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Use dates relative to now (or a fixed clock) in that test (docs/RUN.md § Tests, CI and merging)."
           fi
 
   counts:

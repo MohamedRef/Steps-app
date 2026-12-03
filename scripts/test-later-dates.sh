@@ -11,12 +11,14 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 [ $# -gt 0 ] || set -- '+37h' '+400d'
 bins=$(mktemp)
+trap 'rm -f "$bins"' EXIT
 build() { cargo test --no-run --message-format=json "$@" \
   | jq -r 'select(.profile.test == true and .executable != null) | "\(.manifest_path) \(.executable)"'; }
 { build --workspace --exclude steps-app; build -p steps-app --no-default-features; } > "$bins"
 failed=0
 for offset in "$@"; do
-  echo "== clock $offset: $(faketime -f "$offset" date -u)"
+  shifted_now=$(faketime -f "$offset" date -u)
+  echo "== clock $offset: $shifted_now"
   while read -r manifest exe; do
     # cargo runs each test binary from its crate's folder; so do we.
     if ! (cd "$(dirname "$manifest")" && FAKETIME_DONT_FAKE_MONOTONIC=1 faketime -f "$offset" "$exe" -q); then
@@ -25,5 +27,9 @@ for offset in "$@"; do
     fi
   done < "$bins"
 done
-rm -f "$bins"
+# Tell the workflow only about failures from the test binaries, not setup
+# errors which cause the script to exit before it gets here.
+if [ "$failed" -ne 0 ] && [ -n "${GITHUB_OUTPUT:-}" ]; then
+  echo 'test_failure=true' >> "$GITHUB_OUTPUT"
+fi
 exit "$failed"
