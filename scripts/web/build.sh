@@ -64,3 +64,7 @@ build=$(cd "$out" && { sha256sum index.html $files; sha256sum < "$root/web/sw.js
 list=$(printf '"./"'; for f in $files; do printf ', "./%s"' "$f"; done)
 sed -e "s|__BUILD__|$build|" -e "s|\"__FILES__\"|$list|" web/sw.js > "$out/sw.js"
 echo "Steps web: $out ($(du -sh "$out" | cut -f1))"
+# Cloudflare's static assets refuse any file over 25 MiB: fail here, before a
+# deploy, past 24 MiB, and warn from 20 MiB (study-shell check-assets.py).
+# Dev builds are unoptimised and never deployed.
+[[ $profile == dev ]] || python3 "$shell_web/check-assets.py" "$out"
