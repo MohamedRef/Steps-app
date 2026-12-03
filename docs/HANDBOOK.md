@@ -273,6 +273,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-03. The web content pack ships as `pack/0`, `pack/1`, ... (20 MiB each; study-shell `split-pack.py` and `web-pack.mjs`, study-libs #62), because Cloudflare static assets refuse any file over 25 MiB and Batna's pack passed that on 2026-12-02, failing its web deploys.
+
 2026-12-02. Settings › Updates stays usable while new lessons come in (Mohamed, from Batna #1553). A waiting content pack (and a library reopened for his own questions) is read, hashed and decoded off the UI thread (`study_platform::off_thread`, `Updater::prepare_content`, `content::Library::prepare`) and only swapped in at a calm moment (`finish_content`, dropped if a newer pack came meanwhile); `pack_settled` runs on its own thread. The content download has its own lock (`content_job`), so «نزّلها», «دوّر على تحديث» and install wait for a running check instead of dropping the tap, and a channel pick stops the old channel's content download at its next read (`content_epoch`, `get_limited_until`) and then checks the new channel. study-platform is pinned to study-libs main `00b7eae` (study-libs #61).
 
 2026-12-02. The MH bank says when this device holds the sealed MH questions locked (no key kept here, or the key went missing): «فيه N سؤال MH مقفولين…» with a button to Settings › بياناتك, instead of showing only his own MH questions (`bank/setup.rs` `MhLocked`). On Android a Keystore that can't read the kept key is now noted in the diagnostics (`vq/vault.rs`). Cause: a phone showed 5 MH questions (his own) after its key stopped loading; the pack still carried all 1314.

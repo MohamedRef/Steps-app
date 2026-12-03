@@ -12,7 +12,7 @@ its Dioxus screens (HTML/CSS, right-to-left) instead of their egui toolkit
 | Piece | Where | What it does |
 |---|---|---|
 | The app | `crates/app` with `--no-default-features --features web` | Every screen and the fonts, built in |
-| Content pack | `content.pack`, next to the wasm | The same pack the Mac and Android build in, fetched alongside the wasm (see Opening fast) |
+| Content pack | `pack/0`, `pack/1`, ... (20 MiB parts), next to the wasm | The same pack the Mac and Android build in, fetched alongside the wasm (see Opening fast) |
 | Service worker | `web/sw.js` | Keeps the newest build on the device (see Opening fast) |
 | Browser stand-ins | `crates/app/src/platform/web.rs`, `platform/time.rs` | Storage, downloads, prefs, timers |
 | Web shell | `web/index.html`, `web/manifest.webmanifest`, `web/_headers` | Loads `steps.js`, installable as an app |
@@ -47,7 +47,7 @@ Now:
 | What | How |
 |---|---|
 | Smaller code | `[profile.web-release]`: `opt-level = "z"`, fat LTO, then `wasm-opt -Oz` (19 → 8.5 MB before wasm-opt) |
-| Content apart from code | On wasm32, `build.rs` doesn't embed the pack; `scripts/web/build.sh` copies it from steps-app's `OUT_DIR` (named in cargo's JSON messages) to `content.pack`. `index.html` starts fetching it alongside the wasm and `platform::web::boot` waits for it, so a content merge doesn't re-send the code |
+| Content apart from code | On wasm32, `build.rs` doesn't embed the pack; `scripts/web/build.sh` copies it from steps-app's `OUT_DIR` (named in cargo's JSON messages) and splits it into `pack/0`, `pack/1`, ... (study-shell `split-pack.py`; Cloudflare refuses any static asset over 25 MiB, which Batna's pack passed on 2026-12-02). `index.html` fetches the parts in parallel alongside the wasm and joins them (study-shell `web-pack.mjs`) and `platform::web::boot` waits for it, so a content merge doesn't re-send the code |
 | Opens from the device | `web/sw.js`, filled in by `build.sh` with the build id (a hash of every file) and the file list. It keeps one build per cache (`steps-<id>`), so `steps.js` and its wasm always match; answers this origin's GETs from it (every navigation is `./`); a new deploy installs in the background and the old cache goes once it activates. Steps Cloud never goes through it |
 
 Simulated phone (4× slower CPU): the first visit downloads everything
