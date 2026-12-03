@@ -150,7 +150,7 @@ On Linux the desktop app needs `libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev li
 | `steps-android-preview.yml` | daily when `main` moved + by hand | signed preview APK on the `steps-preview` prerelease; PRs touching `android/` build it as a check. It and `release.yml` build the APK through `scripts/android-bundle.sh`, which also has Gradle search Google's mirror of Maven Central (an init script in `~/.gradle/init.d`) and, when Gradle still couldn't fetch, runs Gradle again in dx's project with `--refresh-dependencies`, after 1 and 3 minutes. Every job that bundles (these two and `mac.yml`) gets dx from `.github/actions/dx`: the Actions cache, keyed by version, OS and architecture, else a prebuilt download on Linux (with the job's token) or a build from source on macOS |
 | `settings-browser.yml`, `android-webview-regression.yml` | daily + by hand | Settings browser check; Android WebView renderer-loss tests |
 | `daily.yml` | after every CI run | starts each platform workflow above that hasn't run on `main` for 20 hours (QBank sync: a week), and opens "Nightly checks have not run for 36 hours" when that happens |
-| `alerts.yml` | after platform and deploy runs | opens "<workflow> failed on main" and closes it when the next run passes |
+| `alerts.yml` | after CI on main, platform and deploy runs | opens "<workflow> failed on main" and closes it when the next run passes; runs started by hand are skipped (study-libs `failure-alert`) |
 | `web-deploy.yml` | after green CI on `main`, when app or content changed, and after a release | deploys the web app to `https://steps-web.hamorefaat85.workers.dev` |
 | `cloud-deploy.yml` | after green CI on `main`, when `crates/server` or `crates/protocol` changed; or by hand | deploys Steps Cloud and checks sign-in answers |
 | `qbank-sync.yml` | weekly, through `daily.yml` | refreshes B&B videos and UWorld ids; opens a PR when they change ([QBANK.md](QBANK.md)) |
@@ -272,6 +272,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-12-03. `alerts.yml` uses the shared study-libs `failure-alert` action and also watches CI on main, and `scripts/web/build.sh` fails before deploying when any web file passes 24 MiB, warning from 20 MiB (study-libs #63 `check-assets.py`).
 
 2026-12-03. The web content pack ships as `pack/0`, `pack/1`, ... (20 MiB each; study-shell `split-pack.py` and `web-pack.mjs`, study-libs #62), because Cloudflare static assets refuse any file over 25 MiB and Batna's pack passed that on 2026-12-02, failing its web deploys.
 
