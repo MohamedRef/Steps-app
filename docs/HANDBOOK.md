@@ -136,7 +136,7 @@ On Linux the desktop app needs `libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev li
 - **Screen tests** (`crates/app/src/render_tests/`) open the whole app with the real content, tap through it and read each screen. Each starts from empty data and never touches a real profile or the network. A second `App` over the same data tests a restart.
 - **Browser checks** (Chromium): `crates/app/tests/screens-browser.cjs` (lessons and study, with the keyboard-focus and highlight checks, per PR) and `settings-browser.cjs` (daily). See [SCREENS-BROWSER-QA.md](SCREENS-BROWSER-QA.md) and [SETTINGS-BROWSER-QA.md](SETTINGS-BROWSER-QA.md).
 - **Coverage:** at least 90% of lines, checked daily: `cargo llvm-cov --workspace --summary-only --ignore-filename-regex '(browser\.rs|browser_fixture\.rs|crates/app/src/platform/)'` (`cargo install cargo-llvm-cov` once).
-- **Later dates:** `scripts/test-later-dates.sh` runs every test binary under `faketime` at +37 hours and +400 days.
+- **Later dates:** `scripts/test-later-dates.sh` runs every test binary under `faketime` at +37 hours and +400 days. The nightly opens a "a test depends on today's date" issue only when a shifted test binary fails (the script sets `test_failure=true`); a setup, build or clock-probe failure fails the job without that issue (#897).
 - CI warns about any test that runs over a minute, and its run summary shows what a Study step costs at 100, 1,000 and 3,000 answers (informational, no timing gate).
 
 ## 6. CI, platform runs and deploys
