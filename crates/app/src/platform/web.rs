@@ -8,7 +8,7 @@
 //!   saving and says so, so two tabs never overwrite each other's work.
 //! - **Device prefs** live in `localStorage` (`prefs/storage.rs`).
 //! - **Exports** are browser downloads.
-//! - **The content pack** is its own file, `content.pack`, which
+//! - **The content pack** is its own files, `pack/0`, `pack/1`, ..., which
 //!   `index.html` starts fetching while the wasm downloads; `boot` waits for
 //!   it. A service worker (`web/sw.js`) keeps every file of the newest build,
 //!   so the app opens from the device and a new deploy arrives in the
