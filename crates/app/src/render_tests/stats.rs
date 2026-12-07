@@ -60,14 +60,20 @@ fn tab(app: &mut App, label: &str) {
     super::sheets::tap_row(app, "tab", label);
 }
 
+/// Stats after some study, on the progress tab (the screen opens on وقتي).
 fn stats_with_study() -> App {
-    App::with(Screen::Stats, some_study)
+    let mut app = App::with(Screen::Stats, some_study);
+    tab(&mut app, tx::TAB_PROGRESS);
+    app
 }
 
 #[test]
 fn an_empty_start_says_nothing_yet_on_every_tab() {
     let mut app = App::open(Screen::Stats);
     app.assert_has(tx::HEAD);
+    // The screen opens on the time dashboard.
+    app.assert_has(&crate::i18n::time::words(study_ui::DashText::TodayTile, &|_, _| String::new()));
+    tab(&mut app, tx::TAB_PROGRESS);
     app.assert_has(tx::NOTHING_YET);
     app.assert_has(tx::WEAK_EMPTY);
     tab(&mut app, tx::TAB_MISTAKES);
@@ -121,12 +127,12 @@ fn the_period_head_switches_week_and_month_and_opens_the_other_tabs() {
     app.tap(tx::MONTH);
     app.assert_has(tx::MONTH_START);
     app.tap(tx::WEEK);
-    // The recall ring opens the mistakes; the activity opens the plan.
+    // The recall ring opens the mistakes; the activity opens the time dashboard.
     app.tap("st-hero");
     app.assert_has(tx::MISTAKES_TITLE);
     tab(&mut app, tx::TAB_PROGRESS);
     app.tap("st-activity");
-    app.assert_has(crate::i18n::plan::SETUP_TITLE);
+    app.assert_has(&crate::i18n::time::words(study_ui::DashText::CoursesHead, &|_, _| String::new()));
 }
 
 #[test]
@@ -197,4 +203,21 @@ fn sure_misses_lead_the_log_and_come_back_for_a_retest() {
     app.assert_has(mc::RETEST_TITLE);
     app.tap(mc::RETEST_START);
     assert_eq!(screen(&app), "Study");
+}
+
+#[test]
+fn the_time_tab_counts_answers_and_its_tiles_open_what_they_show() {
+    use crate::i18n::time::words;
+    use study_ui::DashText;
+    let w = |d: DashText| words(d, &|_, _| String::new());
+    let mut app = App::with(Screen::Stats, some_study);
+    app.assert_has(&w(DashText::StreakTile));
+    app.assert_has(&w(DashText::CompareHead(study_ui::time_stats::Span::Week)));
+    app.assert_has(&w(DashText::CoursesHead));
+    // Today's tile opens Today; the goal days open the plan.
+    app.tap("td-today");
+    assert_eq!(screen(&app), "Today");
+    let mut app = App::with(Screen::Stats, some_study);
+    app.tap(&w(DashText::HitTile));
+    app.assert_has(crate::i18n::plan::SETUP_TITLE);
 }

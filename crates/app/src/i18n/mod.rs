@@ -37,6 +37,7 @@ pub mod uwmiss;
 
 pub mod nav;
 
+pub mod time;
 pub mod today;
 
 pub mod study_settings;

@@ -42,8 +42,15 @@ pub fn PeriodHead(data: Rc<StudyData>) -> Element {
     let ui = use_context::<crate::Ui>();
     let span = SPAN();
     let week = span == Span::Week;
-    let now = stats::period(&data.events, &data.marks, data.clock, span.days(), 0);
+    let mut now = stats::period(&data.events, &data.marks, data.clock, span.days(), 0);
     let before = stats::period(&data.events, &data.marks, data.clock, span.days(), 1);
+    // Minutes count lesson pages too, not only answers (the time dashboard's numbers).
+    let time = super::time::time_stats(&data);
+    for d in now.days.iter_mut() {
+        d.minutes = time.day(d.day.0).minutes();
+    }
+    now.minutes = now.days.iter().map(|d| d.minutes).sum();
+    now.study_days = now.days.iter().filter(|d| time.day(d.day.0).studied()).count() as u32;
     let pct = now.retention.percent();
     let shown = super::pct(now.retention);
     let peak = now.days.iter().map(|d| d.minutes).max().unwrap_or(0).max(1);
@@ -91,13 +98,13 @@ pub fn PeriodHead(data: Rc<StudyData>) -> Element {
         // Minutes per day; the planner shows what's ahead.
         crate::ui::CardButton {
             class: "tap st-activity",
-            title: tx::ACTIVITY_HINT,
-            onclick: move |_| open(ui, Tab::Plan),
+            title: tx::TIME_HINT,
+            onclick: move |_| open(ui, Tab::Time),
             span { class: "st-activity-head",
                 strong { {tx::ACTIVITY} }
                 span { class: "muted small", {tx::ACTIVITY_UNIT} }
             }
-            if now.answers == 0 {
+            if now.answers == 0 && now.minutes == 0 {
                 span { class: "muted small", {tx::ACTIVITY_EMPTY} }
             }
             // The chart in words, for a screen reader (UX-32).
@@ -135,11 +142,11 @@ pub fn PeriodHead(data: Rc<StudyData>) -> Element {
             }
         }
         div { class: "stat-tiles st-minis",
-            button { class: "tap stat-tile", title: tx::ACTIVITY_HINT, onclick: move |_| open(ui, Tab::Plan),
+            button { class: "tap stat-tile", title: tx::TIME_HINT, onclick: move |_| open(ui, Tab::Time),
                 span { class: "stat-num", "{now.study_days}" }
                 span { class: "stat-label", {tx::DAYS_STUDIED} }
             }
-            button { class: "tap stat-tile", title: tx::ACTIVITY_HINT, onclick: move |_| open(ui, Tab::Plan),
+            button { class: "tap stat-tile", title: tx::TIME_HINT, onclick: move |_| open(ui, Tab::Time),
                 span { class: "stat-num", "{now.minutes}" }
                 span { class: "stat-label", {tx::MINUTES} }
             }
