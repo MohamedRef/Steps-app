@@ -82,6 +82,10 @@ pub const CONTENT_FAILED: &str = "مقدرش يجيب المحتوى الجدي�
 pub const CONTENT_NEEDS_APP: &str =
     "فيه محتوى جديد محتاج نسخة أحدث من Steps: هيفتح لوحده بعد ما تحدّث التطبيق";
 pub const CONTENT_FETCHING: &str = "بيجيب الدروس والأسئلة الجديدة…";
+/// Under it, while the pack downloads, before its size.
+pub const CONTENT_DOWNLOADING: &str = "بينزل الدروس والأسئلة والصور";
+/// The content row while a newer content pack downloads.
+pub const CONTENT_ROW_FETCHING: &str = "دروس جديدة بتنزل دلوقتي";
 
 // Mode and channel.
 pub const MODE: &str = "إزاي يتحدّث";
@@ -128,6 +132,9 @@ pub fn notice_more(n: usize) -> String {
 // The "what's new" sheet (crates/app/src/update/sheet.rs).
 pub const WHATS_NEW_ASK: &str = "إيه الجديد؟";
 pub const HISTORY: &str = "سجل التغييرات";
+/// The content row's sheet: only what changed in the lessons.
+pub const LESSONS_NEWS: &str = "الجديد في الدروس";
+pub const LESSONS_EMPTY: &str = "لسه مفيش دروس اتضافت أو اتغيّرت متسجّلة. هتظهر هنا مع أول تحديث للدروس.";
 pub const HISTORY_EMPTY: &str = "لسه مفيش تغييرات متسجّلة. هتظهر هنا مع أول تحديث.";
 pub const UPDATED_TITLE: &str = "Steps اتحدّثت";
 /// A content-only update: the app itself didn't change (#336).

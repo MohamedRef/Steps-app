@@ -45,6 +45,42 @@ fn the_diff_counts_items_and_lessons_per_lecture() {
     assert!(out.contains(&format!("| {first} | 1 / ")), "{out}");
 }
 
+#[test]
+fn content_changes_name_lessons_and_count_items_per_lecture() {
+    let mut head = crate::ids::pack_at(&root()).unwrap();
+    // One lecture with lessons is enough.
+    let file = head.lessons.iter().find(|f| f.lessons.len() >= 2).unwrap().clone();
+    let id = file.lecture.clone();
+    head.lessons = vec![file];
+    head.lectures.retain(|l| l.lecture == id);
+    assert!(changes(&head, &head).is_empty(), "nothing changed, nothing to tell");
+
+    let mut base = head.clone();
+    let new_lesson = base.lessons[0].lessons.pop().unwrap();
+    base.lessons[0].lessons[0].title.push_str(" (old)");
+    base.lectures[0].items.pop();
+    base.lectures[0].items[0].tags.push("an older tag".into());
+    let lines = changes(&base, &head);
+    let text: Vec<&str> = lines.iter().map(|c| c.text.ar_eg.as_str()).collect();
+    assert!(text.iter().any(|t| t.starts_with("درس جديد في ") && t.ends_with(&new_lesson.title)), "{text:?}");
+    let changed = &head.lessons[0].lessons[0];
+    assert!(text.iter().any(|t| t.starts_with("اتحدّث في ") && t.ends_with(&changed.title)), "{text:?}");
+    assert!(text.iter().any(|t| t.starts_with("كروت وأسئلة جديدة في ") && t.ends_with(": 1")), "{text:?}");
+    assert!(text.iter().any(|t| t.starts_with("كروت وأسئلة اتظبطت في ") && t.ends_with(": 1")), "{text:?}");
+    let course = steps_core::program::course_of(&id);
+    assert!(lines.iter().all(|c| c.scope.as_deref() == Some(course)), "every line names its course");
+    assert!(lines.iter().any(|c| c.open.as_deref() == Some(new_lesson.id.as_str())));
+
+    // A lecture the base never had: one line for it, one per lesson.
+    let mut empty = head.clone();
+    empty.lectures.clear();
+    empty.lessons.clear();
+    let lines = changes(&empty, &head);
+    assert!(lines[0].text.ar_eg.starts_with("محاضرة جديدة: "), "{:?}", lines[0]);
+    assert_eq!(lines.len(), 1 + head.lessons[0].lessons.len());
+    assert!(lines.iter().all(|c| c.text.ar_eg.chars().count() <= LINE_MAX));
+}
+
 use crate::testkit::{args, commit, content_tree, init_repo, repo_root, write};
 
 #[test]
@@ -86,7 +122,10 @@ fn new_item_marks_every_text_and_cites_the_lecture() {
     assert!(run(root, &args(&["new-item", "cvs.L04"])).unwrap_err()[0].starts_with("usage"));
     std::fs::remove_file(root.join("fixtures/content/sample.yaml")).unwrap();
     assert!(new_item(root, "cvs.L04", "card").is_err());
-    assert!(run(root, &args(&["publish"])).unwrap_err()[0].contains("next-id | new-item | diff | preflight"));
+    assert!(
+        run(root, &args(&["publish"])).unwrap_err()[0]
+            .contains("next-id | new-item | diff | changes | preflight")
+    );
 }
 
 #[test]

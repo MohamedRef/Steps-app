@@ -1,0 +1,67 @@
+name: Content feed
+
+# New lessons, questions and pictures reach installed apps on the stable,
+# beta and alpha channels without a release (Mohamed, 2026-12-07): after a
+# merge that changes content/, the shared study-libs action builds the
+# content pack with the released app's own tools (tag v<version>) from
+# today's content/, carries the APK and Steps.app over, and publishes a
+# content-only feed whose "what's new" lists the lessons and lectures that
+# changed (`steps-tools content changes`). Content the released app can't
+# read waits for the next release; nothing is published while Release runs.
+# The preview channel keeps its own content-only builds
+# (steps-android-preview.yml). docs/RELEASE.md §5.
+on:
+  push:
+    branches: [main]
+    paths: ["content/**"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: build and sign the feeds, publish nothing"
+        type: boolean
+        default: false
+
+# One at a time, never cancelled half-way; a newer merge waits its turn.
+concurrency:
+  group: content-feed
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  feeds:
+    name: Content-only update on stable, beta and alpha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          # The build number counts the commits; the released trees come
+          # from the v* tags.
+          fetch-depth: 0
+      - uses: ./.github/actions/rust
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: content-feed
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: MohamedRef/study-libs/.github/actions/content-feed@fd869378665074e2cfe72da1d9076f725478e462
+        with:
+          tools: steps-tools
+          prefix: steps
+          checks: |
+            validate
+            ids check --base-pack {live}
+          pack: dist/packs/steps-content.pack
+          manifest-args: --asset content={tree}/dist/packs/steps-content.pack
+          secret-env: STEPS_UPDATE_SECRET
+          secret: ${{ secrets.STEPS_UPDATE_SECRET }}
+          dry-run: ${{ inputs.dry_run || false }}
+          token: ${{ github.token }}

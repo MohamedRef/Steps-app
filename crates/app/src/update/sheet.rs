@@ -37,6 +37,9 @@ pub enum SheetMode {
     Updated,
     /// Every build so far (Settings › Updates).
     History,
+    /// Only what changed in the lessons and lectures: the content row of
+    /// Settings › Updates («الجديد في الدروس»).
+    Lessons,
 }
 
 /// Opens and closes the sheet; provided once in the shell.
@@ -81,9 +84,25 @@ const HISTORY_FIRST: usize = 1;
 /// The full history labels every release after the newest as "Earlier".
 /// An update offer instead leaves the installed build above that separator.
 fn earlier_divider(shown: &[(bool, BuildChanges)], mode: SheetMode, installed_key: &str) -> Option<usize> {
-    shown
+    shown.iter().position(|(earlier, build)| *earlier && (is_log(mode) || build.key() != installed_key))
+}
+
+/// A changelog to read (all of it, or the lessons'), not an update.
+fn is_log(mode: SheetMode) -> bool {
+    matches!(mode, SheetMode::History | SheetMode::Lessons)
+}
+
+/// The builds that changed lessons or lectures, each with only those lines
+/// (the ones naming a course, from `steps-tools content changes`), newest
+/// first.
+pub(crate) fn lessons_only(history: &[BuildChanges]) -> Vec<BuildChanges> {
+    history
         .iter()
-        .position(|(earlier, build)| *earlier && (mode == SheetMode::History || build.key() != installed_key))
+        .filter_map(|b| {
+            let changes: Vec<_> = b.changes.iter().filter(|c| c.scope.is_some()).cloned().collect();
+            (!changes.is_empty()).then(|| BuildChanges { changes, ..b.clone() })
+        })
+        .collect()
 }
 
 fn kind_label(k: ChangeKind) -> &'static str {
@@ -312,6 +331,11 @@ pub fn UpdateSheet() -> Element {
                 let (top, rest) = s.history.split_at(s.history.len().min(HISTORY_FIRST));
                 (tx::HISTORY.to_owned(), top.to_vec(), None, None, rest.to_vec())
             }
+            SheetMode::Lessons => {
+                let lessons = lessons_only(&s.history);
+                let (top, rest) = lessons.split_at(lessons.len().min(HISTORY_FIRST));
+                (tx::LESSONS_NEWS.to_owned(), top.to_vec(), None, None, rest.to_vec())
+            }
         };
     let earlier: Vec<BuildChanges> =
         earlier.into_iter().filter(|e| !top.iter().any(|t| t.key() == e.key())).collect();
@@ -343,7 +367,7 @@ pub fn UpdateSheet() -> Element {
         let flipped = open_builds.read().iter().any(|k| k == key);
         (first_open.as_deref() == Some(key)) != flipped
     };
-    let summary_builds = if m == SheetMode::History { Vec::new() } else { top.clone() };
+    let summary_builds = if is_log(m) { Vec::new() } else { top.clone() };
     let pills = tally(summary_builds.iter());
     let show_earlier = (*earlier_shown.read()).min(earlier.len());
     let shown: Vec<(bool, BuildChanges)> = top
@@ -389,7 +413,7 @@ pub fn UpdateSheet() -> Element {
                 if m != SheetMode::History {
                     p { class: "us-context-title", "{title}" }
                 }
-                if m != SheetMode::History && (from_label.is_some() || !pills.is_empty() || progress.is_some()) {
+                if !is_log(m) && (from_label.is_some() || !pills.is_empty() || progress.is_some()) {
                     div { class: "us-summary",
                         if let Some(c) = content_line.clone().filter(|_| m == SheetMode::Updated) {
                             p { class: "us-content-line", "data-badge": "content", "{c}" }
@@ -435,7 +459,13 @@ pub fn UpdateSheet() -> Element {
                     p { class: "update-notes", "{n}" }
                 }
                 if empty {
-                    p { class: "muted", {if m == SheetMode::History { tx::HISTORY_EMPTY } else { tx::NO_DETAILS }} }
+                    p { class: "muted",
+                        {match m {
+                            SheetMode::History => tx::HISTORY_EMPTY,
+                            SheetMode::Lessons => tx::LESSONS_EMPTY,
+                            _ => tx::NO_DETAILS,
+                        }}
+                    }
                 }
                 ol { class: "us-timeline",
                     for (i, (is_earlier, b)) in shown.into_iter().enumerate() {

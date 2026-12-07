@@ -279,6 +279,26 @@ instead of its own separate path filter. Any unknown path, including
 build. Content-only eligibility never bypasses validation, signing, or feed
 verification. Changing these rules requires adjusting the classifier tests.
 
+**Content on the release channels (Mohamed, 2026-12-07).** Stable, beta
+and alpha get new content without a release too: after a merge that changes
+`content/`, `.github/workflows/content-feed.yml` runs study-libs'
+`content-feed` action. For each feed it checks out the commit the feed's app
+was released from (tag `v<version>`), puts today's `content/` in it, and runs
+that commit's `steps-tools validate`, `ids check --base-pack <live pack>` and
+`packs build`, so the pack is one the installed app reads and its stylesheets
+are that app's own. A different pack becomes a content-only feed: the APK and
+Steps.app are carried (`--carry`), the build is `main`'s commit count, the
+`commit` stays the release's (the next release's "what's new" still counts
+`changes/` from it), and file names carry the build. The history entry is
+`steps-tools content changes --base-pack --head-pack` (new lectures, each new
+or changed lesson with its lecture, and per lecture how many cards and
+questions were added or changed; each line carries `scope` and `open`),
+which Settings › التحديثات › the content row lists as «الجديد في الدروس».
+Content the released tools refuse waits for the next release; nothing is
+published while Release runs, or if the feed changed while the job ran. Run
+it by hand with "Dry run" to see what it would publish. While a pack
+downloads, Settings shows its size, megabytes so far and the percentage.
+
 **Content-only feeds.** When everything merged since the build on the
 preview feed is under `content/index.yaml`, `content/program.yaml`, a course
 folder such as `content/cvs/`, `content/lessons/`,

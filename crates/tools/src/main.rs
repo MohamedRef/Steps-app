@@ -98,7 +98,7 @@ fn flag<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
 
 fn usage() -> ExitCode {
     eprintln!(
-        "usage: steps-tools <validate | anki | packs build | verdicts FILE | update … | refs | ids <list | check --base REF> | content <next-id | new-item | diff | preflight> | qbank sync --from FILE | counts [--write | --check] | vq <keygen | open DIR | seal DIR>> [--root DIR] (see the top of crates/tools/src/main.rs)"
+        "usage: steps-tools <validate | anki | packs build | verdicts FILE | update … | refs | ids <list | check --base REF> | content <next-id | new-item | diff | changes | preflight> | qbank sync --from FILE | counts [--write | --check] | vq <keygen | open DIR | seal DIR>> [--root DIR] (see the top of crates/tools/src/main.rs)"
     );
     ExitCode::from(2)
 }

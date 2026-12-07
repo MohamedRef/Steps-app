@@ -92,6 +92,8 @@ fn convert(lines: Vec<Line>) -> Res<Vec<Change>> {
             Ok(Change {
                 kind: l.kind,
                 text: UpdateNotes { en: l.en.trim().into(), ar_eg: l.ar_eg.trim().into() },
+                scope: None,
+                open: None,
             })
         })
         .collect()
@@ -121,7 +123,7 @@ pub fn from_title(title: &str) -> Option<Change> {
         _ => ChangeKind::Improved,
     };
     let en: String = t.chars().take(MAX_CHARS).collect();
-    Some(Change { kind, text: UpdateNotes { en, ..UpdateNotes::default() } })
+    Some(Change { kind, text: UpdateNotes { en, ..UpdateNotes::default() }, scope: None, open: None })
 }
 
 /// A pull request's title as the feed shows it: no "(#123)", "(Fixes

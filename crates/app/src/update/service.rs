@@ -83,6 +83,7 @@ impl Updater {
             content_build,
             content_at,
             content_check: None,
+            content_progress: None,
             history,
         };
         let (tx, _) = watch::channel(status);
@@ -410,8 +411,24 @@ impl Updater {
                     self.tx.send_modify(|s| s.content_check = Some(ContentCheck::Fetching));
                     let url = format!("{}/{}", self.feed_url(), asset.file);
                     let stop = || self.content_epoch.load(Ordering::SeqCst) != epoch;
-                    let bytes = get_limited_until(&url, asset.size, Duration::from_secs(10 * 60), &stop)
-                        .map_err(|f| (false, format!("{f:?}")))?;
+                    // Settings follows the download, told again each whole percent.
+                    let total = asset.size.max(1);
+                    self.tx.send_modify(|s| s.content_progress = Some(ContentProgress { done: 0, total }));
+                    let received = |done: u64| {
+                        self.tx.send_if_modified(|s| {
+                            let new = ContentProgress { done: done.min(total), total };
+                            let moved = s
+                                .content_progress
+                                .is_none_or(|old| old.done * 100 / total != new.done * 100 / total);
+                            if moved {
+                                s.content_progress = Some(new);
+                            }
+                            moved
+                        });
+                    };
+                    let bytes =
+                        get_limited_until(&url, asset.size, Duration::from_secs(10 * 60), &stop, &received)
+                            .map_err(|f| (false, format!("{f:?}")))?;
                     check_download(&asset, bytes.len() as u64, &sha256_hex(&bytes))
                         .map_err(|e| (false, e.to_string()))?;
                     bytes
@@ -448,6 +465,7 @@ impl Updater {
             };
             write_json(&self.dir, PACK_INFO, &info).map_err(|e| (false, e))
         })();
+        self.tx.send_if_modified(|s| s.content_progress.take().is_some());
         match result {
             Ok(()) => {
                 self.tx.send_modify(|s| s.content_waiting = true);

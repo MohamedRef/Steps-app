@@ -51,7 +51,7 @@ fn offer(build: u64, changes: Vec<BuildChanges>) -> Offer {
 }
 
 fn change(kind: ChangeKind, ar: &str) -> Change {
-    Change { kind, text: UpdateNotes { en: String::new(), ar_eg: ar.into() } }
+    Change { kind, text: UpdateNotes { en: String::new(), ar_eg: ar.into() }, scope: None, open: None }
 }
 
 fn release(build: u64, published_at: &str, changes: Vec<Change>, content_only: bool) -> BuildChanges {
@@ -439,6 +439,53 @@ fn the_changelog_folds_long_lists_and_older_builds() {
     // Tapping beside it closes it.
     app.tap("us-backdrop");
     assert!(!app.can_tap("us-backdrop"));
+}
+
+#[test]
+fn a_content_download_shows_its_size_and_how_far() {
+    let u = install(&dead_feed(), "0.1.0", 40, notify());
+    let mut app = open_updates();
+    let mb = 1024 * 1024;
+    u.set_status_for_tests(|s| {
+        s.phase = Phase::UpToDate;
+        s.content_check = Some(ContentCheck::Fetching);
+        s.content_progress = Some(crate::update::ContentProgress { done: 3 * mb, total: 12 * mb });
+    });
+    app.settle();
+    app.assert_has(tx::CONTENT_DOWNLOADING);
+    app.assert_has("12.0");
+    app.assert_has("25%");
+    app.assert_has(tx::CONTENT_ROW_FETCHING);
+    // Once the check is over, no bar is left behind.
+    u.set_status_for_tests(|s| s.content_check = Some(ContentCheck::New));
+    app.settle();
+    app.assert_lacks(tx::CONTENT_DOWNLOADING);
+}
+
+#[test]
+fn the_content_row_lists_only_what_changed_in_the_lessons() {
+    let u = install(&dead_feed(), "0.1.0", 41, notify());
+    let mut lesson = change(ChangeKind::New, "درس جديد في القلب: الصمامات");
+    lesson.scope = Some("cvs".into());
+    lesson.open = Some("cvs.L04.lesson9".into());
+    let app_line = change(ChangeKind::Improved, "زرار أوضح");
+    u.set_status_for_tests(|s| {
+        s.history = vec![
+            release(41, "2026-11-04T08:00:00Z", vec![lesson.clone(), app_line.clone()], false),
+            release(40, "2026-11-01T08:00:00Z", vec![app_line.clone()], false),
+        ];
+    });
+    let only = crate::update::sheet::lessons_only(&u.status().history);
+    assert_eq!(
+        (only.len(), only[0].changes.clone()),
+        (1, vec![lesson]),
+        "a build with no lesson line is left out"
+    );
+    let mut app = open_updates();
+    app.tap(tx::ROW_CONTENT);
+    app.assert_has(tx::LESSONS_NEWS);
+    app.assert_has("الصمامات");
+    app.assert_lacks("زرار أوضح");
 }
 
 #[test]
