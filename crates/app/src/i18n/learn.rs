@@ -240,6 +240,7 @@ pub const REMIND_FROM_HINT: &str = "افتح الدرس اللي التحشيش�
 pub const TIMER_NAME: &str = "عدّاد المذاكرة";
 pub const TIMER_SITTING: &str = "في الدرس ده:";
 pub const TIMER_TODAY: &str = "ذاكرت النهارده:";
+pub const TIMER_CLOCK: &str = "ذاكرت النهارده";
 pub const TIMER_GOAL: &str = "هدفك اليومي:";
 pub const TIMER_LEFT: &str = "فاضل لهدفك:";
 pub const TIMER_DONE: &str = "وصلت لهدف النهارده";

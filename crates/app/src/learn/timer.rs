@@ -153,6 +153,7 @@ fn words(t: TimerText) -> String {
         TimerText::Done => tx::TIMER_DONE_SHORT.into(),
         TimerText::Sitting(m) => format!("{} {}", tx::TIMER_SITTING, minutes(m)),
         TimerText::Today(m) => format!("{} {}", tx::TIMER_TODAY, minutes(m)),
+        TimerText::Clock => tx::TIMER_CLOCK.into(),
         TimerText::Goal(m) => format!("{} {}", tx::TIMER_GOAL, minutes(m)),
         TimerText::LeftLong(m) => format!("{} {}", tx::TIMER_LEFT, minutes(m)),
         TimerText::DoneLong => tx::TIMER_DONE.into(),
