@@ -44,6 +44,10 @@ static LESSON_TIME: GlobalSignal<BTreeMap<String, DayTime>> = Signal::global(loa
 /// Lesson time gathered on this device and not written yet.
 static UNSAVED: GlobalSignal<i64> = Signal::global(|| 0);
 
+/// Lesson time the page counted since the lesson opened or the last try-it
+/// answer: the most an answer's time can take back.
+static SINCE_ANSWER: GlobalSignal<i64> = Signal::global(|| 0);
+
 fn load_times() -> BTreeMap<String, DayTime> {
     crate::store::shared().settings_with_prefix::<DayTime>(PREFIX).into_iter().collect()
 }
@@ -111,9 +115,28 @@ pub(crate) fn preview(ms: u64) {
     LESSON_TIME.write().insert(own_key(), DayTime { day: today, ms });
 }
 
-/// An answer given inside a lesson: the log has its time already.
+/// An answer given inside a lesson: the log has its time already, so the
+/// lesson time gives back what it counted for it, never more (time in the
+/// background or idle was never counted).
 pub fn answered_in_lesson(took_ms: u32) {
-    add_lesson_time(-i64::from(took_ms), false);
+    let back = take_back(took_ms, *SINCE_ANSWER.peek());
+    *SINCE_ANSWER.write() = 0;
+    if back > 0 {
+        add_lesson_time(-back, false);
+    }
+}
+
+/// How much of an answer's `took_ms` comes off the lesson time: at most what
+/// the page counted since the previous answer.
+fn take_back(took_ms: u32, counted_ms: i64) -> i64 {
+    i64::from(took_ms).min(counted_ms).max(0)
+}
+
+/// Time the page counted on this lesson.
+fn counted(delta_ms: i64) {
+    let since = *SINCE_ANSWER.peek();
+    *SINCE_ANSWER.write() = since.saturating_add(delta_ms).max(0);
+    add_lesson_time(delta_ms, false);
 }
 
 /// Answer time in the log on `today`.
@@ -150,6 +173,7 @@ pub fn LessonTimer() -> Element {
         try_consume_context::<crate::store::Review>()
             .map_or(0, |r| answers_ms(&r.backend.borrow().log(), clock()))
     }));
+    use_hook(|| *SINCE_ANSWER.write() = 0);
     use_drop(|| add_lesson_time(0, true));
     let today = clock().today().0;
     let lessons = study_ui::today_ms(LESSON_TIME.read().values().copied(), today);
@@ -161,7 +185,7 @@ pub fn LessonTimer() -> Element {
             hidden: PREFS.read().hidden,
             text: words,
             on_hidden: set_hidden,
-            on_active: move |delta: i64| add_lesson_time(delta, false),
+            on_active: move |delta: i64| counted(delta),
         }
     }
 }
@@ -182,6 +206,25 @@ mod tests {
             ReviewEvent::new("c", Grade::Good, Origin::Study, clock.now_ms - 3 * 86_400_000, 99_000),
         ];
         assert_eq!(answers_ms(&log, clock), 60_000);
+    }
+
+    #[test]
+    fn an_answer_takes_back_only_lesson_time_the_page_counted() {
+        // Ten minutes open, eight of them in the background: two counted.
+        assert_eq!(take_back(600_000, 120_000), 120_000);
+        assert_eq!(take_back(20_000, 120_000), 20_000);
+        assert_eq!(take_back(20_000, 0), 0);
+        assert_eq!(take_back(20_000, -5), 0);
+    }
+
+    #[test]
+    fn a_day_record_adds_up_takes_back_and_restarts_each_day() {
+        let day = DayTime::default().add(100, 90_000).add(100, -30_000);
+        assert_eq!(day, DayTime { day: 100, ms: 60_000 });
+        assert_eq!(day.add(100, -999_999).ms, 0, "never below zero");
+        assert_eq!(day.add(101, 5_000), DayTime { day: 101, ms: 5_000 });
+        let devices = [day, DayTime { day: 100, ms: 30_000 }, DayTime { day: 99, ms: 1 }];
+        assert_eq!(study_ui::today_ms(devices, 100), 90_000);
     }
 
     #[test]
