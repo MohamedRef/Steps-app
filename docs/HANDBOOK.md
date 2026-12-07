@@ -155,6 +155,7 @@ On Linux the desktop app needs `libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev li
 | `cloud-deploy.yml` | after green CI on `main`, when `crates/server` or `crates/protocol` changed; or by hand | deploys Steps Cloud and checks sign-in answers |
 | `qbank-sync.yml` | weekly, through `daily.yml` | refreshes B&B videos and UWorld ids; opens a PR when they change ([QBANK.md](QBANK.md)) |
 | `release.yml` (Release) | by hand only | §10 |
+| `content-feed.yml` | push to `main` touching `content/**` + by hand (dry run option) | content-only update on the stable, beta and alpha feeds, built with the released app's tools (study-libs `content-feed`; RELEASE.md §5) |
 
 - Every apt install (nightly WebKitGTK libraries, `faketime`) goes through the shared study-libs action `.github/actions/apt-install` (pinned by commit), which moves apt to the first Ubuntu mirror that answers when the runner's own mirror or security.ubuntu.com is down (the 2026-11-30 nightly failed that way).
 - Every job installs Rust with `.github/actions/rust` (the version in `rust-toolchain.toml`, plus only its own `targets` and `components`), never a floating `stable`.
@@ -253,6 +254,8 @@ CI computes and applies calendar versions through the pinned study-libs release-
 4. Web and Cloud deploy by themselves after green CI on `main`.
 5. Update the README's version and links, and §12 here.
 
+**New content needs no release (Mohamed, 2026-12-07):** after a merge that changes `content/`, `content-feed.yml` publishes a content-only feed on stable, beta and alpha (the released app's tools build the pack, the app files are carried over, «الجديد في الدروس» lists the changed lessons). Only app code needs a release.
+
 **Updates:** installed apps update themselves from their channel's feed; Settings › التحديثات switches between preview, alpha, beta and stable without reinstalling. The manifest is Ed25519-signed and every file is checked against its SHA-256 and size. Every request (updates, Steps Cloud, Google sign-in) fails after 20 s without progress, and a failed check or download is retried as soon as Steps is back in front on Android. The Mac app needs `xattr -dr com.apple.quarantine /Applications/Steps.app` once after the first install (it is self-signed).
 
 ## 11. Look: icon, font, themes and styles
@@ -272,6 +275,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-12-07. New content reaches stable, beta and alpha without a release (Mohamed, from Batna #1561): `content-feed.yml` (study-libs `content-feed`) builds the pack with the released app's tools and publishes a content-only feed after each content merge; its "what's new" is `steps-tools content changes` (lessons and lectures added or changed, lines with `scope`/`open`, read by older apps as plain lines). Settings › التحديثات shows the content download (size, MB so far, percent), and the content row opens «الجديد في الدروس», only those lines by build (`SheetMode::Lessons`).
 
 2026-12-03. `alerts.yml` uses the shared study-libs `failure-alert` action and also watches CI on main, and `scripts/web/build.sh` fails before deploying when any web file passes 24 MiB, warning from 20 MiB (study-libs #63 `check-assets.py`).
 

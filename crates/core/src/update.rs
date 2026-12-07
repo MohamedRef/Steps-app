@@ -245,6 +245,20 @@ pub struct Change {
     /// The line itself; Egyptian Arabic is required.
     #[serde(flatten)]
     pub text: UpdateNotes,
+    /// The course a line is about (`cvs`): set on the lines a content-only
+    /// feed lists (`steps-tools content changes`), so «الجديد في الدروس»
+    /// shows only those. Older apps ignore it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scope: Option<String>,
+    /// The lesson or lecture the line is about (`cvs.L04.lesson2`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub open: Option<String>,
+}
+
+impl Change {
+    pub fn new(kind: ChangeKind, text: UpdateNotes) -> Self {
+        Self { kind, text, scope: None, open: None }
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]

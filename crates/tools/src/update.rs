@@ -6,7 +6,7 @@
 //! update keygen [--public-out FILE] [--force]
 //! update manifest --channel C [--version V] [--build N] [--commit SHA]
 //!                 --asset PLATFORM=PATH … [--notes-en T] [--notes-ar-eg T] [--out DIR]
-//!                 [--previous FEED/update.json] [--changes] [--carry PLATFORM …]
+//!                 [--previous FEED/update.json] [--changes | --lines FILE] [--carry PLATFORM …]
 //! update changes [--since COMMIT]          what the next build's "what's new" says
 //! update changes --gate BASE               fails unless HEAD adds a line (CI, #320)
 //! update channels [--version V] [--channel C] the feeds a release goes to
@@ -137,10 +137,23 @@ fn run_inner(root: &Path, args: &[String]) -> Res<String> {
                 })
                 .collect::<Res<Vec<_>>>()?;
             let mut entry = None;
-            if args.iter().any(|a| a == "--changes") {
-                let since = previous.as_ref().and_then(|m| m.commit.as_deref());
-                let found = changes::collect(root, since)?;
-                eprintln!("{} change(s) since {}", found.len(), since.unwrap_or("HEAD^"));
+            let lines = flag(args, "--lines");
+            if lines.is_some() || args.iter().any(|a| a == "--changes") {
+                let found = match lines {
+                    Some(file) => {
+                        let found: Vec<steps_core::update::Change> =
+                            serde_json::from_str(&read_text(Path::new(file))?)
+                                .map_err(|e| format!("--lines {file}: {e}"))?;
+                        eprintln!("{} line(s) from {file}", found.len());
+                        found
+                    }
+                    None => {
+                        let since = previous.as_ref().and_then(|m| m.commit.as_deref());
+                        let found = changes::collect(root, since)?;
+                        eprintln!("{} change(s) since {}", found.len(), since.unwrap_or("HEAD^"));
+                        found
+                    }
+                };
                 if notes == UpdateNotes::default() {
                     notes = changes::notes_from(&found);
                 }
@@ -350,11 +363,12 @@ pub fn write_manifest(
             UpdatePlatform::MacosArm64 | UpdatePlatform::MacosX86_64 => "Steps",
             UpdatePlatform::AndroidArm64 => "steps",
         };
-        // Preview builds all share one version, so the build number keeps
-        // each file name unique: replacing a live file mid-upload would hand
+        // Preview builds all share one version, and so do a release and the
+        // content-only feeds on top of it, so the build number keeps each
+        // file name unique: replacing a live file mid-upload would hand
         // devices still holding the old feed a 404 or a hash mismatch.
         let file = match channel {
-            Channel::Preview => {
+            _ if channel == Channel::Preview || !carried.is_empty() => {
                 format!("{stem}-{version}-b{build}-{}.{}", platform.as_str(), platform.extension())
             }
             _ => format!("{stem}-{version}-{}.{}", platform.as_str(), platform.extension()),

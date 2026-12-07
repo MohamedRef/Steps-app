@@ -39,6 +39,7 @@ fn status(phase: Phase, mode: Mode) -> Status {
         content_build: 0,
         content_at: None,
         content_check: None,
+        content_progress: None,
         history: Vec::new(),
     }
 }
@@ -77,6 +78,8 @@ fn app_and_content_notes_count_apart() {
         changes: vec![steps_core::update::Change {
             kind: steps_core::update::ChangeKind::New,
             text: UpdateNotes { en: String::new(), ar_eg: format!("بناء {build}") },
+            scope: None,
+            open: None,
         }],
         content_only,
     };
@@ -539,6 +542,8 @@ fn a_content_only_update_needs_no_install_and_says_what_came() {
         changes: vec![steps_core::update::Change {
             kind: steps_core::update::ChangeKind::New,
             text: UpdateNotes { en: String::new(), ar_eg: "أسئلة جديدة".into() },
+            scope: None,
+            open: None,
         }],
         content_only: true,
     };

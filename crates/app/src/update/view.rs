@@ -181,8 +181,13 @@ pub fn UpdatesSection() -> Element {
             }
         }
     };
-    let content_mode = if content_news { SheetMode::Updated } else { SheetMode::History };
-    let has_content_sub = s.as_ref().and_then(Status::content_ahead).is_some();
+    let content_mode = if content_news { SheetMode::Updated } else { SheetMode::Lessons };
+    let downloading = s
+        .as_ref()
+        .filter(|s| s.content_check == Some(ContentCheck::Fetching))
+        .and_then(|s| s.content_progress)
+        .map(|p| p.done * 100 / p.total.max(1));
+    let has_content_sub = s.as_ref().and_then(Status::content_ahead).is_some() || downloading.is_some();
     let content_sub = match s.as_ref().and_then(Status::content_ahead) {
         Some(c) => {
             let when = s.as_ref().and_then(|s| s.content_at).map(|at| {
@@ -236,7 +241,12 @@ pub fn UpdatesSection() -> Element {
                 span { class: "ur-text",
                     span { class: "ur-title", {tx::ROW_CONTENT} }
                     if has_content_sub {
-                        span { class: "ur-sub", {content_sub} }
+                        span { class: "ur-sub",
+                            {content_sub}
+                            if let Some(pc) = downloading {
+                                " · " {tx::CONTENT_ROW_FETCHING} " " bdi { dir: "ltr", "{pc}%" }
+                            }
+                        }
                     }
                 }
                 if content_news {
@@ -384,12 +394,20 @@ fn ContentResult(status: Status) -> Element {
         (false, Some(ContentCheck::Fetching)) => ("", tx::CONTENT_FETCHING),
         (false, None) => return rsx! {},
     };
+    let progress = status.content_progress.filter(|_| status.content_check == Some(ContentCheck::Fetching));
     // The same box as the app's half above, so the two read as a pair.
     rsx! {
         div { class: "update-state", role: "status", aria_live: "polite",
             p {
                 strong { {tx::RESULT_CONTENT} ": " }
                 strong { "{mark}" {line} }
+            }
+            if let Some(p) = progress {
+                // What is coming and its size, then the bar.
+                p { class: "muted small ur-part",
+                    {tx::CONTENT_DOWNLOADING} " · " bdi { dir: "ltr", {megabytes(p.total)} }
+                }
+                DownloadProgress { done: p.done, total: p.total }
             }
         }
     }

@@ -295,6 +295,14 @@ pub enum ContentCheck {
     /// of the check already shows).
     Fetching,
 }
+/// How far a content download is (Settings › Updates shows it).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ContentProgress {
+    /// Bytes so far, and the pack's signed size.
+    pub done: u64,
+    pub total: u64,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Status {
     pub off: Option<Off>,
@@ -318,6 +326,8 @@ pub struct Status {
     /// What the last check found for the lessons and questions, apart from
     /// the app's own `phase` (Settings shows both).
     pub content_check: Option<ContentCheck>,
+    /// The content pack downloading right now, and how far it is.
+    pub content_progress: Option<ContentProgress>,
     /// Every build's changes seen so far, newest first (changelog.rs).
     pub history: Vec<BuildChanges>,
 }

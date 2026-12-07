@@ -159,6 +159,25 @@ fn a_content_only_feed_carries_the_app_over() {
     );
     assert_eq!((m.build, m.ui_build), (45, Some(40)), "the look fits the app it carries");
 
+    // The content feed's entry is the lessons it brings (`--lines`).
+    let lines = dir.path().join("lines.json");
+    fs::write(&lines, r#"[{"kind":"new","ar_eg":"درس جديد: س","scope":"cvs","open":"cvs.L04.lesson9"}]"#)
+        .unwrap();
+    let third = dir.path().join("third").display().to_string();
+    let lines_arg = lines.display().to_string();
+    feed("46", &third, &["--previous", &previous, "--carry", "android-arm64", "--lines", &lines_arg])
+        .unwrap();
+    let t: UpdateManifest =
+        serde_json::from_slice(&fs::read(format!("{third}/{MANIFEST_FILE}")).unwrap()).unwrap();
+    let entry = &t.history[0];
+    assert!(entry.content_only && entry.build == 46, "{entry:?}");
+    assert_eq!(entry.changes[0].scope.as_deref(), Some("cvs"));
+    fs::write(&lines, "not json").unwrap();
+    assert!(
+        feed("47", &third, &["--previous", &previous, "--carry", "android-arm64", "--lines", &lines_arg])
+            .is_err()
+    );
+
     // The preview workflow verifies the feed it uploads: the carried APK
     // is on the release, not in the folder (seen on a preview run of the app Steps came from).
     let (pub_file, second) = (dir.path().join("k.pub"), Path::new(&second));

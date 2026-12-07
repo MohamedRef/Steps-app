@@ -204,6 +204,8 @@ fn history_drops_old_builds_to_stay_small() {
                     en: format!("Cardiology lesson {build}.{i:03} {}", "x".repeat(100)),
                     ar_eg: "درس".into(),
                 },
+                scope: None,
+                open: None,
             })
             .collect(),
         ..entry(build)
