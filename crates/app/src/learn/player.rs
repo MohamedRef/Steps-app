@@ -208,7 +208,7 @@ pub fn Player(lesson: Lesson, lecture_title: String) -> Element {
                 }
                 StepMeter { current: i + 1, question_steps }
                 span { class: "muted small ls-count num-ltr", "{i + 1}/{n}" }
-                super::timer::LessonTimer {}
+                super::timer::LessonTimer { lesson: id.clone() }
                 super::reading::ReadingButton { open: read_open }
                 button {
                     class: "ls-view",

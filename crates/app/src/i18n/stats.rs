@@ -61,7 +61,7 @@ pub fn same(week: bool) -> String {
 }
 pub const ACTIVITY: &str = "جلساتك على مدار الفترة";
 pub const ACTIVITY_UNIT: &str = "دقيقة / يوم";
-pub const ACTIVITY_HINT: &str = "افتح خطة الامتحان والأيام الجاية";
+pub const TIME_HINT: &str = "افتح وقتي: الأيام والساعات والمواد";
 pub const ACTIVITY_EMPTY: &str = "مفيش مذاكرة متسجّلة في الفترة دي لسه.";
 pub const DAYS_STUDIED: &str = "أيام ذاكرت فيهم";
 pub const MINUTES: &str = "دقيقة تركيز";

@@ -9,6 +9,7 @@ mod demo;
 mod mistakes;
 mod period;
 mod scores;
+pub mod time;
 mod uworld;
 pub use uworld::reload as reload_uworld;
 
@@ -86,6 +87,8 @@ impl StudyData {
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Tab {
+    /// The study time dashboard ("وقتي").
+    Time,
     Progress,
     Mistakes,
     Plan,
@@ -97,6 +100,7 @@ impl Tab {
         // STEPS_STATS_TAB=plan opens that tab (previews and screenshots).
         match std::env::var("STEPS_STATS_TAB").ok()?.as_str() {
             "mistakes" => Some(Tab::Mistakes),
+            "time" => Some(Tab::Time),
             "plan" => Some(Tab::Plan),
             "scores" => Some(Tab::Scores),
             _ => None,
@@ -116,7 +120,7 @@ pub fn open(mut ui: crate::Ui, tab: Tab) {
 
 #[component]
 pub fn Stats() -> Element {
-    let mut tab = use_signal(|| WANT.write().take().or_else(Tab::from_env).unwrap_or(Tab::Progress));
+    let mut tab = use_signal(|| WANT.write().take().or_else(Tab::from_env).unwrap_or(Tab::Time));
     // Asked for a tab while already here (the planner's progress card).
     use_effect(move || {
         if let Some(t) = WANT() {
@@ -129,6 +133,7 @@ pub fn Stats() -> Element {
     let data = std::rc::Rc::new(StudyData::load(&*review.backend.borrow()));
     let current = *tab.read();
     let tabs = [
+        (Tab::Time, crate::i18n::time::TAB),
         (Tab::Progress, tx::TAB_PROGRESS),
         (Tab::Mistakes, tx::TAB_MISTAKES),
         (Tab::Plan, tx::TAB_PLAN),
@@ -155,6 +160,7 @@ pub fn Stats() -> Element {
             p { class: "note", {tx::DEMO} }
         }
         match current {
+            Tab::Time => rsx! { time::TimeTab { data: data.clone() } },
             Tab::Progress => rsx! { Progress { data: data.clone() } },
             Tab::Mistakes => rsx! { mistakes::Mistakes { data: data.clone() } },
             Tab::Plan => rsx! { Planner { data: data.clone() } },

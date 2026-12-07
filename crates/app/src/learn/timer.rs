@@ -5,11 +5,15 @@
 //!
 //! Today's time is the answer time already in the review log (study,
 //! questions, cases, oral, on every device) plus the active time spent on
-//! lesson pages. Lesson time is one synced setting per device
-//! (`study_time.<device>`, a `study_ui::DayTime`), so the phone and the Mac
-//! add up and never overwrite each other. An answer given inside a lesson
-//! (a try-it step) is in the log already, so its time comes off the lesson
+//! lesson pages. Lesson time is kept per device and study day as a synced
+//! setting (`study_log.<device>.<day>`, a `study_ui::time_stats::DayLog`:
+//! milliseconds per lesson and hour), so the phone and the Mac add up,
+//! never overwrite each other, and the time dashboard (`stats::time`) can
+//! show every day, lesson and hour. An answer given inside a lesson (a
+//! try-it step) is in the log already, so its time comes off the lesson
 //! time. Whether the numbers show is a synced setting too (`study_timer`).
+//! Builds before the dashboard kept only today's total in
+//! `study_time.<device>`; today's is carried over once.
 //!
 //! Adapted from batna-app main: crates/app/src/learn/timer.rs.
 
@@ -19,12 +23,15 @@ use dioxus::prelude::*;
 use serde::{Deserialize, Serialize};
 use steps_core::review::StudyStore;
 use steps_core::stats::Clock;
-use study_ui::{DayTime, TimerText};
+use study_ui::TimerText;
+use study_ui::time_stats::DayLog;
 
 use crate::i18n::count::{MINUTE, count};
 use crate::i18n::learn as tx;
 
-const PREFIX: &str = "study_time.";
+pub const PREFIX: &str = "study_log.";
+/// Today's total from builds before the per-lesson log.
+const OLD_PREFIX: &str = "study_time.";
 const PREFS_KEY: &str = "study_timer";
 /// Lesson time is written once a minute of it has gathered, and on leaving.
 const SAVE_EVERY_MS: i64 = 60_000;
@@ -38,8 +45,11 @@ pub struct TimerPrefs {
 pub static PREFS: GlobalSignal<TimerPrefs> =
     Signal::global(|| crate::store::shared().setting(PREFS_KEY).unwrap_or_default());
 
-/// Every device's lesson time, by setting key.
-static LESSON_TIME: GlobalSignal<BTreeMap<String, DayTime>> = Signal::global(load_times);
+/// Every device's lesson time per day, by setting key.
+static LESSON_TIME: GlobalSignal<BTreeMap<String, DayLog>> = Signal::global(load_times);
+
+/// The lesson open on this device, which its page time goes to.
+static LESSON: GlobalSignal<String> = Signal::global(String::new);
 
 /// Lesson time gathered on this device and not written yet.
 static UNSAVED: GlobalSignal<i64> = Signal::global(|| 0);
@@ -48,20 +58,47 @@ static UNSAVED: GlobalSignal<i64> = Signal::global(|| 0);
 /// answer: the most an answer's time can take back.
 static SINCE_ANSWER: GlobalSignal<i64> = Signal::global(|| 0);
 
-fn load_times() -> BTreeMap<String, DayTime> {
-    crate::store::shared().settings_with_prefix::<DayTime>(PREFIX).into_iter().collect()
+fn load_times() -> BTreeMap<String, DayLog> {
+    let store = crate::store::shared();
+    let mut times: BTreeMap<String, DayLog> =
+        store.settings_with_prefix::<DayLog>(PREFIX).into_iter().collect();
+    // Carry today's total from an older build over once, as lesson time
+    // with no lesson (the dashboard counts it, unplaced).
+    let today = clock().today().0;
+    let own = own_key(today);
+    if !times.contains_key(&own)
+        && let Some(old) = store.setting::<study_ui::DayTime>(&format!("{OLD_PREFIX}{}", store.device()))
+        && old.day == today
+        && old.ms > 0
+    {
+        let mut log = DayLog::new(today);
+        log.add("", hour_now(), old.ms as i64);
+        times.insert(own, log);
+    }
+    times
 }
 
-fn own_key() -> String {
-    format!("{PREFIX}{}", crate::store::shared().device())
+/// Every device's lesson-page time, every day (the time dashboard).
+pub fn day_logs() -> Vec<DayLog> {
+    LESSON_TIME.read().values().cloned().collect()
+}
+
+fn own_key(day: i32) -> String {
+    format!("{PREFIX}{}.{day}", crate::store::shared().device())
+}
+
+/// The local hour now (0–23).
+fn hour_now() -> u8 {
+    let local = crate::store::zone().local_ms(crate::store::now_ms());
+    (local.div_euclid(3_600_000).rem_euclid(24)) as u8
 }
 
 /// After a sync or restore. This device's own unsaved time stays.
 pub fn reload() {
     let fresh = load_times();
-    let own = own_key();
+    let own = own_key(clock().today().0);
     let mut times = LESSON_TIME.write();
-    let mine = times.get(&own).copied();
+    let mine = times.get(&own).cloned();
     *times = fresh;
     if let Some(mine) = mine {
         times.insert(own, mine);
@@ -90,12 +127,13 @@ fn clock() -> Clock {
 /// back) and writes it once enough has gathered, or when `flush`.
 pub fn add_lesson_time(delta_ms: i64, flush: bool) {
     let today = clock().today().0;
-    let key = own_key();
+    let key = own_key(today);
+    let lesson = LESSON.peek().clone();
     let record = {
         let mut times = LESSON_TIME.write();
-        let entry = times.entry(key.clone()).or_default();
-        *entry = entry.add(today, delta_ms);
-        *entry
+        let entry = times.entry(key.clone()).or_insert_with(|| DayLog::new(today));
+        entry.add(&lesson, hour_now(), delta_ms);
+        entry.clone()
     };
     let pending = *UNSAVED.peek() + delta_ms.abs();
     if flush || pending >= SAVE_EVERY_MS {
@@ -112,7 +150,9 @@ pub fn add_lesson_time(delta_ms: i64, flush: bool) {
 #[cfg(test)]
 pub(crate) fn preview(ms: u64) {
     let today = clock().today().0;
-    LESSON_TIME.write().insert(own_key(), DayTime { day: today, ms });
+    let mut log = DayLog::new(today);
+    log.add("", hour_now(), ms as i64);
+    LESSON_TIME.write().insert(own_key(today), log);
 }
 
 /// An answer given inside a lesson: the log has its time already, so the
@@ -164,9 +204,9 @@ fn words(t: TimerText) -> String {
     }
 }
 
-/// The timer in the lesson bar.
+/// The timer in the lesson bar; its time goes to `lesson`.
 #[component]
-pub fn LessonTimer() -> Element {
+pub fn LessonTimer(lesson: String) -> Element {
     let review = try_use_context::<crate::store::Review>();
     let revision = review.as_ref().map(|r| (r.revision)());
     let answers = use_memo(use_reactive!(|(revision)| {
@@ -175,9 +215,14 @@ pub fn LessonTimer() -> Element {
             .map_or(0, |r| answers_ms(&r.backend.borrow().log(), clock()))
     }));
     use_hook(|| *SINCE_ANSWER.write() = 0);
+    if *LESSON.peek() != lesson {
+        // A new lesson: what the last one gathered is written under its id first.
+        add_lesson_time(0, true);
+        *LESSON.write() = lesson.clone();
+    }
     use_drop(|| add_lesson_time(0, true));
     let today = clock().today().0;
-    let lessons = study_ui::today_ms(LESSON_TIME.read().values().copied(), today);
+    let lessons: u64 = LESSON_TIME.read().values().filter(|l| l.day == today).map(DayLog::total_ms).sum();
     let goal = crate::plan::SETTINGS.read().daily_minutes.clamp(5, 720);
     rsx! {
         study_ui::StudyTimer {
@@ -219,13 +264,14 @@ mod tests {
     }
 
     #[test]
-    fn a_day_record_adds_up_takes_back_and_restarts_each_day() {
-        let day = DayTime::default().add(100, 90_000).add(100, -30_000);
-        assert_eq!(day, DayTime { day: 100, ms: 60_000 });
-        assert_eq!(day.add(100, -999_999).ms, 0, "never below zero");
-        assert_eq!(day.add(101, 5_000), DayTime { day: 101, ms: 5_000 });
-        let devices = [day, DayTime { day: 100, ms: 30_000 }, DayTime { day: 99, ms: 1 }];
-        assert_eq!(study_ui::today_ms(devices, 100), 90_000);
+    fn a_day_log_adds_up_per_lesson_and_takes_back() {
+        let mut day = DayLog::new(100);
+        day.add("hb.L01.l1", 9, 90_000);
+        day.add("hb.L01.l1", 9, -30_000);
+        day.add("hb.L02.l1", 10, 30_000);
+        assert_eq!(day.total_ms(), 90_000);
+        day.add("hb.L01.l1", 9, -999_999);
+        assert_eq!(day.total_ms(), 30_000, "never below zero");
     }
 
     #[test]
