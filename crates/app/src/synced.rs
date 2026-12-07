@@ -16,6 +16,7 @@ pub fn reload() {
     crate::bank::reload_history();
     crate::learn::reload();
     crate::weak::reload();
+    crate::learn::timer::reload();
     crate::qbank::reload();
     crate::stats::reload_uworld();
     crate::courses::reload();
