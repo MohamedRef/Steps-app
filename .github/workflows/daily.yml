@@ -45,7 +45,7 @@ jobs:
         run: |
           now="$(date -u +%s)"
           # workflow:hours since its last run on main
-          for item in nightly.yml:20 mac.yml:20 steps-android-preview.yml:20 settings-browser.yml:20 \
+          for item in nightly.yml:20 mac.yml:20 settings-browser.yml:20 \
             android-webview-regression.yml:20 qbank-sync.yml:160; do
             wf="${item%%:*}" every="${item##*:}"
             last="$(gh run list --workflow "$wf" --branch main --limit 1 --json createdAt --jq '.[0].createdAt // empty')"

@@ -147,7 +147,7 @@ On Linux the desktop app needs `libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev li
 | `screens-browser.yml` | every PR | lesson and study browser check |
 | `nightly.yml` (Nightly checks) | daily (see below) + by hand | Android arm64, web wasm32 and Worker compiles; the 90% coverage gate; tests on later dates; README and §12 counts within 5% of the content |
 | `mac.yml` (Mac) | daily + by hand | Mac clippy, tests and `dx bundle`; never on PRs, Mac runners are slow |
-| `steps-android-preview.yml` | daily when `main` moved + by hand | signed preview APK on the `steps-preview` prerelease; PRs touching `android/` build it as a check. It and `release.yml` build the APK through `scripts/android-bundle.sh`, which also has Gradle search Google's mirror of Maven Central (an init script in `~/.gradle/init.d`) and, when Gradle still couldn't fetch, runs Gradle again in dx's project with `--refresh-dependencies`, after 1 and 3 minutes. Every job that bundles (these two and `mac.yml`) gets dx from `.github/actions/dx`: the Actions cache, keyed by version, OS and architecture, else a prebuilt download on Linux (with the job's token) or a build from source on macOS |
+| `steps-android-preview.yml` | by hand only (no schedule since 2026-12-07: releases carry every change; `daily.yml` no longer starts it) | signed preview APK on the `steps-preview` prerelease; PRs touching `android/` build it as a check. It and `release.yml` build the APK through `scripts/android-bundle.sh`, which also has Gradle search Google's mirror of Maven Central (an init script in `~/.gradle/init.d`) and, when Gradle still couldn't fetch, runs Gradle again in dx's project with `--refresh-dependencies`, after 1 and 3 minutes. Every job that bundles (these two and `mac.yml`) gets dx from `.github/actions/dx`: the Actions cache, keyed by version, OS and architecture, else a prebuilt download on Linux (with the job's token) or a build from source on macOS |
 | `settings-browser.yml`, `android-webview-regression.yml` | daily + by hand | Settings browser check; Android WebView renderer-loss tests |
 | `daily.yml` | after every CI run | starts each platform workflow above that hasn't run on `main` for 20 hours (QBank sync: a week), and opens "Nightly checks have not run for 36 hours" when that happens |
 | `alerts.yml` | after CI on main, platform and deploy runs | opens "<workflow> failed on main" and closes it when the next run passes; runs started by hand are skipped (study-libs `failure-alert`) |
@@ -249,7 +249,7 @@ CI computes and applies calendar versions through the pinned study-libs release-
 
 **Release day:**
 1. A PR sets the new `version` in `Cargo.toml` with its `changes/` line; merge it.
-2. On that commit of `main`: Nightly checks, Mac and Android preview are best green (the Release only warns if Nightly or Mac didn't run green on it; since 2026-11-26 the flow matches Batna and Kabar). A dry run (tick "Dry run") is optional.
+2. On that commit of `main`: Nightly checks and Mac are best green (the Release only warns if Nightly or Mac didn't run green on it; since 2026-11-26 the flow matches Batna and Kabar). A dry run (tick "Dry run") is optional.
 3. Actions › Release (publishes by default; "Dry run" unticked). It builds the content pack, the signed APK and Steps.app, and publishes the `steps-v<version>` release (`steps-<version>.apk`, `Steps-<version>-mac.zip`) and the signed channel feed (`steps-alpha`, …).
 4. Web and Cloud deploy by themselves after green CI on `main`.
 5. Update the README's version and links, and §12 here.
@@ -275,6 +275,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-12-07. The Android preview APK runs by hand only (Mohamed: releases carry every change now): its nightly cron is gone and `daily.yml` no longer starts it; pull requests touching the Android glue still build it as a check. `release.yml` saves the `steps-android-preview` Rust cache itself, since the preview no longer warms it.
 
 2026-12-07. A quiet study timer sits in the lesson bar (Mohamed; shared `study_ui::StudyTimer`, study-libs #66; `learn/timer.rs`, adapted from Batna): a thin ring fills toward the planner's `daily_minutes`, with today's minutes and «فاضل N» beside it; in a narrow bar (`.ls-bar` is the `study-bar` container) the minutes sit inside the ring, and in focus mode the ring is alone. A press opens a popover card (this lesson, today, goal, left) with «اخفي العدّاد» (synced setting `study_timer`). Today = answer time in the review log + active lesson-page time, one synced setting per device (`study_time.<device>`, `DayTime`; try-it answers come off it). The page script counts only visible, focused time with input in the last 3 minutes; going idle keeps the first minute. study-ui is pinned to study-libs main `2307ce8`.
 

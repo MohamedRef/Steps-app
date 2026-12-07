@@ -31,7 +31,7 @@ Releases are on GitHub as `steps-v<version>` ([releases](https://github.com/Moha
 
 After the first install, later versions arrive over the air.
 
-**Alpha** is the default update channel for every build, including preview APKs, unless a channel has already been chosen in Settings. It follows published releases through the `steps-alpha` feed. **Preview** follows the CI builds of `main` on `steps-preview`, built nightly when `main` moved or on demand from Actions › Android preview APK › Run workflow. To receive those builds and their content updates, open الإعدادات › التحديثات and pick «معاينة» (preview); installing a preview APK alone does not select the preview channel. A preview left on alpha follows the alpha feed instead. Settings › التحديثات switches between preview, alpha, beta or stable without reinstalling (RELEASE.md §5).
+**Alpha** is the default update channel for every build, including preview APKs, unless a channel has already been chosen in Settings. It follows published releases through the `steps-alpha` feed. **Preview** follows the CI builds of `main` on `steps-preview`, built only on demand (since 2026-12-07) from Actions › Android preview APK › Run workflow. To receive those builds and their content updates, open الإعدادات › التحديثات and pick «معاينة» (preview); installing a preview APK alone does not select the preview channel. A preview left on alpha follows the alpha feed instead. Settings › التحديثات switches between preview, alpha, beta or stable without reinstalling (RELEASE.md §5).
 
 Each update says what changed (from `changes/*.yaml`, RELEASE.md §5): before installing, once after, and in Settings › التحديثات › سجل التغييرات.
 

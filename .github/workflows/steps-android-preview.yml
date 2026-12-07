@@ -6,10 +6,9 @@ name: Android preview APK
 # .github/workflows/android-preview.yml (scripts/android-check-apk.sh runs on
 # every build).
 #
-# When: once a night (only if main moved since the build on the feed) and
-# by hand (Actions › Android preview APK › Run workflow), Mohamed's choice on
-# 2026-11-04. It no longer runs on every push to main. Pull requests that
-# touch the Android glue still build it as a check (nothing is published).
+# When: by hand only (Actions › Android preview APK › Run workflow), Mohamed
+# 2026-12-07; it was nightly before. Pull requests that touch the Android
+# glue still build it as a check (nothing is published).
 #
 # Builds from main are signed with the permanent *release* keys (repo secrets
 # from scripts/release-secrets.sh): the APK with the release keystore and the
@@ -28,10 +27,10 @@ name: Android preview APK
 # build once Settings › Updates is set to «معاينة» (preview); until the first
 # alpha ships there is no alpha feed to follow (#106, the release notes say so).
 
+# Mohamed, 2026-12-07: no schedule any more. Releases (stable, beta, alpha)
+# carry every change now, so the preview is built only by hand (Actions ›
+# Android preview APK › Run workflow) when a test build is wanted.
 on:
-  schedule:
-    # 01:01 UTC = 03:01 in Cairo.
-    - cron: "2 1 * * *"
   pull_request:
     branches: [main]
     paths:
