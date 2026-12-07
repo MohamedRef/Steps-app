@@ -376,7 +376,7 @@ jobs:
               exit 1
             fi
           fi
-          NOTES="Preview build of ${GITHUB_SHA::7}, signed with the release key, so it installs over the alpha and back. Install: download steps-preview.apk on the phone or tablet and allow installs from your browser. To get each nightly build (and new lectures) by itself: after installing, open الإعدادات › التحديثات and pick «معاينة». Every build starts on the alpha channel, which has no builds until the first alpha. Releases are the steps-v* alphas."
+          NOTES="Preview build of ${GITHUB_SHA::7}, signed with the release key, so it installs over the alpha and back. Install: download steps-preview.apk on the phone or tablet and allow installs from your browser. To get each preview build (and new lectures) by itself: after installing, open الإعدادات › التحديثات and pick «معاينة». Every build starts on the alpha channel, which has no builds until the first alpha. Releases are the steps-v* alphas."
           # The release stays in place and only its tag and files change, so
           # the download link and the update feed never 404.
           if gh release view "$TAG" >/dev/null 2>&1; then
