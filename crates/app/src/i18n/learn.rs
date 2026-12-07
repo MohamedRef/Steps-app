@@ -235,3 +235,24 @@ pub const REMIND: &str = "افتكر التحشيشة";
 pub const REMIND_LIST: &str = "افتكرها";
 pub const REMIND_FROM: &str = "من درس";
 pub const REMIND_FROM_HINT: &str = "افتح الدرس اللي التحشيشة دي اتشرحت فيه";
+
+// The study timer in the lesson bar (learn/timer.rs).
+pub const TIMER_NAME: &str = "عدّاد المذاكرة";
+pub const TIMER_SITTING: &str = "في الدرس ده:";
+pub const TIMER_TODAY: &str = "ذاكرت النهارده:";
+pub const TIMER_CLOCK: &str = "ذاكرت النهارده";
+pub const TIMER_GOAL: &str = "هدفك اليومي:";
+pub const TIMER_LEFT: &str = "فاضل لهدفك:";
+pub const TIMER_DONE: &str = "وصلت لهدف النهارده";
+pub const TIMER_DONE_SHORT: &str = "وصلت للهدف";
+pub const TIMER_PAUSES: &str = "بيقف لوحده لما تسيب التطبيق أو تبعد عنه شوية.";
+pub const TIMER_HIDE: &str = "اخفي العدّاد";
+pub const TIMER_SHOW: &str = "اظهر العدّاد";
+/// The pill's minutes, short ("25 د").
+pub fn timer_short(minutes: u32) -> String {
+    format!("{minutes} د")
+}
+/// The pill's quiet second part ("فاضل 35").
+pub fn timer_left_short(minutes: u32) -> String {
+    format!("فاضل {minutes}")
+}

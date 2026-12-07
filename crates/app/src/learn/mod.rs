@@ -19,6 +19,7 @@ pub mod reading;
 mod remind;
 mod steps;
 mod text;
+pub(crate) mod timer;
 pub use text::Rich;
 mod tree;
 

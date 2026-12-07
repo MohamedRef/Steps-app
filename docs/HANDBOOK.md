@@ -276,6 +276,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-07. A quiet study timer sits in the lesson bar (Mohamed; shared `study_ui::StudyTimer`, study-libs #66; `learn/timer.rs`, adapted from Batna): a thin ring fills toward the planner's `daily_minutes`, with today's minutes and «فاضل N» beside it; in a narrow bar (`.ls-bar` is the `study-bar` container) the minutes sit inside the ring, and in focus mode the ring is alone. A press opens a popover card (this lesson, today, goal, left) with «اخفي العدّاد» (synced setting `study_timer`). Today = answer time in the review log + active lesson-page time, one synced setting per device (`study_time.<device>`, `DayTime`; try-it answers come off it). The page script counts only visible, focused time with input in the last 3 minutes; going idle keeps the first minute. study-ui is pinned to study-libs main `2307ce8`.
+
 2026-12-07. New content reaches stable, beta and alpha without a release (Mohamed, from Batna #1561): `content-feed.yml` (study-libs `content-feed`) builds the pack with the released app's tools and publishes a content-only feed after each content merge; its "what's new" is `steps-tools content changes` (lessons and lectures added or changed, lines with `scope`/`open`, read by older apps as plain lines). Settings › التحديثات shows the content download (size, MB so far, percent), and the content row opens «الجديد في الدروس», only those lines by build (`SheetMode::Lessons`).
 
 2026-12-03. `alerts.yml` uses the shared study-libs `failure-alert` action and also watches CI on main, and `scripts/web/build.sh` fails before deploying when any web file passes 24 MiB, warning from 20 MiB (study-libs #63 `check-assets.py`).

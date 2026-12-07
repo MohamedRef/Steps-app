@@ -914,6 +914,13 @@ button.ls-slot:hover { border-color: var(--accent); }
   .ls-bar:has(.study-focus-toggle) { gap: var(--sp-2); }
   .ls-bar:has(.study-focus-toggle) .ls-count { display: none; }
 }
+/* The study timer picks its shape from the room the bar has (study-ui's
+   study-bar container); on phones, with its dial in the bar too, the gaps
+   tighten. */
+.ls-bar { container: study-bar / inline-size; }
+@media (max-width: 459.98px) {
+  .ls-bar:has(.study-timer) { gap: var(--sp-1); }
+}
 .ls-read-aa {
   inline-size: var(--target);
   block-size: var(--target);
