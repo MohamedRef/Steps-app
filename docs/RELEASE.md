@@ -137,7 +137,7 @@ other and keeps the data.
    (`scripts/version.sh release`). Before you press Release, on the
    commit of `main` it will build (#341, #342):
    - **Nightly checks** and **Mac** are best green
-     (`daily.yml` usually has run them). Since 2026-11-26 (Mohamed: one
+     (their nightly schedules usually have run them). Since 2026-11-26 (Mohamed: one
      release flow for Batna, Kabar and Steps) the Release only warns when
      Nightly checks or Mac has no green run on the commit; it builds and
      checks both platforms itself.
