@@ -276,6 +276,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-12. The WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first, since Maven Central answers 429 to busy runners (as `scripts/android-bundle.sh` already does).
+
 2026-12-12. The new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
 
 2026-12-12. Tidy Actions: `alerts.yml` and `daily.yml` are gone; each watched workflow ends with an `Alert if main breaks` job (study-libs #71), and the platform runs start from their own schedules, which GitHub fires again; about half the runs in the Actions list disappear. Actions moved to Node 24 versions and every job has a clear name (§6).
