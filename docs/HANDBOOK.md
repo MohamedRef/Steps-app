@@ -147,13 +147,11 @@ On Linux the desktop app needs `libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev li
 | `screens-browser.yml` | every PR | lesson and study browser check |
 | `nightly.yml` (Nightly checks) | daily (see below) + by hand | Android arm64, web wasm32 and Worker compiles; the 90% coverage gate; tests on later dates; README and §12 counts within 5% of the content |
 | `mac.yml` (Mac) | daily + by hand | Mac clippy, tests and `dx bundle`; never on PRs, Mac runners are slow |
-| `steps-android-preview.yml` | by hand only (no schedule since 2026-12-07: releases carry every change; `daily.yml` no longer starts it) | signed preview APK on the `steps-preview` prerelease; PRs touching `android/` build it as a check. It and `release.yml` build the APK through `scripts/android-bundle.sh`, which also has Gradle search Google's mirror of Maven Central (an init script in `~/.gradle/init.d`) and, when Gradle still couldn't fetch, runs Gradle again in dx's project with `--refresh-dependencies`, after 1 and 3 minutes. Every job that bundles (these two and `mac.yml`) gets dx from `.github/actions/dx`: the Actions cache, keyed by version, OS and architecture, else a prebuilt download on Linux (with the job's token) or a build from source on macOS |
+| `steps-android-preview.yml` | by hand only (no schedule since 2026-12-07: releases carry every change) | signed preview APK on the `steps-preview` prerelease; PRs touching `android/` build it as a check. It and `release.yml` build the APK through `scripts/android-bundle.sh`, which also has Gradle search Google's mirror of Maven Central (an init script in `~/.gradle/init.d`) and, when Gradle still couldn't fetch, runs Gradle again in dx's project with `--refresh-dependencies`, after 1 and 3 minutes. Every job that bundles (these two and `mac.yml`) gets dx from `.github/actions/dx`: the Actions cache, keyed by version, OS and architecture, else a prebuilt download on Linux (with the job's token) or a build from source on macOS |
 | `settings-browser.yml`, `android-webview-regression.yml` | daily + by hand | Settings browser check; Android WebView renderer-loss tests |
-| `daily.yml` | after every CI run | starts each platform workflow above that hasn't run on `main` for 20 hours (QBank sync: a week), and opens "Nightly checks have not run for 36 hours" when that happens |
-| `alerts.yml` | after CI on main, platform and deploy runs | opens "<workflow> failed on main" and closes it when the next run passes; runs started by hand are skipped (study-libs `failure-alert`) |
 | `web-deploy.yml` | after green CI on `main`, when app or content changed, and after a release | deploys the web app to `https://steps-web.hamorefaat85.workers.dev` |
 | `cloud-deploy.yml` | after green CI on `main`, when `crates/server` or `crates/protocol` changed; or by hand | deploys Steps Cloud and checks sign-in answers |
-| `qbank-sync.yml` | weekly, through `daily.yml` | refreshes B&B videos and UWorld ids; opens a PR when they change ([QBANK.md](QBANK.md)) |
+| `qbank-sync.yml` | weekly (Mondays) + by hand | refreshes B&B videos and UWorld ids; opens a PR when they change ([QBANK.md](QBANK.md)) |
 | `release.yml` (Release) | by hand only | §10 |
 | `content-feed.yml` | push to `main` touching `content/**` + by hand (dry run option) | content-only update on the stable, beta and alpha feeds, built with the released app's tools (study-libs `content-feed`; RELEASE.md §5) |
 
@@ -161,7 +159,9 @@ On Linux the desktop app needs `libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev li
 - Every job installs Rust with `.github/actions/rust` (the version in `rust-toolchain.toml`, plus only its own `targets` and `components`), never a floating `stable`.
 - A PR waits only on CI and the screens check.
 - A newer push to a branch cancels its older run, on `main` too.
-- GitHub has never fired this repo's `schedule:` triggers, so `daily.yml` starts the platform runs after CI instead. The `schedule:` lines stay in case GitHub ever fires them.
+- GitHub's `schedule:` triggers fire for this repo since 2026-11-30 (every night since 2026-12-03), so the platform runs start from their own schedules; `daily.yml`, which started them after CI while the cron was silent, was removed on 2026-12-12.
+- Every watched workflow (CI, Nightly checks, Mac, the Settings check, the WebView regression, QBank sync and both deploys) ends with an `Alert if main breaks` job (study-libs `failure-alert`): when it fails on `main` it opens one "<workflow> failed on main" issue (or comments on it), and the next pass closes it; pull requests, cancelled runs and runs started by hand are left alone. It is a job inside each workflow, not a separate `workflow_run` workflow, so the Actions list shows real runs only (2026-12-12). A new workflow nobody watches gets the same last job.
+- Actions are pinned by commit on Node 24 versions (`actions/upload-artifact` v7, `download-artifact` v8, `setup-gradle` v6 with `cache-provider: basic`, the open-source cache).
 - A run that still says "in progress" after its jobs finished, and answers "run not running" to Cancel, is GitHub recording the end late (5 to 30 minutes). Don't re-run or push for it.
 - No alert issue doesn't prove a platform run happened. Before a release, look at the runs themselves.
 
@@ -275,6 +275,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-12-12. Tidy Actions: `alerts.yml` and `daily.yml` are gone; each watched workflow ends with an `Alert if main breaks` job (study-libs #71), and the platform runs start from their own schedules, which GitHub fires again; about half the runs in the Actions list disappear. Actions moved to Node 24 versions and every job has a clear name (§6).
 
 2026-12-07. Study time dashboard (Mohamed): Stats opens on a new «وقتي» tab (shared `study_ui::TimeDashboard` + `study_ui::time_stats`, study-libs #68; `stats/time.rs`, adapted from Batna). Lesson-page time is now kept per lesson and local hour, one synced setting per device and study day (`study_log.<device>.<day>`, a `DayLog`; the old `study_time.<device>` today total is carried over once); answers come from the review log. The tab shows today/week/month tiles that open what they show, a goal streak (one rest day a week, a broken streak is never shown), goal-day rate, the span against the one before, minutes per day with the goal line and accuracy beside it, a day panel, time per course and lecture, an 18-week goal calendar, hours and weekdays, and feedback lines. Progress' minutes and study days count lesson time too, and its activity card opens «وقتي». Screenshots: `STEPS_STATS_DEMO=1 APP_BROWSER_FIXTURES=<dir> cargo test -p steps-app --no-default-features export_time_fixture -- --ignored`. study-ui is pinned to study-libs main `808c0ba`.
 
@@ -439,7 +441,6 @@ The shared Dioxus and CSS audit lives in study-testkit (2026-11-24). Steps retai
 - **#746 answer cues in lesson checks** (2026-11-16): fixed. The key is the single longest option in 129 of 621 check questions (20.8%, from 38%), and `validate` now reports and limits it as it does for the bank.
 - **#839 / #840 Nightly later-dates check** (2026-11-20, on 6015648): `render_tests::verify::an_mcq_answer_is_edited_from_the_bank` called `App::tap` on the right option, so when the time-seeded draw picked an MCQ whose key was `"5"` (`repro.L03.046`) it tapped the navigator's question 5 instead. Fixed on `main` (`App::answer` scopes option clicks to `.q-options` and matches `.answer-text` first); #840 closes itself when Nightly passes again.
 - Not yet confirmed on a real phone: the lock/unlock screen-freeze fix (`vendor/`), and restoring a Study session after Android ends the app.
-- GitHub never fires this repo's schedules; `daily.yml` covers for them (§6).
 
 ## 13. Where things live outside the repo
 

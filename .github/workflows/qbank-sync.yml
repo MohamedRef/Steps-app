@@ -25,6 +25,7 @@ env:
 
 jobs:
   sync:
+    name: Sync B&B videos and UWorld ids
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     # Only the last step pushes and opens the PR; the token's write scopes
@@ -66,3 +67,19 @@ jobs:
             echo "::error::The branch $branch is pushed, but GitHub refused the pull request. Turn on Settings › Actions › General › \"Allow GitHub Actions to create and approve pull requests\" (docs/QBANK.md), or open it by hand from $branch."
             exit 1
           fi
+
+  # Last job: opens one "<workflow> failed on main" issue when this fails on
+  # main and closes it on the next pass (study-libs failure-alert). A job
+  # here, not a separate workflow, so the Actions list shows real runs only.
+  alert:
+    name: Alert if main breaks
+    needs: [sync]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@d723ff07cb3b8d6cce876be89a39e15a1e065898
+        with:
+          result: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 'failure' || (contains(needs.*.result, 'success') && 'success' || 'skipped') }}
