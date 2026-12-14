@@ -326,8 +326,8 @@ jobs:
   publish:
     name: Publish the release and its update feed
     needs: [prepare, android, mac]
-    # A dry run stops after the signed builds (their artifacts stay on the run).
-    if: ${{ !inputs.dry_run }}
+    # A dry run builds the feed manifest and the release page (shown in the
+    # run's summary) without signing, and publishes nothing.
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
@@ -355,6 +355,7 @@ jobs:
           NOTES_EN: ${{ inputs.notes_en }}
           NOTES_AR_EG: ${{ inputs.notes_ar_eg }}
           STEPS_UPDATE_SECRET: ${{ secrets.STEPS_UPDATE_SECRET }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           apk=dist/in/steps-release-apk/steps.apk
           zip=dist/in/steps-release-mac/Steps.app.zip
@@ -368,9 +369,11 @@ jobs:
               --build "$STEPS_BUILD" --commit "${GITHUB_SHA::7}" \
               --notes-en "$NOTES_EN" --notes-ar-eg "$NOTES_AR_EG" --previous /tmp/previous.json --changes \
               --asset "android-arm64=$apk" --asset "macos-arm64=$zip" --asset "content=$pack" --out "$out"
-            cargo run -q -p steps-tools -- update sign "$out"
-            # The app's own checks, against the key built into release builds.
-            cargo run -q -p steps-tools -- update verify "$out"
+            if [ "$DRY_RUN" != true ]; then
+              cargo run -q -p steps-tools -- update sign "$out"
+              # The app's own checks, against the key built into release builds.
+              cargo run -q -p steps-tools -- update verify "$out"
+            fi
             ls -l "$out"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -378,7 +381,23 @@ jobs:
           name: steps-release-feeds
           path: dist/update/
           retention-days: 30
+      # The page people install from by hand, laid out like RustDesk's: a
+      # download table by platform and architecture, then the changelog
+      # (study-libs release-page; the feeds keep their own file names).
+      - name: Release page
+        uses: MohamedRef/study-libs/.github/actions/release-page@a31443ba6e35dfacb11ea8fcbf899bbcb2c31feb
+        with:
+          app: Steps
+          language: en
+          manifest: dist/update/${{ inputs.channel || 'alpha' }}/update.json
+          channel: ${{ inputs.channel || 'alpha' }}
+          apk: dist/in/steps-release-apk/steps.apk
+          mac-zip: dist/in/steps-release-mac/Steps.app.zip
+          web-url: https://steps-web.hamorefaat85.workers.dev
+          notes-en: ${{ inputs.notes_en }}
+          notes-ar-eg: ${{ inputs.notes_ar_eg }}
       - name: Publish
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -391,16 +410,10 @@ jobs:
           # The release people install from by hand: v<version>, with
           # uniform file names, checksums and what's new from changes/.
           tag="v$V"
-          mkdir -p dist/human
-          cp dist/in/steps-release-apk/steps.apk "dist/human/Steps-$V-android.apk"
-          cp dist/in/steps-release-mac/Steps.app.zip "dist/human/Steps-$V-mac.zip"
-          (cd dist/human && sha256sum Steps-* > SHA256SUMS.txt)
-          first="${CHANNELS%% *}"
-          scripts/release-notes.sh "dist/update/$first/update.json" "$CHANNEL" "$NOTES_EN" "$NOTES_AR_EG" > dist/notes.md
           if ! gh release view "$tag" >/dev/null 2>&1; then
             flag=--prerelease
             [ "$CHANNEL" = stable ] && flag=--latest
-            gh release create "$tag" "$flag" --target "$GITHUB_SHA" --title "Steps $V" --notes-file dist/notes.md
+            gh release create "$tag" "$flag" --target "$GITHUB_SHA" --title "Steps $V" --notes-file dist/release-notes.md
           fi
           gh release upload "$tag" dist/human/* --clobber
           # The feeds: files first, the signed manifest last.

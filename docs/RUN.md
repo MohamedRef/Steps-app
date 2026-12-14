@@ -26,8 +26,8 @@ Release builds (`just apk`, `just install-android`, `just bundle-mac`), their on
 
 Releases are on GitHub as `steps-v<version>` ([releases](https://github.com/MohamedRef/Steps-app/releases); the README names the current one).
 
-- **Android:** install `steps-<version>.apk`. It installs over any Steps build signed with the permanent key (preview or release) and keeps the data. Export a backup before installing over an older build.
-- **Mac:** unzip `Steps-<version>-mac.zip`, move `Steps.app` to Applications, then run `xattr -dr com.apple.quarantine /Applications/Steps.app` once (the app is self-signed).
+- **Android:** install `Steps-<version>-android-arm64.apk` from the `v<version>` release (its download table links each file). It installs over any Steps build signed with the permanent key (preview or release) and keeps the data. Export a backup before installing over an older build.
+- **Mac:** unzip `Steps-<version>-macos-arm64.zip`, move `Steps.app` to Applications, then run `xattr -dr com.apple.quarantine /Applications/Steps.app` once (the app is self-signed).
 
 After the first install, later versions arrive over the air.
 

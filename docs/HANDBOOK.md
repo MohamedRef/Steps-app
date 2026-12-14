@@ -250,7 +250,7 @@ CI computes and applies calendar versions through the pinned study-libs release-
 **Release day:**
 1. A PR sets the new `version` in `Cargo.toml` with its `changes/` line; merge it.
 2. On that commit of `main`: Nightly checks and Mac are best green (the Release only warns if Nightly or Mac didn't run green on it; since 2026-11-26 the flow matches Batna and Kabar). A dry run (tick "Dry run") is optional.
-3. Actions › Release (publishes by default; "Dry run" unticked). It builds the content pack, the signed APK and Steps.app, and publishes the `steps-v<version>` release (`steps-<version>.apk`, `Steps-<version>-mac.zip`) and the signed channel feed (`steps-alpha`, …).
+3. Actions › Release (publishes by default; "Dry run" unticked). It builds the content pack, the signed APK and Steps.app, and publishes the `v<version>` release (download table by platform, `Steps-<version>-android-arm64.apk`, `Steps-<version>-macos-arm64.zip`) and the signed channel feed (`steps-alpha`, …).
 4. Web and Cloud deploy by themselves after green CI on `main`.
 5. Update the README's version and links, and §12 here.
 
@@ -275,6 +275,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-12-14. Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 
 2026-12-12. The WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first, since Maven Central answers 429 to busy runners (as `scripts/android-bundle.sh` already does).
 
