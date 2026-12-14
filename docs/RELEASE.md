@@ -154,9 +154,10 @@ other and keeps the data.
    release APK (Linux) and Steps.app (macOS runner), signs them with the
    keys above, bakes in Steps Cloud and the Google client (sync), and
    publishes:
-   - `v<version>`: `Steps-<version>-android.apk`, `Steps-<version>-mac.zip`
-     and `SHA256SUMS.txt` for installing by hand, with what's new from
-     `changes/` (`scripts/release-notes.sh`);
+   - `v<version>`: `Steps-<version>-android-arm64.apk`,
+     `Steps-<version>-macos-arm64.zip` and `SHA256SUMS.txt` for installing by
+     hand. The page is laid out like RustDesk's releases (study-libs `release-page`): a download table with one column per platform (Android, macOS, web) and one row per architecture, first-time steps, then the changelog from `changes/`. A dry run builds the page
+     into the run's summary and publishes nothing;
    - the channel feed(s) (`steps-alpha`, …): the signed `update.json`
      that installed release builds read (§5).
 4. The first time only, install by hand: install the APK on both Galaxy
