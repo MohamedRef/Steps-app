@@ -1,6 +1,7 @@
 //! One MCQ on screen: stem (with his highlights, `stem.rs`), its figure when
 //! it has one (VQ questions, `crate::vq`), options he can strike out, and
-//! once revealed the verdict, the right answer, why each option is right or
+//! once revealed the verdict, the right answer, the teaching explanation
+//! (`study_ui::Explanation`), why each option is right or
 //! wrong (`study_ui::WhyList`), the educational objective (`vq::Objective`),
 //! the lecture and topic, the book page (or `VQ-0001`), the ✓ / ✎ / ✗ check and any guideline update.
 //! The explanation sits under the question, and beside it on the full 72rem
@@ -50,7 +51,7 @@ pub fn QuestionView(
     let Some((lecture, item)) = lookup(&q.id) else {
         return rsx! { p { class: "note", {tx::NOT_FOUND} } };
     };
-    let Body::Mcq { stem, options, why, .. } = &item.body else {
+    let Body::Mcq { stem, options, why, explanation, .. } = &item.body else {
         return rsx! { p { class: "note", {tx::NOT_FOUND} } };
     };
     let topic = item.topic.as_deref().map(|t| topic_title(&lecture.lecture, t));
@@ -152,9 +153,13 @@ pub fn QuestionView(
             text: reason.clone(),
         })
         .collect();
+    let blocks = explain_blocks(explanation);
     let secondary = rsx! {
         crate::ui::Card { element: crate::ui::CardElement::Div, class: "q-explain",
             h2 { class: "q-explain-head", {tx::EXPLANATION} }
+            // The teaching explanation before the why lines (study_ui, shared
+            // with Batna); nothing when the item has none.
+            study_ui::Explanation { blocks, class: "q-explain-text" }
             // One of his own questions may have no why lines: its explanation
             // stands on its own below. The list is study_ui's, shared with Batna.
             study_ui::WhyList { lines, right: tx::RIGHT, wrong: tx::YOUR_ANSWER, class: "q-why-list" }
@@ -307,4 +312,19 @@ fn Report(item_id: String) -> Element {
             {tx::REPORT}
         }
     }
+}
+
+/// The item's teaching explanation as `study_ui` blocks (adapted from
+/// batna-app main: crates/app/src/bank/question.rs).
+pub(crate) fn explain_blocks(explanation: &[steps_core::content::Explain]) -> Vec<study_ui::ExplainBlock> {
+    use steps_core::content::Explain;
+    explanation
+        .iter()
+        .map(|b| match b {
+            Explain::Para(p) => study_ui::ExplainBlock::Para(p.clone()),
+            Explain::Table { table } => {
+                study_ui::ExplainBlock::Table { columns: table.columns.clone(), rows: table.rows.clone() }
+            }
+        })
+        .collect()
 }
