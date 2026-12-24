@@ -138,12 +138,12 @@ fn a_reason_replaces_the_logged_answer_at_its_first_time() {
     let mut p = Paper::new(Mode::Tutor, vec![question("a"), question("b")]);
     p.pick(0);
     p.check(5).unwrap();
-    p.logged = Some(Logged { at: 0, event_id: "e1".into(), at_ms: 5 });
+    p.keep_logged(Logged { at: 0, event_id: "e1".into(), at_ms: 5 });
     let (event, old) = p.set_reason(ErrorReason::Misread).unwrap();
     assert_eq!((event.grade, event.reason, event.at_ms), (Grade::Again, Some(ErrorReason::Misread), 5));
-    assert_eq!(old.map(|l| l.event_id).as_deref(), Some("e1"));
+    assert_eq!(old.event_id, "e1");
     // The same chip again takes the reason back.
-    p.logged = Some(Logged { at: 0, event_id: "e2".into(), at_ms: 5 });
+    p.keep_logged(Logged { at: 0, event_id: "e2".into(), at_ms: 5 });
     let (event, _) = p.set_reason(ErrorReason::Misread).unwrap();
     assert_eq!(event.reason, None);
     assert_eq!(p.answers[0].reason, None);
@@ -152,7 +152,53 @@ fn a_reason_replaces_the_logged_answer_at_its_first_time() {
     assert!(p.set_reason(ErrorReason::Timing).is_none());
     p.pick(1);
     p.check(9).unwrap();
+    p.keep_logged(Logged { at: 1, event_id: "e3".into(), at_ms: 9 });
     assert!(p.set_reason(ErrorReason::Timing).is_none());
+}
+
+#[test]
+fn a_reason_on_an_earlier_question_replaces_its_own_answer() {
+    // Check q0 and q1 (both wrong), go back to q0, pick a reason.
+    let mut p = Paper::new(Mode::Tutor, vec![question("a"), question("b")]);
+    p.pick(2);
+    p.check(5).unwrap();
+    p.keep_logged(Logged { at: 0, event_id: "e0".into(), at_ms: 5 });
+    p.at = 1;
+    p.pick(2);
+    p.check(9).unwrap();
+    p.keep_logged(Logged { at: 1, event_id: "e1".into(), at_ms: 9 });
+    p.at = 0;
+    let (event, old) = p.set_reason(ErrorReason::Misread).unwrap();
+    assert_eq!((old.event_id.as_str(), event.at_ms, event.reason), ("e0", 5, Some(ErrorReason::Misread)));
+    p.keep_logged(Logged { at: 0, event_id: "e0b".into(), at_ms: 5 });
+    // q1 keeps its own handle, so a reason picked on it later still saves.
+    assert_eq!(p.logged_at(1).map(|l| l.event_id.as_str()), Some("e1"));
+    p.at = 1;
+    let (_, old) = p.set_reason(ErrorReason::Timing).unwrap();
+    assert_eq!(old.event_id, "e1");
+}
+
+#[test]
+fn a_question_with_nothing_logged_takes_no_reason() {
+    let mut p = Paper::new(Mode::Tutor, vec![question("a")]);
+    p.pick(2);
+    p.check(5).unwrap();
+    assert!(p.set_reason(ErrorReason::Misread).is_none());
+    assert_eq!(p.answers[0].reason, None, "never shown as picked without being saved");
+}
+
+#[test]
+fn a_paper_saved_with_one_logged_answer_still_loads() {
+    let mut p = Paper::new(Mode::Tutor, vec![question("a")]);
+    let mut json: serde_json::Value = serde_json::to_value(&p).unwrap();
+    json["logged"] = serde_json::json!({ "at": 0, "event_id": "e1", "at_ms": 5 });
+    let back: Paper = serde_json::from_value(json.clone()).unwrap();
+    assert_eq!(back.logged_at(0).map(|l| l.event_id.as_str()), Some("e1"));
+    json["logged"] = serde_json::Value::Null;
+    assert!(serde_json::from_value::<Paper>(json).unwrap().logged.is_empty());
+    p.keep_logged(Logged { at: 0, event_id: "e2".into(), at_ms: 5 });
+    let round: Paper = serde_json::from_value(serde_json::to_value(&p).unwrap()).unwrap();
+    assert_eq!(round, p);
 }
 
 #[test]

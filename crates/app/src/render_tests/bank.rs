@@ -562,6 +562,35 @@ fn a_tutor_paper_left_waits_and_comes_back_where_it_was() {
 }
 
 #[test]
+fn a_reason_picked_after_going_back_is_saved_and_keeps_the_next_ones() {
+    use steps_core::review::ErrorReason;
+    let reasons = || {
+        let mut r: Vec<_> = reviews().into_iter().filter_map(|r| r.event.reason).collect();
+        r.sort_by_key(|r| format!("{r:?}"));
+        r
+    };
+    let mut app = paper(tx::MODE_TUTOR_NAME, tx::START_TUTOR);
+    // Two wrong answers, checked.
+    for _ in 0..2 {
+        let (_, wrong) = options(&shown(&app));
+        app.answer(&wrong).tap(tx::CHECK);
+        app.tap(tx::NEXT);
+    }
+    assert_eq!(reviews().len(), 2);
+    // Back to the first: its reason replaces its own answer.
+    app.run(|| crate::bank::go(0));
+    app.tap(crate::metacog::reason_label(ErrorReason::Misread));
+    assert_eq!(reviews().len(), 2, "replaced, never logged twice");
+    assert_eq!(reasons(), [ErrorReason::Misread]);
+    // The second still has its handle: a reason on it saves too.
+    assert!(running(&mut app).logged_at(1).is_some());
+    app.run(|| crate::bank::go(1));
+    app.tap(crate::metacog::reason_label(ErrorReason::Timing));
+    assert_eq!(reviews().len(), 2);
+    assert_eq!(reasons(), [ErrorReason::Misread, ErrorReason::Timing]);
+}
+
+#[test]
 fn escape_never_leaves_a_paper() {
     let app = paper(tx::MODE_TUTOR_NAME, tx::START_TUTOR);
     // ✕ is still Android Back's target, but no key leaves the block.
@@ -944,7 +973,7 @@ fn open_paper(ago_ms: i64) -> Paper {
         started_ms: now - ago_ms,
         shown_ms: now - ago_ms,
         draft: None,
-        logged: None,
+        logged: Vec::new(),
     }
 }
 

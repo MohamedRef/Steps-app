@@ -174,9 +174,15 @@ pub fn chunks(sha256: &str, bytes: &[u8]) -> Vec<(String, String)> {
         .collect()
 }
 
-/// The figure again from its chunks, in order; none when one is missing.
+/// The figure again from its chunks, in order; none when one is missing or
+/// the row (synced or restored, so read again here) claims a figure over
+/// [`MAX_IMAGE_BYTES`].
 pub fn join(image: &Image, chunk: impl Fn(&str) -> Option<String>) -> Option<Vec<u8>> {
-    let mut out = Vec::with_capacity(image.bytes as usize);
+    let bytes = usize::try_from(image.bytes).ok().filter(|&b| b <= MAX_IMAGE_BYTES)?;
+    if usize::try_from(image.chunks).ok()? > bytes.div_ceil(CHUNK_BYTES) {
+        return None;
+    }
+    let mut out = Vec::with_capacity(bytes);
     for i in 0..image.chunks {
         out.extend(STANDARD.decode(chunk(&format!("{}.{i}", image.sha256))?).ok()?);
     }

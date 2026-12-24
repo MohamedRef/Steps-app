@@ -42,6 +42,16 @@ pub enum Problem {
 }
 
 impl Miss {
+    /// This entry as a change to `old`, the same QID logged before: it keeps
+    /// the day and time first logged, so a new reason or note added days
+    /// later leaves the miss where it was in the list.
+    pub fn keeping_dates_of(self, old: Option<&Miss>) -> Self {
+        match old {
+            Some(o) if o.qid == self.qid => Self { day: o.day, created_ms: o.created_ms, ..self },
+            _ => self,
+        }
+    }
+
     /// The synced setting this entry lives in.
     pub fn key(&self) -> String {
         key(self.qid)

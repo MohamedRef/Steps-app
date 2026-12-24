@@ -313,8 +313,8 @@ fn pages_read_gate_todays_new_items_and_survive_a_reload() {
     // Synced: another run on the same store sees the same pages.
     let again = ReviewBackend::new(store, catalog(lib));
     assert_eq!(again.overview(lib, T0).unseen, on_page);
-    let course = steps_core::program::course_of(&lec.lecture).to_string();
-    let stored: steps_core::pages::PagesRead = store.setting(&format!("{}{course}", pages::KEY)).unwrap();
+    let stored: steps_core::pages::PagesRead =
+        store.setting(&format!("{}{}", pages::KEY, lec.lecture)).unwrap();
     assert!(stored.contains(page));
 
     // The switch off lets everything through again; back on, unmarking reverses it.

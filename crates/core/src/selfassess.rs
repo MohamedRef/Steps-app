@@ -126,6 +126,12 @@ impl SelfAssessment {
         self
     }
 
+    /// Its numbers are percents (0–100). A synced or restored row is checked
+    /// again on read, since only a typed score went through [`Self::problem`].
+    pub fn in_range(&self) -> bool {
+        self.percent <= 100 && self.pass_probability.is_none_or(|p| p <= 100)
+    }
+
     /// The first problem that stops it being saved, given today's date.
     pub fn problem(&self, today: Day) -> Option<Problem> {
         if self.percent > 100 {
@@ -168,7 +174,11 @@ pub fn sorted(entries: &[SelfAssessment]) -> Vec<SelfAssessment> {
 
 /// The scores the readiness rule reads: NBME forms, as `(day, percent)`.
 pub fn readiness_points(entries: &[SelfAssessment]) -> Vec<(Day, u8)> {
-    sorted(entries).iter().filter(|e| e.kind.counts_for_readiness()).map(|e| (e.day, e.percent)).collect()
+    sorted(entries)
+        .iter()
+        .filter(|e| e.kind.counts_for_readiness() && e.in_range())
+        .map(|e| (e.day, e.percent))
+        .collect()
 }
 
 /// What the last NBME forms say. Never a probability: the words only.
@@ -195,7 +205,8 @@ pub fn readiness(points: &[(Day, u8)]) -> Readiness {
         return if p.is_empty() { Readiness::NoScores } else { Readiness::OneScore };
     };
     let (prev, last) = (*prev, *last);
-    let flat_or_rising = last + FLAT_TOLERANCE >= prev;
+    // Saturating: a score over 100 from an edited backup must not overflow.
+    let flat_or_rising = last.saturating_add(FLAT_TOLERANCE) >= prev;
     if prev >= READY_PERCENT && last >= READY_PERCENT && flat_or_rising {
         Readiness::Ready
     } else if prev >= *LOW_PASS_BAND.start() && last >= *LOW_PASS_BAND.start() {
@@ -254,6 +265,17 @@ mod tests {
 
     fn pts(v: &[(&str, u8)]) -> Vec<(Day, u8)> {
         v.iter().map(|(d, p)| (day(d), *p)).collect()
+    }
+
+    #[test]
+    fn a_score_out_of_range_never_overflows_or_counts() {
+        let d = |s: &str| Day::parse(s).unwrap();
+        // 255 then 255: no overflow on the flat-or-rising check.
+        assert_eq!(readiness(&[(d("2027-01-01"), 255), (d("2027-01-08"), 255)]), Readiness::Ready);
+        let bad = entry(Kind::Nbme, "2027-01-08", 254);
+        assert!(!bad.in_range());
+        let pts = readiness_points(&[entry(Kind::Nbme, "2027-01-01", 70), bad]);
+        assert_eq!(pts, vec![(d("2027-01-01"), 70)]);
     }
 
     #[test]

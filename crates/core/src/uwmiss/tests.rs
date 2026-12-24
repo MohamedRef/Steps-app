@@ -96,3 +96,18 @@ fn only_the_top_lectures_are_listed() {
     let p = patterns(&log, |q| Some(format!("l{q}")));
     assert_eq!(p.by_lecture.len(), TOP_LECTURES);
 }
+
+#[test]
+fn changing_the_reason_keeps_the_day_it_was_logged() {
+    let first = miss(1707, ErrorReason::Knowledge, 5);
+    let later = Miss {
+        day: Day::parse("2027-03-09").unwrap(),
+        created_ms: 900,
+        ..miss(1707, ErrorReason::Misread, 0)
+    };
+    let changed = later.clone().keeping_dates_of(Some(&first));
+    assert_eq!((changed.day, changed.created_ms, changed.reason), (first.day, 5, ErrorReason::Misread));
+    // A new QID, or none logged before, keeps its own day.
+    assert_eq!(later.clone().keeping_dates_of(None), later);
+    assert_eq!(later.clone().keeping_dates_of(Some(&miss(12, ErrorReason::Timing, 1))), later);
+}

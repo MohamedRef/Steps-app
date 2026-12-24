@@ -6,6 +6,7 @@
 
 use serde::{Deserialize, Serialize};
 use steps_core::plan::Day;
+use steps_core::zone::Zone;
 
 /// Reminders armed ahead: a week or more even at three a day. After the
 /// last one the platform keeps going from [`Repeat`] (issue #26).
@@ -17,7 +18,7 @@ const HORIZON: i32 = 14;
 const DAY_MS: i64 = 86_400_000;
 
 /// One notification, as `ReminderBridge.schedule` reads it. `at` is the same
-/// moment by the stored UTC offset, the fallback when the zone is unknown.
+/// moment in UTC, by the offset in force then; the fallback when the zone is unknown.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Scheduled {
     pub at: u64,
@@ -102,7 +103,9 @@ pub struct Inputs<'a> {
     /// Today's target is already met, so today stays quiet.
     pub target_met: bool,
     pub now_ms: u64,
-    pub utc_offset_min: i32,
+    /// The device's time zone (`store::zone`), with its summer-time changes,
+    /// so a reminder armed before the clocks change still rings on time.
+    pub zone: Zone,
 }
 
 /// What to arm now, soonest first. Empty on a quiet device or with no times.
@@ -113,9 +116,8 @@ pub fn schedule(i: &Inputs) -> Vec<Scheduled> {
     let mut times = i.times.to_vec();
     times.sort_unstable();
     times.dedup();
-    let offset_ms = i64::from(i.utc_offset_min) * 60_000;
-    let local_now = i.now_ms as i64 + offset_ms;
-    let today = Day::from_unix_ms(i.now_ms as i64, i.utc_offset_min, 0);
+    let local_now = i.zone.local_ms(i.now_ms as i64);
+    let today = i.zone.calendar_day(i.now_ms as i64);
     let midnight = local_now - local_now.rem_euclid(DAY_MS);
     let mut out = Vec::new();
     for d in 0..HORIZON {
@@ -133,7 +135,7 @@ pub fn schedule(i: &Inputs) -> Vec<Scheduled> {
                 continue;
             }
             out.push(Scheduled {
-                at: (local - offset_ms).max(0) as u64,
+                at: i.zone.utc_from_local(local).max(0) as u64,
                 date: day.iso(),
                 time: format!("{:02}:{:02}", t / 60, t % 60),
                 title: crate::i18n::remind::TITLE.into(),
@@ -165,7 +167,7 @@ mod tests {
             due,
             target_met: false,
             now_ms: NOW,
-            utc_offset_min: CAIRO,
+            zone: Zone::fixed(CAIRO),
         }
     }
 
@@ -196,6 +198,20 @@ mod tests {
         assert!(items[0].text.contains("12"), "{}", items[0].text);
         assert!(items[2].text.contains("30"), "{}", items[2].text);
         assert!(items.iter().all(|s| !s.title.is_empty() && !s.text.contains('{')));
+    }
+
+    #[test]
+    fn after_the_clocks_go_back_19_00_is_still_19_00() {
+        // Egypt leaves summer time at 24:00 on 2026-10-29 (21:00 UTC).
+        static CHANGES: [(i64, i32); 1] = [(1_793_307_600_000, 120)];
+        let zone = Zone { base: CAIRO, changes: &CHANGES };
+        let items = schedule(&Inputs { zone, ..inputs(&[19 * 60], &[]) });
+        let at = |date: &str| items.iter().find(|s| s.date == date).map(|s| s.at).unwrap();
+        // 19:00 is 16:00 UTC in summer time and 17:00 UTC after the change.
+        assert_eq!(at("2026-10-29"), 1_793_289_600_000);
+        assert_eq!(at("2026-10-30"), 1_793_289_600_000 + 25 * 3_600_000);
+        assert_eq!(at("2026-11-02"), 1_793_289_600_000 + (4 * 24 + 1) * 3_600_000);
+        assert!(items.iter().all(|s| s.time == "19:00"));
     }
 
     #[test]
