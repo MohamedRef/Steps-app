@@ -253,7 +253,7 @@ CI computes and applies calendar versions through the pinned study-libs release-
 **Release day:**
 1. A PR sets the new `version` in `Cargo.toml` with its `changes/` line; merge it.
 2. On that commit of `main`: Nightly checks and Mac are best green (the Release only warns if Nightly or Mac didn't run green on it; since 2026-11-26 the flow matches Batna and Kabar). A dry run (tick "Dry run") is optional.
-3. Actions › Release (publishes by default; "Dry run" unticked). It builds the content pack, the signed APK and Steps.app, and publishes the `v<version>` release (download table by platform, `Steps-<version>-android-arm64.apk`, `Steps-<version>-macos-arm64.zip`) and the signed channel feed (`steps-alpha`, …).
+3. Actions › Release (publishes by default; "Dry run" unticked). It builds the content pack, the signed APK and Steps.app, and publishes the `v<version>` release (download table by platform, `Steps-<version>-android-arm64.apk`, `Steps-<version>-macos-arm64.zip`) and the signed channel feed (`steps-alpha`, …). "Mac runner" picks the hosted image for Steps.app: `macos-15` by default, `macos-26` when `macos-15` gets no runner (same input as Batna).
 4. Web and Cloud deploy by themselves after green CI on `main`.
 5. Update the README's version and links, and §12 here.
 
@@ -278,6 +278,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-12-24. Release has a "Mac runner" input (`macos-15` or `macos-26`), as Batna does: on 12-22 and 12-23 hosted `macos-15` gave Steps no runner while `macos-26` did.
 
 2026-12-24. Code fixes from the 2026-12-24 review. A reason picked on an earlier tutor question is now saved: a paper keeps the logged event of every checked question (`Paper::logged`, a list; a paper saved with the old single entry still loads), and a question with nothing logged takes no reason. A changed UWorld miss keeps the day it was first logged. A self-assessment row whose numbers are not percents (an edited backup) is skipped on read, readiness can't overflow, and an own-question figure row over `MAX_IMAGE_BYTES` is refused before any allocation. Pages read are one synced setting per lecture (`pages.<lecture>`, was per course): two devices marking pages offline now lose marks only within one lecture; an old `pages.<course>` key is still read and moves to lecture keys on the first mark in that course. Reminders turn each local time into UTC with the offset in force then (`Zone::utc_from_local`, from Batna), so a switch to or from summer time inside the 14 days no longer moves them by an hour. Lesson time not yet written when the study day rolls over at 4 am is written to its own day's record first (from Batna).
 
