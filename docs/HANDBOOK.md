@@ -278,6 +278,7 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 ## 12. State, roadmap and known issues
 
 2026-12-24. `calamine` 0.38 → 0.39 (RUSTSEC-2026-0628: a crafted .xls/.xlsb/.ods file could panic or allocate without bound in the questions-from-a-file import). `cargo audit` is otherwise clean (warnings only: unmaintained or yanked crates with no fix).
+
 2026-12-24. The 12-17 Mac retry did not help: on 12-22 and 12-23 no macOS arm64 runner picked up the nightly or its retry, which started right away into the same busy window, and the alert job stayed silent (it read the unpicked job as skipped). `mac.yml` now runs at 04:41 UTC (off Batna's minute) and tries again at 14:19 UTC on `macos-14` only when no Mac run passed that day; any needed job that did not pass or skip now opens the alert issue (study-libs failure-alert `needs-json`). New `audit.yml` (weekly `cargo audit`), and the content feed and the lesson and study check now alert on `main` too. The `serde_json` advisory fix (#918) reaches installed apps with the next release, after a green Mac run.
 
 2026-12-17. Hosted macOS runners are sometimes all busy, and GitHub cancels the Mac job unstarted after 15 min. `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
