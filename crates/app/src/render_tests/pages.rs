@@ -25,10 +25,9 @@ fn ready() -> (String, u32, u32, u32) {
     (e.id.clone(), page, e.pages[0], e.pages[1])
 }
 
-/// The pages saved for the ready lecture's course.
+/// The pages saved for the ready lecture.
 fn saved() -> steps_core::pages::PagesRead {
-    let course = steps_core::program::course_of(&ready().0).to_string();
-    shared().setting(&format!("{KEY}{course}")).unwrap_or_default()
+    shared().setting(&format!("{KEY}{}", ready().0)).unwrap_or_default()
 }
 
 thread_local! {
@@ -51,7 +50,7 @@ fn the_page_sheet_marks_its_page_read_and_back() {
     let mut app = App::with(Screen::Today, open_sheet);
     app.assert_has(&format!("{} {page}", book::TITLE));
     app.tap(book::MARK_READ);
-    assert!(saved().contains(page), "the page is saved for its course");
+    assert!(saved().contains(page), "the page is saved for its lecture");
     app.assert_has(book::IS_READ);
     assert!(app.html().contains(r#"aria-pressed="true""#));
     app.tap(book::IS_READ);

@@ -47,8 +47,15 @@ impl Zone {
 
     /// UTC ms at which day `day` starts (at `rollover_hour` local time).
     pub fn day_start_from(&self, day: i64, rollover_hour: u8) -> i64 {
-        let local = day * DAY_MS + i64::from(rollover_hour) * 3_600_000;
-        // The offset at the start may differ from a guess a few hours off; two rounds settle it.
+        self.utc_from_local(day * DAY_MS + i64::from(rollover_hour) * 3_600_000)
+    }
+
+    /// UTC ms of a local wall-clock reading (`local_ms`'s inverse), with the
+    /// offset in force at that moment: 19:00 after the clocks go back is an
+    /// hour later in UTC than 19:00 the day before.
+    /// Adapted from batna-app main: crates/core/src/zone.rs.
+    pub fn utc_from_local(&self, local: i64) -> i64 {
+        // The offset then may differ from a guess a few hours off; two rounds settle it.
         let mut at = local - i64::from(self.base) * 60_000;
         for _ in 0..2 {
             at = local - i64::from(self.offset_at(at)) * 60_000;

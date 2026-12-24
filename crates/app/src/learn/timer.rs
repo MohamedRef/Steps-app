@@ -51,8 +51,38 @@ static LESSON_TIME: GlobalSignal<BTreeMap<String, DayLog>> = Signal::global(load
 /// The lesson open on this device, which its page time goes to.
 static LESSON: GlobalSignal<String> = Signal::global(String::new);
 
-/// Lesson time gathered on this device and not written yet.
-static UNSAVED: GlobalSignal<i64> = Signal::global(|| 0);
+/// Lesson time gathered on this device and not written yet, with the day
+/// record it belongs to.
+static UNSAVED: GlobalSignal<Unsaved> = Signal::global(Unsaved::default);
+
+/// Lesson time not written yet: its day record's key and how much.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+struct Unsaved {
+    key: String,
+    ms: i64,
+}
+
+/// What one more `delta_ms` for the day record `key` writes: the keys to
+/// save now, and what stays unsaved. When the study day rolled over (4 am)
+/// with time unsaved, yesterday's record is written first, so that time is
+/// never left only in memory. Adapted from batna-app main:
+/// crates/app/src/learn/timer.rs.
+fn to_save(unsaved: &Unsaved, key: &str, delta_ms: i64, flush: bool) -> (Vec<String>, Unsaved) {
+    let rolled = unsaved.key != key;
+    let mut saves: Vec<String> = Vec::new();
+    if rolled && unsaved.ms > 0 {
+        saves.push(unsaved.key.clone());
+    }
+    let pending = if rolled { 0 } else { unsaved.ms } + delta_ms.abs();
+    if flush || pending >= SAVE_EVERY_MS {
+        if pending > 0 {
+            saves.push(key.to_string());
+        }
+        (saves, Unsaved { key: key.to_string(), ms: 0 })
+    } else {
+        (saves, Unsaved { key: key.to_string(), ms: pending })
+    }
+}
 
 /// Lesson time the page counted since the lesson opened or the last try-it
 /// answer: the most an answer's time can take back.
@@ -129,21 +159,18 @@ pub fn add_lesson_time(delta_ms: i64, flush: bool) {
     let today = clock().today().0;
     let key = own_key(today);
     let lesson = LESSON.peek().clone();
-    let record = {
-        let mut times = LESSON_TIME.write();
-        let entry = times.entry(key.clone()).or_insert_with(|| DayLog::new(today));
-        entry.add(&lesson, hour_now(), delta_ms);
-        entry.clone()
-    };
-    let pending = *UNSAVED.peek() + delta_ms.abs();
-    if flush || pending >= SAVE_EVERY_MS {
-        if pending > 0 {
-            crate::store::save_setting(&key, &record);
+    LESSON_TIME.write().entry(key.clone()).or_insert_with(|| DayLog::new(today)).add(
+        &lesson,
+        hour_now(),
+        delta_ms,
+    );
+    let (saves, left) = to_save(&UNSAVED.peek(), &key, delta_ms, flush);
+    for k in saves {
+        if let Some(record) = LESSON_TIME.peek().get(&k) {
+            crate::store::save_setting(&k, record);
         }
-        *UNSAVED.write() = 0;
-    } else {
-        *UNSAVED.write() = pending;
     }
+    *UNSAVED.write() = left;
 }
 
 /// Browser fixtures and screenshots: today's lesson time on this device.
@@ -272,6 +299,32 @@ mod tests {
         assert_eq!(day.total_ms(), 90_000);
         day.add("hb.L01.l1", 9, -999_999);
         assert_eq!(day.total_ms(), 30_000, "never below zero");
+    }
+
+    #[test]
+    fn unsaved_time_is_written_to_its_own_day_when_the_study_day_rolls_over() {
+        // Cairo (UTC+2), 2027-01-11: 03:59:30 and 04:00:10 local are two study days.
+        let at = |ms: i64| Clock { now_ms: ms, zone: steps_core::zone::Zone::fixed(120), rollover_hour: 4 };
+        let before = at(1_799_632_770_000);
+        let after = at(before.now_ms + 40_000);
+        let (old, new) =
+            (format!("{PREFIX}d.{}", before.today().0), format!("{PREFIX}d.{}", after.today().0));
+        assert_ne!(old, new, "the clock crossed 04:00");
+        // 50 s gathered before 4 am, not yet written.
+        let (saves, unsaved) = to_save(&Unsaved::default(), &old, 50_000, false);
+        assert!(saves.is_empty());
+        assert_eq!(unsaved, Unsaved { key: old.clone(), ms: 50_000 });
+        // The next 20 s land after 4 am: yesterday's record is written first.
+        let (saves, unsaved) = to_save(&unsaved, &new, 20_000, false);
+        assert_eq!(saves, std::slice::from_ref(&old));
+        assert_eq!(unsaved, Unsaved { key: new.clone(), ms: 20_000 });
+        // Leaving writes today's.
+        let (saves, unsaved) = to_save(&unsaved, &new, 0, true);
+        assert_eq!(saves, std::slice::from_ref(&new));
+        assert_eq!(unsaved.ms, 0);
+        // A minute on one day is written once, as before.
+        let (saves, _) = to_save(&Unsaved { key: new.clone(), ms: 59_000 }, &new, 1_000, false);
+        assert_eq!(saves, [new]);
     }
 
     #[test]

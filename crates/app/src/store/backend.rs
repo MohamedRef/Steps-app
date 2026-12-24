@@ -273,18 +273,25 @@ impl ReviewBackend {
     }
 
     /// Marks First Aid's printed pages `first..=last` read or unread. False
-    /// when a course's pages weren't saved (reported to the log).
+    /// when a lecture's pages weren't saved (reported to the log). Starts
+    /// from the stored pages, so marks another device synced meanwhile stay.
     pub fn set_pages_read(&mut self, lib: &Library, first: u32, last: u32, read: bool) -> bool {
+        self.pages = Pages::load(self.store);
         let mut ok = true;
-        for (course, read_pages) in self.pages.set(lib, first, last, read) {
-            let what = format!("pages read in {course}");
-            if let Err(e) = self.store.put_setting(&format!("{}{course}", pages::KEY), &read_pages) {
+        for (key, read_pages) in self.pages.set(lib, first, last, read) {
+            let what = format!("pages read in {key}");
+            let setting = format!("{}{key}", pages::KEY);
+            let saved = match &read_pages {
+                Some(p) => self.store.put_setting(&setting, p),
+                None => self.store.delete_setting(&setting),
+            };
+            if let Err(e) = saved {
                 super::write_failed(&what, &e);
                 ok = false;
                 continue;
             }
             super::write_recovered(&what);
-            self.pages = self.pages.with_course(&course, read_pages);
+            self.pages = self.pages.with_key(&key, read_pages);
         }
         self.changed();
         ok

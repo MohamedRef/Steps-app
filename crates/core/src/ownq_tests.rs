@@ -215,6 +215,20 @@ fn a_figure_is_found_by_its_name_and_stored_in_chunks() {
 }
 
 #[test]
+fn a_synced_row_claiming_a_huge_figure_is_refused_before_any_allocation() {
+    let called = std::cell::Cell::new(0);
+    let chunk = |_: &str| {
+        called.set(called.get() + 1);
+        Some(String::new())
+    };
+    let huge = Image { sha256: "cafe".into(), kind: "image/png".into(), bytes: u32::MAX, chunks: 1 };
+    assert_eq!(join(&huge, chunk), None);
+    let many = Image { bytes: 10, chunks: u32::MAX, ..huge };
+    assert_eq!(join(&many, chunk), None);
+    assert_eq!(called.get(), 0, "refused from the row alone");
+}
+
+#[test]
 fn youtube_links_of_every_kind_give_their_id() {
     for link in [
         "Ab3_xYz-012",

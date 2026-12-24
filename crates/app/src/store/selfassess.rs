@@ -8,7 +8,8 @@ use super::{Result, Store, now_ms};
 
 impl Store {
     /// Every live entry, oldest first (`selfassess::sorted`). Rows that
-    /// don't parse are skipped.
+    /// don't parse, or whose numbers are not percents (an edited backup), are
+    /// skipped.
     pub fn self_assessments(&self) -> Vec<SelfAssessment> {
         let conn = self.conn.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         let Ok(mut stmt) = conn.prepare("SELECT value FROM self_assessments WHERE deleted = 0") else {
@@ -16,7 +17,12 @@ impl Store {
         };
         let rows: Vec<SelfAssessment> = stmt
             .query_map([], |r| r.get::<_, String>(0))
-            .map(|rows| rows.flatten().filter_map(|v| serde_json::from_str(&v).ok()).collect())
+            .map(|rows| {
+                rows.flatten()
+                    .filter_map(|v| serde_json::from_str::<SelfAssessment>(&v).ok())
+                    .filter(SelfAssessment::in_range)
+                    .collect()
+            })
             .unwrap_or_default();
         steps_core::selfassess::sorted(&rows)
     }

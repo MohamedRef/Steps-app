@@ -784,7 +784,10 @@ pub fn now_ms() -> i64 {
         .unwrap_or(0)
 }
 
-/// Minutes east of UTC right now (Cairo: 120, or 180 in summer time).
+/// Minutes east of UTC right now (Cairo: 120, or 180 in summer time): the
+/// check on [`zone`]. Everything else uses the zone, with the offset in
+/// force at each moment.
+#[cfg(test)]
 pub fn utc_offset_minutes() -> i32 {
     use chrono::Offset;
     chrono::Local::now().offset().fix().local_minus_utc() / 60

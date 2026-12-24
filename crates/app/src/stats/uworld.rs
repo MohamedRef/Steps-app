@@ -94,9 +94,11 @@ pub fn LogMiss(qid: u32) -> Element {
             error.set(Some(tx::PICK_REASON));
             return;
         };
-        let created_ms =
-            MISSES.peek().iter().find(|m| m.qid == qid).map_or_else(crate::store::now_ms, |m| m.created_ms);
-        let m = Miss { qid, reason: r, note: Some(note()), day: today(), created_ms }.tidy();
+        // A change keeps the day it was first logged.
+        let old = MISSES.peek().iter().find(|m| m.qid == qid).cloned();
+        let m = Miss { qid, reason: r, note: Some(note()), day: today(), created_ms: crate::store::now_ms() }
+            .keeping_dates_of(old.as_ref())
+            .tidy();
         if let Some(Problem::NoteTooLong) = m.problem() {
             error.set(Some(tx::NOTE_TOO_LONG));
             return;

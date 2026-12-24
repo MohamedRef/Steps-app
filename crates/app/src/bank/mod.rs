@@ -58,10 +58,26 @@ pub struct Paper {
     /// checked. Checking sends it to review; moving on clears it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub draft: Option<usize>,
-    /// Tutor mode: the review event the last checked question was logged
-    /// under, so a reason picked after it can replace it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub logged: Option<Logged>,
+    /// Tutor mode: the review event each checked question was logged under,
+    /// so a reason picked on it later, even after going back to it, can
+    /// replace it. A paper saved when only the last one was kept still loads.
+    #[serde(default, skip_serializing_if = "Vec::is_empty", deserialize_with = "one_or_many")]
+    pub logged: Vec<Logged>,
+}
+
+/// `logged` as a list, or as the single entry (or `null`) older builds saved.
+fn one_or_many<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Vec<Logged>, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Either {
+        Many(Vec<Logged>),
+        One(Logged),
+    }
+    Ok(match Option::<Either>::deserialize(d)? {
+        None => Vec::new(),
+        Some(Either::One(l)) => vec![l],
+        Some(Either::Many(v)) => v,
+    })
 }
 
 /// A tutor answer already in the review log.
@@ -85,8 +101,24 @@ impl Paper {
             started_ms: now,
             shown_ms: now,
             draft: None,
-            logged: None,
+            logged: Vec::new(),
         }
+    }
+
+    /// The review event the question at `at` was logged under, if any.
+    pub fn logged_at(&self, at: usize) -> Option<&Logged> {
+        self.logged.iter().find(|l| l.at == at)
+    }
+
+    /// Keeps `logged` as the handle of its question, in place of any older one.
+    pub fn keep_logged(&mut self, logged: Logged) {
+        self.forget_logged(logged.at);
+        self.logged.push(logged);
+    }
+
+    /// Drops the handle of the question at `at` (its event is gone).
+    pub fn forget_logged(&mut self, at: usize) {
+        self.logged.retain(|l| l.at != at);
     }
 
     /// Select an option. Tutor mode holds it as a draft until it is checked
@@ -154,18 +186,20 @@ impl Paper {
     /// Tutor mode: why he missed the current, checked question (a second tap
     /// on the same reason takes it back). Returns the answer to log in place
     /// of the one logged at check, with the event it replaces; `None` when
-    /// there is nothing to change.
-    fn set_reason(&mut self, reason: ErrorReason) -> Option<(ReviewEvent, Option<Logged>)> {
+    /// there is nothing to change. Only an answer that is in the log takes a
+    /// reason, so a reason never shows as picked without being saved.
+    fn set_reason(&mut self, reason: ErrorReason) -> Option<(ReviewEvent, Logged)> {
         let at = self.at;
+        let old = self.logged_at(at)?.clone();
         let q = &self.questions[at];
         let a = &mut self.answers[at];
         if self.mode != Mode::Tutor || a.chosen.is_none() || a.correct(q) {
             return None;
         }
-        a.reason = crate::metacog::toggled(a.reason, reason);
-        let old = self.logged.take().filter(|l| l.at == at);
-        let at_ms = old.as_ref().map_or(self.shown_ms, |l| l.at_ms);
-        let event = exam::review_event(q, a, Mode::Tutor, at_ms)?;
+        let mut changed = a.clone();
+        changed.reason = crate::metacog::toggled(a.reason, reason);
+        let event = exam::review_event(q, &changed, Mode::Tutor, old.at_ms)?;
+        *a = changed;
         Some((event, old))
     }
 
@@ -563,7 +597,7 @@ pub fn check() {
         if let Some(e) = exam::review_event(&q, &a, Mode::Tutor, now) {
             let id = record_logged(e);
             if let (Some(event_id), Phase::Running(p)) = (id, &mut *PHASE.write()) {
-                p.logged = Some(Logged { at, event_id, at_ms: now });
+                p.keep_logged(Logged { at, event_id, at_ms: now });
             }
         }
         HISTORY.write().record(std::slice::from_ref(&q), std::slice::from_ref(&a));
@@ -584,25 +618,31 @@ pub fn set_confidence(confidence: Option<Confidence>) {
 /// time it was first given.
 pub fn set_reason(reason: ErrorReason) {
     let change = match &mut *PHASE.write() {
-        Phase::Running(p) => p.set_reason(reason).map(|c| (p.at, c)),
+        Phase::Running(p) => {
+            let before = p.answers.get(p.at).and_then(|a| a.reason);
+            p.set_reason(reason).map(|c| (p.at, before, c))
+        }
         _ => None,
     };
-    let Some((at, (event, old))) = change else { return };
-    // Only an answer that can be taken back is replaced, so it is never logged twice.
-    let Some(old) = old else { return };
-    let Some(store) = try_consume_context::<StudyStoreHandle>() else { return };
-    let gone = store.0.borrow_mut().retract(&old.event_id);
-    let logged = if gone {
-        store.0.borrow_mut().record_logged(event).ok().flatten().map(|event_id| Logged {
-            at,
-            event_id,
-            at_ms: old.at_ms,
-        })
-    } else {
-        Some(old)
+    let Some((at, before, (event, old))) = change else { return };
+    let store = try_consume_context::<StudyStoreHandle>();
+    let gone = store.as_ref().is_some_and(|s| s.0.borrow_mut().retract(&old.event_id));
+    let logged = match store {
+        Some(store) if gone => store.0.borrow_mut().record_logged(event).ok().flatten(),
+        _ => None,
     };
     if let Phase::Running(p) = &mut *PHASE.write() {
-        p.logged = logged;
+        match logged {
+            Some(event_id) => p.keep_logged(Logged { at, event_id, at_ms: old.at_ms }),
+            // Taken back but not logged again: nothing left to replace.
+            None if gone => p.forget_logged(at),
+            // Not taken back: the logged answer and its reason stay as they were.
+            None => {
+                if let Some(a) = p.answers.get_mut(at) {
+                    a.reason = before;
+                }
+            }
+        }
     }
 }
 
