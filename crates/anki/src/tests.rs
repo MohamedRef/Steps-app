@@ -197,14 +197,23 @@ print(notes, cards, orphans, sorted(m["name"] for m in models.values()), names, 
 }
 
 #[test]
-fn the_back_carries_the_objective_and_a_case_step_s_why_per_option() {
+fn the_back_carries_the_explanation_objective_and_a_case_step_s_why_per_option() {
     let mut lec = fixture();
     let mut mcq_id = String::new();
     let mut case_id = String::new();
     for item in &mut lec.items {
         match &mut item.body {
-            Body::Mcq { objective, .. } if mcq_id.is_empty() => {
+            Body::Mcq { explanation, objective, .. } if mcq_id.is_empty() => {
                 *objective = Some("Beck triad <3> means tamponade.".into());
+                *explanation = vec![
+                    steps_core::content::Explain::Para("Look for **all three** signs (p320).".into()),
+                    steps_core::content::Explain::Table {
+                        table: steps_core::content::ExplainTable {
+                            columns: vec!["Sign".into(), "Cause".into()],
+                            rows: vec![vec!["JVD".into(), "Impaired filling".into()]],
+                        },
+                    },
+                ];
                 mcq_id = item.id.clone();
             }
             Body::Case { steps, .. } if case_id.is_empty() => {
@@ -221,6 +230,11 @@ fn the_back_carries_the_objective_and_a_case_step_s_why_per_option() {
         mcq.ends_with(r#"<div class="objective"><b>Educational objective:</b> Beck triad &lt;3&gt; means tamponade.</div>"#),
         "{mcq}"
     );
+    assert!(
+        mcq.contains(r#"<div class="explanation"><p>Look for <b>all three</b> signs (p320).</p><table class="explain"><tr><th>Sign</th><th>Cause</th></tr><tr><td>JVD</td><td>Impaired filling</td></tr></table></div>"#),
+        "{mcq}"
+    );
+    assert!(mcq.find("explanation") < mcq.find(r#"class="why""#).or(mcq.find("objective")), "{mcq}");
     let step = deck
         .notes
         .iter()
@@ -231,7 +245,7 @@ fn the_back_carries_the_objective_and_a_case_step_s_why_per_option() {
     assert!(step.contains(r#"<div class="why"><b>A</b>: Because of"#), "{step}");
     // Without them the back stays as it was.
     let plain = build(std::slice::from_ref(&fixture()), &Options::default());
-    assert!(
-        plain.notes.iter().all(|n| !n.fields[1].contains("objective") && !n.fields[1].contains("Because of"))
-    );
+    assert!(plain.notes.iter().all(|n| !n.fields[1].contains("objective")
+        && !n.fields[1].contains("explanation")
+        && !n.fields[1].contains("Because of")));
 }

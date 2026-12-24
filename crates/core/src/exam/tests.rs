@@ -9,6 +9,7 @@ fn mcq(id: &str, topic: &str, tags: &[&str], options: &[&str], answer: usize) ->
             options: options.iter().map(|s| s.to_string()).collect(),
             answer,
             why: options.iter().map(|_| "because".to_string()).collect(),
+            explanation: Vec::new(),
             objective: None,
         },
         topic: Some(topic.into()),

@@ -295,3 +295,50 @@ fn an_objective_says_something_and_why_options_cover_every_option() {
         "{msgs:#?}"
     );
 }
+
+/// Adapted from batna-app main: crates/core/src/validate.rs.
+#[test]
+fn an_mcq_explanation_holds_paragraphs_and_even_tables() {
+    let l = lec(&format!(
+        "{HEAD}items:
+  - id: cvs.L04.001
+    kind: mcq
+    stem: s
+    options: [a, b, c, d, e]
+    answer: 0
+    why: [v, w, x, y, z]
+    explanation:
+      - Pulsus paradoxus is **tamponade** (p317).
+      - table: {{ columns: [Sign, Cause], rows: [[JVD, Impaired filling]] }}
+    objective: o
+    src: {{ page: 317 }}
+    status: unverified
+  - id: cvs.L04.002
+    kind: mcq
+    stem: s
+    options: [a, b, c, d, e]
+    answer: 0
+    why: [v, w, x, y, z]
+    explanation:
+      - 'An **unclosed mark'
+      - ''
+      - table: {{ columns: [One], rows: [] }}
+      - table: {{ columns: [A, B], rows: [[only one]] }}
+    src: {{ page: 317 }}
+    status: unverified
+"
+    ));
+    let Body::Mcq { explanation, .. } = &l.items[0].body else { panic!() };
+    assert!(matches!(&explanation[0], content::Explain::Para(p) if p.contains("**tamponade**")));
+    assert!(
+        matches!(&explanation[1], content::Explain::Table { table } if table.rows == [["JVD", "Impaired filling"]])
+    );
+    assert_eq!(explanation[1].text(), "Sign Cause JVD Impaired filling");
+    let msgs: Vec<String> = lecture(&l, &Context::default()).iter().map(|p| p.to_string()).collect();
+    assert!(!msgs.iter().any(|m| m.starts_with("cvs.L04.001")), "{msgs:#?}");
+    for want in ["unclosed ** bold", "empty paragraph", "2+ columns and a row", "row width differs"] {
+        assert!(msgs.iter().any(|m| m.starts_with("cvs.L04.002") && m.contains(want)), "{want}: {msgs:#?}");
+    }
+    let back: Lecture = serde_yaml_ng::from_str(&serde_yaml_ng::to_string(&l).unwrap()).unwrap();
+    assert_eq!(back, l);
+}

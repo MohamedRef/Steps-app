@@ -263,14 +263,15 @@ pub fn notes_for(item: &Item, lec: &Lecture, deck: i64, approved: bool) -> Vec<N
             tags: tags.clone(),
             guid: guid_for(id),
         }],
-        Body::Mcq { stem, options: opts, answer, why, objective } => {
+        Body::Mcq { stem, options: opts, answer, why, explanation, objective } => {
             let order = option_order(id, opts);
             let why = why_lines(&order, why);
             vec![basic(
                 format!("{}<br><br>{}", esc(stem), options(opts, &order)),
                 format!(
-                    "<b>{}</b><br>{why}{}",
+                    "<b>{}</b><br>{}{why}{}",
                     shown_letter(&order, *answer),
+                    explanation_html(explanation),
                     objective_html(objective.as_deref())
                 ),
                 "",
@@ -374,6 +375,47 @@ fn why_lines(order: &[usize], why: &[String]) -> String {
         .filter_map(|(shown, &i)| Some((shown, why.get(i)?)))
         .map(|(shown, w)| format!(r#"<div class="why"><b>{}</b>: {}</div>"#, letter(shown), esc(w)))
         .collect()
+}
+
+/// An MCQ's teaching explanation before its why lines: paragraphs with
+/// `**bold**` runs and small tables; empty when it has none (adapted from
+/// batna-app main: crates/anki/src/lib.rs).
+fn explanation_html(blocks: &[steps_core::content::Explain]) -> String {
+    use steps_core::content::Explain;
+    let rich = |t: &str| {
+        let mut out = String::new();
+        for (i, part) in esc(t).split("**").enumerate() {
+            if i % 2 == 1 {
+                out.push_str(&format!("<b>{part}</b>"));
+            } else {
+                out.push_str(part);
+            }
+        }
+        out
+    };
+    let mut html = String::new();
+    for block in blocks {
+        match block {
+            Explain::Para(p) => html.push_str(&format!("<p>{}</p>", rich(p))),
+            Explain::Table { table } => {
+                html.push_str(r#"<table class="explain">"#);
+                html.push_str("<tr>");
+                for c in &table.columns {
+                    html.push_str(&format!("<th>{}</th>", rich(c)));
+                }
+                html.push_str("</tr>");
+                for row in &table.rows {
+                    html.push_str("<tr>");
+                    for c in row {
+                        html.push_str(&format!("<td>{}</td>", rich(c)));
+                    }
+                    html.push_str("</tr>");
+                }
+                html.push_str("</table>");
+            }
+        }
+    }
+    if html.is_empty() { html } else { format!(r#"<div class="explanation">{html}</div>"#) }
 }
 
 /// An MCQ's educational objective after its why lines; empty when it has none.
