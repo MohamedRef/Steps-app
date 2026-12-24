@@ -121,6 +121,7 @@ impl OwnQuestion {
                 why,
                 // His objective stays on his question (`lib.mine`), so the
                 // item's fingerprint is what it was.
+                explanation: Vec::new(),
                 objective: None,
             },
             topic: self.topic.clone(),

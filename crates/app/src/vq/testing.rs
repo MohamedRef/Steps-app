@@ -7,7 +7,7 @@
 
 use std::cell::RefCell;
 
-use steps_core::content::{Body, Item, Source, Status};
+use steps_core::content::{Body, Explain, ExplainTable, Item, Source, Status};
 use steps_core::sealed::{Key, Opened, SealedLecture, Video, seal_item};
 
 pub const LECTURE: &str = "cvs.L01";
@@ -18,6 +18,8 @@ pub const RIGHT: &str = "Mitral regurgitation from the fixture";
 /// A figure: a WebP header is all the screens need.
 pub const FIGURE: &[u8] = b"RIFF\x0c\x00\x00\x00WEBPVP8L\x00\x00";
 /// What the fixture teaches, shown with its explanation.
+/// The fixture's teaching explanation, shown before the why lines.
+pub const EXPLANATION: &str = "An **apical** holosystolic murmur is mitral regurgitation (p1).";
 pub const OBJECTIVE: &str = "The fixture's objective: an apical holosystolic murmur is mitral regurgitation.";
 /// The video that explains it (an id of the right shape, never fetched).
 pub const VIDEO_ID: &str = "Fixture_0-1";
@@ -61,6 +63,15 @@ pub fn question() -> Item {
             options: options.iter().map(|o| o.to_string()).collect(),
             answer: 0,
             why: options.iter().map(|o| format!("Why {o}.")).collect(),
+            explanation: vec![
+                Explain::Para(EXPLANATION.into()),
+                Explain::Table {
+                    table: ExplainTable {
+                        columns: vec!["Murmur".into(), "Where".into()],
+                        rows: vec![vec!["Holosystolic".into(), "Apex".into()]],
+                    },
+                },
+            ],
             objective: None,
         },
         topic: lecture.topics.first().map(|t| t.id.clone()),

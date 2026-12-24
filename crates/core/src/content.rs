@@ -64,6 +64,39 @@ pub struct Item {
     pub same_as: Option<String>,
 }
 
+/// One block of an MCQ's teaching explanation: a paragraph, or a small table
+/// written as `{ table: { columns: [..], rows: [[..], ..] } }` (adapted from
+/// batna-app main: crates/core/src/content.rs).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum Explain {
+    Para(String),
+    Table { table: ExplainTable },
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ExplainTable {
+    pub columns: Vec<String>,
+    pub rows: Vec<Vec<String>>,
+}
+
+impl Explain {
+    /// Every word in the block, for search.
+    pub fn text(&self) -> String {
+        match self {
+            Self::Para(p) => p.clone(),
+            Self::Table { table } => table
+                .columns
+                .iter()
+                .chain(table.rows.iter().flatten())
+                .map(String::as_str)
+                .collect::<Vec<_>>()
+                .join(" "),
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Body {
@@ -83,6 +116,13 @@ pub enum Body {
         options: Vec<String>,
         answer: usize,
         why: Vec<String>,
+        /// The teaching explanation shown before the why lines (UWorld
+        /// style): the mechanism, why the stem's clue points to the answer
+        /// and the book page, with a small table where one helps. English;
+        /// `**bold**` marks the deciding words. Rendered by `study_ui`
+        /// (adapted from batna-app main: crates/core/src/content.rs).
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        explanation: Vec<Explain>,
         /// The educational objective: the one point the question teaches,
         /// shown with the explanation (UWorld style; adapted from batna-app
         /// main: crates/core/src/content.rs). A VQ question keeps its own in
@@ -185,7 +225,7 @@ pub fn allowed_keys(kind: &str) -> Option<&'static [&'static str]> {
     Some(match kind {
         "card" => &["front", "back"],
         "cloze" => &["text", "extra"],
-        "mcq" => &["stem", "options", "answer", "why", "objective"],
+        "mcq" => &["stem", "options", "answer", "why", "explanation", "objective"],
         "enumerate" => &["prompt", "points", "pass", "hook"],
         "essay" => &["prompt", "outline"],
         "case" => &["stem", "steps"],
@@ -402,6 +442,7 @@ mod tests {
             options: vec!["Smooth endoplasmic reticulum".into(), "Rough endoplasmic reticulum".into()],
             answer: 1,
             why: vec![String::new(), String::new()],
+            explanation: Vec::new(),
             objective: None,
         };
         assert!(mcq.topic_gives_away("Rough endoplasmic reticulum"));

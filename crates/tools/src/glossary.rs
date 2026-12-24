@@ -14,7 +14,7 @@
 use std::collections::{BTreeMap, HashSet};
 use std::path::Path;
 
-use steps_core::content::{Body, Item, Lecture, OutlineEntry};
+use steps_core::content::{Body, Explain, Item, Lecture, OutlineEntry};
 use steps_core::glossary::{Entry, Glossary, Kind};
 use steps_core::lesson::LessonFile;
 
@@ -31,9 +31,17 @@ pub fn item_texts(item: &Item) -> Vec<&str> {
             out.push(text);
             out.extend(extra.as_deref());
         }
-        Body::Mcq { stem, options, why, .. } => {
+        Body::Mcq { stem, options, why, explanation, objective, .. } => {
             out.push(stem);
             out.extend(options.iter().chain(why).map(String::as_str));
+            for block in explanation {
+                match block {
+                    Explain::Para(p) => out.push(p),
+                    Explain::Table { table } => out
+                        .extend(table.columns.iter().chain(table.rows.iter().flatten()).map(String::as_str)),
+                }
+            }
+            out.extend(objective.as_deref());
         }
         Body::Enumerate { prompt, points, hook, .. } => {
             out.push(prompt);
