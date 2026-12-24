@@ -125,6 +125,12 @@ fn unlocked_the_question_its_figure_and_its_chip_show() {
     let whys = html.find(r#"class="study-why q-why-list""#).expect("the why lines");
     let objective = html.find(r#"class="note study-objective vq-objective""#).expect("the objective");
     assert!(whys < objective, "the objective comes after the why lines");
+    // The teaching explanation before the why lines: its bold run, its table.
+    let explain = html.find(r#"class="study-explain q-explain-text""#).expect("the explanation");
+    assert!(explain < whys, "the explanation comes before the why lines");
+    assert!(html.contains("<strong>apical</strong>"), "{html}");
+    app.assert_has("Murmur");
+    app.assert_has("Holosystolic");
     assert!(html.contains(r#"class="note study-objective vq-objective" lang="en" dir="ltr""#), "{html}");
     assert!(app.html().contains(r#"class="chip vq-chip""#), "the VQ-0001 chip");
     app.assert_has("VQ-0001");
