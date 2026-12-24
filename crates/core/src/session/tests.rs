@@ -409,3 +409,16 @@ fn outline_sections_flatten_headings() {
     assert_eq!(s[0].0, "Risk factors");
     assert_eq!(s[3].1.len(), 3);
 }
+
+/// `same_as` twins (docs/CONTENT.md § Duplicates) are one review: a
+/// session plays the first due member, or the first new one in book order.
+#[test]
+fn a_session_plays_one_member_of_each_same_as_group() {
+    let mut lecture = sample();
+    lecture.items[3].same_as = Some(lecture.items[0].id.clone()); // cvs.L04.004 same_as cvs.L04.001
+    assert_eq!(ids(&compose_with(&lecture, &[], &[], 600)), ["cvs.L04.001", "cvs.L04.002", "cvs.L04.005"]);
+    let both = ["cvs.L04.004", "cvs.L04.001"];
+    let plan = compose_with(&lecture, &both, &both, 600);
+    assert!(ids(&plan).contains(&"cvs.L04.004"), "the first due member");
+    assert!(!ids(&plan).contains(&"cvs.L04.001"));
+}

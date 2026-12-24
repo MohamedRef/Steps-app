@@ -198,6 +198,8 @@ How to write it: [CONTENT.md](CONTENT.md) (items), [LESSONS.md](LESSONS.md) (les
 4. `just content-preflight` runs validate, the pack check and the id check in one table; `just content-diff` shows the change per lecture; `just content-impact` says whether it ships without a new APK.
 5. Merge. The web app redeploys by itself; installed apps get the new pack with the next release or content-only update. A change to `pack::SCHEMA` (now 3) ships only with a new app build.
 
+**Duplicates:** an item may carry `same_as: <id>` for another item that asks the same question; both stay in their lectures and share one review schedule, derived when the log is replayed (the log is never rewritten). `validate` refuses unknown ids, self-links, chains or cycles and kind mismatches ([CONTENT.md](CONTENT.md) § Items, Duplicates).
+
 **Approvals:** I mark ✓ / ✎ / ✗ in the app and export from Settings (`steps-verdicts-YYYY-MM-DD.yaml`); `steps-tools verdicts FILE` turns it into a fix list per lecture, and `--approve` adds my ✓ to `content/approved.txt`. Nothing else ever approves an item.
 
 ## 9. Steps Cloud and Google sign-in
@@ -275,6 +277,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-12-24. Duplicate questions share one review (`same_as`, Mohamed's 2026-12-02 decision): an item may name another that asks the same question; both stay in their lectures, and an answer to either counts for both. Shared code in study-libs `study_review::same_as` (#76): `Scheduler::twins` replays a group as one item and gives each member its state (the log stays append-only); a session, a bank paper and a block play one member; Today, the forecast and the new-item cap count the group once; the bank keeps one last result per group. `validate` refuses unknown ids, self-links, chains, cycles and kind mismatches. The known pairs (critique 2026-12-24 STEPS-CONTENT-5 and -9) are linked in a separate content PR.
 
 2026-12-17. Hosted macOS runners are sometimes all busy, and GitHub cancels the Mac job unstarted after 15 min. `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 

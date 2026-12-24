@@ -295,3 +295,23 @@ fn an_objective_says_something_and_why_options_cover_every_option() {
         "{msgs:#?}"
     );
 }
+
+#[test]
+fn same_as_links_need_a_known_unlinked_item_of_the_same_kind() {
+    let one = lec(&format!(
+        "{HEAD}items:
+  - {{ id: cvs.L04.001, kind: card, front: F, back: B, src: {{ page: 300 }}, status: unverified }}
+  - {{ id: cvs.L04.002, kind: card, front: F, back: B, src: {{ page: 300 }}, status: unverified, same_as: cvs.L04.001 }}
+  - {{ id: cvs.L04.003, kind: card, front: F, back: B, src: {{ page: 300 }}, status: unverified, same_as: cvs.L04.003 }}
+  - {{ id: cvs.L04.004, kind: card, front: F, back: B, src: {{ page: 300 }}, status: unverified, same_as: cvs.L04.002 }}
+  - {{ id: cvs.L04.005, kind: card, front: F, back: B, src: {{ page: 300 }}, status: unverified, same_as: cvs.L09.001 }}
+  - {{ id: cvs.L04.006, kind: cloze, text: \"{{{{c1::x}}}}\", src: {{ page: 300 }}, status: unverified, same_as: cvs.L04.001 }}
+"
+    ));
+    let found: Vec<String> = same_as([&one]).iter().map(ToString::to_string).collect();
+    assert_eq!(found.len(), 4, "{found:?}");
+    assert!(found[0].starts_with("cvs.L04.003: same_as names the item itself"), "{found:?}");
+    assert!(found[1].starts_with("cvs.L04.004: same_as cvs.L04.002, which is itself same_as cvs.L04.001"));
+    assert!(found[2].starts_with("cvs.L04.005: same_as cvs.L09.001 is not an item"));
+    assert!(found[3].contains("only items of one kind"));
+}

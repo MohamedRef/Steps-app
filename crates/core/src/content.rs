@@ -57,6 +57,11 @@ pub struct Item {
     pub update: Option<Update>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tags: Vec<String>,
+    /// Another item that asks the same question (docs/CONTENT.md § Duplicates):
+    /// both stay in their lectures and share one review schedule
+    /// (`study_review::same_as`), so an answer to either counts for both.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub same_as: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -190,7 +195,7 @@ pub fn allowed_keys(kind: &str) -> Option<&'static [&'static str]> {
     })
 }
 
-pub const SHARED_KEYS: &[&str] = &["id", "kind", "topic", "src", "status", "update", "tags"];
+pub const SHARED_KEYS: &[&str] = &["id", "kind", "topic", "src", "status", "update", "tags", "same_as"];
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]

@@ -246,6 +246,8 @@ pub fn validate_with(root: &Path, vq_env: &vq::Env) -> Result<String, Vec<String
         }
         lectures.push(lec);
     }
+    // `same_as` links between items, across lectures (docs/CONTENT.md § Duplicates).
+    problems.extend(validate::same_as(&lectures).into_iter().map(|p| format!("same_as: {p}")));
     let (cue_report, cue_problems) = cue_report(&cues);
     problems.extend(cue_problems);
     let (hy_report, hy_problems) = high_yield_report(&high_yield);
