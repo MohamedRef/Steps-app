@@ -36,6 +36,12 @@ fn other_counted_lines_agree() {
     assert_eq!(study::enum_goal(8, 5), "فيه 8 نقط، ولو افتكرت 5 منهم تعدّي.");
     assert_eq!(plan::days_left(40), "فاضل 40 يوم مذاكرة");
     assert_eq!(anki::contents(12, 2), "12 محاضرة · سؤالين");
+    assert_eq!(catchup::days(2), "يومين");
+    assert_eq!(catchup::days(7), "7 أيام");
+    assert_eq!(catchup::per_day(5), "يعني حوالي 5 دقايق مراجعة في اليوم، الأقدم الأول.");
+    assert_eq!(catchup::today_left(2, 12), "فاضل النهارده مراجعتين، حوالي 12 دقيقة.");
+    assert_eq!(lecture::read_count(2, 5), "قريت 2 من 5 صفحات");
+    assert_eq!(lecture::read_count(3, 14), "قريت 3 من 14 صفحة");
 }
 
 #[test]

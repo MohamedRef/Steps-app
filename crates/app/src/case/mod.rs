@@ -27,12 +27,40 @@ use choices::{option_key, option_order, option_state};
 // The open case, kept across screens so a case left half-way opens where
 // it was. `open_due` clears it so Today lands on the list, due first.
 static OPEN: GlobalSignal<Option<String>> = Signal::global(|| None);
+/// The lecture whose cases the list shows, when opened from its page;
+/// cleared when the screen closes.
+static LECTURE: GlobalSignal<Option<String>> = Signal::global(|| None);
 
 /// Open the Cases screen on its due items (#242): due items sit first.
 pub fn open_due(mut ui: crate::Ui) {
     crate::returns::leave(ui);
     *OPEN.write() = None;
+    *LECTURE.write() = None;
     ui.screen.set(crate::Screen::Cases);
+}
+
+/// Open a lecture's cases from its page: the one case itself, or the list
+/// of only that lecture's cases (UX-3; adapted from batna-app main:
+/// crates/app/src/case/mod.rs).
+pub fn open_for_lecture(mut ui: crate::Ui, lecture: &str, cases: &[String]) {
+    crate::returns::leave(ui);
+    match cases {
+        [only] => {
+            *LECTURE.write() = None;
+            *OPEN.write() = Some(only.clone());
+        }
+        _ => {
+            *OPEN.write() = None;
+            *LECTURE.write() = Some(lecture.to_owned());
+        }
+    }
+    ui.screen.set(crate::Screen::Cases);
+}
+
+/// The lecture the list is narrowed to (tests).
+#[cfg(test)]
+pub fn lecture_filter() -> Option<String> {
+    LECTURE.peek().clone()
 }
 
 /// The case open now, for "back to where I was" (`returns.rs`).
@@ -54,6 +82,13 @@ pub fn spot_title(id: &str) -> Option<String> {
 #[component]
 pub fn CasesScreen() -> Element {
     let back = move |_| *OPEN.write() = None;
+    // A lecture's filter lasts while the screen is open; the screen's own
+    // entry later shows every case.
+    use_drop(|| {
+        if LECTURE.peek().is_some() {
+            *LECTURE.write() = None;
+        }
+    });
     rsx! {
         style { {CSS.text()} }
         if let Some(id) = OPEN.read().clone() {
@@ -122,6 +157,11 @@ fn CaseList(on_open: EventHandler<String>) -> Element {
     let view = CASES_VIEW;
     let pick = view.pick();
     let mut items = items_of(KIND, store.as_ref());
+    let only = LECTURE.read().clone();
+    if let Some(lecture) = &only {
+        let prefix = format!("{lecture}.");
+        items.retain(|(_, i)| i.id.starts_with(&prefix));
+    }
     // Due ones first (#242) unless he picked book order; the sort is
     // stable, so each part keeps book order.
     let due: std::collections::HashSet<String> =
@@ -150,6 +190,12 @@ fn CaseList(on_open: EventHandler<String>) -> Element {
         header { class: "page-head",
             h1 { {tx::TITLE} }
             p { class: "page-sub", {tx::SUB} }
+        }
+        if let Some(lecture) = only {
+            div { class: "case-filter", role: "status",
+                span { {tx::ONLY_LECTURE} " " bdi { {Library::get().title(&lecture)} } }
+                button { class: "btn-link", onclick: move |_| *LECTURE.write() = None, {tx::ALL_CASES} }
+            }
         }
         if groups.iter().all(|(_, v)| v.is_empty()) {
             crate::ui::Card { element: crate::ui::CardElement::Paragraph, class: "muted", {empty} }

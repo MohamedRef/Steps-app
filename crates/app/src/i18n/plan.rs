@@ -145,3 +145,29 @@ pub fn moved(day: &str) -> String {
 }
 pub const UNDO: &str = "رجّع";
 pub const PREVIEW: &str = "الجديد في الأيام الجاية، قبل ← بعد";
+
+// The lesson agenda on Today and in the planner (plan/agenda.rs).
+pub const AGENDA_TITLE: &str = "واجب الدروس";
+pub const AGENDA_DAY: &str = "يوم الخطة";
+pub const AGENDA_TEST: &str = "اختبار الدرس";
+pub const AGENDA_NO_NEW: &str = "مفيش درس جديد مطلوب في اليوم ده.";
+/// The day picker's prefix for today ("النهارده · حد 24 ديسمبر · …").
+pub const AGENDA_TODAY: &str = "النهارده · ";
+/// Before the lesson title, which goes in a `bdi`.
+pub const AGENDA_NO_QUIZ_START: &str = "مفيش أسئلة اختيار من متعدد مرتبطة بدرس ";
+pub const AGENDA_NO_QUIZ_END: &str = " لسه.";
+/// "45د متاحة للمراجعة وحل الأسئلة."
+pub fn agenda_reserve(minutes: u32) -> String {
+    format!("{} متاحة للمراجعة وحل الأسئلة.", super::time::short(minutes))
+}
+/// "فاضل 5 دقايق دروس خارج الوقت المتاح. …"
+pub fn agenda_over(minutes: u32) -> String {
+    format!(
+        "فاضل {} دروس خارج الوقت المتاح. تقدر تزود هدفك اليومي أو تغيّر موعد الامتحان.",
+        super::count::count(minutes, &super::count::MINUTE)
+    )
+}
+
+// The daily goal: the lesson timer, «وقتي» and the agenda all read it.
+pub const GOAL_LABEL: &str = "هدفك اليومي";
+pub const GOAL_HINT: &str = "عدّاد الدروس و«وقتي» بيحسبوا عليه، حتى من غير خطة امتحان.";

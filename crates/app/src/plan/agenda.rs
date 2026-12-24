@@ -68,6 +68,28 @@ fn lesson_agendas(plan: &Plan, lessons: &[LessonEntry], daily: u32) -> Vec<Agend
 }
 
 use crate::i18n::lesson_cards as tx;
+use crate::i18n::plan as tp;
+
+/// The daily goal in minutes: the lesson timer, «وقتي» and the agenda all
+/// read it. On the agenda, and on its own card in the planner when there is
+/// no agenda (no exam day yet, or the exam is past). Adapted from batna-app
+/// main: crates/app/src/plan/agenda.rs.
+#[component]
+pub(crate) fn DailyGoal(#[props(default)] compact: bool) -> Element {
+    let daily = super::SETTINGS.read().daily_minutes.clamp(5, 720);
+    let options = agenda_duration_options(daily as usize, |minutes| {
+        crate::i18n::count::count(minutes, &crate::i18n::count::MINUTE)
+    });
+    rsx! {
+        AgendaSelect { label: tp::GOAL_LABEL, value: daily as usize, options, compact,
+            on_select: move |m: usize| {
+                let mut settings = super::SETTINGS.write();
+                settings.daily_minutes = m.clamp(5, 720) as u32;
+                super::save(&settings);
+            },
+        }
+    }
+}
 
 fn agenda_summary(agenda: &Agenda) -> String {
     tx::remaining(agenda.lessons_left, agenda.minutes_left)
@@ -159,59 +181,50 @@ pub(crate) fn LessonAgenda(plan: Plan, #[props(default)] today_view: bool) -> El
         .iter()
         .enumerate()
         .map(|(value, day)| {
-            let prefix = if value == 0 { "النهارده · " } else { "" };
-            let label = format!("{prefix}{} · {}", day.day.iso(), super::focus_label(day.focus));
+            let prefix = if value == 0 { tp::AGENDA_TODAY } else { "" };
+            let label = format!("{prefix}{} · {}", super::short_date(day.day), super::focus_label(day.focus));
             AgendaOption { value, label }
         })
         .collect();
-    let minute_options = agenda_duration_options(daily as usize, |minutes| {
-        crate::i18n::count::count(minutes, &crate::i18n::count::MINUTE)
-    });
     rsx! {
-        LessonAgendaCard { class: "lesson-agenda", title: "واجب الدروس",
+        LessonAgendaCard { class: "lesson-agenda", title: tp::AGENDA_TITLE,
             overview: rsx! { p { class: "small muted", "{summary}" } },
             controls: rsx! {
                 if !today_view && plan.days.len() > 1 {
-                    AgendaSelect { label: "يوم الخطة", value: day_index, options: day_options,
+                    AgendaSelect { label: tp::AGENDA_DAY, value: day_index, options: day_options,
                         on_select: move |i| {
                             selected.set(i);
                             notice.set(None);
                         },
                     }
                 }
-                AgendaSelect { label: "وقت المذاكرة اليومي", value: daily as usize, options: minute_options,
-                    compact: true,
-                    on_select: move |m: usize| {
-                        let mut settings = super::SETTINGS.write();
-                        settings.daily_minutes = m.clamp(5, 720) as u32;
-                        super::save(&settings);
-                    },
-                }
+                DailyGoal { compact: true }
             },
             if !rows.is_empty() {
                 CompactLessonCards {
                     items: agenda_cards(agenda, &lessons),
                     more_label: tx::MORE,
                     done_label: tx::DONE,
-                    test_label: "اختبار الدرس".to_owned(),
+                    test_label: tp::AGENDA_TEST.to_owned(),
                     on_group: move |id: String| crate::courses::open_course_lessons(ui, &id),
                     on_open: move |id: String| crate::learn::open(ui, &id),
                     on_test: move |id: String| {
                         if let Some((_, lesson)) = Library::get().lesson(&id)
                             && !start_quiz(ui, lesson)
                         {
-                            notice.set(Some(format!("مفيش أسئلة اختيار من متعدد مرتبطة بدرس «{}» لسه.", lesson.title)));
+                            notice.set(Some(lesson.title.clone()));
                         }
                     },
                 }
             } else if day.focus == Focus::Learn {
-                p { "مفيش درس جديد مطلوب في اليوم ده." }
+                p { {tp::AGENDA_NO_NEW} }
             } else {
                 p { "{focus}" }
             }
-            if reserve > 0 { p { class: "small muted", "{reserve} د متاحة للمراجعة وحل الأسئلة." } }
-            if remaining > 0 { p { class: "note", "فاضل {remaining} دقيقة دروس خارج الوقت المتاح. تقدر تزود وقت اليوم أو تغيّر موعد الامتحان." } }
-            if let Some(message) = notice() { p { role: "status", "{message}" } }
+            if reserve > 0 { p { class: "small muted", {tp::agenda_reserve(reserve)} } }
+            if remaining > 0 { p { class: "note", {tp::agenda_over(remaining)} } }
+            // The lesson title is English: kept in its own run.
+            if let Some(title) = notice() { p { role: "status", {tp::AGENDA_NO_QUIZ_START} bdi { "{title}" } {tp::AGENDA_NO_QUIZ_END} } }
         }
     }
 }

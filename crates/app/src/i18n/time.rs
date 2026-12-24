@@ -48,8 +48,8 @@ fn hour(h: u8) -> String {
 fn before(span: Span) -> &'static str {
     match span {
         Span::Day => "امبارح",
-        Span::Week => "الأسبوع اللي قبله",
-        Span::Month => "الشهر اللي قبله",
+        Span::Week => "السبع أيام اللي قبلهم",
+        Span::Month => "التلاتين يوم اللي قبلهم",
     }
 }
 
@@ -68,8 +68,9 @@ pub fn words(d: DashText, title: &dyn Fn(&str, &str) -> String) -> String {
     match d {
         DashText::SpanName => "الفترة".into(),
         DashText::Span(Span::Day) => "النهارده".into(),
-        DashText::Span(Span::Week) => "أسبوع".into(),
-        DashText::Span(Span::Month) => "شهر".into(),
+        // Rolling windows, not calendar weeks and months (UX-7).
+        DashText::Span(Span::Week) => "7 أيام".into(),
+        DashText::Span(Span::Month) => "30 يوم".into(),
         DashText::Minutes(m) => duration(m),
         DashText::MinutesShort(m) => short(m),
         DashText::TodayTile => "ذاكرت النهارده".into(),
@@ -82,7 +83,7 @@ pub fn words(d: DashText, title: &dyn Fn(&str, &str) -> String) -> String {
         DashText::StreakSub { best, next } => {
             let best = format!("أطول سلسلة: {}", if best == 0 { "لسه".into() } else { count(best, &DAY) });
             match next {
-                Some(n) => format!("{best} · الجاية عند {n}"),
+                Some(n) => format!("{best} · الجاية عند {}", count(n, &DAY)),
                 None => best,
             }
         }
@@ -92,7 +93,7 @@ pub fn words(d: DashText, title: &dyn Fn(&str, &str) -> String) -> String {
         DashText::TotalTile(Span::Week) => "آخر 7 أيام".into(),
         DashText::TotalTile(Span::Month) => "آخر 30 يوم".into(),
         DashText::PerDay(m) => format!("متوسط {} في يوم المذاكرة", duration(m)),
-        DashText::CompareHead(span) => format!("مقارنة بـ{}", before(span)),
+        DashText::CompareHead(span) => format!("مقارنة مع {}", before(span)),
         DashText::CompareTime => "وقت المذاكرة".into(),
         DashText::CompareDays => "أيام ذاكرت فيها".into(),
         DashText::CompareGoalDays => "أيام وصلت فيها للهدف".into(),
@@ -158,8 +159,8 @@ fn insight(i: Insight, title: &dyn Fn(&str, &str) -> String) -> String {
             format!("الوقت أقل بـ{pct}% من {}. جلسة قصيرة النهارده ترجّعك للإيقاع.", before(span))
         }
         Insight::HitRate { span, pct } => format!(
-            "وصلت لهدفك في {pct}% من أيام {}.",
-            if span == Span::Month { "الشهر ده" } else { "الأسبوع ده" }
+            "وصلت لهدفك في {pct}% من {}.",
+            if span == Span::Month { "آخر 30 يوم" } else { "آخر 7 أيام" }
         ),
         Insight::BestHour { hour: h } => {
             format!("أكتر وقت بتذاكر فيه من {} لـ{}. خلّي فيه الحاجات التقيلة.", hour(h), hour((h + 2) % 24))
@@ -170,7 +171,10 @@ fn insight(i: Insight, title: &dyn Fn(&str, &str) -> String) -> String {
         Insight::LongerDaysSharper { long, short } => {
             format!("في الأيام اللي وصلت فيها للهدف إجاباتك {long}% صح، وفي الأيام الأقصر {short}%.")
         }
-        Insight::Focus { course, unit, pct } => format!("{pct}% من وقتك راح لـ{}.", title(&course, &unit)),
+        // The title is English: isolated, so «لـ» and the full stop stay put in RTL.
+        Insight::Focus { course, unit, pct } => {
+            format!("{pct}% من وقتك راح لـ\u{2068}{}\u{2069}.", title(&course, &unit))
+        }
         Insight::RestUsed => "خدت يوم الراحة بتاع الأسبوع، وهدف النهارده يكمّل سلسلتك.".into(),
     }
 }
@@ -189,5 +193,17 @@ mod tests {
         assert_eq!(short(80), "1س 20د");
         assert_eq!(hour(0), "12ص");
         assert_eq!(hour(21), "9م");
+    }
+
+    #[test]
+    fn focus_titles_are_isolated_and_windows_are_rolling() {
+        let line = insight(Insight::Focus { course: "cvs".into(), unit: String::new(), pct: 40 }, &|_, _| {
+            "Cardiovascular".into()
+        });
+        assert_eq!(line, "40% من وقتك راح لـ\u{2068}Cardiovascular\u{2069}.");
+        let hit = insight(Insight::HitRate { span: Span::Week, pct: 40 }, &|_, _| String::new());
+        assert!(hit.contains("آخر 7 أيام"), "{hit}");
+        let sub = words(DashText::StreakSub { best: 4, next: Some(7) }, &|_, _| String::new());
+        assert!(sub.ends_with("الجاية عند 7 أيام"), "{sub}");
     }
 }

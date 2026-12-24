@@ -69,9 +69,9 @@ pub const PW_YOURS: &str = "بتدخل من أي جهاز بـ";
 pub const PW_HOW: &str = "على أي جهاز: افتح Steps، ومن «المزامنة» اكتب اسم المستخدم والباسورد.";
 pub const PW_NONE: &str =
     "اختار اسم مستخدم وباسورد عشان تدخل من أي جهاز من غير جيميل. حسابك هو هو، فكل حاجة بتتزامن.";
-pub const USERNAME_HINT: &str = "من ٣ لـ ٣٢: حروف إنجليزي صغيرة وأرقام و . _ -";
+pub const USERNAME_HINT: &str = "من 3 لـ 32: حروف إنجليزي صغيرة وأرقام و . _ -";
 pub const NEW_PASSWORD: &str = "الباسورد الجديد";
-pub const PASSWORD_HINT: &str = "١٠ حروف على الأقل. جملة قصيرة تفتكرها أحسن من كلمة صعبة.";
+pub const PASSWORD_HINT: &str = "10 حروف على الأقل. جملة قصيرة تفتكرها أحسن من كلمة صعبة.";
 pub const PASSWORD_AGAIN: &str = "اكتبه تاني";
 pub const PW_SAVE: &str = "احفظ";
 pub const PW_SAVING: &str = "بيحفظ…";
@@ -93,6 +93,6 @@ pub fn locked(minutes: u64) -> String {
     format!("محاولات غلط كتير، فالدخول بالاسم ده واقف شوية. جرّب تاني بعد {}.", count(minutes, &MINUTE))
 }
 pub const P_TAKEN: &str = "اسم المستخدم ده محجوز. اختار اسم تاني.";
-pub const P_BAD_USERNAME: &str = "اسم المستخدم من ٣ لـ ٣٢: حروف إنجليزي وأرقام و . _ - بس.";
-pub const P_SHORT_PASSWORD: &str = "الباسورد لازم يبقى ١٠ حروف على الأقل.";
+pub const P_BAD_USERNAME: &str = "اسم المستخدم من 3 لـ 32: حروف إنجليزي وأرقام و . _ - بس.";
+pub const P_SHORT_PASSWORD: &str = "الباسورد لازم يبقى 10 حروف على الأقل.";
 pub const P_MISMATCH: &str = "الباسوردين مش زي بعض.";
