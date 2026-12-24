@@ -192,6 +192,7 @@ pub fn Planner(data: Rc<StudyData>) -> Element {
     let settings = SETTINGS.read().clone();
     if settings.exam.is_none() || *editing.read() {
         return rsx! {
+            GoalCard {}
             Setup { today: data.clock.today(), settings, on_done: move |_| editing.set(false) }
         };
     }
@@ -212,6 +213,10 @@ pub fn Planner(data: Rc<StudyData>) -> Element {
             RebalanceCard { t }
         }
         TodayCard { p: p.clone() }
+        // The agenda holds the goal; with no days left it shows nothing.
+        if p.days.is_empty() {
+            GoalCard {}
+        }
         LessonAgenda { plan: p.clone() }
         MilestonesCard { p: p.clone() }
         LoadCard { p: p.clone(), cap: settings.review_cap }
@@ -448,6 +453,18 @@ fn parse_vacations(typed: &[(String, String)]) -> Option<Vec<Vacation>> {
             (from <= to).then_some(Vacation { from, to })
         })
         .collect()
+}
+
+/// The daily goal on its own, for a planner with no agenda: the lesson
+/// timer and «وقتي» read it with or without an exam day (UX-1).
+#[component]
+fn GoalCard() -> Element {
+    rsx! {
+        crate::ui::Card { class: "plan-goal",
+            agenda::DailyGoal {}
+            p { class: "muted small", {tx::GOAL_HINT} }
+        }
+    }
 }
 
 #[component]

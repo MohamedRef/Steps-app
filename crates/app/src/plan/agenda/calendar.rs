@@ -67,7 +67,7 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
                 if deadline { tx::EXAM } else { day_plan(day).map_or("", |(p, _)| focus_label(p.focus)) };
             let minutes = day_plan(day).map_or(0, |(_, agenda)| agenda.scheduled_minutes());
             CalendarDay {
-                workload: (minutes > 0).then(|| format!("{minutes} د")),
+                workload: (minutes > 0).then(|| crate::i18n::time::short(minutes)),
                 date,
                 number: day.ymd().2.to_string(),
                 label: tx::cell(&day.iso(), phase, assigned, done, reviewed),
@@ -82,7 +82,7 @@ pub(crate) fn LessonCalendar(data: std::rc::Rc<crate::stats::StudyData>) -> Elem
     rsx! {
         StudyCalendar {
             title: tx::TITLE, months,
-            weekdays: ["سبت", "أحد", "اتنين", "تلات", "أربع", "خميس", "جمعة"].map(str::to_owned),
+            weekdays: crate::i18n::plan::WEEKDAYS_SHORT.map(str::to_owned),
             today: today.0, selected, previous: tx::PREVIOUS, next: tx::NEXT,
             today_label: tx::TODAY, planned_label: tx::PLANNED, completed_label: tx::COMPLETED, deadline_label: tx::EXAM,
             h3 { bdi { "{heading}" } if settings.exam == Some(date) { {tx::EXAM_DAY} } }

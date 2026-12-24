@@ -125,8 +125,8 @@ fn its_lessons_questions_and_topics_open_from_the_page() {
     let mcqs = lib.lectures[&id].items.iter().filter(|i| i.body.kind() == "mcq").count();
     if mcqs > 0 {
         let mut app = App::with(Screen::Today, open_ready);
-        app.assert_has(tx::MCQS);
-        app.tap(tx::MCQS);
+        app.assert_has("اختيارات في البنك");
+        app.tap("اختيارات في البنك");
         assert_eq!(screen(&app), "Bank");
     }
     // A topic starts a session on it.
@@ -247,4 +247,37 @@ thread_local! {
 
 fn keep_review() {
     REVIEW.with_borrow_mut(|r| *r = Some(consume_context::<crate::store::Review>()));
+}
+
+/// The first lecture in book order with cases.
+fn with_cases() -> Option<String> {
+    let lib = Library::get();
+    lib.index
+        .lectures
+        .iter()
+        .find(|e| lib.lectures.get(&e.id).is_some_and(|l| l.items.iter().any(|i| i.body.kind() == "case")))
+        .map(|e| e.id.clone())
+}
+
+fn open_with_cases() {
+    crate::lecture::open(consume_context::<Ui>(), &with_cases().expect("a lecture with cases"));
+}
+
+/// The case tile opens this lecture's cases, not the whole list (UX-3).
+#[test]
+fn the_case_tile_opens_this_lectures_cases() {
+    let Some(id) = with_cases() else { return };
+    let mut app = App::with(Screen::Today, open_with_cases);
+    let n = Library::get().lectures[&id]
+        .items
+        .iter()
+        .filter(|i| i.body.kind() == "case" && i.status != steps_core::content::Status::Rejected)
+        .count();
+    app.tap(tx::cases(n));
+    assert_eq!(screen(&app), "Cases");
+    let (open, only) = app.run(|| (crate::case::spot(), crate::case::lecture_filter()));
+    assert!(
+        open.is_some_and(|c| c.starts_with(&format!("{id}."))) || only.as_deref() == Some(id.as_str()),
+        "the tile opens this lecture's cases"
+    );
 }

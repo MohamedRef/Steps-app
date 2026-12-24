@@ -282,3 +282,17 @@ fn the_daily_target_follows_the_plan() {
     app.run(crate::plan::reload);
     assert_eq!(app.run(|| crate::plan::SETTINGS.peek().exam), Some(today().plus(60)));
 }
+
+/// The daily goal the lesson timer and «وقتي» read is set here even before
+/// there is an exam day (UX-1).
+#[test]
+fn the_daily_goal_is_set_without_an_exam_day() {
+    let mut app = planner();
+    app.assert_has(tx::SETUP_TITLE);
+    app.assert_has(tx::GOAL_LABEL);
+    app.tap(tx::GOAL_LABEL);
+    app.tap("5 دقايق");
+    let s = saved();
+    assert_eq!(s.daily_minutes, 5);
+    assert!(s.exam.is_none(), "no exam day needed");
+}

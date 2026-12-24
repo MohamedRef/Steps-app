@@ -4,6 +4,9 @@
 pub const TITLE: &str = "حسابات";
 pub const SUB: &str = "مسألة خطوة بخطوة: احسبها بنفسك الأول، وصحّح كل خطوة قبل اللي بعدها.";
 pub const SAVE_FAILED: &str = "ما عرفتش أحفظ الإجابة. إجابتك لسه موجودة؛ جرّب تاني قبل ما تقفل.";
+/// The list opened from a lecture page: only that lecture's cases.
+pub const ONLY_LECTURE: &str = "مسائل محاضرة";
+pub const ALL_CASES: &str = "كل المسائل";
 pub const EMPTY: &str = "لسه مفيش مسائل. هتظهر هنا أول ما محاضراتها تتكتب.";
 pub const STEP: &str = "خطوة";
 /// "5 خطوات", "خطوتين".

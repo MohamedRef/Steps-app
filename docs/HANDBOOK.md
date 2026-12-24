@@ -276,6 +276,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-24. UX round fixes: the daily goal (`daily_minutes`, «هدفك اليومي») is set on the agenda and, with no agenda (no exam day yet, or the exam past), on its own card at the top of the planner, so «وقتي»'s goal tile always leads to it; a lecture's case tile opens its one case or the Cases list narrowed to that lecture (cleared when the screen closes); the catch-up card and the lecture read count use `count` like Batna; agenda strings moved to `i18n/plan.rs` (counted minutes, short dates, a `bdi` lesson title, the planner's weekday names on the calendar); «وقتي» isolates English titles in its notes, names its rolling 7 and 30 days, and shows time with no lesson as a plain row (study-libs #75, study-ui pinned to `6802e38`); minutes read «25د» on the timer, agenda and dashboard alike; the sign-in hints use 0–9; compact media queries end at 599.98px.
+
 2026-12-17. Hosted macOS runners are sometimes all busy, and GitHub cancels the Mac job unstarted after 15 min. `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 
 2026-12-14. Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.

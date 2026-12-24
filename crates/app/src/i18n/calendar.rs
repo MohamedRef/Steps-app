@@ -20,7 +20,7 @@ pub fn cell(date: &str, phase: &str, assigned: usize, done: usize, reviewed: u32
 }
 
 pub fn practice(minutes: u32, reviews: u32) -> String {
-    format!("{minutes} د للمراجعة وحل الأسئلة · متوقع {}", count(reviews, &REVIEW))
+    format!("{} للمراجعة وحل الأسئلة · متوقع {}", super::time::short(minutes), count(reviews, &REVIEW))
 }
 
 pub fn actual(done: usize, answers: u32) -> String {
