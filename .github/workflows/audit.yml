@@ -1,0 +1,50 @@
+name: Dependency advisories
+
+# adapted from batna-app main: .github/workflows/audit.yml
+# Platform review PLATFORM-3 (2026-12-24): Steps' advisory bumps (#918 and
+# earlier) all came after Batna's audit found them. This checks Cargo.lock
+# against the RustSec advisory database on its own. Weekly and by hand only,
+# never on pull requests (PRs run only fast checks). It reports; a finding is
+# fixed in its own PR. $0: public advisory data on a hosted runner.
+on:
+  schedule:
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: audit
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: cargo audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/rust
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --locked
+      - name: Check Cargo.lock against RustSec
+        run: cargo audit
+
+  # Last job: opens one "<workflow> failed on main" issue when this fails on
+  # main and closes it on the next pass (study-libs failure-alert). A job
+  # here, not a separate workflow, so the Actions list shows real runs only.
+  alert:
+    name: Alert if main breaks
+    needs: [audit]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@a91abbbf247e539f118d87ea409c200f1d6d9651
+        with:
+          needs-json: ${{ toJSON(needs) }}
