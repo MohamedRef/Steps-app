@@ -6,10 +6,26 @@ name: Mac
 # nightly and by hand (Actions > Mac > Run workflow). Hosted macOS runners
 # are slow and sometimes unavailable for most of an hour. A real Mac break
 # still shows up within a day. Not a required check.
+#
+# Two crons: the nightly run, and a second try in the afternoon that builds
+# only when no Mac run passed today (no runner, or a flaky failure). The two
+# tries are hours apart because hosted macOS arm64 capacity runs out for an
+# hour or more at a time: a retry started right away landed in the same busy
+# window and failed with the first (2026-12-22 and 12-23). The second try asks
+# for the other free arm64 image, macos-14, in case the shortage is
+# macos-15's. The nightly minute is off Batna's (17 2), which GitHub starts at
+# the same late hour.
 on:
   schedule:
-    - cron: "19 2 * * *"
+    - cron: "41 4 * * *"
+    - cron: "19 14 * * *"
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "Hosted macOS runner label (macos-15, or macos-14 when macos-15 has no runner)"
+        type: choice
+        options: [macos-15, macos-14]
+        default: macos-15
 
 # A started run finishes; a waiting one is replaced by the newest.
 concurrency:
@@ -23,12 +39,44 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  gate:
+    name: Mac run needed?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$SCHEDULE" != "19 14 * * *" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          today="$(date -u +%F)"
+          passed="$(gh run list --workflow mac.yml --branch main --status success \
+            --created ">=$today" --json databaseId --jq length)"
+          if [ "$passed" -gt 0 ]; then
+            echo "A Mac run already passed today: nothing to retry."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "No Mac run passed today: second try on macos-14."
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   macos:
     # adapted from batna-app main: .github/workflows/ci.yml (macos)
     # A cold run (no cache, dx built from source) took 40 minutes (#343).
     timeout-minutes: 75
     name: Mac app compiles
-    runs-on: macos-15
+    needs: [gate]
+    if: ${{ needs.gate.outputs.run == 'true' }}
+    runs-on: ${{ inputs.runner || (github.event.schedule == '19 14 * * *' && 'macos-14' || 'macos-15') }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -58,38 +106,20 @@ jobs:
           test -n "$app"
           plutil -lint "$app/Contents/Info.plist"
 
-  # Hosted macOS runners are sometimes all busy: GitHub cancels the job after
-  # ~15 min with "The job was not acquired by Runner" and the night shows red
-  # with nothing tested (Batna 2026-12-14, 12-15, 12-17). A scheduled run that
-  # did not pass starts the workflow once more by hand-dispatch; that second
-  # run never retries itself, so a real break costs one extra run at most.
-  retry:
-    name: Retry if no Mac runner
-    needs: [macos]
-    if: ${{ !cancelled() && github.event_name == 'schedule' && needs.macos.result != 'success' }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      actions: write
-    steps:
-      - name: Start the Mac workflow again
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: gh workflow run mac.yml --ref main
-
   # Last job: opens one "<workflow> failed on main" issue when this fails on
   # main and closes it on the next pass (study-libs failure-alert). A job
   # here, not a separate workflow, so the Actions list shows real runs only.
   alert:
     name: Alert if main breaks
-    needs: [macos]
+    needs: [gate, macos]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       issues: write
     steps:
-      - uses: MohamedRef/study-libs/.github/actions/failure-alert@786c29db99496b42a9069ce9116ddcd80ed1e7c3
+      # A Mac job no runner picked up counts as a failure (study-libs
+      # failure-alert reads every needed job's result).
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@a91abbbf247e539f118d87ea409c200f1d6d9651
         with:
-          result: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 'failure' || (contains(needs.*.result, 'success') && 'success' || 'skipped') }}
+          needs-json: ${{ toJSON(needs) }}
