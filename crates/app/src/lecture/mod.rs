@@ -174,7 +174,7 @@ pub fn LecturePage(id: String) -> Element {
         crate::learn::LECTURE_PAGE_VIEW.pick();
     let data = StudyData::load(&*review.backend.borrow());
     let stats = data.stats().into_iter().find(|l| l.id == id);
-    let (due, playable, mcqs, cases) = {
+    let (due, playable, mcqs, case_ids) = {
         let b = review.backend.borrow();
         let prefix = format!("{id}.");
         let due: Vec<String> =
@@ -183,8 +183,18 @@ pub fn LecturePage(id: String) -> Element {
         let count = |kind: &[&str]| {
             items.iter().filter(|i| kind.contains(&i.body.kind()) && !b.is_hidden(&i.id)).count()
         };
-        (due, count(crate::study::PLAYABLE), count(&["mcq"]), count(&["case"]))
+        let case_ids: Vec<String> = items
+            .iter()
+            .filter(|i| {
+                i.body.kind() == "case"
+                    && i.status != steps_core::content::Status::Rejected
+                    && !b.is_hidden(&i.id)
+            })
+            .map(|i| i.id.clone())
+            .collect();
+        (due, count(crate::study::PLAYABLE), count(&["mcq"]), case_ids)
     };
+    let cases = case_ids.len();
     let done_lessons =
         lessons.map_or(0, |f| f.lessons.iter().filter(|l| crate::learn::mark(&l.id).is_some()).count());
     let [first, last] = entry.pages;
@@ -300,16 +310,16 @@ pub fn LecturePage(id: String) -> Element {
                                 class: "tap lec-way",
                                 onclick: { let id = id.clone(); move |_| crate::bank::practise(ui, &id, None) },
                                 span { class: "lec-way-n", "{mcqs}" }
-                                span { class: "lec-way-label", {tx::MCQS} }
+                                span { class: "lec-way-label", {tx::mcqs(mcqs)} }
                                 span { class: "chev", aria_hidden: "true" }
                             }
                         }
                         if cases > 0 {
                             button {
                                 class: "tap lec-way",
-                                onclick: move |_| { let mut ui = ui; ui.screen.set(Screen::Cases) },
+                                onclick: { let id = id.clone(); move |_| crate::case::open_for_lecture(ui, &id, &case_ids) },
                                 span { class: "lec-way-n", "{cases}" }
-                                span { class: "lec-way-label", {tx::CASES} }
+                                span { class: "lec-way-label", {tx::cases(cases)} }
                                 span { class: "chev", aria_hidden: "true" }
                             }
                         }

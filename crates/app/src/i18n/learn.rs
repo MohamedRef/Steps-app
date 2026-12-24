@@ -248,11 +248,11 @@ pub const TIMER_DONE_SHORT: &str = "وصلت للهدف";
 pub const TIMER_PAUSES: &str = "بيقف لوحده لما تسيب التطبيق أو تبعد عنه شوية.";
 pub const TIMER_HIDE: &str = "اخفي العدّاد";
 pub const TIMER_SHOW: &str = "اظهر العدّاد";
-/// The pill's minutes, short ("25 د").
+/// The pill's minutes, short ("25د"), as on «وقتي».
 pub fn timer_short(minutes: u32) -> String {
-    format!("{minutes} د")
+    super::time::short(minutes)
 }
-/// The pill's quiet second part ("فاضل 35").
+/// The pill's quiet second part ("فاضل 35د").
 pub fn timer_left_short(minutes: u32) -> String {
-    format!("فاضل {minutes}")
+    format!("فاضل {}", super::time::short(minutes))
 }
