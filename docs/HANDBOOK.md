@@ -276,6 +276,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-24. `calamine` 0.38 → 0.39 (RUSTSEC-2026-0628: a crafted .xls/.xlsb/.ods file could panic or allocate without bound in the questions-from-a-file import). `cargo audit` is otherwise clean (warnings only: unmaintained or yanked crates with no fix).
+
 2026-12-17. Hosted macOS runners are sometimes all busy, and GitHub cancels the Mac job unstarted after 15 min. `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 
 2026-12-14. Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
