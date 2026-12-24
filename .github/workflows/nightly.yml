@@ -233,6 +233,6 @@ jobs:
     permissions:
       issues: write
     steps:
-      - uses: MohamedRef/study-libs/.github/actions/failure-alert@786c29db99496b42a9069ce9116ddcd80ed1e7c3
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@a91abbbf247e539f118d87ea409c200f1d6d9651
         with:
-          result: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 'failure' || (contains(needs.*.result, 'success') && 'success' || 'skipped') }}
+          needs-json: ${{ toJSON(needs) }}

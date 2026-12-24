@@ -51,3 +51,19 @@ jobs:
           path: target/screen-results
           if-no-files-found: ignore
           retention-days: 14
+
+  # Last job: opens one "<workflow> failed on main" issue when this fails on
+  # main and closes it on the next pass (study-libs failure-alert). A job
+  # here, not a separate workflow, so the Actions list shows real runs only.
+  alert:
+    name: Alert if main breaks
+    needs: [screens]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@a91abbbf247e539f118d87ea409c200f1d6d9651
+        with:
+          needs-json: ${{ toJSON(needs) }}
