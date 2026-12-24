@@ -92,11 +92,13 @@ items:
         options: ["2 hours", "4 hours", "5.7 hours", "28 hours"]
         answer: 1
         why: "t½ = 0.7 × Vd / CL = 0.7 × 40 / 7 = 4 hours. 5.7 hours forgets the 0.7; 28 hours (0.7 × 40) forgets to divide by CL."
+        why_options: ["2 hours halves the answer: it is Vd / CL × 0.35, not the 0.7 × Vd / CL of first-order kinetics.", "Right. t½ = 0.7 × Vd / CL = 0.7 × 40 / 7 = 4 hours.", "5.7 hours is Vd / CL (40 / 7) without the 0.7 factor.", "28 hours is 0.7 × Vd (0.7 × 40) without dividing by the clearance."]
       - reveal: "The target plasma concentration is 10 mg/L, the dosage interval is 8 hours and the oral bioavailability is 0.8."
         question: "What maintenance dose is given every 8 hours?"
         options: ["70 mg", "448 mg", "560 mg", "700 mg"]
         answer: 3
         why: "Maintenance dose = Cp × CL × τ / F = 10 × 7 × 8 / 0.8 = 700 mg. 560 mg forgets to divide by F; 448 mg multiplies by F instead."
+        why_options: ["70 mg is Cp × CL (10 × 7): the dose for 1 hour at full bioavailability, not for an 8-hour interval.", "448 mg multiplies by the bioavailability (10 × 7 × 8 × 0.8) instead of dividing by it.", "560 mg is Cp × CL × τ (10 × 7 × 8) without dividing by the oral bioavailability of 0.8.", "Right. Maintenance dose = Cp × CL × τ / F = 10 × 7 × 8 / 0.8 = 700 mg."]
     src: { page: 744, quote: "Maintenance dose = Cp × CL × τ" }
     status: unverified
     tags: [high-yield]
@@ -325,10 +327,12 @@ items:
         options: ["0.05", "0.10", "0.15", "3"]
         answer: 1
         why: "AR = a/(a + b) − c/(c + d) = 30/200 − 10/200 = 0.15 − 0.05 = 0.10. 3 is the relative risk (0.15 / 0.05), not the attributable risk."
+        why_options: ["0.05 is the risk in the placebo group (10/200), not the difference between the groups.", "Right. AR = risk with the drug − risk with placebo = 0.15 − 0.05 = 0.10.", "0.15 is the risk in the drug group (30/200), not the risk the drug adds.", "3 is the relative risk (0.15 / 0.05), a ratio rather than a difference."]
       - question: "How many patients must take the drug for one extra rash?"
         options: ["3", "7", "10", "20"]
         answer: 2
         why: "NNH = 1 / AR = 1 / 0.10 = 10."
+        why_options: ["3 is the relative risk, not 1 / AR.", "7 is 1 / 0.15, using the drug group's risk instead of the attributable risk.", "Right. NNH = 1 / AR = 1 / 0.10 = 10.", "20 is 1 / 0.05, using the placebo group's risk instead of the attributable risk."]
     src: { page: 744, quote: "Number needed to harm NNH = 1/AR" }
     status: unverified
     tags: [high-yield]
@@ -452,18 +456,22 @@ items:
         options: ["50 mL", "70 mL", "120 mL", "170 mL"]
         answer: 1
         why: "SV = EDV − ESV = 120 − 50 = 70 mL."
+        why_options: ["50 mL is the end-systolic volume, the blood left after ejection.", "Right. SV = EDV − ESV = 120 − 50 = 70 mL.", "120 mL is the end-diastolic volume, before any blood is ejected.", "170 mL adds the two volumes instead of subtracting them."]
       - question: "What is his ejection fraction?"
         options: ["42%", "58%", "70%", "140%"]
         answer: 1
         why: "EF = SV / EDV = 70 / 120 = 0.58, about 58%. 42% is ESV / EDV; 70% confuses the stroke volume in mL with a percentage."
+        why_options: ["42% is ESV / EDV (50 / 120), the fraction left behind, not the fraction ejected.", "Right. EF = SV / EDV = 70 / 120, about 58%.", "70% reads the 70 mL stroke volume as a percentage.", "140% is impossible for an ejection fraction: it divides the stroke volume by the end-systolic volume (70 / 50)."]
       - question: "What is his cardiac output?"
         options: ["3.5 L/min", "4.9 L/min", "8.4 L/min", "1.0 L/min"]
         answer: 1
         why: "CO = SV × HR = 70 mL × 70/min = 4900 mL/min, 4.9 L/min. 8.4 L/min uses EDV instead of SV."
+        why_options: ["3.5 L/min uses the end-systolic volume (50 mL × 70/min) instead of the stroke volume.", "Right. CO = SV × HR = 70 mL × 70/min = 4.9 L/min.", "8.4 L/min uses the end-diastolic volume (120 mL × 70/min) instead of the stroke volume.", "1.0 L/min divides instead of multiplying; cardiac output is stroke volume times heart rate."]
       - question: "What is his mean arterial pressure at this resting heart rate?"
         options: ["100 mm Hg", "110 mm Hg", "120 mm Hg", "130 mm Hg"]
         answer: 1
         why: "MAP = 2/3 DBP + 1/3 SBP = 60 + 50 = 110 mm Hg (or DBP + 1/3 PP = 90 + 20). 120 mm Hg is the simple average of 150 and 90."
+        why_options: ["100 mm Hg would need a lower systolic pressure; with 150/90 the formula gives 110.", "Right. MAP = 2/3 DBP + 1/3 SBP = 60 + 50 = 110 mm Hg (or DBP + 1/3 PP = 90 + 20).", "120 mm Hg is the simple average of 150 and 90; at rest diastole lasts longer, so MAP sits nearer the diastolic pressure.", "130 mm Hg weights the systolic pressure more, the opposite of the resting formula."]
     src: { page: 744, quote: "MAP (at resting HR) = 2 ⁄3 DBP + 1 ⁄3 SBP = DBP + 1 ⁄3 PP" }
     status: unverified
     tags: [high-yield]
@@ -596,14 +604,17 @@ items:
         options: ["12 mEq/L", "28 mEq/L", "40 mEq/L", "52 mEq/L"]
         answer: 1
         why: "Anion gap = Na+ − (Cl− + HCO3−) = 140 − (100 + 12) = 28 mEq/L, well above the normal 8–12 mEq/L."
+        why_options: ["12 mEq/L is a normal anion gap, or the bicarbonate value read as the gap.", "Right. Anion gap = Na+ − (Cl− + HCO3−) = 140 − 112 = 28 mEq/L.", "40 mEq/L subtracts only the chloride (140 − 100) and forgets the bicarbonate.", "52 mEq/L adds the bicarbonate instead of subtracting it (140 − 100 + 12)."]
       - question: "By the Winters formula, what Pco2 would full respiratory compensation give?"
         options: ["18 ± 2 mm Hg", "26 ± 2 mm Hg", "40 ± 2 mm Hg", "12 ± 2 mm Hg"]
         answer: 1
         why: "Pco2 = 1.5 × 12 + 8 ± 2 = 26 ± 2 mm Hg (24–28)."
+        why_options: ["18 ± 2 mm Hg is 1.5 × 12 without the + 8.", "Right. Winters: Pco2 = 1.5 × 12 + 8 ± 2 = 26 ± 2 mm Hg.", "40 ± 2 mm Hg is a normal Pco2, which means no compensation at all.", "12 ± 2 mm Hg uses the bicarbonate value as the Pco2."]
       - question: "His measured Pco2 is 40 mm Hg. What does that mean?"
         options: ["Appropriate compensation", "Concomitant respiratory acidosis", "Concomitant respiratory alkalosis", "Concomitant metabolic alkalosis"]
         answer: 1
         why: "Measured Pco2 above the predicted 24–28 mm Hg means he is not blowing off enough CO2: a concomitant respiratory acidosis."
+        why_options: ["Appropriate compensation would bring the Pco2 into 24–28 mm Hg; 40 is well above it.", "Right. A Pco2 above the predicted 24–28 mm Hg means CO2 is retained: a concomitant respiratory acidosis.", "A respiratory alkalosis would push the Pco2 below 24 mm Hg, not above it.", "A metabolic alkalosis would raise the bicarbonate; the gap and the low HCO3− here show a metabolic acidosis."]
     src: { page: 745, quote: "Pco2 = 1.5 [HCO3–] + 8 ± 2" }
     status: unverified
     tags: [high-yield]
@@ -616,10 +627,12 @@ items:
         options: ["15 mL/min", "60 mL/min", "120 mL/min", "240 mL/min"]
         answer: 2
         why: "GFR = Cinulin = Uinulin × V / Pinulin = 30 × 2 / 0.5 = 120 mL/min."
+        why_options: ["15 mL/min divides the urine concentration by the flow (30 / 2) and leaves out the plasma inulin.", "Right. GFR = Uinulin × V / Pinulin = 30 × 2 / 0.5 = 120 mL/min.", "60 mL/min is Uinulin × V (30 × 2) without dividing by the plasma inulin.", "240 mL/min multiplies by 2 twice; the plasma inulin of 0.5 is divided once."]
       - question: "What is the filtration fraction?"
         options: ["5%", "12%", "20%", "50%"]
         answer: 2
         why: "FF = GFR / RPF = 120 / 600 = 0.20, 20%."
+        why_options: ["5% would mean almost none of the plasma is filtered; FF = GFR / RPF = 120 / 600.", "12% reads the GFR of 120 as a percentage of 1000 instead of the RPF of 600.", "Right. FF = GFR / RPF = 120 / 600 = 20%.", "50% would need a GFR of 300 mL/min, far above this volunteer's 120."]
     src: { page: 745, quote: "Cinulin = GFR = Uinulin × V/Pinulin = K f [(PGC – PBS) – (πGC – πBS)]" }
     status: unverified
     tags: [high-yield]
@@ -679,10 +692,12 @@ items:
         options: ["120 mL", "150 mL", "350 mL", "500 mL"]
         answer: 1
         why: "VD = VT × (PaCO2 − PECO2) / PaCO2 = 500 × (40 − 28) / 40 = 500 × 0.3 = 150 mL. 350 mL is VT minus VD."
+        why_options: ["120 mL is too low: (40 − 28) / 40 is 0.3, and 0.3 × 500 is 150.", "Right. VD = VT × (PaCO2 − PECO2) / PaCO2 = 500 × 0.3 = 150 mL.", "350 mL is the tidal volume minus the dead space, the air that reaches the alveoli.", "500 mL is the whole tidal volume; it would mean no gas exchange at all."]
       - question: "What is his pulmonary vascular resistance?"
         options: ["2 mm Hg·min/L", "3 mm Hg·min/L", "5 mm Hg·min/L", "7 mm Hg·min/L"]
         answer: 1
         why: "PVR = (P pulm artery − P L atrium) / CO = (25 − 10) / 5 = 3 mm Hg·min/L. 5 uses the pulmonary artery pressure alone."
+        why_options: ["2 mm Hg·min/L divides the left atrial pressure by the cardiac output (10 / 5).", "Right. PVR = (Ppulm artery − Pleft atrium) / CO = (25 − 10) / 5 = 3 mm Hg·min/L.", "5 mm Hg·min/L uses the pulmonary artery pressure alone (25 / 5) without subtracting the left atrial pressure.", "7 mm Hg·min/L adds the two pressures (35 / 5) instead of taking their difference."]
     src: { page: 745, quote: "Physiologic dead space VD = VT ×" }
     status: unverified
     tags: [high-yield]
