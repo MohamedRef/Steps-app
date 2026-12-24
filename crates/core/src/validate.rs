@@ -256,6 +256,32 @@ fn body_problems(body: &Body, qbank: bool) -> Vec<String> {
 }
 
 /// `cvs.L04`: a lowercase chapter slug, `.L`, two digits.
+/// The `same_as` links across every lecture (docs/CONTENT.md § Duplicates):
+/// each names a known item of the same kind that declares no `same_as`
+/// itself (no self-links, chains or cycles).
+pub fn same_as<'a>(lectures: impl IntoIterator<Item = &'a Lecture>) -> Vec<Problem> {
+    use study_review::same_as::{LinkProblem, Linked, check};
+    let items = lectures.into_iter().flat_map(|l| &l.items).map(|i| Linked {
+        id: &i.id,
+        kind: i.body.kind(),
+        same_as: i.same_as.as_deref(),
+    });
+    check(items)
+        .into_iter()
+        .map(|p| {
+            let at = match &p {
+                LinkProblem::Unknown { id, .. }
+                | LinkProblem::SelfLink { id }
+                | LinkProblem::Chain { id, .. }
+                | LinkProblem::KindMismatch { id, .. } => id.clone(),
+            };
+            let text = p.to_string();
+            let message = text.strip_prefix(&format!("{at}: ")).unwrap_or(&text).to_string();
+            Problem { at, message }
+        })
+        .collect()
+}
+
 pub fn is_lecture_id(id: &str) -> bool {
     let Some((chapter, num)) = id.split_once(".L") else {
         return false;

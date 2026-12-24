@@ -954,6 +954,7 @@ fn open_paper(ago_ms: i64) -> Paper {
             let i = item(&id);
             let Body::Mcq { options, answer, .. } = &i.body else { unreachable!() };
             Question {
+                same_as: None,
                 id: id.clone(),
                 lecture: lecture_of(&id),
                 topic: i.topic.clone(),

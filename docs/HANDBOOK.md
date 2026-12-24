@@ -199,6 +199,8 @@ How to write it: [CONTENT.md](CONTENT.md) (items), [LESSONS.md](LESSONS.md) (les
 4. `just content-preflight` runs validate, the pack check and the id check in one table; `just content-diff` shows the change per lecture; `just content-impact` says whether it ships without a new APK.
 5. Merge. The web app redeploys by itself; installed apps get the new pack with the next release or content-only update. A change to `pack::SCHEMA` (now 3) ships only with a new app build.
 
+**Duplicates:** an item may carry `same_as: <id>` for another item that asks the same question; both stay in their lectures and share one review schedule, derived when the log is replayed (the log is never rewritten). `validate` refuses unknown ids, self-links, chains or cycles and kind mismatches ([CONTENT.md](CONTENT.md) § Items, Duplicates).
+
 **Approvals:** I mark ✓ / ✎ / ✗ in the app and export from Settings (`steps-verdicts-YYYY-MM-DD.yaml`); `steps-tools verdicts FILE` turns it into a fix list per lecture, and `--approve` adds my ✓ to `content/approved.txt`. Nothing else ever approves an item.
 
 ## 9. Steps Cloud and Google sign-in
@@ -278,6 +280,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 ## 12. State, roadmap and known issues
 
 2026-12-24. Code fixes from the 2026-12-24 review. A reason picked on an earlier tutor question is now saved: a paper keeps the logged event of every checked question (`Paper::logged`, a list; a paper saved with the old single entry still loads), and a question with nothing logged takes no reason. A changed UWorld miss keeps the day it was first logged. A self-assessment row whose numbers are not percents (an edited backup) is skipped on read, readiness can't overflow, and an own-question figure row over `MAX_IMAGE_BYTES` is refused before any allocation. Pages read are one synced setting per lecture (`pages.<lecture>`, was per course): two devices marking pages offline now lose marks only within one lecture; an old `pages.<course>` key is still read and moves to lecture keys on the first mark in that course. Reminders turn each local time into UTC with the offset in force then (`Zone::utc_from_local`, from Batna), so a switch to or from summer time inside the 14 days no longer moves them by an hour. Lesson time not yet written when the study day rolls over at 4 am is written to its own day's record first (from Batna).
+
+2026-12-24. Duplicate questions share one review (`same_as`, Mohamed's 2026-12-02 decision): an item may name another that asks the same question; both stay in their lectures, and an answer to either counts for both. Shared code in study-libs `study_review::same_as` (#76): `Scheduler::twins` replays a group as one item and gives each member its state (the log stays append-only); a session, a bank paper and a block play one member; Today, the forecast and the new-item cap count the group once; the bank keeps one last result per group. `validate` refuses unknown ids, self-links, chains, cycles and kind mismatches. The known pairs (critique 2026-12-24 STEPS-CONTENT-5 and -9) are linked in a separate content PR.
 
 2026-12-24. `macos-14` is no longer offered ("The configuration 'macos-14-arm64-us-default' is not supported"), so the Mac second try and the `runner` input use `macos-26`. By hand the same morning, `macos-15` got no runner in 15 min while `macos-26` started in 10 and passed in 13.
 

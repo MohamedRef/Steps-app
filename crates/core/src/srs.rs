@@ -8,6 +8,8 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use fsrs::{FSRS, FSRSItem, FSRSReview, MemoryState};
 use serde::{Deserialize, Serialize};
 
+pub use study_review::same_as::Twins;
+
 use crate::zone::Zone;
 
 use crate::review::{Grade, LoggedReview, ReviewEvent};
@@ -153,6 +155,9 @@ pub struct Scheduler {
     pub desired_retention: f32,
     pub day: DayClock,
     pub max_interval_days: f32,
+    /// Items linked by `same_as` (docs/CONTENT.md § Duplicates): each group
+    /// is replayed as one item and every member gets its state.
+    pub twins: Twins,
 }
 
 impl Default for Scheduler {
@@ -165,7 +170,7 @@ impl Scheduler {
     pub fn new(parameters: &[f32], desired_retention: f32, day: DayClock) -> Result<Self, fsrs::FSRSError> {
         let fsrs = FSRS::new(parameters)?;
         let decay = parameters.get(20).copied().unwrap_or(fsrs::DEFAULT_PARAMETERS[20]);
-        Ok(Self { fsrs, decay, desired_retention, day, max_interval_days: 3650.0 })
+        Ok(Self { fsrs, decay, desired_retention, day, max_interval_days: 3650.0, twins: Twins::default() })
     }
 
     /// His scheduler: personal parameters when he has valid ones (else the
@@ -251,11 +256,20 @@ impl Scheduler {
         event.grade == Grade::Again || state.due_ms.is_some_and(|d| d <= event.at_ms)
     }
 
+    /// The same scheduler with these `same_as` groups.
+    pub fn with_twins(mut self, twins: Twins) -> Self {
+        self.twins = twins;
+        self
+    }
+
     /// Replays a whole log in one pass: sorted by HLC, duplicate ids
     /// ignored, each admitted answer applied to its item's running state.
     /// `visit` sees every admitted answer with the state just before it.
+    /// Answers to linked items (`same_as`) run under their group's key, so
+    /// the map holds the key's state, not each member's (see
+    /// [`Scheduler::replay_all`]). The log itself is never rewritten.
     pub fn fold_log<'a>(
-        &self,
+        &'a self,
         log: &'a [LoggedReview],
         mut visit: impl FnMut(&'a LoggedReview, &CardState),
     ) -> HashMap<&'a str, CardState> {
@@ -264,7 +278,7 @@ impl Scheduler {
         let mut seen = HashSet::with_capacity(log.len());
         let mut states: HashMap<&str, CardState> = HashMap::new();
         for e in sorted.into_iter().filter(|e| seen.insert(e.id.as_str())) {
-            let id = e.event.item_id.as_str();
+            let id = self.twins.key(e.event.item_id.as_str());
             let state = states.entry(id).or_insert_with(|| CardState::new(id));
             if self.admits(state, &e.event) {
                 visit(e, state);
@@ -275,8 +289,28 @@ impl Scheduler {
     }
 
     /// Every item's state from the log (items never answered are absent).
+    /// Every member of a `same_as` group has its group's state, under its own id.
     pub fn replay_all(&self, log: &[LoggedReview]) -> BTreeMap<String, CardState> {
-        self.fold_log(log, |_, _| {}).into_iter().map(|(id, s)| (id.to_string(), s)).collect()
+        let mut states: BTreeMap<String, CardState> =
+            self.fold_log(log, |_, _| {}).into_iter().map(|(id, s)| (id.to_string(), s)).collect();
+        for (key, _) in self.twins.groups() {
+            self.share(&mut states, key);
+        }
+        states
+    }
+
+    /// Copies the state of `key`'s group to every other member of it.
+    fn share(&self, states: &mut BTreeMap<String, CardState>, key: &str) {
+        let Some(shared) = states.get(key).cloned() else { return };
+        for member in self.twins.members(key).iter().filter(|m| m.as_str() != key) {
+            states.insert(member.clone(), CardState { item_id: member.clone(), ..shared.clone() });
+        }
+    }
+
+    /// Each `same_as` group once: the first member `states` yields stands
+    /// for the group, the other members are left out.
+    fn once_per_group<'a>(&self, states: impl IntoIterator<Item = &'a CardState>) -> Vec<&'a CardState> {
+        self.twins.first_per_group(states, |s| s.item_id.as_str())
     }
 
     /// The interval in days each grade (Again, Hard, Good, Easy) would give now.
@@ -308,14 +342,18 @@ impl Scheduler {
         due.into_iter().map(|(s, _)| s).collect()
     }
 
-    /// Items that started (were first answered) on today's study day.
+    /// Items that started (were first answered) on today's study day; a
+    /// `same_as` group counts once.
     pub fn started_today<'a>(&self, states: impl IntoIterator<Item = &'a CardState>, at_ms: i64) -> usize {
         let today = self.day.day(at_ms);
-        states.into_iter().filter(|s| s.first_review_ms.is_some_and(|f| self.day.day(f) == today)).count()
+        self.once_per_group(states)
+            .into_iter()
+            .filter(|s| s.first_review_ms.is_some_and(|f| self.day.day(f) == today))
+            .count()
     }
 
     /// How many items fall due on each of the next `days` study days
-    /// (index 0 = today, overdue included).
+    /// (index 0 = today, overdue included). A `same_as` group counts once.
     pub fn forecast<'a>(
         &self,
         states: impl IntoIterator<Item = &'a CardState>,
@@ -324,7 +362,7 @@ impl Scheduler {
     ) -> Vec<u32> {
         let today = self.day.day(at_ms);
         let mut out = vec![0; days];
-        for due in states.into_iter().filter_map(|s| s.due_ms) {
+        for due in self.once_per_group(states).into_iter().filter_map(|s| s.due_ms) {
             let d = (self.day.day(due) - today).max(0) as usize;
             if d < days {
                 out[d] += 1;
@@ -338,7 +376,9 @@ impl Scheduler {
     /// before it.
     pub fn training_items(&self, log: &[LoggedReview]) -> Vec<FSRSItem> {
         let mut by_item: BTreeMap<&str, Vec<&ReviewEvent>> = BTreeMap::new();
-        self.fold_log(log, |e, _| by_item.entry(e.event.item_id.as_str()).or_default().push(&e.event));
+        self.fold_log(log, |e, _| {
+            by_item.entry(self.twins.key(e.event.item_id.as_str())).or_default().push(&e.event)
+        });
         let mut items = Vec::new();
         for evs in by_item.values() {
             let reviews = evs.iter().map(|e| (self.day.day(e.at_ms), e.grade.rating()));

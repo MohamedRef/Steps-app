@@ -112,6 +112,7 @@ impl OwnQuestion {
             vec![String::new(); self.options.len()]
         };
         Item {
+            same_as: None,
             id: self.item_id(),
             body: Body::Mcq {
                 stem: self.stem.clone(),

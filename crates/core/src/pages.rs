@@ -150,6 +150,7 @@ mod tests {
 
     fn item(page: u32, book: Option<&str>) -> Item {
         Item {
+            same_as: None,
             id: format!("cvs.L04.{page:03}"),
             body: Body::Card { front: "f".into(), back: "b".into() },
             topic: None,

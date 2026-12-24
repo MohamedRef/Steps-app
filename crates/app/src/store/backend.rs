@@ -43,6 +43,14 @@ pub fn catalog(lib: &Library) -> Catalog {
         .collect()
 }
 
+/// The `same_as` groups among the catalog's items (docs/CONTENT.md
+/// § Duplicates): each group replays as one item.
+pub fn twins(catalog: &Catalog) -> srs::Twins {
+    srs::Twins::new(
+        catalog.values().filter_map(|e| e.item.same_as.as_ref().map(|t| (e.item.id.clone(), t.clone()))),
+    )
+}
+
 pub struct ReviewBackend {
     store: &'static Store,
     catalog: Catalog,
@@ -123,7 +131,8 @@ impl ReviewBackend {
     /// Re-reads everything from the store.
     pub fn reload(&mut self) {
         self.settings = self.store.review_settings();
-        self.scheduler = Scheduler::from_settings(&self.settings, super::zone());
+        self.scheduler =
+            Scheduler::from_settings(&self.settings, super::zone()).with_twins(twins(&self.catalog));
         self.log = self.store.reviews().unwrap_or_default();
         self.judgements = self.store.judgements().unwrap_or_default();
         self.pages = Pages::load(self.store);
@@ -331,7 +340,8 @@ impl ReviewBackend {
         }
         super::write_recovered("review settings");
         self.settings = settings;
-        self.scheduler = Scheduler::from_settings(&self.settings, super::zone());
+        self.scheduler =
+            Scheduler::from_settings(&self.settings, super::zone()).with_twins(twins(&self.catalog));
         self.replay();
         self.changed();
         true
@@ -381,7 +391,8 @@ impl ReviewBackend {
     pub fn learned_per_day(&self, days: usize, now_ms: i64) -> Vec<u32> {
         let today = self.scheduler.day.day(now_ms);
         let mut out = vec![0; days];
-        for first in self.states.values().filter_map(|s| s.first_review_ms) {
+        let started = self.scheduler.twins.first_per_group(self.states.values(), |s| s.item_id.as_str());
+        for first in started.into_iter().filter_map(|s| s.first_review_ms) {
             let ago = today - self.scheduler.day.day(first);
             if (0..days as i64).contains(&ago) {
                 out[days - 1 - ago as usize] += 1;
@@ -441,25 +452,38 @@ impl ReviewBackend {
             .due_states(now_ms)
             .into_iter()
             .partition(|s| self.kind(&s.item_id).is_some_and(|k| PLAYABLE.contains(&k)));
+        // A `same_as` group is one review: count it once overall, and once
+        // in each lecture it is due in.
+        let twins = &self.scheduler.twins;
+        let all_due = due;
+        let due = twins.first_per_group(all_due.iter().copied(), |s| s.item_id.as_str());
         let due_minutes = due
             .iter()
             .filter_map(|s| self.entry(&s.item_id))
             .map(|e| seconds_for(&e.item.body))
             .sum::<u32>()
             .div_ceil(60);
-        let (unseen, locked) =
-            self.catalog.iter().filter(|(id, _)| !self.states.contains_key(*id) && !self.hidden(id)).fold(
+        let (unseen, locked) = twins
+            .first_per_group(
+                self.catalog.iter().filter(|(id, _)| !self.states.contains_key(*id) && !self.hidden(id)),
+                |(id, _)| id.as_str(),
+            )
+            .into_iter()
+            .fold(
                 (0, 0),
                 |(open, shut), (_, e)| {
                     if self.startable(lib, e) { (open + 1, shut) } else { (open, shut + 1) }
                 },
             );
         let tomorrow = self.scheduler.day.day_start_ms(self.scheduler.day.day(now_ms) + 1);
-        let due_tomorrow = self
-            .states
-            .values()
-            .filter(|s| s.due_ms.is_some_and(|d| d > now_ms && d <= tomorrow) && self.comes_back(&s.item_id))
-            .count() as u32;
+        let due_tomorrow = twins
+            .first_per_group(
+                self.states.values().filter(|s| {
+                    s.due_ms.is_some_and(|d| d > now_ms && d <= tomorrow) && self.comes_back(&s.item_id)
+                }),
+                |s| s.item_id.as_str(),
+            )
+            .len() as u32;
         let checked = self
             .catalog
             .iter()
@@ -472,8 +496,12 @@ impl ReviewBackend {
             if seen == 0 {
                 continue;
             }
-            let lec_due =
-                due.iter().filter(|s| self.entry(&s.item_id).is_some_and(|e| e.lecture == entry.id)).count();
+            let lec_due = twins
+                .first_per_group(
+                    all_due.iter().filter(|s| self.entry(&s.item_id).is_some_and(|e| e.lecture == entry.id)),
+                    |s| s.item_id.as_str(),
+                )
+                .len();
             lectures.push(LectureProgress {
                 id: entry.id.clone(),
                 title: entry.title.clone(),
