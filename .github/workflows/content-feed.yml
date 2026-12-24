@@ -65,3 +65,21 @@ jobs:
           secret: ${{ secrets.STEPS_UPDATE_SECRET }}
           dry-run: ${{ inputs.dry_run || false }}
           token: ${{ github.token }}
+
+  # Last job: opens one "<workflow> failed on main" issue when this fails on
+  # main and closes it on the next pass (study-libs failure-alert). A job
+  # here, not a separate workflow, so the Actions list shows real runs only.
+  # A failed feed otherwise leaves installed apps without the new content
+  # and only a red row in Actions to show for it.
+  alert:
+    name: Alert if main breaks
+    needs: [feeds]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@a91abbbf247e539f118d87ea409c200f1d6d9651
+        with:
+          needs-json: ${{ toJSON(needs) }}
