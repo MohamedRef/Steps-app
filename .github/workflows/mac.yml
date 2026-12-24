@@ -12,8 +12,10 @@ name: Mac
 # tries are hours apart because hosted macOS arm64 capacity runs out for an
 # hour or more at a time: a retry started right away landed in the same busy
 # window and failed with the first (2026-12-22 and 12-23). The second try asks
-# for the other free arm64 image, macos-14, in case the shortage is
-# macos-15's. The nightly minute is off Batna's (17 2), which GitHub starts at
+# for macos-26, another free arm64 image with its own pool: on 2026-12-24
+# macos-15 gave Steps no runner in 15 min while macos-26 ran it (and
+# macos-14 is no longer offered: "configuration not supported"). The
+# nightly minute is off Batna's (17 2), which GitHub starts at
 # the same late hour.
 on:
   schedule:
@@ -22,9 +24,9 @@ on:
   workflow_dispatch:
     inputs:
       runner:
-        description: "Hosted macOS runner label (macos-15, or macos-14 when macos-15 has no runner)"
+        description: "Hosted macOS runner label (macos-15, or macos-26 when macos-15 has no runner)"
         type: choice
-        options: [macos-15, macos-14]
+        options: [macos-15, macos-26]
         default: macos-15
 
 # A started run finishes; a waiting one is replaced by the newest.
@@ -65,7 +67,7 @@ jobs:
             echo "A Mac run already passed today: nothing to retry."
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
-            echo "No Mac run passed today: second try on macos-14."
+            echo "No Mac run passed today: second try on macos-26."
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
 
@@ -76,7 +78,7 @@ jobs:
     name: Mac app compiles
     needs: [gate]
     if: ${{ needs.gate.outputs.run == 'true' }}
-    runs-on: ${{ inputs.runner || (github.event.schedule == '19 14 * * *' && 'macos-14' || 'macos-15') }}
+    runs-on: ${{ inputs.runner || (github.event.schedule == '19 14 * * *' && 'macos-26' || 'macos-15') }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
