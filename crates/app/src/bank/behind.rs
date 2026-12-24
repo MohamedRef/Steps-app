@@ -118,6 +118,7 @@ mod tests {
     /// question's id, topic and page, so the question is one of these too.
     fn item(id: &str, topic: Option<&str>, page: u32) -> Item {
         Item {
+            same_as: None,
             id: format!("bio.L01.{id}"),
             body: Body::Card { front: format!("front {id}"), back: "back".into() },
             topic: topic.map(str::to_string),

@@ -5,7 +5,7 @@
 //! retrieval), then new items blocked by topic in book order (one idea at a
 //! time while it is first learned). Everything is capped at a time budget.
 
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 use serde::{Deserialize, Serialize};
 
@@ -98,18 +98,29 @@ pub fn compose(input: &Inputs<'_>) -> Vec<Planned> {
         }
     }
 
+    // Items linked by `same_as` share one schedule (docs/CONTENT.md
+    // § Duplicates): a session plays one of each group, the first due or,
+    // for new ones, the first in book order.
+    let group: HashMap<&str, &str> = input
+        .lectures
+        .iter()
+        .flat_map(|l| &l.items)
+        .filter_map(|i| i.same_as.as_deref().map(|k| (i.id.as_str(), k)))
+        .collect();
+    let key = |id: &str| group.get(id).copied().unwrap_or(id).to_owned();
     let mut taken: HashSet<String> = HashSet::new();
     let due: Vec<Planned> = input
         .due
         .iter()
         .filter_map(|id| pool.get(id.as_str()))
-        .filter(|(_, p)| taken.insert(p.item_id.clone()))
+        .filter(|(_, p)| taken.insert(key(&p.item_id)))
         .map(|(_, p)| Planned { fresh: false, ..p.clone() })
         .collect();
 
     let mut fresh: Vec<(usize, Planned)> =
-        pool.values().filter(|(_, p)| p.fresh && !taken.contains(&p.item_id)).cloned().collect();
+        pool.values().filter(|(_, p)| p.fresh && !taken.contains(&key(&p.item_id))).cloned().collect();
     fresh.sort_by_key(|(pos, _)| *pos);
+    fresh.retain(|(_, p)| taken.insert(key(&p.item_id)));
     let fresh = block_by_topic(fresh.into_iter().map(|(_, p)| p).collect());
     let mut new_left = input.max_new;
 

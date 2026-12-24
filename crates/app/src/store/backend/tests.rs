@@ -354,3 +354,41 @@ fn notes_save_edit_and_clear_and_survive_a_content_change() {
     assert!(b.note(&on).is_none());
     assert!(b.notes().is_empty());
 }
+
+/// `same_as` twins (docs/CONTENT.md § Duplicates): one answer moves both,
+/// the logged answer keeps the id that was played, and Today counts one
+/// review.
+#[test]
+fn an_answer_to_a_twin_counts_for_both_and_once_on_today() {
+    let lec: Lecture =
+        serde_yaml_ng::from_str(include_str!("../../../../../fixtures/content/sample.yaml")).unwrap();
+    let mut catalog: Catalog = lec
+        .items
+        .iter()
+        .map(|i| (i.id.clone(), Entry { lecture: lec.lecture.clone(), item: i.clone() }))
+        .collect();
+    let mut twin = catalog["cvs.L04.001"].item.clone();
+    twin.id = "cvs.L05.001".into();
+    twin.same_as = Some("cvs.L04.001".into());
+    catalog.insert(twin.id.clone(), Entry { lecture: "cvs.L05".into(), item: twin });
+    let store: &'static Store = Box::leak(Box::new(Store::open_in_memory().unwrap()));
+    let mut b = ReviewBackend::new(store, catalog);
+    let lib = Library::get();
+    let o = b.overview(lib, T0);
+    assert_eq!(o.unseen + o.locked, b.catalog.len() - 1, "the twins are one new item");
+
+    answer(&mut b, "cvs.L05.001", Grade::Again, T0);
+    assert!(!b.is_new("cvs.L04.001"), "answering the twin started the key");
+    assert_eq!(b.states["cvs.L04.001"].due_ms, b.states["cvs.L05.001"].due_ms);
+    assert_eq!(StudyStore::log(&b)[0].item_id, "cvs.L05.001", "the log keeps what was played");
+    let later = T0 + 6 * 3_600_000;
+    let mut due = b.session_due(later);
+    due.sort();
+    assert_eq!(due, ["cvs.L04.001", "cvs.L05.001"], "each lecture sees its member due");
+    assert_eq!(b.overview(lib, later).due, 1, "but it is one review");
+    assert_eq!(b.due_forecast(1, later), vec![1]);
+
+    answer(&mut b, "cvs.L04.001", Grade::Good, later);
+    assert!(b.session_due(later + 60_000).is_empty(), "reviewing the key settles the twin");
+    assert_eq!(b.states["cvs.L05.001"].reps, 2);
+}

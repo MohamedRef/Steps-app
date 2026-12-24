@@ -54,6 +54,7 @@ pub fn question() -> Item {
         "Ventricular septal defect",
     ];
     Item {
+        same_as: None,
         id: ID.into(),
         body: Body::Mcq {
             stem: format!(

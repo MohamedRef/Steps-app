@@ -199,3 +199,45 @@ fn settings_round_trip_and_default_on_missing_fields() {
     let json = serde_json::to_string(&s).unwrap();
     assert_eq!(serde_json::from_str::<ReviewSettings>(&json).unwrap(), s);
 }
+
+/// `same_as` twins (docs/CONTENT.md § Duplicates): an answer to either
+/// moves both, the log is replayed as written, and counts take the group
+/// once.
+#[test]
+fn twins_share_one_schedule_derived_from_the_untouched_log() {
+    let s = Scheduler::default().with_twins(Twins::new([("gi.L04.430", "gi.L04.294")]));
+    let log = vec![
+        review("1", "gi.L04.294", T0, Grade::Good),
+        review("2", "gi.L04.430", T0 + 3 * DAY_MS, Grade::Good),
+        review("3", "cvs.L04.001", T0, Grade::Good),
+    ];
+    let before = log.clone();
+    let states = s.replay_all(&log);
+    assert_eq!(log, before, "the log is never rewritten");
+    let (key, twin) = (&states["gi.L04.294"], &states["gi.L04.430"]);
+    assert_eq!(key.reps, 2, "both answers count for the group");
+    assert_eq!(twin.item_id, "gi.L04.430", "each member keeps its own id");
+    assert_eq!(CardState { item_id: key.item_id.clone(), ..twin.clone() }, *key);
+    let plain = Scheduler::default().replay_all(&[
+        review("1", "gi.L04.294", T0, Grade::Good),
+        review("2", "gi.L04.294", T0 + 3 * DAY_MS, Grade::Good),
+    ]);
+    assert_eq!(plain["gi.L04.294"], *key, "the same as one item answered twice");
+    assert_eq!(Scheduler::default().replay_all(&log)["gi.L04.430"].reps, 1, "unlinked, each keeps its own");
+    assert_eq!(s.started_today(states.values(), T0), 2, "the twins and cvs.L04.001");
+    let due = key.due_ms.unwrap();
+    // cvs.L04.001 is overdue by then too.
+    assert_eq!(s.forecast(states.values(), due, 1), [2], "one review for the twins");
+    assert_eq!(Scheduler::default().forecast(states.values(), due, 1), [3]);
+    assert_eq!(s.due(states.values(), due).len(), 3, "each lecture still sees its member due");
+}
+
+/// An answer to a member before the link existed counts once it does.
+#[test]
+fn a_new_link_gathers_answers_given_before_it() {
+    let log = vec![review("1", "b", T0, Grade::Good), review("2", "a", T0 + 2 * DAY_MS, Grade::Again)];
+    let states = Scheduler::default().with_twins(Twins::new([("b", "a")])).replay_all(&log);
+    assert_eq!(states["a"].reps, 2);
+    assert_eq!(states["a"].lapses, 1);
+    assert_eq!(states["b"].due_ms, states["a"].due_ms);
+}
