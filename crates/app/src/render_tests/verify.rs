@@ -135,7 +135,14 @@ fn a_numeric_mcq_option_picks_the_answer_not_the_navigator() {
         let Body::Mcq { options, answer, .. } = &i.body else { unreachable!() };
         let lecture = id.rsplit_once('.').unwrap().0.to_string();
         let order = (0..options.len()).collect();
-        questions.push(Question { id, lecture, topic: i.topic.clone(), answer: *answer, order });
+        questions.push(Question {
+            same_as: None,
+            id,
+            lecture,
+            topic: i.topic.clone(),
+            answer: *answer,
+            order,
+        });
     }
     let mut app = App::open(Screen::Bank);
     app.run(move || crate::bank::start(Mode::Tutor, questions));

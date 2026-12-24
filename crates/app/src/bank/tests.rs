@@ -20,7 +20,14 @@ fn papers_from_the_legacy_list_and_per_paper_keys_merge_once() {
 
 #[test]
 fn an_open_paper_round_trips_through_json() {
-    let q = Question { id: "x".into(), lecture: "cvs.L04".into(), topic: None, answer: 0, order: vec![1, 0] };
+    let q = Question {
+        same_as: None,
+        id: "x".into(),
+        lecture: "cvs.L04".into(),
+        topic: None,
+        answer: 0,
+        order: vec![1, 0],
+    };
     let mut p = Paper::new(Mode::Mock, vec![q.clone(), q]);
     p.answers[1].chosen = Some(0);
     p.answers[0].flagged = true;
@@ -41,7 +48,14 @@ fn question_counts_read_naturally() {
 
 #[test]
 fn paper_time_adds_up_per_question() {
-    let q = Question { id: "x".into(), lecture: "cvs.L04".into(), topic: None, answer: 0, order: vec![0, 1] };
+    let q = Question {
+        same_as: None,
+        id: "x".into(),
+        lecture: "cvs.L04".into(),
+        topic: None,
+        answer: 0,
+        order: vec![0, 1],
+    };
     let mut p = Paper::new(Mode::Timed, vec![q.clone(), q]);
     p.shown_ms = 1_000;
     p.leave(4_000);
@@ -54,7 +68,14 @@ fn paper_time_adds_up_per_question() {
 }
 
 fn question(id: &str) -> Question {
-    Question { id: id.into(), lecture: "cvs.L04".into(), topic: None, answer: 1, order: vec![0, 1, 2] }
+    Question {
+        same_as: None,
+        id: id.into(),
+        lecture: "cvs.L04".into(),
+        topic: None,
+        answer: 1,
+        order: vec![0, 1, 2],
+    }
 }
 
 #[test]

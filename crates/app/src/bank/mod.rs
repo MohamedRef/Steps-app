@@ -343,10 +343,18 @@ fn load_history() {
     }
     *HISTORY_LOADED.write() = true;
     let mut history = History::default();
+    // Twins (`same_as`) share one last result, under the id they link to.
+    let keys: std::collections::HashMap<&str, &str> = Library::get()
+        .lectures
+        .values()
+        .flat_map(|l| &l.items)
+        .filter_map(|i| i.same_as.as_deref().map(|k| (i.id.as_str(), k)))
+        .collect();
     if let Some(store) = try_consume_context::<StudyStoreHandle>() {
         for e in store.0.borrow().log() {
             if matches!(e.origin, Origin::Bank | Origin::Mock) {
-                history.last.insert(e.item_id, e.grade != Grade::Again);
+                let key = keys.get(e.item_id.as_str()).map_or(e.item_id.clone(), |k| k.to_string());
+                history.last.insert(key, e.grade != Grade::Again);
             }
         }
     }

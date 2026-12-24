@@ -35,6 +35,9 @@ pub struct Mcq<'a> {
     pub stem: &'a str,
     pub options: &'a [String],
     pub answer: usize,
+    /// The id its last result is kept under: the item it is `same_as`, or
+    /// its own id (docs/CONTENT.md § Duplicates).
+    pub key: &'a str,
 }
 
 /// Every askable MCQ in these lectures, in file order. Items Mohamed marked
@@ -50,6 +53,7 @@ pub fn mcqs<'a>(lectures: impl IntoIterator<Item = &'a Lecture>) -> Vec<Mcq<'a>>
                 out.push(Mcq {
                     lecture: &lecture.lecture,
                     id: &item.id,
+                    key: item.same_as.as_deref().unwrap_or(&item.id),
                     topic: item.topic.as_deref(),
                     tags: &item.tags,
                     stem,
@@ -62,7 +66,8 @@ pub fn mcqs<'a>(lectures: impl IntoIterator<Item = &'a Lecture>) -> Vec<Mcq<'a>>
     out
 }
 
-/// The last result of each item answered in the bank, by item id.
+/// The last result of each item answered in the bank, by item id. Items
+/// linked by `same_as` share one entry, under the id they link to.
 pub type LastResults = BTreeMap<String, bool>;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -152,7 +157,7 @@ impl Filter {
         let tags_ok = self.tags.is_empty() || q.tags.iter().any(|t| self.tags.contains(t));
         let only_ok = match self.only {
             Only::All => true,
-            Only::WrongOrUnseen => history.last.get(q.id) != Some(&true),
+            Only::WrongOrUnseen => history.last.get(q.key) != Some(&true),
             Only::Marked => history.marked.contains(q.id),
         };
         self.set.holds(q) && lecture_ok && topic_ok && tags_ok && only_ok
@@ -163,9 +168,17 @@ impl Filter {
         *self != Filter { set: self.set.clone(), ..Filter::default() }
     }
 
+    /// The matching questions, one of each `same_as` group (the first).
     pub fn select<'a>(&self, pool: &[Mcq<'a>], history: &History) -> Vec<Mcq<'a>> {
-        pool.iter().filter(|q| self.matches(q, history)).copied().collect()
+        once_per_group(pool.iter().filter(|q| self.matches(q, history)).copied())
     }
+}
+
+/// One question of each `same_as` group, the first in `pool` order: the
+/// twins ask the same thing, so a paper never asks it twice.
+pub fn once_per_group<'a>(pool: impl IntoIterator<Item = Mcq<'a>>) -> Vec<Mcq<'a>> {
+    let mut seen = BTreeSet::new();
+    pool.into_iter().filter(|q| seen.insert(q.key)).collect()
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -201,6 +214,9 @@ pub struct Question {
     pub topic: Option<String>,
     pub answer: usize,
     pub order: Vec<usize>,
+    /// The item it is `same_as`, whose last result it shares.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub same_as: Option<String>,
 }
 
 impl Question {
@@ -212,6 +228,7 @@ impl Question {
             topic: q.topic.map(str::to_string),
             answer: q.answer,
             order,
+            same_as: (q.key != q.id).then(|| q.key.to_string()),
         }
     }
 }
@@ -222,6 +239,7 @@ pub use study_assessment::{Rng, option_order, shufflable};
 /// at most `count` of them.
 pub fn practice(selected: &[Mcq], count: usize, seed: u64) -> Vec<Question> {
     let mut rng = Rng::new(seed);
+    let selected = once_per_group(selected.iter().copied());
     let mut picked: Vec<&Mcq> = selected.iter().collect();
     rng.shuffle(&mut picked);
     picked.truncate(count);
@@ -232,9 +250,10 @@ pub fn practice(selected: &[Mcq], count: usize, seed: u64) -> Vec<Question> {
 /// to how many MCQs each has, and across each lecture's topics in turn.
 pub fn mock(pool: &[Mcq], count: usize, seed: u64) -> Vec<Question> {
     let mut rng = Rng::new(seed);
+    let pool = once_per_group(pool.iter().copied());
     let count = count.min(pool.len());
     let mut by_lecture: BTreeMap<&str, Vec<&Mcq>> = BTreeMap::new();
-    for q in pool {
+    for q in &pool {
         by_lecture.entry(q.lecture).or_default().push(q);
     }
     let sizes: Vec<usize> = by_lecture.values().map(Vec::len).collect();
@@ -471,7 +490,7 @@ impl History {
     pub fn record(&mut self, questions: &[Question], answers: &[Answer]) {
         for (q, a) in questions.iter().zip(answers) {
             if a.chosen.is_some() {
-                self.last.insert(q.id.clone(), a.correct(q));
+                self.last.insert(q.same_as.clone().unwrap_or_else(|| q.id.clone()), a.correct(q));
             }
         }
     }

@@ -3,6 +3,7 @@ use crate::content::{Item, Source};
 
 fn mcq(id: &str, topic: &str, tags: &[&str], options: &[&str], answer: usize) -> Item {
     Item {
+        same_as: None,
         id: id.into(),
         body: Body::Mcq {
             stem: format!("stem {id}"),
@@ -238,6 +239,7 @@ fn timing() {
 
 fn q(id: &str, lecture: &str, topic: &str, answer: usize) -> Question {
     Question {
+        same_as: None,
         id: id.into(),
         lecture: lecture.into(),
         topic: Some(topic.into()),
@@ -423,4 +425,33 @@ fn history_keeps_the_last_result() {
     h.record(&qs[..1], &[a(Some(1))]);
     assert_eq!(h.last.get("1"), Some(&true));
     assert_eq!(h.last.get("2"), None);
+}
+
+/// `same_as` twins share one last result and never both go on a paper.
+#[test]
+fn same_as_twins_share_a_result_and_a_place_on_the_paper() {
+    let mut twin = mcq("cvs.L05.001", "shock", &[], ABCD, 1);
+    twin.same_as = Some("cvs.L04.000".into());
+    let mut lib = library();
+    lib.push(lecture("cvs.L05", vec![twin]));
+    let pool = mcqs(&lib);
+    assert_eq!(pool.iter().find(|q| q.id == "cvs.L05.001").unwrap().key, "cvs.L04.000");
+    let h = History::default();
+    let all = Filter::default().select(&pool, &h);
+    assert!(!all.iter().any(|q| q.id == "cvs.L05.001"), "the first member stands for the group");
+    let only = Filter { lectures: ["cvs.L05".to_string()].into(), ..Filter::default() };
+    assert_eq!(only.select(&pool, &h).len(), 1, "its own lecture still asks it");
+    let mut h = History::default();
+    let paper = practice(&only.select(&pool, &h), 1, 7);
+    assert_eq!(paper[0].same_as.as_deref(), Some("cvs.L04.000"));
+    h.record(&paper, &[Answer { chosen: Some(paper[0].answer), ..Answer::default() }]);
+    let unseen = Filter { only: Only::WrongOrUnseen, ..Filter::default() };
+    assert!(
+        !unseen.select(&pool, &h).iter().any(|q| q.key == "cvs.L04.000"),
+        "right on the twin settles both"
+    );
+    assert_eq!(
+        mock(&pool, 100, 3).iter().filter(|q| q.id == "cvs.L04.000" || q.id == "cvs.L05.001").count(),
+        1
+    );
 }

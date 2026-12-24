@@ -79,6 +79,7 @@ impl OwnCard {
         let mut tags = vec![TAG.to_string()];
         tags.extend(self.lecture.iter().cloned());
         Item {
+            same_as: None,
             id: self.id.clone(),
             body: Body::Card { front: self.front.clone(), back: self.back.clone() },
             topic: None,
