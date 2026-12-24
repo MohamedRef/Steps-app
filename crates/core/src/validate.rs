@@ -146,7 +146,27 @@ fn body_problems(body: &Body, qbank: bool) -> Vec<String> {
                 }
             }
         },
-        Body::Mcq { stem, options, answer, why, objective } => {
+        Body::Mcq { stem, options, answer, why, explanation, objective } => {
+            // Adapted from batna-app main: crates/core/src/validate.rs.
+            for block in explanation {
+                match block {
+                    content::Explain::Para(text) if empty(text) => {
+                        p.push("mcq explanation has an empty paragraph".into());
+                    }
+                    content::Explain::Para(text) if text.matches("**").count() % 2 == 1 => {
+                        p.push("mcq explanation has an unclosed ** bold mark".into());
+                    }
+                    content::Explain::Table { table } => {
+                        if table.columns.len() < 2 || table.rows.is_empty() {
+                            p.push("mcq explanation table needs 2+ columns and a row".into());
+                        }
+                        if table.rows.iter().any(|r| r.len() != table.columns.len()) {
+                            p.push("mcq explanation table row width differs from its columns".into());
+                        }
+                    }
+                    content::Explain::Para(_) => {}
+                }
+            }
             if empty(stem) {
                 p.push("mcq stem is empty".into());
             }
