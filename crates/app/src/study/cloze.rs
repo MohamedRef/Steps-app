@@ -144,7 +144,7 @@ pub fn ClozeItem(item: Item, on_grade: EventHandler<Grade>) -> Element {
                     button { class: "btn btn-secondary btn-lg", "aria-keyshortcuts": "Space", onclick: move |_| reveal_now(true), {tx::REVEAL_BLANKS} }
                 }
                 if any_numeric {
-                    p { class: "muted small", {tx::CLOZE_TIP} }
+                    p { class: "muted small", "data-study-extra": "true", {tx::CLOZE_TIP} }
                 }
             },
             Some(r) => {

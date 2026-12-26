@@ -525,7 +525,17 @@ fn a_new_paper_scores_the_one_left_first() {
     app.answer(&right);
     app.tap(tx::LEAVE);
     app.tap(tx::START_TIMED);
-    // The left paper went in on its own; this one runs.
+    // It asks first: keep the left paper, or hand it in and start.
+    app.assert_has(tx::WAITING_TITLE);
+    assert_eq!(reviews().len(), 0);
+    app.tap("bank-waiting-keep");
+    app.assert_lacks(tx::WAITING_TITLE);
+    let n = paper_n(&mut app);
+    app.assert_has(&format!("1 / {n}"));
+    app.tap(tx::LEAVE);
+    app.tap(tx::START_TIMED);
+    app.tap("bank-waiting-new");
+    // The left paper went in as it stood; this one runs.
     assert_eq!(reviews().len(), 1);
     app.assert_has(tx::TIME_LEFT);
     app.assert_lacks(tx::PAUSED_TITLE);
@@ -1306,6 +1316,7 @@ fn a_question_opened_from_search_comes_with_its_mark() {
 fn a_question_opened_from_search_never_drops_a_paper_the_app_was_killed_in() {
     crate::store::shared().put_local_setting("bank.open_paper", &Some(open_paper(60_000))).unwrap();
     let mut app = App::open(Screen::Today);
+    // Nothing answered in it, so nothing to ask about: it goes in as it is.
     open_vq_from_search(&mut app);
     // As when a new paper starts from the setup: the left one is scored first.
     let papers = crate::store::shared().settings_with_prefix::<steps_core::exam::Outcome>("bank.paper.");

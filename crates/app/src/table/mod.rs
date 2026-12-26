@@ -68,7 +68,7 @@ pub fn TableItem(item: Item, on_grade: EventHandler<Grade>) -> Element {
         section { class: "tb-item",
             h2 { class: "tb-title", dir: "ltr", lang: "en", "{title}" }
             if hidden > 0 {
-                p { class: "muted small", if *typing.read() { {tx::HINT_TYPE} } else { {tx::HINT_TAP} } }
+                p { class: "muted small", "data-study-extra": "true", if *typing.read() { {tx::HINT_TYPE} } else { {tx::HINT_TAP} } }
             }
             div {
                 class: "tb-scroll",
