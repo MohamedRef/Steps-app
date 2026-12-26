@@ -74,6 +74,8 @@ pub mod hover;
 
 pub mod gopage;
 
+pub mod examnight;
+
 pub mod catchup;
 
 pub mod keys;

@@ -26,6 +26,7 @@ mod data_export;
 mod dead_ends;
 mod desk;
 mod diag;
+mod examnight;
 mod fonts;
 mod gopage;
 mod hover;

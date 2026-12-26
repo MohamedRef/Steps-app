@@ -59,6 +59,13 @@ pub const GO_PAGE: Tool = Tool {
     page: None,
     shows: always,
 };
+pub const EXAM_NIGHT: Tool = Tool {
+    label: i18n::examnight::TITLE,
+    icon: icons::exam_night,
+    open: crate::examnight::open_tool,
+    page: Some(crate::examnight::PAGE),
+    shows: always,
+};
 pub const NOTES: Tool = Tool {
     label: i18n::notes::LIST_TITLE,
     icon: icons::notes,
@@ -100,7 +107,8 @@ pub fn open_tool(screen: Screen) -> Option<&'static str> {
 
 /// The tools the rail and sidebar list under the screens from 600dp (More
 /// holds them on phones).
-pub const TOOLS: [Tool; 8] = [COURSES, GO_PAGE, REFERENCES, ABBREVIATIONS, NOTES, UWORLD, MH, ADD_CARD];
+pub const TOOLS: [Tool; 9] =
+    [COURSES, GO_PAGE, REFERENCES, ABBREVIATIONS, NOTES, EXAM_NIGHT, UWORLD, MH, ADD_CARD];
 
 /// One row in More.
 #[derive(Clone, Copy)]
@@ -145,6 +153,7 @@ const GROUPS: [(&str, &[Row]); 2] = [
             Row::Tool(REFERENCES),
             Row::Tool(ABBREVIATIONS),
             Row::Tool(NOTES),
+            Row::Tool(EXAM_NIGHT),
             Row::Tool(UWORLD),
             Row::Tool(MH),
             Row::Tool(ADD_CARD),
