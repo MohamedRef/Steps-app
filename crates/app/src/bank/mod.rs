@@ -23,6 +23,7 @@ mod review;
 mod run;
 mod setup;
 mod stem;
+mod waiting;
 
 use std::cell::Cell;
 use std::collections::BTreeSet;
@@ -282,6 +283,7 @@ pub fn Bank() -> Element {
         style { {BANK_CSS.text()} }
         style { {crate::verify::CSS.text()} }
         div { class: "bank",
+            waiting::Waiting {}
             match phase {
                 0 => rsx! { setup::Setup {} },
                 1 => rsx! { player::Player {} },
@@ -464,14 +466,11 @@ pub fn course_changed() {
     setup::course_changed();
 }
 
-/// One question as a tutor set (quick search: `VQ-0001`). A paper in
-/// progress stays: the bank shows it, and the question waits.
+/// One question as a tutor set (quick search: `VQ-0001`). Over a paper in
+/// progress the bank asks first (`waiting`).
 pub fn open_question(mut ui: crate::Ui, id: &str) {
     ui.screen.set(crate::Screen::Bank);
     crate::lecture::close_all();
-    if matches!(*PHASE.peek(), Phase::Running(_)) {
-        return;
-    }
     let lecture = steps_core::program::lecture_of(id);
     let lectures = study_lectures_where(|l| l == lecture);
     let pool: Vec<exam::Mcq> = exam::mcqs(&lectures).into_iter().filter(|q| q.id == id).collect();
@@ -484,12 +483,26 @@ pub fn start(mode: Mode, questions: Vec<Question>) {
 
 /// A new paper, a block or practice. The questions he marked before come
 /// marked.
+///
+/// One he is part-way through (running, or left) is never closed without
+/// asking: the new one waits in [`waiting::WAITING`] until he picks keep or
+/// start (Bank shows the card).
 pub fn start_paper(mode: Mode, block: bool, questions: Vec<Question>) {
     // Quick search can start one before the bank ever drew: its memory (the
     // marks) and a paper the app was killed in are read first, or the new
     // paper would come unmarked and its save would clear the killed one.
     load_history();
     restore_open();
+    if !questions.is_empty() && waiting::busy() {
+        *waiting::WAITING.write() = Some(waiting::Next { mode, block, questions });
+        return;
+    }
+    start_now(mode, block, questions);
+}
+
+/// [`start_paper`] without asking: the paper on hand (if any) is scored first.
+fn start_now(mode: Mode, block: bool, questions: Vec<Question>) {
+    *waiting::WAITING.write() = None;
     // A new paper never throws away one he left: that one is scored first.
     if let Some(paused) = PAUSED.write().take() {
         close(paused, now_ms());

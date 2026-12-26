@@ -24,7 +24,7 @@ pub fn EssayItem(item: Item, on_grade: EventHandler<Grade>) -> Element {
         p { class: "st-prompt", lang: "en", dir: "ltr", "{prompt}" }
         match got {
             None => rsx! {
-                p { class: "muted small", {tx::ESSAY_HOW} }
+                p { class: "muted small", "data-study-extra": "true", {tx::ESSAY_HOW} }
                 textarea {
                     class: "st-recall",
                     lang: "en",
