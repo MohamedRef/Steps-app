@@ -148,9 +148,11 @@ pub fn Player() -> Element {
                     // Optional taps (crate::metacog): how sure he is while the
                     // answer is still his, and why he missed it once it's out.
                     if !checked {
-                        crate::metacog::ConfidencePicker {
-                            value: a.confidence,
-                            on_pick: set_confidence,
+                        div { class: "focus-extra", "data-study-extra": "true",
+                            crate::metacog::ConfidencePicker {
+                                value: a.confidence,
+                                on_pick: set_confidence,
+                            }
                         }
                     } else if !a.correct(&q) {
                         crate::metacog::ReasonPicker {

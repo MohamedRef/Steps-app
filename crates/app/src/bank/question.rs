@@ -74,7 +74,7 @@ pub fn QuestionView(
                 // they wait for the answer: the topic is often the diagnosis
                 // the stem asks for (#743), the lecture a cue in a mixed
                 // block. The lecture chip opens the lecture's page.
-                div { class: "q-meta",
+                div { class: "q-meta", "data-study-extra": "true",
                     button {
                         class: "chip tap",
                         title: tx::OPEN_LECTURE,
@@ -168,7 +168,7 @@ pub fn QuestionView(
             crate::ownq::Explanation { item_id: item.id.clone() }
             crate::vq::Objective { item_id: item.id.clone() }
             crate::vq::VideoLink { item_id: item.id.clone() }
-            div { class: "q-foot",
+            div { class: "q-foot", "data-study-extra": "true",
                 // A question bank's item is named by its number, not a page;
                 // his own by its category and id, with the page he named.
                 match (crate::vq::source_label(&item), crate::ownq::name(&item.id)) {
@@ -183,10 +183,13 @@ pub fn QuestionView(
                 }
             }
             // A miss shows the cards that hold what it tested.
-            if chosen != Some(q.answer) {
-                super::behind::Behind { lecture: lecture.lecture.clone(), item: item.clone() }
+            // On a phone in focus these step aside too (data-study-extra).
+            div { class: "focus-extra", "data-study-extra": "true",
+                if chosen != Some(q.answer) {
+                    super::behind::Behind { lecture: lecture.lecture.clone(), item: item.clone() }
+                }
+                Report { item_id: q.id.clone() }
             }
-            Report { item_id: q.id.clone() }
             if let Some(u) = &item.update {
                 aside { class: "q-update",
                     strong { {tx::UPDATE} }

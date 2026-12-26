@@ -76,6 +76,9 @@
   .st-progress > .st-count { grid-column: 3; grid-row: 1; }
   .st-progress > .st-undo { grid-column: 2; grid-row: 2; }
   .st-progress > button[data-back="true"] { grid-column: 3; grid-row: 2; }
+  /* The focus button keeps its round icon size at the start of the second
+     row; left to auto-placement it stretched across the 1fr column. */
+  .st-progress > .study-focus-toggle { grid-column: 1; grid-row: 2; justify-self: start; }
   /* The grade panel stays above the system gesture strip on edge-to-edge
      Android, and every grade remains a full-size button. */
   .st-grades { padding-block-end: max(var(--sp-2), env(safe-area-inset-bottom, 0px)); }
@@ -275,3 +278,6 @@
    a calm ring for keys, nothing for a tap or a click. */
 .st-item:focus-visible, .ls-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .st-item:focus:not(:focus-visible), .ls-stage:focus:not(:focus-visible) { outline: none; }
+
+/* Marks optional extras for phone focus (study_ui::FOCUS_CSS); no box of its own. */
+.focus-extra { display: contents; }
