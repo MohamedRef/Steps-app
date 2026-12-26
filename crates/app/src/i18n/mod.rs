@@ -69,6 +69,7 @@ pub mod oral;
 pub mod case;
 
 pub mod desk;
+pub mod final_review;
 
 pub mod hover;
 
