@@ -35,7 +35,7 @@ When I add other sources, they go under the same First Aid topics, and each item
 
 Every item starts as unverified, and only I mark it approved after I have checked it against the book.
 
-Around the content: study sessions that pick up where I left them, a question bank, timed blocks in the 2026 exam format (up to 20 questions in 30 minutes), an exam planner with catch-up, my NBME and UWSA scores with a readiness check, a lab values sheet, go to a book page, weak spots, the Boards & Beyond videos and UWorld question ids for each lecture with a custom-test maker, a log of my UWorld misses, my own notes, cards and highlights, oral mode with the screen off, quick search and study reminders.
+Around the content: study sessions that pick up where I left them, a question bank, timed blocks in the 2026 exam format (up to 20 questions in 30 minutes), an exam planner with catch-up, my NBME and UWSA scores with a readiness check, a lab values sheet, go to a book page, weak spots, the Boards & Beyond videos and UWorld question ids for each lecture with a custom-test maker, a log of my UWorld misses, my own notes, cards and highlights, an exam-night sheet per course to print or save as PDF, oral mode with the screen off, quick search and study reminders.
 
 ## How it looks
 

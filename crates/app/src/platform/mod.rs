@@ -8,6 +8,7 @@ pub mod haptics;
 #[cfg(target_os = "android")]
 pub mod install;
 pub mod network;
+pub mod print;
 pub mod reminders;
 pub mod system_bars;
 #[cfg(test)]

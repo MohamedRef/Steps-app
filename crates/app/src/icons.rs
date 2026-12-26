@@ -114,6 +114,12 @@ pub fn add_card() -> Element {
 }
 
 /// His notes: a page with a pencil across its corner.
+/// The exam-night sheet: a crescent moon over a page (adapted from
+/// batna-app main: crates/app/src/icons.rs).
+pub fn exam_night() -> Element {
+    stroke("M6 3h8l4 4v14H6zM9 12h6M9 16h4M16 3.5a3 3 0 1 0 3 3.5 2.5 2.5 0 0 1-3-3.5")
+}
+
 pub fn notes() -> Element {
     stroke("M5 3h10l4 4v5M5 3v18h7M8 8h6M8 12h5M14 21l1-3 5-5 2 2-5 5z")
 }

@@ -156,6 +156,9 @@ pub fn LecturePage(id: String) -> Element {
     if id == crate::abbrdict::PAGE {
         return rsx! { crate::abbrdict::Dictionary {} };
     }
+    if id == crate::examnight::PAGE {
+        return rsx! { crate::examnight::ExamNight {} };
+    }
     if id == crate::notes::PAGE {
         return rsx! { crate::notes::NotesList {} };
     }
