@@ -87,14 +87,14 @@ pub fn ItemView(
                 },
                 "{kind_label(&item.body)} · {lecture_title}"
             }
-            header { class: "st-item-head",
+            header { class: "st-item-head", "data-study-extra": "true",
                 span { class: "chip st-badge", "data-badge": if retry { "retry" } else if fresh { "new" } else { "review" }, {badge} }
                 span { class: "chip", {kind_label(&item.body)} }
                 if item.status == Status::Unverified {
                     span { class: "chip st-unverified", title: tx::UNVERIFIED_HINT, {tx::UNVERIFIED} }
                 }
             }
-            p { class: "st-where muted small",
+            p { class: "st-where muted small", "data-study-extra": "true",
                 bdi {
                     // A heading that is the answer itself waits for the answer.
                     match &topic_title {
@@ -107,13 +107,17 @@ pub fn ItemView(
                 {render(&item, on_grade)}
             }
             // Before the answer is out: how sure is he? One optional tap.
+            // On a phone in focus these optional extras step aside
+            // (study_ui::FOCUS_CSS, data-study-extra).
             if tagging && !revealed() && !reopened {
-                crate::metacog::ConfidencePicker {
-                    value: confidence,
-                    on_pick: move |c| super::TAGS.write().confidence = c,
+                div { class: "focus-extra", "data-study-extra": "true",
+                    crate::metacog::ConfidencePicker {
+                        value: confidence,
+                        on_pick: move |c| super::TAGS.write().confidence = c,
+                    }
                 }
             }
-            footer { class: "st-item-foot",
+            footer { class: "st-item-foot", "data-study-extra": "true",
                 if !in_lesson {
                     crate::learn::ExplainLink { item_id: item.id.clone() }
                     // His note stays out of sight until the answer is (it may hold it).
@@ -139,7 +143,7 @@ pub fn ItemView(
                     }
                 }
                 if let Some(q) = item.src.quote.as_ref().filter(|_| revealed()) {
-                    details { class: "st-quote",
+                    details { class: "st-quote", "data-study-extra": "true",
                         summary { {tx::BOOK_QUOTE} }
                         crate::pagesheet::Quote { text: q.clone() }
                     }

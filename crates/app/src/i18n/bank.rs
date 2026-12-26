@@ -271,3 +271,10 @@ pub const CONFIRM_END: &str = "أنهي البلوك كده";
 pub fn questions(n: usize) -> String {
     super::count::count(n, &super::count::QUESTION)
 }
+
+// A new paper asked for while another is on hand (bank/waiting.rs).
+pub const WAITING_TITLE: &str = "عندك أسئلة لسه شغّالة";
+pub const WAITING_BODY: &str =
+    "لو بدأت الجديدة، اللي شغّال هيتقفل ويتحسب زي ما هو دلوقتي. إجاباتك اللي اتشيّكت محفوظة.";
+pub const WAITING_KEEP: &str = "كمّل اللي شغّال";
+pub const WAITING_NEW: &str = "ابدأ الجديدة";

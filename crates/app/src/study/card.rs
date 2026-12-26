@@ -20,7 +20,7 @@ pub fn CardItem(item: Item, on_grade: EventHandler<Grade>) -> Element {
             primary: rsx! {
                 p { class: "st-prompt", lang: "en", dir: "ltr", "{front}" }
                 if !shown() {
-                    p { class: "muted small", {tx::THINK_FIRST} }
+                    p { class: "muted small", "data-study-extra": "true", {tx::THINK_FIRST} }
                     button {
                         class: "btn btn-primary btn-lg",
                         autofocus: true,
