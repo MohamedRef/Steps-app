@@ -242,8 +242,15 @@ pub fn ViewSection() -> Element {
 /// in `prefer` that has one left, else the first unfinished in book order.
 /// The course in view (`courses::focus`) goes first.
 pub fn next_lesson(prefer: &[String]) -> Option<&'static Lesson> {
+    next_lesson_except(prefer, &[])
+}
+
+/// [`next_lesson`] outside the courses in `skip` (course ids in final
+/// review bring no new lessons).
+pub fn next_lesson_except(prefer: &[String], skip: &[String]) -> Option<&'static Lesson> {
     let lib = Library::get();
-    let left = |l: &&Lesson| mark(&l.id).is_none();
+    let skipped = |id: &str| skip.iter().any(|c| c == steps_core::program::course_of(id));
+    let left = |l: &&Lesson| mark(&l.id).is_none() && !skipped(&l.id);
     let from = |shown: &dyn Fn(&str) -> bool| {
         prefer
             .iter()
@@ -802,14 +809,16 @@ pub fn LessonCard(n: usize, lesson: Lesson) -> Element {
 /// Today's card: the lesson to go on with (part-way through first, else
 /// the next one), one tap away, with how far along it is.
 #[component]
-pub fn TodayLesson(prefer: Vec<String>) -> Element {
+pub fn TodayLesson(prefer: Vec<String>, #[props(default)] skip: Vec<String>) -> Element {
     let ui = use_context::<Ui>();
     let lib = Library::get();
     // The course in view first (`courses::focus`): a lesson part-way, else its next.
     let part_way = |shown: &dyn Fn(&str) -> bool| {
         lib.all_lessons().map(|(_, l)| l).find(|l| shown(&l.id) && resume_step(&l.id).is_some())
     };
-    let next = next_lesson(&prefer);
+    // A lesson started part-way still shows; a new one comes from outside
+    // the courses in final review.
+    let next = next_lesson_except(&prefer, &skip);
     let Some(l) = part_way(&crate::courses::focus::shows)
         .or(next.filter(|l| crate::courses::focus::shows(&l.id)))
         .or_else(|| part_way(&|_| true))

@@ -2,6 +2,7 @@
 //! plan's target for the day (#99). Then what's due, what's new, one button
 //! for a short session, the lectures in progress, and the library.
 
+mod final_review;
 mod settings;
 
 use dioxus::prelude::*;
@@ -54,6 +55,10 @@ pub fn Today() -> Element {
         tx::DAY_Q
     };
     let minutes = crate::onboarding::session_minutes();
+    // From 21 days before the exam: no new lessons, final review instead
+    // (Mohamed, 2026-12-26).
+    let final_courses = final_review::courses_now();
+    let data = std::rc::Rc::new(StudyData::load(&*review.backend.borrow()));
     // Nothing due, and the next new card comes from a lecture he has had no
     // lesson from yet: that lesson leads and its cards follow (#747).
     let teach = (o.due == 0 && new_today > 0)
@@ -103,6 +108,9 @@ pub fn Today() -> Element {
                 } else {
                     button { class: "btn-link", onclick: move |_| crate::stats::open(ui, crate::stats::Tab::Plan), "ظبّط موعد الامتحان وخطة الدروس" }
                 }
+                if !final_courses.is_empty() {
+                    final_review::FinalReviewCard { courses: final_courses.clone(), data: data.clone() }
+                }
                 crate::catchup::CatchUpCard { due: o.due, due_minutes: o.due_minutes }
                 // Each count opens what it counts.
                 div { class: "stat-tiles",
@@ -147,6 +155,7 @@ pub fn Today() -> Element {
                 if !o.due_cases.is_empty() {
                     DueCases { ids: o.due_cases.clone() }
                 }
+                final_review::WeakTopicsCard { data: data.clone() }
                 if let Some(e) = store::open_error() {
                     p { class: "note", "{tx::STORE_FAILED} " bdi { dir: "ltr", "{e}" } }
                 } else if let Some(e) = write_error {
@@ -164,7 +173,10 @@ pub fn Today() -> Element {
                         span { class: "chev", aria_hidden: "true" }
                     }
                 }
-                crate::learn::TodayLesson { prefer: o.lectures.iter().map(|l| l.id.clone()).collect::<Vec<_>>() }
+                crate::learn::TodayLesson {
+                    prefer: o.lectures.iter().map(|l| l.id.clone()).collect::<Vec<_>>(),
+                    skip: final_courses.iter().map(|c| c.id.clone()).collect::<Vec<_>>(),
+                }
                 if !o.lectures.is_empty() {
                     section { class: "in-progress",
                         div { class: "section-head", h2 { {tx::IN_PROGRESS} } }
@@ -586,9 +598,10 @@ fn WeakStart() -> Element {
 
 /// The next `n` unseen items the player can show: lectures already started
 /// first, then book order (today's new items, or "get ahead" once today's
-/// plan is done).
+/// plan is done). None in final review.
 fn unseen(store: &dyn StudyStore, o: &Overview, n: usize) -> Vec<String> {
     let lib = Library::get();
+    let review = final_review::courses_now();
     let mut order: Vec<&str> = o.lectures.iter().map(|l| l.id.as_str()).collect();
     for e in &lib.index.lectures {
         if !order.contains(&e.id.as_str()) {
@@ -597,6 +610,7 @@ fn unseen(store: &dyn StudyStore, o: &Overview, n: usize) -> Vec<String> {
     }
     order
         .into_iter()
+        .filter(|id| !final_review::holds_new(&review, id))
         .filter_map(|id| lib.lectures.get(id))
         .flat_map(|l| l.items.iter().map(move |i| (l, i)))
         .filter(|(_, i)| crate::study::PLAYABLE.contains(&i.body.kind()))
