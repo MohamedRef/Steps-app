@@ -714,7 +714,9 @@ pub(crate) fn RebalanceCard(t: DailyTarget) -> Element {
                         li { key: "{day.0}", class: "small",
                             span { class: "plan-date", {short_date(day)} }
                             " "
-                            bdi { "{before} ← {after}" }
+                            // Right to left like the summary's «قبل ← بعد»: an
+                            // isolate of digits alone would turn the arrow around.
+                            bdi { dir: "rtl", "{before} ← {after}" }
                         }
                     }
                 }

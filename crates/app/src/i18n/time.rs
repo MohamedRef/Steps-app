@@ -8,6 +8,8 @@ use super::count::{ANSWER, DAY, HOUR, MINUTE, count};
 use super::plan::WEEKDAYS_SHORT;
 
 pub const TAB: &str = "وقتي";
+/// Time with no lesson behind it (his own cards, older builds).
+pub const NO_LESSON: &str = "من غير درس محدد";
 
 /// A study day as "حد 7/12".
 pub fn date(day: i32) -> String {

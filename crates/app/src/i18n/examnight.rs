@@ -18,7 +18,7 @@ pub const PART_WEAK: &str = "اللي غلطت فيه";
 pub const PART_NOTES: &str = "ملاحظاتك";
 pub const PART_HIGHLIGHTS: &str = "الهايلايت بتاعك";
 pub const PART_HOOKS: &str = "التحشيشات والـ mnemonics";
-pub const PART_KEY: &str = "المعلومات المهمة (high-yield)";
+pub const PART_KEY: &str = "المعلومات المهمة (\u{2066}high-\u{2060}yield\u{2069})";
 pub const PART_TABLES: &str = "الجداول";
 
 /// Where a highlight sits: "درس · <title>".

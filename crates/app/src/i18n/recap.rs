@@ -39,6 +39,7 @@ pub fn week_learned(learned: u32, days: usize) -> String {
 pub fn exam_in(days: i32) -> String {
     match days {
         ..=0 => "الامتحان النهارده. بالتوفيق.".to_string(),
+        1 => "الامتحان بكرة.".to_string(),
         n => format!("فاضل على الامتحان {}.", count(n, &DAY)),
     }
 }
