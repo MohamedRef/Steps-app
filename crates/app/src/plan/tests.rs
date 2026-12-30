@@ -35,7 +35,7 @@ fn todays_target_holds_still_while_he_studies() {
         reason: None,
     };
     let data = |events: Vec<ReviewEvent>| StudyData {
-        lectures: vec![lecture.clone()],
+        lectures: vec![lecture.clone()].into(),
         events,
         marks: Default::default(),
         forecast: Some(Vec::new()),
@@ -109,7 +109,7 @@ fn yesterdays_missed_new_items_are_counted_not_blamed() {
     let now_ms = 20_400 * DAY_MS + 12 * 3_600_000;
     let clock = Clock { now_ms, zone: steps_core::zone::Zone::fixed(0), rollover_hour: 4 };
     let data = |events: Vec<ReviewEvent>| StudyData {
-        lectures: vec![lecture.clone()],
+        lectures: vec![lecture.clone()].into(),
         events,
         marks: Default::default(),
         forecast: Some(Vec::new()),
@@ -153,7 +153,7 @@ fn a_plan_that_starts_today_has_missed_nothing() {
     };
     let today = clock.today();
     let fresh = StudyData {
-        lectures: vec![lecture],
+        lectures: vec![lecture].into(),
         events: Vec::new(),
         marks: Default::default(),
         forecast: Some(Vec::new()),

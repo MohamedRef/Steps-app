@@ -48,7 +48,7 @@ pub fn Mistakes(data: Rc<StudyData>) -> Element {
     };
     let ids = stats::mistakes_session(&groups);
     // The missed MCQs, as a tutor block (UX-08).
-    let block = mcq_block(&data.lectures, &ids, seed);
+    let block = mcq_block(data.lectures.iter(), &ids, seed);
     let has_cards = ids.iter().any(|id| crate::study::is_playable(id));
     let retest = stats::retest_due(&data.lectures, &data.events, &data.marks, data.clock);
     let find = |id: &str| data.lectures.iter().flat_map(|l| &l.items).find(|i| i.id == id);
@@ -151,7 +151,7 @@ pub fn Mistakes(data: Rc<StudyData>) -> Element {
 #[component]
 fn RetestCard(ids: Vec<String>, data: Rc<StudyData>) -> Element {
     let mut ui = use_context::<crate::Ui>();
-    let questions = mcq_block(&data.lectures, &ids, data.clock.now_ms as u64);
+    let questions = mcq_block(data.lectures.iter(), &ids, data.clock.now_ms as u64);
     let n = questions.len();
     let cards = ids.iter().any(|id| crate::study::is_playable(id));
     rsx! {

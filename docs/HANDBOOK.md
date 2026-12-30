@@ -279,6 +279,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-30. `StudyData` (Today, the lecture page and its refs, progress, the planner; loaded on every render, twice on Today) shares one book-order `Arc<[Lecture]>` per library (`stats::book_lectures`, built through `content::Derived`) instead of copying every lecture each time, and compares it by pointer first. Release build, 83 lectures / 9,965 items, empty log (`stats::perf`, ignored, run by hand with `cargo test --release -p steps-app stats::perf -- --ignored --nocapture`): load 5.7 ms → 0.002 ms, props compare 1.9 ms → ~0. Ported from Batna #1620.
+
 2026-12-30. Study time fixes (study-libs #79, ported from Batna): «وقتي» shows whole minutes like the lesson timer (59:40 read 60 against a 60-minute goal that was not met), one answer counts at most 20 minutes of study time on the timer and the dashboard (`study_ui::time_stats::answer_ms`: a card left open over lunch is not an hour), and the timer recounts its answer time at the 4 am rollover instead of carrying yesterday's.
 
 2026-12-30. Lesson resume after a content update (ported from Batna): when a lesson gains or loses steps, `Attempt::restore` remaps the saved attempt by step fingerprint (`Attempt::regrown`), so he reopens on the step he was on with his answers instead of a fresh attempt at step 1. Test: `response::tests::a_lesson_that_gained_a_step_keeps_his_place_and_answers`.
