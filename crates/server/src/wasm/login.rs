@@ -5,7 +5,7 @@ use worker::{DurableObject, Env, Method, Request, Response, Result, State, durab
 
 use super::{api_error, now_ms};
 use crate::internal::{LoginCheck, LoginClear, LoginSet};
-use crate::login::{Login as Store, parse_key};
+use crate::login::{Checked, Login as Store, parse_key};
 use steps_protocol::cloud::ErrorCode;
 use study_sql::durable::DoSql;
 
@@ -25,18 +25,23 @@ impl DurableObject for Login {
 
     async fn fetch(&self, mut req: Request) -> Result<Response> {
         let db = DoSql(self.state.storage().sql());
-        let login = Store::new(&db).map_err(sql_err)?;
         let now = now_ms();
         match (req.method(), req.path().as_str()) {
+            // A name nobody was ever given leaves no storage behind.
             (Method::Post, "/check") => {
                 let body: LoginCheck = req.json().await?;
                 let Some(key) = parse_key(&body.key) else {
                     return api_error(ErrorCode::InvalidRequest, "password_key must be 32 bytes, base64url");
                 };
-                Response::from_json(&login.check(&key, now).map_err(sql_err)?)
+                let checked = match Store::existing(&db) {
+                    Some(login) => login.check(&key, now).map_err(sql_err)?,
+                    None => Checked::Wrong,
+                };
+                Response::from_json(&checked)
             }
             (Method::Post, "/set") => {
                 let b: LoginSet = req.json().await?;
+                let login = Store::new(&db).map_err(sql_err)?;
                 if login.set(&b.account_id, &b.email, &b.salt, &b.verifier, now).map_err(sql_err)? {
                     Response::empty()
                 } else {
@@ -45,7 +50,9 @@ impl DurableObject for Login {
             }
             (Method::Post, "/clear") => {
                 let b: LoginClear = req.json().await?;
-                login.clear(&b.account_id).map_err(sql_err)?;
+                if let Some(login) = Store::existing(&db) {
+                    login.clear(&b.account_id).map_err(sql_err)?;
+                }
                 Response::empty()
             }
             _ => api_error(ErrorCode::NotFound, "not found"),

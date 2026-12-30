@@ -25,6 +25,29 @@ pub fn open(db: &impl Sql, warn: impl Fn(&str)) -> Result<(), String> {
     Ok(())
 }
 
+/// Whether this object holds an account: the first sign-in made its tables.
+/// Only a missing table says no; any other error says yes, so a storage
+/// hiccup never makes a real account look unknown (and sign its devices out).
+pub fn exists(db: &impl Sql) -> bool {
+    match db.exec("SELECT 1 FROM devices LIMIT 1", &[]) {
+        Ok(_) => true,
+        Err(e) => !e.0.contains("no such table"),
+    }
+}
+
+/// What an object with no account answers to anything but `/register`:
+/// what a signed-out device gets, without creating any storage. Anyone can
+/// name an account id in a refresh token, and each new id is a new object:
+/// answering from an empty one keeps made-up ids from filling the free
+/// plan's storage.
+pub fn unknown(path: &str) -> ApiError {
+    let (code, message) = match path {
+        "/refresh" => (ErrorCode::Unauthorized, "unknown device or token"),
+        _ => (ErrorCode::DeviceRevoked, "this device was signed out"),
+    };
+    ApiError { code, message: message.into(), retry_after_ms: None }
+}
+
 /// The answer to every request while the account's storage couldn't be set
 /// up. The object retries on its next start.
 pub fn unavailable(why: &str) -> ApiError {
@@ -50,6 +73,28 @@ mod tests {
         assert!(warned.borrow().is_empty());
         assert_eq!(open(&db, |_| panic!("no warning on a restart")), Ok(()));
         assert_eq!(hub::Hub::open(&db).head_seq().unwrap(), 0);
+    }
+
+    #[test]
+    fn a_made_up_account_leaves_no_storage() {
+        let db = MemSql::new();
+        assert!(!exists(&db));
+        assert_eq!(unknown("/refresh").code, ErrorCode::Unauthorized);
+        assert_eq!(unknown("/ws").code, ErrorCode::DeviceRevoked);
+        let tables = db.exec("SELECT name FROM sqlite_master", &[]).unwrap();
+        assert!(tables.is_empty(), "asking wrote nothing: {tables:?}");
+        // The first sign-in makes the account; from then on it exists.
+        open(&db, |_| {}).unwrap();
+        assert!(exists(&db));
+    }
+
+    #[test]
+    fn an_odd_error_still_counts_as_an_account() {
+        // A `devices` that can't be read the usual way is still an account.
+        let db = MemSql::new();
+        db.exec_batch("CREATE VIEW devices AS SELECT 1 / 0 AS x WHERE abs(-9223372036854775808)").unwrap();
+        assert!(db.exec("SELECT 1 FROM devices LIMIT 1", &[]).is_err());
+        assert!(exists(&db));
     }
 
     #[test]

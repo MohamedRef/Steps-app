@@ -3,6 +3,8 @@
 // adapted from batna-app main: crates/server/src/wasm/account.rs (no push
 // reminders, no image blobs)
 
+use std::cell::RefCell;
+
 use steps_protocol::cloud::{DeviceList, ErrorCode};
 use steps_protocol::sync::{SeqOp, ServerMsg, SyncErrorCode};
 use worker::{
@@ -23,9 +25,11 @@ const CLOSE_REVOKED: u16 = 4001;
 #[durable_object]
 pub struct Account {
     state: State,
-    /// Why storage couldn't be set up at start, if it couldn't: every
-    /// request then gets that reason instead of a stray SQL error.
-    storage: std::result::Result<(), String>,
+    /// Why storage couldn't be set up, if it couldn't: every request then
+    /// gets that reason instead of a stray SQL error. `None` while the
+    /// object holds no account yet: only `/register` sets it up
+    /// (`crate::account::unknown`).
+    storage: RefCell<Option<std::result::Result<(), String>>>,
 }
 
 impl Account {
@@ -86,6 +90,15 @@ impl Account {
     }
 }
 
+/// Creates or upgrades the account's tables, logging a failure.
+fn set_up(db: &DoSql) -> std::result::Result<(), String> {
+    let storage = crate::account::open(db, |w| console_error!("{w}"));
+    if let Err(e) = &storage {
+        console_error!("migration failed: {e}");
+    }
+    storage
+}
+
 fn sql_err(e: crate::sql::SqlError) -> worker::Error {
     worker::Error::RustError(e.to_string())
 }
@@ -94,15 +107,26 @@ impl DurableObject for Account {
     fn new(state: State, _env: Env) -> Self {
         let db = DoSql(state.storage().sql());
         // Synchronous, so it finishes before any event is delivered.
-        let storage = crate::account::open(&db, |w| console_error!("{w}"));
-        if let Err(e) = &storage {
-            console_error!("migration failed: {e}");
-        }
-        Self { state, storage }
+        let storage = crate::account::exists(&db).then(|| set_up(&db));
+        Self { state, storage: RefCell::new(storage) }
     }
 
     async fn fetch(&self, mut req: Request) -> Result<Response> {
-        if let Err(why) = &self.storage {
+        let storage = self.storage.borrow().clone();
+        let storage = match storage {
+            Some(s) => s,
+            // The first sign-in makes the account.
+            None if req.method() == Method::Post && req.path() == "/register" => {
+                let s = set_up(&self.db());
+                *self.storage.borrow_mut() = Some(s.clone());
+                s
+            }
+            None => {
+                let answer = crate::account::unknown(&req.path());
+                return api_error(answer.code, answer.message);
+            }
+        };
+        if let Err(why) = &storage {
             let answer = crate::account::unavailable(why);
             return api_error(answer.code, answer.message);
         }
@@ -192,7 +216,8 @@ impl DurableObject for Account {
             );
             return Ok(());
         };
-        if let Err(why) = &self.storage {
+        let storage = self.storage.borrow().clone().unwrap_or_else(|| Err("no account".into()));
+        if let Err(why) = &storage {
             let message = crate::account::unavailable(why).message;
             Self::send(&ws, &ServerMsg::Error { code: SyncErrorCode::Internal, message });
             let _ = ws.close(Some(1011), Some("storage unavailable"));
