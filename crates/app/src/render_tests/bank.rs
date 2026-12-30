@@ -1347,16 +1347,16 @@ fn a_question_opened_from_search_comes_with_its_mark() {
 }
 
 #[test]
-fn a_question_opened_from_search_never_drops_a_paper_the_app_was_killed_in() {
+fn a_question_opened_from_search_drops_an_untouched_paper_the_app_was_killed_in() {
     crate::store::shared().put_local_setting("bank.open_paper", &Some(open_paper(60_000))).unwrap();
     let mut app = App::open(Screen::Today);
-    // Nothing answered in it, so nothing to ask about: it goes in as it is.
+    // Nothing answered in it, so nothing to ask about and nothing to lose.
     open_vq_from_search(&mut app);
-    // As when a new paper starts from the setup: the left one is scored first.
-    let papers = crate::store::shared().settings_with_prefix::<serde_json::Value>("bank.paper.");
-    assert_eq!(papers.len(), 1, "the killed paper is kept with the finished ones");
-    assert_eq!(papers[0].1.total.total, KEPT as u32);
-    // It went in once: the paper left now is the one-question set, not it.
+    // As when a new paper starts from the setup: an untouched left paper is
+    // dropped, not saved as 0 / N in his history.
+    let papers = crate::store::shared().settings_with_prefix::<steps_core::exam::Outcome>("bank.paper.");
+    assert!(papers.is_empty(), "an untouched paper is not scored as zero");
+    // The paper left now is the one-question set, not it.
     app.tap(tx::LEAVE);
     app.assert_has(tx::PAUSED_TITLE);
     let left = app.run(|| {
