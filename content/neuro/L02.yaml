@@ -101,10 +101,14 @@ items:
     answer: 0
     why:
       - "Right. Nissl stain marks RER, present in cell bodies and dendrites but not in axons."
-      - "Myelin is not the reason; Nissl substance (RER) is simply absent from axons."
+      - "Myelin wraps the axon from outside but does not stop the dye; the axon is unstained because it has no Nissl substance (RER) inside."
       - "Neurofilament protein is a neuron marker found in axons; it isn't what Nissl stains."
       - "Synaptophysin is a neuron marker at synaptic vesicles; Nissl doesn't stain it."
-      - "Axons do contain mitochondria; Nissl stain does not bind them."
+      - "Axons do contain mitochondria (they power transport and the Na+/K+ pump); Nissl stain binds ribosomal RNA, not mitochondria."
+    explanation:
+      - "**Nissl stain binds the ribosomal RNA of rough endoplasmic reticulum (RER)**, the neuron's protein factory. RER sits in the **cell body and dendrites but is absent from the axon**, so on Nissl staining the soma and dendrites show up while the axon stays pale (p503)."
+      - "The axon has no ribosomes to make its own proteins; it relies on transport from the cell body. That is why the stem's dye, which binds ribosomal RNA, stops where the axon begins. The neuron markers (neurofilament protein, synaptophysin) are a different, immunostain question (p503)."
+    objective: "Nissl stain marks RER, which lies in neuronal cell bodies and dendrites but not in axons."
     src: { page: 503, quote: "Dendrites and cell bodies can be seen on Nissl staining (stains rough endoplasmic reticulum [RER]; not present in axons)." }
     status: unverified
   - id: neuro.L02.239
@@ -256,8 +260,17 @@ items:
       - "Schwann cells (S100 ⊕, one axon each) are PNS cells injured in Guillain-Barré, not MS."
       - "Right. Oligodendrocytes myelinate many CNS axons (including CN II, hence optic neuritis), look like fried eggs, and are injured in multiple sclerosis."
       - "Astrocytes are GFAP ⊕ and form the gliosis around plaques; they are not the cells lost."
-      - "Ependymal cells line the ventricles and circulate CSF."
-      - "Microglia are the mesoderm-derived scavengers that fuse into giant cells in HIV."
+      - "Ependymal cells are ciliated columnar cells lining the ventricles that circulate CSF; MS plaques destroy myelinating cells, not the ventricular lining."
+      - "Microglia are mesoderm-derived scavengers that fuse into giant cells in HIV; in MS they clear debris but are not the cells that are lost."
+    explanation:
+      - "Relapsing episodes in different places and times (painful monocular vision loss = optic neuritis, then leg numbness) with **periventricular white matter plaques** is **multiple sclerosis**, a demyelinating disease of the CNS."
+      - "CNS myelin is made by **oligodendrocytes**: each myelinates **many axons** (about 30), they have a **\"fried egg\"** look on histology, they are the main glial cell of white matter, and they myelinate CN II, which is why optic neuritis is common. First Aid lists them as the cells injured in MS (p503)."
+      - table:
+          columns: ["Myelinating cell", "Where", "Axons per cell", "Marker / look", "Injured in"]
+          rows:
+            - ["**Oligodendrocyte**", "CNS (incl. CN II)", "Many", "Fried egg", "MS, leukodystrophies, PML"]
+            - ["Schwann cell", "PNS (CN III-XII)", "One", "S100 ⊕", "Guillain-Barré syndrome"]
+    objective: "Multiple sclerosis destroys oligodendrocytes, the fried-egg CNS cells that each myelinate many axons, including the optic nerve."
     src: { page: 503, quote: "Injured in multiple sclerosis, leukodystrophies, progressive multifocal leukoencephalopathy." }
     status: unverified
   # ---------- p503: PNS glial cells ----------
@@ -299,9 +312,13 @@ items:
     why:
       - "GFAP marks astrocytes, CNS cells not injured in Guillain-Barré syndrome."
       - "Right. Guillain-Barré injures Schwann cells, the PNS myelinating cells, which are S100 ⊕."
-      - "Synaptophysin is a neuron marker."
-      - "Neurofilament protein is a neuron marker."
+      - "Synaptophysin marks neurons (synaptic vesicles); it would stain the axons and terminals, not the Schwann cells that are injured here."
+      - "Neurofilament protein marks neurons and their axons; the injured cells in Guillain-Barré are the myelinating Schwann cells, which are S100 ⊕."
       - "CD4 marks helper T cells and is the HIV receptor; it does not mark Schwann cells."
+    explanation:
+      - "Ascending symmetric weakness with **areflexia** after a diarrheal illness, with **slowed conduction velocity**, is **Guillain-Barré syndrome**: an immune attack on **peripheral myelin**. Slow conduction means the myelin, not the axon, is the target."
+      - "Peripheral myelin is made by **Schwann cells**, which are **S100 ⊕** and each myelinate a single axon (\"Schwone\"); First Aid names them as the cells injured in Guillain-Barré (p503). GFAP marks astrocytes (CNS), and neurofilament and synaptophysin mark neurons."
+    objective: "Guillain-Barré syndrome injures Schwann cells, the PNS myelinating cells, which stain S100 ⊕."
     src: { page: 503, quote: "Schwann cells Myelinate axons in PNS (including CN III-XII). S100 ⊕. Each myelinates a single axon (“Schwone”). Injured in Guillain-Barré syndrome." }
     status: unverified
   # ---------- p504: neuron action potential ----------
@@ -348,11 +365,22 @@ items:
       - K+ leak at rest
     answer: 2
     why:
-      - "Blocking Na+ activation gates would prevent the upstroke, which is normal here."
+      - "The Na+ activation gate drives the upstroke; the stem says Na+ channels work, so depolarization is normal and only the downstroke changes."
       - "Failure of Na+ inactivation would prolong the peak, but the undershoot comes from K+ efflux."
       - "Right. Repolarization and the hyperpolarization depend on K+ activation gates opening (and being slow to close); blocking them slows return and removes the undershoot."
-      - "The pump restores ion gradients over time; it does not shape the repolarization phase."
-      - "The resting K+ permeability sets the resting potential, which is unchanged."
+      - "The Na+/K+ pump restores the ion gradients slowly over many spikes; it is unaffected here and does not shape the repolarization phase."
+      - "Leak K+ channels set the resting potential, which is unchanged; the toxin acts on voltage-gated K+ channels that open only after the spike."
+    explanation:
+      - "First Aid's four steps of the action potential (p504):"
+      - table:
+          columns: ["Phase", "What happens"]
+          rows:
+            - ["Rest", "More permeable to K+ than Na+; voltage-gated Na+ and K+ channels closed"]
+            - ["Depolarization", "Na+ activation gate opens → Na+ flows in"]
+            - ["Repolarization", "Na+ inactivation gate closes at the peak; **K+ activation gate opens → K+ flows out**"]
+            - ["Hyperpolarization", "**K+ gates are slow to close** → excess K+ efflux, brief undershoot"]
+      - "A toxin that keeps the **voltage-gated K+ channels closed** removes the outward K+ current. Repolarization then relies on slower leak currents, so it is delayed, and the **afterhyperpolarization disappears** because it is made by the same K+ channels staying open too long."
+    objective: "Voltage-gated K+ channel opening drives repolarization, and their slow closing makes the afterhyperpolarization."
     src: { page: 504, quote: "Membrane hyperpolarization: K+ activation gates are slow to close → excess K+ efflux and brief period of hyperpolarization." }
     status: unverified
   # ---------- p504: sensory receptors ----------
@@ -413,11 +441,23 @@ items:
       - Ruffini corpuscles
     answer: 2
     why:
-      - "Free nerve endings sense pain and temperature."
-      - "Meissner corpuscles sense light touch and low-frequency vibration."
+      - "Free nerve endings (Aδ and C fibers) sense pain and temperature; a tuning fork tests vibration, which needs an encapsulated receptor."
+      - "Meissner corpuscles in glabrous skin sense light touch and low-frequency vibration; the stem specifies high-frequency vibration."
       - "Right. Pacinian corpuscles in deep skin, ligaments and joints sense high-frequency vibration and pressure."
-      - "Merkel discs sense sustained pressure and texture."
-      - "Ruffini corpuscles sense stretch and joint angle change."
+      - "Merkel discs adapt slowly and sense sustained pressure, texture and shape; they do not detect a rapidly changing vibration."
+      - "Ruffini corpuscles adapt slowly and sense stretch and joint angle change, not vibration."
+    explanation:
+      - "Vibration is a rapidly changing stimulus, so it is sensed by **rapidly adapting** encapsulated receptors. First Aid splits them by frequency: **Meissner = low-frequency vibration** and light touch; **Pacinian = high-frequency vibration** and pressure (\"pressure cooker\"), in deep skin, ligaments and joints (p504)."
+      - table:
+          columns: ["Receptor", "Adapts", "Senses"]
+          rows:
+            - ["Free nerve endings", "-", "Pain, temperature"]
+            - ["Meissner", "Quickly", "Light touch, low-frequency vibration"]
+            - ["**Pacinian**", "Quickly", "**High-frequency vibration**, pressure"]
+            - ["Merkel", "Slowly", "Sustained pressure, texture"]
+            - ["Ruffini", "Slowly", "Stretch, joint angle"]
+      - "Loss of vibration at the great toe is an early sign of diabetic neuropathy, which affects the longest fibers first."
+    objective: "Pacinian corpuscles, rapidly adapting receptors in deep skin and joints, sense high-frequency vibration and pressure."
     src: { page: 504, quote: "Pacinian corpuscles Large, myelinated fibers; adapt quickly Deep skin layers, ligaments, joints High-frequency vibration, pressure (pressure cooker)" }
     status: unverified
     tags: [high-yield]
@@ -451,11 +491,21 @@ items:
       - The basement membrane of the vasa nervorum
     answer: 1
     why:
-      - "That is the endoneurium, which may be affected in Guillain-Barré syndrome."
+      - "The endoneurium is the thin layer around each single fiber (may be affected in Guillain-Barré); it is not the blood-nerve barrier."
       - "Right. The perineurium surrounds each fascicle and is the blood-nerve permeability barrier."
-      - "That is the epineurium (outer layer)."
+      - "The epineurium is the outer dense sheath around the whole nerve and its vessels; it holds the nerve together but is not the barrier."
       - "Myelin insulates axons for saltatory conduction; it is not the permeability barrier."
       - "The book names the perineurium as the barrier, not a vascular basement membrane."
+    explanation:
+      - "Peripheral nerve has three connective tissue layers, inside out (p505):"
+      - table:
+          columns: ["Layer", "Surrounds", "Note"]
+          rows:
+            - ["Endoneurium (inner)", "Each nerve fiber", "May be affected in Guillain-Barré"]
+            - ["**Perineurium** (around)", "**Each fascicle**", "**Blood-nerve permeability barrier**"]
+            - ["Epineurium (outer)", "Whole nerve and its vessels", "Dense connective tissue"]
+      - "Fascicle-by-fascicle repair rejoins the perineurium, the layer that wraps each fascicle and forms the blood-nerve barrier. First Aid's memory aid: endo = inner, peri = around, epi = outer."
+    objective: "The perineurium wraps each nerve fascicle and forms the blood-nerve permeability barrier."
     src: { page: 505, quote: "Perineurium (blood-nerve permeability barrier)—surrounds a fascicle of nerve fibers." }
     status: unverified
     tags: [high-yield]
@@ -527,8 +577,18 @@ items:
       - "Red, shrunken neurons with pyknosis describe irreversible ischemic injury, not the reaction to a cut axon."
       - "Right. Chromatolysis: the cell body swells, Nissl substance disperses and the nucleus moves to the periphery as protein synthesis rises to repair the axon."
       - "Lewy bodies are α-synuclein inclusions of Parkinson disease and Lewy body dementia."
-      - "Neurofibrillary tangles are tau aggregates, as in Alzheimer disease."
-      - "That is Wallerian degeneration, which happens in the distal axon segment, not the cell body."
+      - "Neurofibrillary tangles are tau aggregates of Alzheimer disease, a slow degenerative process, not a 10-day reaction to a cut axon."
+      - "Myelin breakdown cleared by macrophages is Wallerian degeneration of the distal axon segment; the question asks about the cell body."
+    explanation:
+      - "After an axon is cut, three things happen in different places (p505):"
+      - table:
+          columns: ["Change", "Where", "What is seen"]
+          rows:
+            - ["**Chromatolysis**", "**Cell body**", "Round swelling, Nissl dispersed, nucleus pushed to the periphery"]
+            - ["Axonal retraction", "Proximal axon", "Retracts and sprouts toward targets"]
+            - ["Wallerian degeneration", "Distal axon", "Axon and myelin disintegrate; macrophages clear debris"]
+      - "Chromatolysis reflects **↑ protein synthesis to repair the axon**: the RER spreads out (so Nissl substance is no longer seen in clumps) and the cell swells. Red, shrunken neurons are irreversible ischemic injury, a different process."
+    objective: "A neuron whose axon is cut shows chromatolysis: a swollen cell body, dispersed Nissl substance and a peripheral nucleus."
     src: { page: 505, quote: "Accompanied by round cellular swelling and displacement of nucleus to periphery." }
     status: unverified
   # ---------- p505: neurotransmitter changes with disease ----------
@@ -578,10 +638,23 @@ items:
     answer: 0
     why:
       - "Right. Huntington disease: ↑ dopamine (and histamine), ↓ GABA and ↓ acetylcholine."
-      - "That is Parkinson disease."
-      - "That is Alzheimer disease."
-      - "That is anxiety."
+      - "↓ dopamine, ↑ acetylcholine and ↓ serotonin is Parkinson disease, which gives tremor and slowness, not chorea with a family history."
+      - "↓ acetylcholine and ↓ histamine is Alzheimer disease, a memory disorder of older adults, not chorea in a 45-year-old."
+      - "↑ norepinephrine, ↓ GABA and ↓ serotonin is anxiety; it causes worry and arousal, not involuntary dance-like movements."
       - "That is the schizophrenia pattern (↑ dopamine, ↑ histamine, GABA unchanged); Huntington adds ↓ GABA and ↓ acetylcholine."
+    explanation:
+      - "Chorea, irritability and depression in mid-life with an **affected father** (autosomal dominant) is **Huntington disease**. First Aid's table of neurotransmitter changes gives it **↑ dopamine, ↓ GABA, ↓ acetylcholine** (and ↑ histamine) (p505)."
+      - table:
+          columns: ["Disease", "Changes (First Aid)"]
+          rows:
+            - ["**Huntington**", "↑ DA, ↑ histamine, **↓ GABA, ↓ ACh**"]
+            - ["Parkinson", "↓ DA, ↑ ACh, ↓ serotonin"]
+            - ["Alzheimer", "↓ ACh, ↓ histamine"]
+            - ["Schizophrenia", "↑ DA, ↑ histamine"]
+            - ["Anxiety", "↑ NE, ↓ GABA, ↓ serotonin"]
+            - ["Depression", "↓ DA, ↓ NE, ↓ serotonin"]
+      - "Loss of GABA-making striatal neurons removes the brake on movement, and relatively more dopamine pushes motion up, which is why antidopaminergic drugs ease chorea."
+    objective: "Huntington disease shows ↑ dopamine with ↓ GABA and ↓ acetylcholine."
     src: { page: 505, quote: "Acetylcholine Basal nucleus of Meynert (forebrain)" }
     status: unverified
   # ---------- p506: meninges ----------
@@ -656,7 +729,17 @@ items:
       - "Blood between dura and arachnoid is a subdural hematoma, usually from torn bridging veins."
       - "The subarachnoid space (between arachnoid and pia) holds CSF; blood there is subarachnoid hemorrhage."
       - "The pia firmly adheres to the brain; there is no space there for this collection."
-      - "Intraventricular blood would not form a lens-shaped collection under the skull."
+      - "Blood within the ventricles is intraventricular hemorrhage; it lies deep in the brain and cannot form a lens shape against the skull."
+    explanation:
+      - "A blow to the side of the head, a **lucid interval**, then decline, with a **lens-shaped (biconvex) collection that does not cross sutures**, is an **epidural hematoma**. The temporal bone is thin there and the **middle meningeal artery** runs beneath it."
+      - "The **epidural space** is a potential space **between the dura and the skull** (or vertebral column), holding fat and vessels; First Aid names it as the site of blood after middle meningeal artery injury (p506). The dura is fixed to the skull at the sutures, so the arterial blood strips it off only between sutures, giving the lens shape."
+      - table:
+          columns: ["Space", "Between", "Bleed"]
+          rows:
+            - ["**Epidural**", "**Skull and dura**", "Middle meningeal artery"]
+            - ["Subdural", "Dura and arachnoid", "Bridging veins"]
+            - ["Subarachnoid", "Arachnoid and pia (holds CSF)", "Aneurysm, trauma"]
+    objective: "Epidural hematoma is arterial blood (middle meningeal artery) between the skull and the dura, giving a lens shape that stops at sutures."
     src: { page: 506, quote: "Site of blood collection associated with middle meningeal artery injury." }
     status: unverified
   - id: neuro.L02.240
@@ -736,9 +819,13 @@ items:
     why:
       - "Right. Stroke disrupts the BBB → vasogenic edema."
       - "Aqueductal obstruction gives noncommunicating hydrocephalus, not swelling of the infarct."
-      - "Reduced CSF absorption gives communicating hydrocephalus."
-      - "Epidural blood follows middle meningeal artery injury."
+      - "Poor CSF absorption at the arachnoid granulations gives communicating hydrocephalus with large ventricles, not swelling of the infarct itself."
+      - "Epidural blood follows a middle meningeal artery tear after trauma; this patient had an ischemic stroke with swelling of the infarct."
       - "Choroid plexus overproduction is not the mechanism of post-infarct swelling."
+    explanation:
+      - "The **blood-brain barrier** is built from tight junctions between nonfenestrated endothelial cells, a basement membrane, pericytes and astrocyte foot processes (p506). An infarct damages these structures."
+      - "First Aid states it directly: **BBB disruption (eg, stroke) → vasogenic edema** (p506). Plasma proteins and water leak into the brain interstitium, so the infarcted region swells, usually peaking a few days after the stroke, and can shift the midline. The other options are about CSF flow (hydrocephalus) or a traumatic bleed, not swelling of brain tissue."
+    objective: "Stroke disrupts the blood-brain barrier, causing vasogenic edema that can swell the infarct and shift the midline."
     src: { page: 506, quote: "BBB disruption (eg, stroke) → vasogenic edema." }
     status: unverified
   - id: neuro.L02.241
@@ -796,11 +883,21 @@ items:
       - D2
     answer: 2
     why:
-      - "5-HT3 and NK-1 antagonists treat chemotherapy-induced vomiting."
-      - "D2 and 5-HT3 antagonists are used for chemotherapy-induced vomiting."
+      - "5-HT3 and NK-1 antagonists treat chemotherapy-induced vomiting via the area postrema; motion sickness arises from the vestibular system."
+      - "D2 and 5-HT3 antagonists act at the chemoreceptor trigger zone for chemotherapy-induced vomiting, not the vestibular motion input."
       - "Right. Motion sickness comes through the vestibular system; H1 and M1 antagonists treat it."
-      - "NK-1 antagonists are for chemotherapy-induced vomiting."
+      - "NK-1 antagonists are part of chemotherapy-induced vomiting regimens; the vestibular pathway of motion sickness uses H1 and M1."
       - "D2 antagonists act at the CTZ, used for chemotherapy-induced vomiting."
+    explanation:
+      - "The **vomiting center** (NTS in the medulla) gets input from the CTZ in the area postrema, the GI tract via the vagus, the CNS, and the **vestibular system**. The **vestibular input uses H1 and M1 receptors** (p506)."
+      - table:
+          columns: ["Cause", "Receptors to block"]
+          rows:
+            - ["**Motion sickness**", "**H1 and M1**"]
+            - ["Chemotherapy", "5-HT3, D2 and NK-1"]
+            - ["Hyperemesis gravidarum", "H1"]
+      - "So a sea voyage calls for an antihistamine or antimuscarinic drug, not the antiemetics used for chemotherapy (p506)."
+    objective: "Motion sickness comes through the vestibular system and is treated with H1 and M1 antagonists."
     src: { page: 506, quote: "H1 and M1 antagonists treat motion sickness; H1 antagonists treat hyperemesis gravidarum." }
     status: unverified
   - id: neuro.L02.242
@@ -901,11 +998,22 @@ items:
       - Wakefulness with eyes closed
     answer: 2
     why:
-      - "N1 is light sleep with theta waves."
-      - "N2 (spindles and K complexes) is when bruxism occurs."
+      - "N1 is light sleep with theta waves; children with night terrors and bedwetting are in deep slow-wave sleep, not this light stage."
+      - "N2 (spindles and K complexes) is when bruxism (teeth grinding) occurs, not night terrors or bedwetting."
       - "Right. Night terrors, sleepwalking and bedwetting occur in N3, delta-wave slow-wave sleep (wee and flee in N3)."
-      - "REM is when dreaming and nightmares occur, which are remembered."
-      - "Awake with eyes closed shows alpha waves."
+      - "REM is when dreaming and nightmares occur; a nightmare is recalled, whereas this child has no memory of the event."
+      - "Quiet wakefulness with eyes closed shows alpha waves; the child is asleep about 1 hour after sleep onset when it happens."
+    explanation:
+      - "Screaming, terror and **no memory** of the event, **early in the night**, plus **bedwetting**, is a night terror. First Aid puts **bedwetting, sleepwalking and night terrors in N3**, the deepest NREM sleep with delta waves: \"wee and flee in N3\" (p507)."
+      - table:
+          columns: ["Stage", "EEG", "Event"]
+          rows:
+            - ["N1", "Theta", "Light sleep"]
+            - ["N2", "Spindles, K complexes", "Bruxism"]
+            - ["**N3**", "**Delta**", "**Night terrors, sleepwalking, bedwetting**"]
+            - ["REM", "Beta", "Dreams, nightmares (remembered)"]
+      - "N3 is front-loaded in the first cycles of the night, which fits an episode about an hour after falling asleep; REM grows longer toward morning (p507)."
+    objective: "Night terrors, sleepwalking and bedwetting happen in N3 slow-wave (delta) sleep: wee and flee in N3."
     src: { page: 507, quote: "When bedwetting, sleepwalking, and night terrors occur (wee and flee in N3)." }
     status: unverified
     tags: [high-yield]
@@ -943,8 +1051,12 @@ items:
       - "Right. Dream enactment from loss of REM atonia is REM sleep behavior disorder, most commonly associated with Lewy body dementia and Parkinson disease."
       - "Huntington disease is a CAG-repeat disorder of the striatum with chorea and behavioral change; REM sleep behavior disorder is a synucleinopathy marker, not a Huntington prodrome."
       - "Narcolepsy shortens REM latency; it doesn't cause violent dream enactment."
-      - "Depression ↑ REM and ↓ REM latency, without loss of atonia."
+      - "Depression raises REM and shortens REM latency, but atonia is kept, so there is no dream enactment."
       - "MS causes relapsing focal deficits from CNS demyelination, not REM dream enactment years before other signs."
+    explanation:
+      - "Punching, kicking and shouting while dreaming, in the **early morning** (when REM is longest), is **REM sleep behavior disorder**: the normal **atonia of REM is lost**, so the dream is acted out (p507)."
+      - "First Aid notes it is **most commonly associated with Lewy body dementia and Parkinson disease** (p507). Both are synucleinopathies, and the sleep disorder often comes years before the movement or memory signs, so this man is at risk of Parkinson disease."
+    objective: "REM sleep behavior disorder (dream enactment from lost REM atonia) is most commonly associated with Parkinson disease and Lewy body dementia."
     src: { page: 507, quote: "Most commonly associated with Lewy body dementia and Parkinson disease." }
     status: unverified
     tags: [high-yield]
@@ -983,11 +1095,21 @@ items:
       - ↑ N3 sleep with normal REM latency
     answer: 1
     why:
-      - "Depression lowers N3 and raises REM; this is the opposite."
+      - "↑ N3 with ↓ REM is the opposite of depression, which lowers N3, raises REM and shortens REM latency."
       - "Right. Depression: ↓ N3, ↑ REM, ↓ REM latency, repeated awakenings and early morning awakening (terminal insomnia)."
-      - "REM latency is shortened, not prolonged, in depression."
-      - "Loss of atonia is REM sleep behavior disorder."
-      - "N3 falls and REM latency shortens in depression."
+      - "A long REM latency is the opposite of depression; REM comes early (short latency), as it also does in narcolepsy."
+      - "Loss of REM atonia with dream enactment is REM sleep behavior disorder, a synucleinopathy marker, not depression."
+      - "Depression lowers N3 and shortens REM latency, so neither a high N3 nor a normal REM latency fits."
+    explanation:
+      - "Low mood, loss of interest and **early morning awakening** (terminal insomnia) point to major depression. First Aid lists the sleep changes of depression: **↓ N3, ↑ REM, ↓ REM latency**, repeated nighttime awakenings and early morning awakening (p507)."
+      - table:
+          columns: ["Condition", "Sleep architecture"]
+          rows:
+            - ["**Depression**", "↓ N3, ↑ REM, ↓ REM latency, early waking"]
+            - ["Aging", "↓ N3 and REM, ↑ sleep-onset latency, early waking"]
+            - ["Alcohol, benzodiazepines", "↓ N3 and REM"]
+            - ["Narcolepsy", "↓ REM latency"]
+    objective: "Depression gives ↓ N3, ↑ REM and a short REM latency, with early morning awakening."
     src: { page: 507, quote: "REM sleep, ↓ REM latency, repeated nighttime awakenings, early morning awakening (terminal insomnia)." }
     status: unverified
   # ---------- p508: hypothalamus ----------
@@ -1075,9 +1197,20 @@ items:
     why:
       - "Lateral nucleus destruction causes anorexia and weight loss (lateral injury makes you lean)."
       - "Right. The ventromedial nucleus mediates satiety (stimulated by leptin); its destruction by a craniopharyngioma causes hyperphagia."
-      - "The suprachiasmatic nucleus regulates circadian rhythm."
+      - "The suprachiasmatic nucleus sets circadian rhythm; its loss disturbs the sleep-wake cycle, not appetite."
       - "Supraoptic destruction causes central diabetes insipidus (↓ ADH), not hyperphagia."
-      - "The posterior nucleus controls heating and sympathetic output."
+      - "The posterior nucleus drives heating and sympathetic output; its loss gives poor heat production, not hyperphagia."
+    explanation:
+      - "A child with headaches, **bitemporal field loss** (chiasm compression) and a **calcified suprasellar mass** has a **craniopharyngioma**. It presses up into the hypothalamus."
+      - "The **ventromedial nucleus is the satiety center**, stimulated by leptin; First Aid gives craniopharyngioma as its example: **destruction → hyperphagia** (\"ventromedial injury makes you very massive\") (p508). The lateral nucleus is its opposite, the hunger center."
+      - table:
+          columns: ["Nucleus", "Role", "Destruction"]
+          rows:
+            - ["**Ventromedial**", "**Satiety (leptin ⊕)**", "**Hyperphagia**"]
+            - ["Lateral", "Hunger (ghrelin ⊕, leptin ⊖)", "Anorexia, failure to thrive"]
+            - ["Supraoptic, paraventricular", "ADH, oxytocin", "Central diabetes insipidus"]
+            - ["Suprachiasmatic", "Circadian rhythm", "Disrupted sleep-wake cycle"]
+    objective: "Destruction of the ventromedial (satiety) nucleus of the hypothalamus, eg by craniopharyngioma, causes hyperphagia."
     src: { page: 508, quote: "Ventromedial nucleus Satiety. Stimulated by leptin. Ventromedial injury makes you very massive. Destruction (eg, craniopharyngioma) → hyperphagia." }
     status: unverified
     tags: [high-yield]
@@ -1129,9 +1262,21 @@ items:
     why:
       - "VPL relays body sensation (spinothalamic and dorsal columns); limb sensation is normal."
       - "Right. VPM receives the trigeminal and gustatory pathways: face sensation and taste (very pretty makeup goes on the face)."
-      - "LGN relays vision."
-      - "MGN relays hearing."
-      - "VL relays motor input from the cerebellum and basal ganglia."
+      - "The lateral geniculate nucleus relays vision (lateral = light); this patient has normal vision and face/taste loss."
+      - "The medial geniculate nucleus relays hearing (medial = music); hearing is not affected here."
+      - "VL relays basal ganglia and cerebellar input to the motor cortex; a lesion there causes motor, not sensory, signs."
+    explanation:
+      - "The thalamus relays all ascending sensation except smell. **VPM** receives the **trigeminal and gustatory pathways**, so it carries **face sensation and taste**; **VPL** carries body sensation from the spinothalamic tract and dorsal columns (p508). First Aid's mnemonic: \"very pretty **m**akeup goes on the face\"."
+      - table:
+          columns: ["Nucleus", "Relays"]
+          rows:
+            - ["VPL", "Body: pain, temperature, touch, vibration, proprioception"]
+            - ["**VPM**", "**Face sensation, taste**"]
+            - ["LGN", "Vision"]
+            - ["MGN", "Hearing"]
+            - ["VA, VL", "Motor (basal ganglia, cerebellum)"]
+      - "Face numbness and taste loss on one side with normal limb sensation is a small VPM lacune, a typical hypertensive lacunar stroke."
+    objective: "The ventral posteromedial thalamic nucleus relays face sensation and taste."
     src: { page: 508, quote: "Ventral postero- medial nucleus Trigeminal and gustatory pathway Face sensation, taste" }
     status: unverified
     tags: [high-yield]
@@ -1175,9 +1320,13 @@ items:
     why:
       - "Right. The mammillary bodies are part of the limbic system, which handles long-term memory and emotion."
       - "The basal ganglia (striatum, globus pallidus, STN, SNc) control movement."
-      - "The deep cerebellar nuclei are dentate, emboliform, globose and fastigial."
+      - "The deep cerebellar nuclei (dentate, emboliform, globose, fastigial) coordinate movement; they are not at the base of the hypothalamus."
       - "The nigrostriatal pathway runs from substantia nigra to dorsal striatum for motor control."
       - "The reticular activating system lies in the brainstem tegmentum and keeps us awake; loss of it causes reduced consciousness, not amnesia with confabulation. The mammillary bodies are limbic."
+    explanation:
+      - "Amnesia with **confabulation** in alcohol use disorder is Korsakoff syndrome, and the atrophied small paired structures at the base of the hypothalamus are the **mammillary bodies**."
+      - "First Aid lists the **limbic system** as hippocampus, amygdalae, **mammillary bodies**, anterior thalamic nuclei, cingulate gyrus and entorhinal cortex, serving emotion, **long-term memory**, olfaction, behavior and autonomic function (\"the famous 5 F's\") (p509). Damage to the mammillary body circuit explains why new memories cannot be formed."
+    objective: "The mammillary bodies, damaged in Korsakoff syndrome, belong to the limbic system, which handles long-term memory and emotion."
     src: { page: 509, quote: "Consists of hippocampus (red arrows in A ), amygdalae, mammillary bodies, anterior thalamic nuclei, cingulate gyrus (yellow arrows in A ), entorhinal cortex." }
     status: unverified
   # ---------- p509: dopaminergic pathways ----------
@@ -1218,9 +1367,20 @@ items:
     why:
       - "Mesocortical blockade relates to negative symptoms, on which antipsychotics have limited effect."
       - "Mesolimbic blockade is the therapeutic effect: her hallucinations resolved."
-      - "Nigrostriatal blockade gives extrapyramidal symptoms."
+      - "Nigrostriatal blockade gives extrapyramidal symptoms (parkinsonism, dystonia), not a prolactin effect such as galactorrhea."
       - "Right. Tuberoinfundibular dopamine (hypothalamus → pituitary) inhibits prolactin; ↓ activity → ↑ prolactin → galactorrhea and amenorrhea."
       - "The book's four pathways don't include a retinal one; prolactin is controlled by the tuberoinfundibular pathway."
+    explanation:
+      - "Haloperidol blocks D2 receptors in all four dopamine pathways; the symptom tells you which one (p509):"
+      - table:
+          columns: ["Pathway", "Projection", "Effect of blockade"]
+          rows:
+            - ["Mesolimbic", "VTA → nucleus accumbens", "↓ positive symptoms (the therapeutic effect)"]
+            - ["Mesocortical", "VTA → prefrontal cortex", "Little effect on negative symptoms"]
+            - ["Nigrostriatal", "Substantia nigra → dorsal striatum", "Extrapyramidal symptoms"]
+            - ["**Tuberoinfundibular**", "**Hypothalamus → pituitary**", "**↑ Prolactin**"]
+      - "Dopamine from the hypothalamus tonically **inhibits prolactin**. Blocking it raises prolactin, which causes **galactorrhea**, and high prolactin suppresses GnRH, causing **amenorrhea**."
+    objective: "Antipsychotic blockade of the tuberoinfundibular dopamine pathway raises prolactin, causing galactorrhea and amenorrhea."
     src: { page: 509, quote: "Tuberoinfundibular Hypothalamus → pituitary Regulation of prolactin secretion" }
     status: unverified
   - id: neuro.L02.244
@@ -1317,10 +1477,19 @@ items:
     answer: 0
     why:
       - "Right. The lateral cerebellum controls distal limb musculature ipsilaterally, so a right hemisphere lesion affects the right limbs."
-      - "Cerebellar control is ipsilateral, not contralateral."
+      - "Cerebellar control is ipsilateral, so a right hemisphere lesion affects the right limbs, not the left."
       - "Axial muscles on both sides are controlled by the medial cerebellum (vermis), which would cause truncal instability."
       - "Proximal and axial muscles are medial cerebellar territory and are bilateral."
-      - "The cerebellum coordinates limb and axial movement; the book's tests target the limbs and gait."
+      - "The cerebellum coordinates limb and axial movement; facial muscles are not part of its tested deficits (finger-to-nose, heel-to-shin, gait)."
+    explanation:
+      - "First Aid divides the cerebellum by position (p510):"
+      - table:
+          columns: ["Part", "Controls", "Side", "Lesion gives"]
+          rows:
+            - ["Medial (vermis)", "Axial and proximal limb muscles", "Bilateral", "Truncal ataxia"]
+            - ["**Lateral (hemisphere)**", "**Distal limb muscles**, motor planning", "**Ipsilateral**", "Intention tremor, dysmetria"]
+      - "Her **intention tremor and overshoot** on finger-to-nose with a **steady trunk** point to the lateral cerebellum, and a right hemisphere metastasis affects the **right** limbs. The cerebellar output crosses to the opposite cortex, whose corticospinal tract crosses back, so the deficit stays on the lesion's side."
+    objective: "A lateral cerebellar hemisphere lesion causes ipsilateral distal limb incoordination (intention tremor, dysmetria)."
     src: { page: 510, quote: "Lateral cerebellum (paravermis and lateral hemisphere) controls distal limb musculature ipsilaterally (lateral structures) and motor planning." }
     status: unverified
     tags: [high-yield]
@@ -1343,8 +1512,18 @@ items:
       - "Right. Cerebellar output (Purkinje cells → deep nuclei) leaves through the superior cerebellar peduncle to the contralateral cortex; the deficit is ipsilateral."
       - "Spinal proprioception enters through the inferior cerebellar peduncle."
       - "Input from the contralateral cortex enters through the middle cerebellar peduncle."
-      - "Vestibular input links to the flocculonodular lobe, which is not in the peduncle."
-      - "Strength is normal, so the corticospinal tract is spared."
+      - "Vestibular input reaches the flocculonodular lobe from the vestibular nuclei; that lobe governs balance and eye movements, not arm coordination."
+      - "Strength is normal, so the corticospinal tract is spared; its damage would cause weakness, not intention tremor."
+    explanation:
+      - "First Aid's cerebellar circuit (p510): input from the **contralateral cortex** enters through the **middle** peduncle; ipsilateral unconscious **proprioception** from the spinal cord through the **inferior** peduncle; and **output** goes from the cortex (via Purkinje cells) to the **deep nuclei**, then out through the **superior** cerebellar peduncle to the **contralateral cortex**."
+      - table:
+          columns: ["Peduncle", "Carries"]
+          rows:
+            - ["Inferior", "Input: proprioception from the spinal cord (ipsilateral)"]
+            - ["Middle", "Input: from the contralateral cortex"]
+            - ["**Superior**", "**Output: deep nuclei → contralateral cortex**"]
+      - "Because the output goes to the opposite cortex and the corticospinal tract crosses back, a right superior peduncle lesion gives **right-sided** intention tremor and dysmetria with normal strength."
+    objective: "The superior cerebellar peduncle carries cerebellar output from the deep nuclei to the contralateral cortex; its lesion causes ipsilateral ataxia."
     src: { page: 510, quote: "Superior cerebellar peduncle Contralateral cortex Contralateral cortex Medial cerebellum Lateral cerebellum Flocculonodular lobe Cerebellar output" }
     status: unverified
   # ---------- p511: basal ganglia ----------
@@ -1413,11 +1592,20 @@ items:
       - Loss of glutamate from the cortex to the striatum
     answer: 1
     why:
-      - "That is the ↑ dopamine pattern (eg, Huntington), with ↑ motion."
+      - "↑ direct with ↓ indirect activity is the ↑ dopamine pattern (eg, Huntington) that increases motion, the opposite of this man's slowness."
       - "Right. ↓ dopamine (Parkinson) → ↓ direct (less D1) + ↑ indirect (less D2 inhibition) → GPi inhibits the thalamus more → ↓ motion."
       - "With more indirect activity, the STN is more active and drives the GPi, not less."
-      - "D1 stimulation falls when SNc dopamine is lost."
-      - "The cortical glutamate input is intact; the lesion is dopaminergic."
+      - "Losing SNc dopamine reduces D1 stimulation of the striatum; more D1 drive would speed, not slow, movement."
+      - "The cortical glutamate input to the striatum is intact; the autopsy shows loss of dopaminergic nigral neurons."
+    explanation:
+      - "Dopamine from the **SNc** facilitates movement in two ways: on **D1** it **↑ the direct pathway**, and on **D2** it **↓ the indirect pathway** (p511)."
+      - table:
+          columns: ["Pathway", "Route", "Net effect"]
+          rows:
+            - ["Direct", "Striatum ⊣ GPi → thalamus released", "↑ Motion"]
+            - ["Indirect", "Striatum ⊣ GPe → STN released → STN excites GPi → thalamus inhibited", "↓ Motion"]
+      - "In **Parkinson disease** the dopamine is gone, so the direct pathway weakens and the indirect pathway strengthens: **↓ direct + ↑ indirect** → the GPi inhibits the thalamus more → **↓ motion** (bradykinesia, rigidity) (p511)."
+    objective: "Loss of nigral dopamine in Parkinson disease reduces the direct and increases the indirect basal ganglia pathway, inhibiting the thalamus and slowing movement."
     src: { page: 511, quote: "↓ dopamine (eg, Parkinson disease) → ↓ direct + ↑ indirect → ↓ motion" }
     status: unverified
   - id: neuro.L02.183
@@ -1437,10 +1625,14 @@ items:
     answer: 0
     why:
       - "Right. In Huntington, First Aid's model gives ↑ direct + ↓ indirect → ↑ motion (chorea)."
-      - "That is the Parkinson pattern (↓ dopamine), with slow movement."
-      - "The two pathways change in opposite directions, so motion changes."
+      - "↓ direct with ↑ indirect activity is the Parkinson pattern (↓ dopamine), which slows movement instead of causing chorea."
+      - "First Aid's model moves the two pathways in opposite directions; with chorea, the direct pathway wins and motion increases."
       - "Less D1 stimulation would reduce the direct pathway and slow movement."
       - "More STN drive to the GPi inhibits the thalamus and reduces motion; the indirect pathway is reduced here."
+    explanation:
+      - "Chorea, irritability, an affected father and **caudate and putamen atrophy** with enlarged lateral ventricles is **Huntington disease**."
+      - "First Aid's clinical rule: **↑ dopamine (eg, Huntington) → ↑ direct + ↓ indirect → ↑ motion** (p511). The striatal neurons of the indirect pathway are lost early, so the GPe is no longer inhibited, the STN is held back, and the GPi releases the thalamus. The extra cortical drive appears as brief, irregular, dance-like movements."
+    objective: "In Huntington disease the direct basal ganglia pathway dominates over a weakened indirect pathway, increasing movement (chorea)."
     src: { page: 511, quote: "↑ dopamine (eg, Huntington) → ↑ direct + ↓ indirect → ↑ motion" }
     status: unverified
   # ---------- p512: cerebral cortex regions ----------
@@ -1502,6 +1694,10 @@ items:
       - "The parietal lobe holds the somatosensory cortex and its association area; it is not the comprehension area for speech."
       - "The occipital lobe holds the primary visual cortex; damage causes visual field loss, not loss of speech comprehension."
       - "The frontal eye field directs eye movements; it does not handle speech."
+    explanation:
+      - "**Fluent speech full of made-up words**, **poor comprehension** and **no awareness of errors** is **Wernicke (receptive) aphasia**."
+      - "On First Aid's cortex map the **Wernicke area** lies in the posterior superior **temporal lobe**, right beside the **primary auditory cortex**; the Broca area sits in the frontal lobe near the primary motor cortex, joined to Wernicke by the arcuate fasciculus (p512). The location makes sense: comprehension of speech is built next to where sound arrives."
+    objective: "The Wernicke area, damaged in fluent aphasia with poor comprehension, lies in the temporal lobe next to the primary auditory cortex."
     src: { page: 512, quote: "Temporal lobe Occipital lobe Frontal lobe Parietal lobe" }
     status: unverified
   # ---------- p512: cerebral perfusion ----------
@@ -1575,9 +1771,14 @@ items:
     why:
       - "Right. She has a Cushing triad (↑ ICP). Hyperventilation → ↓ Pco2 → vasoconstriction → ↓ CBF → ↓ ICP; used for acute edema unresponsive to other measures."
       - "Po2 modulates CBF only below 50 mm Hg; raising it above normal does not lower ICP."
-      - "Dropping MAP lowers CPP (CPP = MAP − ICP) and worsens ischemia."
-      - "A higher Pco2 dilates cerebral vessels and raises ICP."
-      - "Oxygen does not lower ICP; Po2 affects CBF only in severe hypoxia."
+      - "Dropping MAP lowers CPP (CPP = MAP − ICP) and so worsens ischemia in a brain that is already swollen."
+      - "A high Pco2 dilates cerebral vessels, raising blood volume and ICP; this is the opposite of what she needs."
+      - "Oxygen does not lower ICP; Po2 changes cerebral blood flow only when it falls below 50 mm Hg."
+    explanation:
+      - "Hypertension, **bradycardia** and **irregular slow breathing** is the **Cushing reflex**, the response to **↑ ICP** (p512). Her stroke edema has shifted the midline and osmotherapy failed."
+      - "Cerebral blood flow is driven mainly by **Pco2**. **Hyperventilation → ↓ Pco2 → cerebral vasoconstriction → ↓ cerebral blood flow → ↓ ICP**, and First Aid says it may be used for acute cerebral edema (eg, after stroke) **unresponsive to other interventions** (p512). It works within minutes, which is why it is the fastest bridge."
+      - "Po2 only matters when it falls below 50 mm Hg, so raising oxygen does not shrink the brain. Perfusion also depends on **CPP = MAP − ICP**, so lowering MAP would starve the brain."
+    objective: "Hyperventilation lowers Pco2, constricting cerebral vessels to reduce blood flow and ICP fast in cerebral edema."
     src: { page: 512, quote: "May be used to treat acute cerebral edema (eg, 2° to stroke) unresponsive to other interventions." }
     status: unverified
   # ---------- p513: homunculus ----------
@@ -1610,10 +1811,20 @@ items:
     answer: 0
     why:
       - "Right. The leg and foot area lies on the medial (anteromedial) surface of the contralateral hemisphere, supplied by the ACA."
-      - "The MCA supplies the lateral surface: face and arm."
+      - "The MCA supplies the lateral surface (face, arm and language); a left MCA stroke would hit the right face and arm, which are normal."
       - "Motor and sensory cortex controls the opposite side, so a right leg deficit is a left hemisphere lesion."
-      - "The PCA supplies the posterior and inferior surfaces (occipital lobe)."
+      - "The PCA supplies the posterior and inferior surfaces (occipital lobe); its occlusion causes visual field loss, not leg weakness."
       - "A basilar occlusion would cause brainstem signs, not an isolated leg deficit."
+    explanation:
+      - "On the homunculus the **leg and foot** lie on the **medial surface** of the hemisphere, in the interhemispheric fissure, while the face and arm lie on the lateral surface (p513)."
+      - table:
+          columns: ["Artery", "Cortical surface", "Deficit when blocked"]
+          rows:
+            - ["**ACA**", "**Anteromedial**", "**Contralateral leg and foot**"]
+            - ["MCA", "Lateral", "Contralateral face and arm, language (dominant side)"]
+            - ["PCA", "Posterior and inferior", "Contralateral visual field"]
+      - "Right leg loss with a normal right arm and face therefore means the **left ACA**: the motor and sensory cortex serves the opposite side."
+    objective: "ACA occlusion causes contralateral leg and foot weakness and numbness, because it supplies the medial (leg) area of the cortex."
     src: { page: 513, quote: "Anterior cerebral artery (supplies anteromedial surface)" }
     status: unverified
   - id: neuro.L02.245
@@ -1652,9 +1863,13 @@ items:
     why:
       - "Right. The PCA supplies the posterior and inferior surfaces, including the primary visual cortex; the right occipital lobe sees the left field."
       - "The MCA supplies the lateral surface (motor and sensory face/arm, language); those are intact."
-      - "The ACA supplies the anteromedial surface (leg area)."
+      - "The ACA supplies the anteromedial surface (leg area); its occlusion causes leg weakness, not visual field loss."
       - "A left occipital lesion would cause loss of the right visual field."
       - "The ACom is part of the circle of Willis; it doesn't supply the occipital cortex."
+    explanation:
+      - "The **PCA supplies the posterior and inferior surfaces** of the hemisphere, including the occipital lobe and **primary visual cortex** (p513). Atrial fibrillation sends emboli into the posterior circulation as well as the anterior."
+      - "Each occipital cortex sees the **opposite** visual field, so loss of the left field with normal strength, sensation and speech is a **right PCA** infarct (contralateral homonymous hemianopia). The MCA's lateral surface (motor, sensory face and arm, language) is spared."
+    objective: "PCA occlusion damages the occipital visual cortex and causes a contralateral visual field defect."
     src: { page: 513, quote: "Posterior cerebral artery (supplies posterior and inferior surfaces)" }
     status: unverified
   # ---------- p513: watershed zones ----------
@@ -1706,10 +1921,19 @@ items:
     answer: 0
     why:
       - "Right. Severe hypoperfusion → ACA-MCA watershed infarct → proximal upper extremity weakness sparing the legs (man-in-a-barrel)."
-      - "A PCA-MCA watershed infarct causes higher-order visual dysfunction."
+      - "A PCA-MCA watershed infarct causes higher-order visual dysfunction, not proximal arm weakness."
       - "A lacunar internal capsule infarct would cause contralateral hemiparesis, not bilateral proximal arm weakness."
-      - "Anterior spinal artery occlusion would weaken the legs too."
-      - "PICA territory is the lateral medulla and cerebellum."
+      - "Anterior spinal artery occlusion damages the anterior cord, so it would weaken the legs (and arms below the level) too."
+      - "PICA supplies the lateral medulla and cerebellum; its occlusion gives vertigo, dysphagia and ataxia, not bilateral shoulder weakness."
+    explanation:
+      - "A long cardiac arrest causes **global hypoperfusion**, and the brain fails first in the **watershed (border) zones** between arterial territories, where perfusion pressure is lowest (p513)."
+      - table:
+          columns: ["Watershed infarct", "Deficit"]
+          rows:
+            - ["**ACA-MCA**", "**Proximal arm weakness sparing the legs** (man-in-a-barrel)"]
+            - ["PCA-MCA", "Higher-order visual dysfunction"]
+      - "The ACA-MCA border runs over the **shoulder and proximal arm** area of the motor cortex, so both shoulders are weak while hands, legs and feet move normally (p513)."
+    objective: "Severe hypoperfusion causes an ACA-MCA watershed infarct with bilateral proximal arm weakness sparing the legs (man-in-a-barrel)."
     src: { page: 513, quote: "Infarct due to severe hypoperfusion: ▘ ACA-MCA watershed infarct—proximal upper extremity weakness sparing the lower extremities (“man-in-a-barrel syndrome”)." }
     status: unverified
   # ---------- p514: circle of Willis ----------
@@ -1768,6 +1992,10 @@ items:
       - "The spinal arteries supply the cord (the anterior one also the medial medulla); they are not collaterals between the carotids."
       - "The superficial temporal artery is an external carotid branch; the external carotid has only small orbital collaterals to the ICA; the main collateral flow comes through the circle of Willis (ACom and PCom)."
       - "The anterior choroidal is a small ICA branch, distal to its origin, and is not a collateral."
+    explanation:
+      - "The **circle of Willis** is a ring of anastomoses that links the anterior circulation (both carotids) with the posterior circulation (vertebrobasilar). First Aid states its job: it **maintains cerebral perfusion when a major cranial artery is occluded or stenosed** (p514)."
+      - "With the left ICA blocked, blood reaches the left MCA from the **right carotid across the anterior communicating artery** and from the **basilar system through the posterior communicating artery**. A slowly developing occlusion gives these collaterals time to open, so he has no deficit."
+    objective: "The circle of Willis (ACom and PCom) keeps cerebral perfusion up when a major artery such as the ICA is occluded."
     src: { page: 514, quote: "Anastamoses linking anterior and posterior circulations. Maintain cerebral perfusion in cases of occlusion/stenosis of major cranial arteries." }
     status: unverified
   # ---------- p514: dural venous sinuses ----------
@@ -1878,6 +2106,10 @@ items:
       - "Lipohyalinosis causes small deep lacunar infarcts in hypertensive patients, not ↑ ICP with a parasagittal bleed."
       - "An MCA embolus gives sudden focal deficits in an arterial territory, not a slowly rising ICP."
       - "Demyelination (MS) causes relapsing focal deficits, not papilledema with a hemorrhage."
+    explanation:
+      - "A young woman on a **combined oral contraceptive** with a days-long **progressive headache**, a **seizure**, **papilledema** and a **parasagittal hemorrhage** has **dural venous sinus thrombosis**, here of the superior sagittal sinus."
+      - "First Aid lists its features as signs of **↑ ICP** (headache, seizures, papilledema, focal deficits) and notes it **may lead to venous hemorrhage**; it is linked to **hypercoagulable states** such as pregnancy, **OCP use** and factor V Leiden (p514). The blocked sinus also drains CSF from the arachnoid granulations, so pressure builds and the venous congestion bleeds high near the midline."
+    objective: "Dural venous sinus thrombosis (eg, OCP use) causes headache, seizures and papilledema from raised ICP and may cause a venous hemorrhage."
     src: { page: 514, quote: "Associated with hypercoagulable states (eg, pregnancy, OCP use, factor V Leiden)." }
     status: unverified
   # ---------- p515: ventricular system ----------
@@ -1921,7 +2153,17 @@ items:
       - "Right. The aqueduct connects the 3rd to the 4th ventricle; blocking it dilates the lateral and third ventricles and spares the fourth."
       - "Blocking the 4th ventricle outlets would dilate the fourth ventricle too."
       - "Failed reabsorption at arachnoid granulations dilates all ventricles (communicating hydrocephalus)."
-      - "The central canal is downstream of the fourth ventricle."
+      - "The central canal lies downstream of the fourth ventricle; blocking it could not spare the fourth ventricle while dilating the others."
+    explanation:
+      - "CSF flows: lateral ventricles → **foramina of Monro** → third ventricle → **cerebral aqueduct of Sylvius** → fourth ventricle → **foramina of Luschka and Magendie** → subarachnoid space → arachnoid granulations (p515)."
+      - table:
+          columns: ["Block at", "Dilated", "Normal"]
+          rows:
+            - ["Foramina of Monro", "Lateral ventricles", "3rd and 4th"]
+            - ["**Cerebral aqueduct**", "**Lateral and 3rd**", "**4th**"]
+            - ["Luschka and Magendie", "Lateral, 3rd and 4th", "-"]
+      - "Every ventricle upstream of a block enlarges and every one downstream stays normal, so dilated lateral and third ventricles with a **normal fourth** places the block at the aqueduct, a common cause of hydrocephalus in infants."
+    objective: "Aqueductal stenosis dilates the lateral and third ventricles but spares the fourth."
     src: { page: 515, quote: "4th ventricle ➎ via cerebral aqueduct of Sylvius ➍  subarachnoid space" }
     status: unverified
   # ---------- p515: brainstem ventral view ----------
@@ -1986,10 +2228,14 @@ items:
     answer: 0
     why:
       - "Right. CN XII exits the medulla and its nucleus is one of the 4 medial nuclei (III, IV, VI, XII); it moves the tongue."
-      - "CN IX exits the medulla but its nucleus is not medial."
-      - "CN X exits the medulla but its nucleus is not one of the medial four."
-      - "CN XI exits the medulla; it doesn't move the tongue."
-      - "CN VII exits the pons."
+      - "CN IX exits the medulla, but its nucleus is not one of the four medial nuclei, and it does not move the tongue."
+      - "CN X exits the medulla, but its nuclei are not medial; damage causes uvula deviation and hoarseness, not tongue deviation."
+      - "CN XI exits the medulla and turns the head and shrugs the shoulder; it does not move the tongue."
+      - "CN VII exits the pons and moves the face; a medullary lesion with tongue deviation points elsewhere."
+    explanation:
+      - "First Aid's brainstem rules (p515): **4 CN exit the medulla (IX, X, XI, XII)** and **4 CN nuclei are medial (III, IV, VI, XII)**, \"factors of 12, except 1 and 2\"."
+      - "The only nerve that is both **medullary and medial** is **CN XII**, the hypoglossal, which moves the tongue. A paramedian medullary infarct damages its nucleus, so the tongue deviates **toward the weak side** on protrusion."
+    objective: "The hypoglossal (CN XII) nucleus is the medial cranial nerve nucleus of the medulla, and its damage makes the tongue deviate."
     src: { page: 515, quote: "4 CN nuclei are medial (III, IV, VI, XII)." }
     status: unverified
   # ---------- p515: brainstem dorsal view ----------
@@ -2031,8 +2277,18 @@ items:
       - "Right. The superior colliculi lie just below the pineal gland; they process visual stimuli and direct eye and head movements."
       - "The inferior colliculi (auditory) lie below the superior colliculi."
       - "Melatonin is secreted by the pineal gland itself, the mass's site."
-      - "Taste relays through the VPM of the thalamus."
-      - "Vomiting is coordinated by the NTS in the medulla."
+      - "Taste relays through the VPM of the thalamus, not the dorsal midbrain; it does not explain upward gaze palsy."
+      - "Vomiting is coordinated by the NTS in the medulla, far below the pineal region, and does not involve gaze."
+    explanation:
+      - "On the dorsal brainstem the **pineal gland** sits directly above the **superior colliculi**, which sit above the inferior colliculi: \"eyes above ears\" (p515)."
+      - table:
+          columns: ["Structure", "Function"]
+          rows:
+            - ["Pineal gland", "Melatonin, circadian rhythm"]
+            - ["**Superior colliculi**", "**Process visual stimuli; direct eye and head movements to them**"]
+            - ["Inferior colliculi", "Auditory processing; direct eyes to sounds"]
+      - "A pineal mass presses down on the superior colliculi and the dorsal midbrain, so the boy cannot look upward (Parinaud syndrome)."
+    objective: "The superior colliculi, just below the pineal gland, process visual stimuli and direct eye movements; pineal masses compress them."
     src: { page: 515, quote: "Superior colliculi—process visual stimuli; direct eye and head movements primarily to visual stimuli." }
     status: unverified
   # ---------- p516: cranial nerve nuclei ----------
@@ -2097,9 +2353,13 @@ items:
     why:
       - "Right. Lateral nuclei are sensory, from the alar plate (as in the spinal cord's dorsal horn)."
       - "Motor nuclei from the basal plate lie medial to the sulcus limitans."
-      - "The alar plate is sensory, not motor."
+      - "The alar plate gives sensory nuclei; motor nuclei come from the basal plate and lie medial to the sulcus limitans."
       - "Brainstem nuclei come from the neural tube; neural crest forms the PNS ganglia."
-      - "Cranial nerve nuclei in the brainstem do not include sympathetic preganglionic neurons."
+      - "Sympathetic preganglionic neurons sit in the lateral horn of the thoracolumbar cord; brainstem nuclei hold sensory, motor and parasympathetic neurons."
+    explanation:
+      - "In the floor of the fourth ventricle the **sulcus limitans** divides the cranial nerve nuclei, mirroring the spinal cord: **lateral nuclei = sensory (alar plate)**, **medial nuclei = motor (basal plate)** (p516)."
+      - "The alar plate also forms the dorsal (sensory) horn of the cord and the basal plate the ventral (motor) horn. So a nucleus lateral to the sulcus limitans is sensory and alar in origin."
+    objective: "Cranial nerve nuclei lateral to the sulcus limitans are sensory (alar plate); medial ones are motor (basal plate)."
     src: { page: 516, quote: "Lateral nuclei = sensory (alar plate). —Sulcus limitans— Medial nuclei = motor (basal plate)." }
     status: unverified
     tags: [high-yield]
@@ -2135,8 +2395,18 @@ items:
       - "The NTS is visceral sensory (taste, baroreceptors, gut distention)."
       - "Right. The nucleus ambiguus (IX, X) gives motor innervation to the pharynx, larynx and upper esophagus: swallowing and phonation."
       - "The dorsal motor nucleus sends parasympathetic fibers to lungs, upper GI and heart."
-      - "The hypoglossal nucleus is medial and moves the tongue."
+      - "The hypoglossal nucleus is medial and moves the tongue; a lateral medullary infarct spares it, and the tongue is not described as weak."
       - "The spinal trigeminal nucleus carries face pain and temperature, not swallowing."
+    explanation:
+      - "A **lateral medullary infarct** (PICA territory) that causes **hoarseness, dysphagia, uvula deviation and a weak gag** has damaged the **nucleus ambiguus**."
+      - table:
+          columns: ["Vagal nucleus", "Function", "CN"]
+          rows:
+            - ["Nucleus tractus solitarius", "Visceral sensory (taste, baroreceptors, gut distention)", "VII, IX, X"]
+            - ["**Nucleus ambiguus**", "**Motor to pharynx, larynx, upper esophagus**", "IX, X"]
+            - ["Dorsal motor nucleus", "Parasympathetic to lungs, upper GI, heart", "X"]
+      - "Swallowing and phonation are skeletal-muscle motor functions of the pharynx and larynx, so the motor nucleus ambiguus explains them (p516)."
+    objective: "The nucleus ambiguus (CN IX, X) is motor to the pharynx and larynx, so its damage causes dysphagia and hoarseness."
     src: { page: 516, quote: "Nucleus ambiguus Motor innervation of pharynx, larynx, upper esophagus (eg, swallowing, palate elevation), and parasympathetic fibers to the heart IX, X" }
     status: unverified
     tags: [high-yield]
@@ -2187,10 +2457,14 @@ items:
     answer: 0
     why:
       - "Right. This is the midbrain (aqueduct, CN III); the pigmented substantia nigra sends dopamine to the dorsal striatum (nigrostriatal pathway)."
-      - "The locus ceruleus is in the pons."
+      - "The locus ceruleus (norepinephrine) is a pigmented nucleus too, but it lies in the pons, not at the level of the aqueduct and CN III."
       - "The raphe nuclei lie in the brainstem midline, not the pigmented nigra."
-      - "The basal nucleus of Meynert is in the forebrain."
-      - "The tuberoinfundibular pathway starts in the hypothalamus."
+      - "The basal nucleus of Meynert is the forebrain source of acetylcholine, lost in Alzheimer disease, not a midbrain pigmented band."
+      - "The tuberoinfundibular pathway starts in the hypothalamus and controls prolactin; it is not lost in Parkinson disease."
+    explanation:
+      - "The level is the **midbrain**: the cerebral aqueduct and the **CN III nucleus** are there, and the **substantia nigra** is the pigmented band in front of the red nucleus (p516)."
+      - "The pigmented neurons of the **SNc** make **dopamine** and send it to the dorsal striatum through the **nigrostriatal pathway**, which governs motor control (p505, p509). Their loss is **Parkinson disease**: resting tremor, rigidity, bradykinesia and shuffling gait, with pallor of the nigra at autopsy."
+    objective: "Parkinson disease destroys the pigmented substantia nigra neurons of the midbrain, depleting the nigrostriatal dopamine pathway."
     src: { page: 516, quote: "Midbrain Medial lemniscus Red nucleus Substantia nigra Cerebral peduncle Superior colliculus Cerebral aqueduct CN III nucleus CN III fibers" }
     status: unverified
   # ---------- p518: cranial nerves and vessel pathways ----------
@@ -2235,10 +2509,22 @@ items:
     answer: 0
     why:
       - "Right. CN IX, X and XI (swallowing, voice, shoulder shrug) leave together with the jugular vein through the jugular foramen."
-      - "The hypoglossal canal carries CN XII; her tongue is normal."
-      - "The foramen ovale carries CN V3."
-      - "The internal auditory meatus carries CN VII and VIII."
-      - "The superior orbital fissure carries CN III, IV, V1 and VI."
+      - "The hypoglossal canal carries CN XII; her tongue protrudes in the midline, so CN XII is intact."
+      - "The foramen ovale carries CN V3 (mastication, lower face sensation); it does not explain dysphagia or a weak shrug."
+      - "The internal auditory meatus carries CN VII and VIII; their loss would cause facial weakness and hearing loss."
+      - "The superior orbital fissure carries CN III, IV, V1 and VI to the orbit; its lesion affects eye movements."
+    explanation:
+      - "Her deficits map to three nerves: **swallowing (IX, X)**, **hoarseness (X)** and **shoulder shrug (XI)**. First Aid's skull-base diagram sends **CN IX, X and XI** together with the **jugular vein** through the **jugular foramen** in the posterior cranial fossa (p518)."
+      - table:
+          columns: ["Opening", "Contents"]
+          rows:
+            - ["Superior orbital fissure", "CN III, IV, V1, VI"]
+            - ["Foramen ovale", "CN V3"]
+            - ["Internal auditory meatus", "CN VII, VIII"]
+            - ["**Jugular foramen**", "**CN IX, X, XI**, jugular vein"]
+            - ["Hypoglossal canal", "CN XII"]
+      - "The midline tongue shows CN XII, in its own canal, is spared, which is why a skull-base tumor here hits the jugular foramen alone."
+    objective: "CN IX, X and XI leave the skull together through the jugular foramen, so a lesion there causes dysphagia, hoarseness and a weak shrug."
     src: { page: 518, quote: "Spinal root of CN XI Brainstem/spinal cord CN XI CN X CN XII CN IX Jugular vein" }
     status: unverified
   - id: neuro.L02.230
@@ -2367,9 +2653,13 @@ items:
     why:
       - "Right. CN VII supplies the stapedius, which modulates auditory volume; its paralysis causes hyperacusis."
       - "The tensor tympani also dampens loud noise but is supplied by CN V, which is intact."
-      - "The stylopharyngeus (CN IX) elevates the pharynx and larynx."
+      - "The stylopharyngeus (CN IX) elevates the pharynx and larynx during swallowing; it has no role in damping sound."
       - "Orbicularis oculi weakness explains the eye closure problem, not hearing."
-      - "The levator palpebrae (CN III) opens the eyelid."
+      - "The levator palpebrae (CN III) opens the eyelid; the problem is closing the eye (CN VII), and it has nothing to do with hearing."
+    explanation:
+      - "Parotid surgery injured the **facial nerve (CN VII)**: he cannot close the eye (orbicularis oculi) or smile. CN VII also supplies the **stapedius**, which First Aid lists as **auditory volume modulation** (p519)."
+      - "The stapedius damps the stapes against loud sound. When it is paralyzed, normal sounds seem painfully loud: **hyperacusis**. The tensor tympani does a similar job but is supplied by **CN V** (p519), which is intact here."
+    objective: "CN VII supplies the stapedius, which damps loud sound, so facial nerve palsy causes hyperacusis."
     src: { page: 519, quote: "Facial VII Facial movement, eye closing (orbicularis oculi), auditory volume modulation (stapedius), taste from anterior 2/3 of tongue (chorda tympani), lacrimation, salivation" }
     status: unverified
     tags: [high-yield]
@@ -2414,9 +2704,19 @@ items:
     why:
       - "Neither would blink only with an afferent (V1) lesion on the touched side."
       - "The right orbicularis oculi is paralyzed, so the right eye cannot blink."
-      - "The right VII is the damaged one."
+      - "The right CN VII is the damaged one, so the right eye cannot blink; the intact left CN VII makes the left eye blink."
       - "Right. The afferent (right V1) is intact and the efferent is bilateral VII; the left VII works, so only the left eye blinks."
-      - "The corneal reflex is a blink (VII), not a pupillary response (II → III)."
+      - "The corneal reflex is a blink through CN VII, not a pupillary response (II in, III out); light, not touch, constricts the pupils."
+    explanation:
+      - "The **corneal reflex**: afferent **V1** (nasociliary branch) from the touched cornea, efferent **bilateral VII** to both orbicularis oculi (p519)."
+      - table:
+          columns: ["Lesion (touch right cornea)", "Right eye", "Left eye"]
+          rows:
+            - ["None", "Blinks", "Blinks"]
+            - ["Right V1 (afferent)", "No blink", "No blink"]
+            - ["**Right VII (efferent)**", "**No blink**", "**Blinks**"]
+      - "Here the sensory side works, so the signal reaches both facial nuclei. The left VII closes the left eye, but the paralyzed right VII cannot close the right."
+    objective: "In the corneal reflex (V1 afferent, bilateral VII efferent), a facial nerve lesion stops the blink only on the lesion's side."
     src: { page: 519, quote: "Corneal V1 ophthalmic (nasociliary branch) Bilateral VII (temporal and zygomatic branches—orbicularis oculi)" }
     status: unverified
   # ---------- p520: mastication muscles ----------
@@ -2443,10 +2743,19 @@ items:
     answer: 0
     why:
       - "Right. The lateral pterygoids open and protrude the jaw; with one weak (CN V3 through the foramen ovale), the jaw deviates toward the weak side."
-      - "The masseter closes the jaw."
-      - "The temporalis closes the jaw."
-      - "The medial pterygoid closes the jaw."
+      - "The masseter closes the jaw; its weakness weakens biting but does not pull the opening jaw toward one side."
+      - "The temporalis closes the jaw; it is a closer, so it does not explain deviation on opening."
+      - "The medial pterygoid closes the jaw with the masseter and temporalis; the openers are the lateral pterygoids."
       - "The buccinator is a muscle of facial expression (CN VII), not mastication."
+    explanation:
+      - "A tumor in the **foramen ovale** compresses **CN V3**, which supplies all the muscles of mastication (p520)."
+      - table:
+          columns: ["Muscle", "Action"]
+          rows:
+            - ["Masseter, temporalis, medial pterygoid", "Close the jaw (\"my teeth munch\")"]
+            - ["**Lateral pterygoid**", "**Open (lower) and protrude the jaw**"]
+      - "Each lateral pterygoid pulls its side of the jaw forward. With one side weak, the healthy one pushes its side forward alone, so the chin swings **toward the weak side** on opening."
+    objective: "The lateral pterygoids open the jaw (CN V3), so one weak lateral pterygoid makes the jaw deviate toward the lesion."
     src: { page: 520, quote: "Lateral pterygoids lower (open) and protrude jaw." }
     status: unverified
     tags: [high-yield]
@@ -2479,11 +2788,15 @@ items:
       - T1
     answer: 1
     why:
-      - "C5 exits above the C5 vertebra (between C4 and C5)."
+      - "C5 exits above the C5 vertebra, between C4 and C5, so it is one level above this foramen."
       - "Right. Cervical nerves C1-C7 exit above their vertebra, so C6 exits between C5 and C6 (and C6 includes the thumb)."
-      - "C7 exits between C6 and C7."
-      - "C8 exits between C7 and T1."
-      - "T1 exits below the T1 vertebra."
+      - "C7 exits above the C7 vertebra, between C6 and C7, one level below this herniation."
+      - "C8 has no vertebra of its own and exits between C7 and T1, far below the C5-C6 foramen."
+      - "T1 and the nerves below it exit below their vertebra (T1 between T1 and T2), well below the neck."
+    explanation:
+      - "There are 8 cervical nerves but only 7 cervical vertebrae. **C1-C7 exit above their vertebra**, **C8 exits between C7 and T1**, and all nerves below exit below theirs (p520)."
+      - "So the nerve between C5 and C6 is **C6**, the one that sits above the C6 vertebra. Its dermatome **includes the thumb** (p523), which matches her pain radiating to the thumb."
+    objective: "Cervical nerves C1-C7 exit above their vertebra, so the C5-C6 foramen carries C6 (thumb)."
     src: { page: 520, quote: "Nerves exit above the corresponding vertebrae (eg, C3 exits above the 3rd cervical vertebra)." }
     status: unverified
   # ---------- p520: spinal cord lower extent ----------
@@ -2534,10 +2847,14 @@ items:
     answer: 0
     why:
       - "Right. The needle passes supraspinous, interspinous, then ligamentum flavum, and the epidural space lies just deep to it."
-      - "The interspinous ligament comes before the ligamentum flavum."
-      - "The supraspinous ligament is the first ligament pierced."
+      - "The interspinous ligament is crossed before the ligamentum flavum; loss of resistance comes after the flavum, not after this one."
+      - "The supraspinous ligament is the first ligament pierced, under the skin and fat, far from the epidural space."
       - "The posterior longitudinal ligament is on the back of the vertebral bodies, beyond the thecal sac."
       - "The anterior longitudinal ligament is on the front of the vertebral bodies."
+    explanation:
+      - "First Aid lists the layers a lumbar needle crosses, in order (p520): skin → fascia and fat → **supraspinous ligament** → **interspinous ligament** → **ligamentum flavum** → **epidural space** (the epidural needle stops here) → dura → arachnoid → subarachnoid space (CSF)."
+      - "The ligamentum flavum is thick and elastic, so the anesthesiologist feels firm resistance, then a sudden **loss of resistance** as the tip enters the epidural space just deep to it. The longitudinal ligaments lie on the vertebral bodies, beyond the thecal sac."
+    objective: "An epidural needle passes the supraspinous, interspinous and then the ligamentum flavum, and stops in the epidural space just beyond it."
     src: { page: 520, quote: "Interspinous ligament Ligamentum flavum Epidural space (epidural anesthesia needle stops here)" }
     status: unverified
   - id: neuro.L02.246
@@ -2608,7 +2925,16 @@ items:
       - "Spasticity, hyperreflexia and a Babinski sign are UMN signs, seen with conus medullaris compression, not with root compression."
       - "Symmetric weakness with UMN signs is the conus medullaris pattern; here the weakness is asymmetric."
       - "Contralateral pain and temperature loss comes from a cord hemisection (spinothalamic tract), not from compressed roots."
-      - "Intention tremor points to the cerebellum, not to lumbosacral roots."
+      - "Intention tremor on heel-to-shin points to the cerebellum; compressed lumbosacral roots give flaccid weakness and lost reflexes instead."
+    explanation:
+      - "Back pain, **saddle anesthesia**, **urinary retention** and leg weakness from compression **below the end of the cord** is a cauda equina (or conus) syndrome. The two are told apart by the weakness (p520):"
+      - table:
+          columns: ["Syndrome", "Compressed", "Weakness"]
+          rows:
+            - ["Conus medullaris", "End of the cord", "Symmetric, UMN signs (spastic)"]
+            - ["**Cauda equina**", "**Lumbosacral nerve roots**", "**Asymmetric, LMN signs (flaccid)**"]
+      - "Roots are lower motor neurons, so their compression gives **flaccid tone and reduced or absent reflexes** (here the ankle, S1). His weakness is **asymmetric** (left worse), which fits cauda equina, an emergency in either case."
+    objective: "Cauda equina syndrome compresses lumbosacral roots, giving asymmetric LMN signs (flaccid weakness, lost reflexes) with saddle anesthesia."
     src: { page: 520, quote: "asymmetric with LMN signs (eg, flaccid) in cauda equina syndrome." }
     status: unverified
   # ---------- p521: spinal cord levels and tracts ----------
@@ -2643,10 +2969,14 @@ items:
     answer: 0
     why:
       - "Right. In the lateral corticospinal and spinothalamic tracts the legs (lumbosacral) are lateral, so external compression reaches them first."
-      - "Legs are lateral, not medial, in the spinothalamic tract."
+      - "In the spinothalamic and lateral corticospinal tracts the legs lie lateral, not medial, so outside pressure reaches leg fibers first."
       - "Arms are lateral in the dorsal columns, but those carry vibration and position, not pain."
       - "The spinothalamic tract ascends contralaterally after crossing in the cord."
       - "Pain fibers cross in the anterior white commissure of the cord; dorsal column fibers cross in the medulla."
+    explanation:
+      - "First Aid's somatotopy of the cord (p521): **legs (lumbosacral) are lateral in the lateral corticospinal and spinothalamic tracts**, while the dorsal columns are arranged \"arms outside, legs inside\"."
+      - "A tumor pressing from **outside** the cord (extramedullary) compresses the outermost fibers first. In the spinothalamic tract those are the **sacral and leg** fibers, so pain and temperature are lost first in the contralateral legs and the arm is spared early. Loss is contralateral because spinothalamic fibers cross in the anterior white commissure near where they enter (p522)."
+    objective: "In the spinothalamic and lateral corticospinal tracts the leg fibers are lateral, so external cord compression affects the legs first."
     src: { page: 521, quote: "Legs (lumbosacral) are lateral in lateral corticospinal, spinothalamic tracts." }
     status: unverified
     tags: [high-yield]
@@ -2768,10 +3098,20 @@ items:
     answer: 0
     why:
       - "Right. Dorsal columns ascend ipsilaterally (cross in the medulla), so vibration is lost on the right; spinothalamic fibers have already crossed in the cord, so pain and temperature are lost on the left. The corticospinal tract has also crossed above, so the right leg is weak."
-      - "That reverses the sides of the two tracts."
+      - "This swaps the tracts: the dorsal columns stay ipsilateral until the medulla, so vibration is lost on the right, the side of the cut."
       - "Pain and temperature are lost only contralaterally with a hemisection."
-      - "Dorsal column loss is ipsilateral only."
+      - "Dorsal columns ascend on their own side until the medulla, so a right hemisection removes vibration on the right side only."
       - "The corticospinal tract below the pyramidal decussation is ipsilateral, so the right leg is weak, and sensory tracts are also cut."
+    explanation:
+      - "Where a tract crosses decides which side loses what after a hemisection (p522):"
+      - table:
+          columns: ["Tract", "Crosses at", "Loss below a right hemisection"]
+          rows:
+            - ["Dorsal column (vibration, fine touch, proprioception)", "Medulla", "**Right** (same side)"]
+            - ["Spinothalamic (pain, temperature)", "Spinal cord, near entry", "**Left** (opposite side)"]
+            - ["Corticospinal (movement)", "Caudal medulla", "Right (same side)"]
+      - "This is the Brown-Séquard pattern: ipsilateral weakness and loss of vibration, contralateral loss of pain and temperature."
+    objective: "A spinal cord hemisection causes ipsilateral loss of vibration and strength and contralateral loss of pain and temperature below the lesion."
     src: { page: 522, quote: "Spinothalamic tract and dorsal column (ascending tracts) synapse then cross. Corticospinal tract (descending tract) crosses then synapses." }
     status: unverified
     tags: [high-yield]
@@ -2826,10 +3166,23 @@ items:
     answer: 0
     why:
       - "Right. S1 (lateral foot, plantar flexion) carries the Achilles reflex (S1, S2: buckle my shoe)."
-      - "The patellar reflex is L2-L4."
-      - "The cremasteric reflex is L1, L2."
-      - "The anal wink is S3, S4."
-      - "The brachioradialis reflex is C6."
+      - "The patellar reflex is L2-L4 (knee jerk, \"kick the door\"); lateral foot pain and toe-standing point to S1 instead."
+      - "The cremasteric reflex is L1, L2; it would not be lost with an S1 root lesion."
+      - "The anal wink is S3, S4; it is lost with sacral root or cauda equina lesions, not an isolated S1 root."
+      - "The brachioradialis reflex is C6, in the arm; a lumbosacral lesion leaves it intact."
+    explanation:
+      - "**Pain to the lateral foot** and **weak plantar flexion** (cannot stand on the toes) are First Aid's **S1** landmarks, with a **↓ Achilles reflex** (p523)."
+      - table:
+          columns: ["Reflex", "Root", "Mnemonic"]
+          rows:
+            - ["**Achilles**", "**S1, S2**", "Buckle my shoe"]
+            - ["Patellar", "L2-L4", "Kick the door"]
+            - ["Biceps", "C5, C6", "-"]
+            - ["Brachioradialis", "C6", "Pick up sticks"]
+            - ["Triceps", "C6-C8", "Lay them straight"]
+            - ["Cremasteric", "L1, L2", "Testicles move"]
+            - ["Anal wink", "S3, S4", "Winks galore"]
+    objective: "An S1 root lesion (lateral foot, weak plantar flexion) diminishes the Achilles reflex."
     src: { page: 523, quote: "Achilles reflex = S1, S2 (“buckle my shoe”)" }
     status: unverified
   # ---------- p523: primitive reflexes ----------
@@ -2880,8 +3233,12 @@ items:
       - "Right. The palmar grasp is a primitive reflex that reemerges with frontal lobe lesions, which remove its inhibition."
       - "Parietal lesions cause sensory loss or neglect; primitive reflexes return only when frontal inhibition is lost."
       - "Temporal lesions affect hearing, language comprehension or memory; they don't remove the frontal brake on primitive reflexes."
-      - "Occipital lesions cause visual deficits."
-      - "Vermis lesions cause truncal ataxia."
+      - "Occipital lesions cause visual field and visual processing deficits; they do not release primitive reflexes or change personality."
+      - "Vermis lesions cause truncal ataxia and unsteady gait, not disinhibition or a grasp reflex."
+    explanation:
+      - "The **palmar (grasp) reflex** is a primitive reflex present in healthy infants and suppressed in the first year as the **frontal lobe** matures. First Aid states that primitive reflexes **may reemerge in adults with frontal lobe lesions**, because the frontal inhibition is lost (p523)."
+      - "His **disinhibition and apathy** are frontal lobe signs too, so both clues point to the frontal lobe (for example, frontotemporal dementia or a frontal tumor)."
+    objective: "Primitive reflexes such as the palmar grasp reemerge in adults with frontal lobe lesions that remove their inhibition."
     src: { page: 523, quote: "May reemerge in adults with frontal lobe lesions → loss of inhibition." }
     status: unverified
   # ---------- p523: landmark dermatomes ----------
@@ -2941,7 +3298,11 @@ items:
       - "Right. Diaphragm and gallbladder pain is referred to the right shoulder via the phrenic nerve (C3, 4, 5)."
       - "Splanchnic afferents give the visceral RUQ pain, not the shoulder pain."
       - "The book names the phrenic nerve for referred shoulder pain, not the vagus."
-      - "T7 lies at the xiphoid."
-      - "The iliohypogastric nerve supplies the lower abdomen (L1)."
+      - "T7 is the dermatome at the xiphoid process; it carries no referred pain to the shoulder tip."
+      - "The iliohypogastric nerve (L1) supplies the lower abdomen and groin, far from the shoulder."
+    explanation:
+      - "Gallbladder inflammation irritates the **diaphragm** above it. The diaphragm is supplied by the **phrenic nerve (C3, 4, 5)**, so the brain reads the pain as coming from the **C3-C4 dermatomes** over the shoulder tip."
+      - "First Aid lists it under the C3 dermatome: **diaphragm and gallbladder pain referred to the right shoulder via the phrenic nerve** (\"C3, 4, 5 keeps the diaphragm alive\") (p523). The splanchnic afferents carry the RUQ visceral pain itself, not the shoulder pain."
+    objective: "Gallbladder and diaphragm pain is referred to the right shoulder through the phrenic nerve (C3-C5)."
     src: { page: 523, quote: "gallbladder pain referred to the right shoulder via phrenic nerve (C3, 4, 5 keeps the diaphragm alive)" }
     status: unverified

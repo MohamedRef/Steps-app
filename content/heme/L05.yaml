@@ -85,9 +85,13 @@ items:
     why:
       - "Lysed cells release phosphate and nucleic acids, so phosphate and uric acid rise, not fall."
       - "Right. Tumor lysis releases K+ and PO4 3−; phosphate sequesters Ca2+ (hypocalcemia, tingling), and nucleic acid breakdown raises uric acid (BreaK the CUP)."
-      - "Calcium falls, because the released phosphate binds it."
-      - "Phosphate is released from lysed cells, so it rises."
+      - "Calcium falls in tumor lysis, because the released phosphate binds it, and uric acid rises with nucleic acid breakdown."
+      - "Lysed cells spill their phosphate, so phosphate rises rather than falls; calcium and uric acid are right here."
       - "Every value of the CUP changes in tumor lysis; uric acid rises with nucleic acid breakdown."
+    explanation:
+      - "Starting chemotherapy for a fast-growing tumor such as **Burkitt lymphoma** can trigger **tumor lysis syndrome**. Dying cells release **K+** (hyperkalemia), **PO4 3−** (hyperphosphatemia), and nucleic acids whose breakdown raises **uric acid**; the phosphate **sequesters Ca2+**, so calcium falls (p440). Low calcium explains the cramps and perioral tingling, and uric acid and calcium phosphate crystals injure the kidney."
+      - "The book's mnemonic: **BreaK the CUP**: ↑ K+, ↓ Ca2+, ↑ Uric acid, ↑ PO4 3− (p440). Prevention is aggressive hydration, allopurinol and rasburicase."
+    objective: "Tumor lysis syndrome gives ↑ K+, ↑ phosphate, ↑ uric acid and ↓ calcium (BreaK the CUP)."
     src: { page: 440, quote: "Release of K+ → hyperkalemia, release of PO4 3– → hyperphosphatemia, hypocalcemia due to Ca2+ sequestration by PO4 3–" }
     status: unverified
   # ---------- p440: Heparin ----------
@@ -198,11 +202,22 @@ items:
       - Consumption of clotting factors by tissue factor release
     answer: 1
     why:
-      - "That is HIT type 1: mild, within the first 2 days, platelets stay >100,000/mm3 and there is no thrombosis."
+      - "Nonimmune platelet clumping is HIT type 1: mild, in the first 2 days, platelets >100,000/mm3 and no thrombosis."
       - "Right. HIT type 2 appears 5-10 days after heparin; the antibody-heparin-PF4 complex activates platelets → thrombosis and splenic removal → ↓↓ platelets. Stop heparin and start argatroban."
       - "Early protein C depletion causes warfarin skin necrosis, not thrombocytopenia on heparin."
-      - "That is aspirin's mechanism; it causes bleeding, not thrombosis."
+      - "COX inhibition with ↓ thromboxane A2 is aspirin's mechanism; it causes bleeding, not new thrombosis."
       - "Factor consumption with bleeding and thrombosis is DIC, which has a trigger such as sepsis, not heparin timing."
+    explanation:
+      - "A **>50% platelet fall on day 5-10 of heparin** with a **new thrombosis** is **HIT type 2**: **IgG antibodies against heparin-bound platelet factor 4 (PF4)**. The antibody-heparin-PF4 complex **binds and activates platelets**, causing thrombosis and removal by splenic macrophages, so platelets fall sharply (p440). Risk is highest with unfractionated heparin."
+      - table:
+          columns: ["Feature", "HIT type 1", "HIT type 2"]
+          rows:
+            - ["Mechanism", "Nonimmunologic", "**IgG against heparin-PF4**"]
+            - ["Timing", "First 2 days", "**5-10 days**"]
+            - ["Platelets", ">100,000/mm3", "↓↓"]
+            - ["Thrombosis", "No", "**Yes**"]
+      - "Treatment: stop heparin and start another anticoagulant such as argatroban; fondaparinux is safe because it does not interact with PF4 (p440)."
+    objective: "HIT type 2 is IgG against heparin-PF4 that activates platelets 5-10 days into heparin, causing thrombocytopenia with thrombosis."
     src: { page: 440, quote: "Antibody-heparin-PF4 complex binds and activates platelets → removal by splenic macrophages and thrombosis → ↓↓ platelet count." }
     status: unverified
   # ---------- p441: Warfarin ----------
@@ -308,11 +323,15 @@ items:
       - Immune complex vasculitis triggered by the drug
     answer: 1
     why:
-      - "That is HIT type 2, caused by heparin, not warfarin."
+      - "Antibodies to heparin-bound PF4 cause HIT type 2, which needs heparin exposure; she received warfarin alone."
       - "Right. Protein C falls before factors II and X, so warfarin starts with a transient hypercoagulable state; small vessel microthrombosis causes skin necrosis. Heparin bridging prevents it."
       - "Warfarin blocks vitamin K epoxide reductase; direct thrombin inhibitors are argatroban, bivalirudin and dabigatran."
       - "Warfarin is metabolized by CYP2C9; that explains drug interactions, not necrosis."
       - "The book attributes the necrosis to microthrombosis from early protein C loss, not vasculitis."
+    explanation:
+      - "Warfarin blocks synthesis of factors II, VII, IX and X **and proteins C and S**, but levels fall at the rate each existing protein decays. **Protein C has a shorter half-life than factors II and X**, so it disappears first and warfarin starts with a **transient hypercoagulable state** (p441)."
+      - "With **large doses and no heparin**, small vessel **microthrombosis** causes **skin/tissue necrosis within the first few days** (p441). Heparin \"bridging\" covers this window and prevents it (p441)."
+    objective: "Warfarin skin necrosis comes from early loss of short-lived protein C, giving a transient hypercoagulable state; heparin bridging prevents it."
     src: { page: 441, quote: "Skin/tissue necrosis within first few days of large doses believed to be due to small vessel microthrombosis." }
     status: unverified
   # ---------- p441: Heparin vs warfarin ----------
@@ -351,6 +370,16 @@ items:
       - "Its site of action is the liver, but it still crosses the placenta (teratogenic)."
       - "Pregnancy use is not what the book lists for direct factor inhibitors; heparin is the agent named for pregnancy."
       - "Thrombolytics are for early MI, early ischemic stroke and high-risk PE, not routine DVT."
+    explanation:
+      - "The deciding row is **crossing the placenta**: **heparin does not cross; warfarin does and is teratogenic** (p441). So heparin is used in pregnancy, and **low-molecular-weight heparin (eg, enoxaparin) is preferred** (p440). Her normal creatinine matters because low-molecular-weight heparins are cleared by the kidney (p440)."
+      - table:
+          columns: ["Feature", "Heparin", "Warfarin"]
+          rows:
+            - ["Route", "IV, SC", "Oral"]
+            - ["Site of action", "Blood", "Liver"]
+            - ["Monitoring", "PTT", "PT/INR"]
+            - ["**Crosses placenta**", "**No**", "**Yes (teratogenic)**"]
+    objective: "In pregnancy use heparin, preferably low-molecular-weight heparin, because it does not cross the placenta; warfarin is teratogenic."
     src: { page: 441, quote: "CROSSES PLACENTA No Yes (teratogenic)" }
     status: unverified
   # ---------- p441: Direct coagulation factor inhibitors ----------
@@ -396,11 +425,21 @@ items:
       - Aminocaproic acid
     answer: 2
     why:
-      - "Protamine reverses heparin."
+      - "Protamine reverses heparin by binding its negative charge; it has no effect on direct factor Xa inhibitors."
       - "Idarucizumab reverses dabigatran, a direct thrombin inhibitor."
       - "Right. Apixaban, edoxaban and rivaroxaban directly inhibit factor Xa, and andexanet alfa (an inactive recombinant factor Xa) reverses them."
-      - "Vitamin K reverses warfarin, slowly."
+      - "Vitamin K reverses warfarin, slowly, by restoring factor synthesis; it cannot undo a direct Xa inhibitor."
       - "Aminocaproic acid is a nonspecific antifibrinolytic used for thrombolytic bleeding."
+    explanation:
+      - "The oral drugs that **directly inhibit factor Xa** (apixaban, edoxaban, rivaroxaban, \"ban\" Xa) need no lab monitoring and are used for stroke prophylaxis in atrial fibrillation (p441). Their specific reversal agent is **andexanet alfa**, a **recombinant, inactive factor Xa** that soaks up the drug (p442)."
+      - table:
+          columns: ["Anticoagulant", "Reversal agent"]
+          rows:
+            - ["Heparin", "Protamine sulfate"]
+            - ["Warfarin", "Vitamin K (slow), FFP or PCC (rapid)"]
+            - ["Dabigatran", "Idarucizumab"]
+            - ["**Direct factor Xa inhibitors**", "**Andexanet alfa**"]
+    objective: "Direct factor Xa inhibitors (apixaban, rivaroxaban, edoxaban) are reversed by andexanet alfa, an inactive factor Xa decoy."
     src: { page: 441, quote: "Apixaban, edoxaban, rivaroxaban Directly inhibit (ban) factor Xa" }
     status: unverified
   # ---------- p442: Anticoagulation reversal ----------
@@ -468,11 +507,14 @@ items:
       - It inhibits conversion of plasminogen to plasmin
     answer: 1
     why:
-      - "Supplying factors (PCC or FFP) is rapid warfarin reversal."
+      - "Supplying vitamin K-dependent factors (PCC or FFP) is rapid warfarin reversal; heparin works through antithrombin."
       - "Right. Protamine sulfate is a ⊕ charged peptide that binds ⊝ charged heparin."
-      - "Fab fragments (idarucizumab) reverse dabigatran."
-      - "Andexanet alfa is the decoy for direct factor Xa inhibitors."
+      - "Fab fragments (idarucizumab) bind dabigatran, a direct thrombin inhibitor, not heparin."
+      - "The inactive factor Xa decoy is andexanet alfa, which reverses direct factor Xa inhibitors, not heparin."
       - "Antifibrinolytics (aminocaproic or tranexamic acid) treat thrombolytic bleeding."
+    explanation:
+      - "Unfractionated heparin activates antithrombin, monitored by the PTT (p440). Bleeding is reversed with **protamine sulfate**, a **positively charged peptide that binds negatively charged heparin** and neutralizes it within minutes (p440, p442)."
+    objective: "Protamine sulfate reverses heparin: a positively charged peptide that binds negatively charged heparin."
     src: { page: 442, quote: "Heparin Protamine sulfate ⊕ charged peptide that binds ⊝ charged heparin" }
     status: unverified
   # ---------- p442: Antiplatelets ----------
@@ -525,11 +567,21 @@ items:
       - Activation of antithrombin
     answer: 1
     why:
-      - "That is aspirin, which he is already taking."
+      - "Irreversible COX inhibition is aspirin's mechanism, and he is already taking aspirin; the second drug is different."
       - "Right. Clopidogrel, prasugrel and ticagrelor block the ADP (P2Y12) receptor → ↓ ADP-induced expression of GpIIb/IIIa; they are used with aspirin as dual antiplatelet therapy."
       - "Eptifibatide, tirofiban and abciximab are IV agents for unstable angina and PCI, not oral dual therapy."
       - "Cilostazol and dipyridamole block phosphodiesterase; they are used for intermittent claudication, stroke prevention, cardiac stress testing and prevention of coronary stent restenosis, but the dual antiplatelet therapy the book names alongside aspirin is the P2Y12 blockers (clopidogrel, prasugrel, ticagrelor)."
-      - "That is heparin, an anticoagulant, not an antiplatelet."
+      - "Activating antithrombin is how heparin works; it is an anticoagulant, not an oral antiplatelet."
+    explanation:
+      - "**Dual antiplatelet therapy** after a coronary stent is aspirin plus a **P2Y12 blocker**: clopidogrel, prasugrel or ticagrelor. They **block the ADP (P2Y12) receptor**, which **↓ ADP-induced expression of GpIIb/IIIa** (p442)."
+      - table:
+          columns: ["Drug", "Mechanism", "Use"]
+          rows:
+            - ["Aspirin", "Irreversibly blocks COX → ↓ TXA2", "Acute coronary syndrome, stenting"]
+            - ["**Clopidogrel, prasugrel, ticagrelor**", "**Block P2Y12**", "**Dual antiplatelet therapy**"]
+            - ["Eptifibatide, tirofiban, abciximab", "Block GpIIb/IIIa", "Unstable angina, PCI (IV)"]
+            - ["Cilostazol, dipyridamole", "Block phosphodiesterase → ↑ cAMP", "Claudication, stroke prevention"]
+    objective: "Clopidogrel, prasugrel and ticagrelor block the platelet P2Y12 ADP receptor and pair with aspirin as dual antiplatelet therapy."
     src: { page: 442, quote: "Clopidogrel, prasugrel, ticagrelor Block ADP (P2Y12 ) receptor → ↓ ADP-induced expression of GpIIb/IIIa Same as aspirin; dual antiplatelet therapy Bleeding Eptifibatide, tirofiban, abciximab Block GpIIb/IIIa (fibrinogen receptor) on activated platelets Unstable angina, percutaneous coronary intervention Bleeding, thrombocytopenia Cilostazol, dipyridamole Block phosphodiesterase → ↓ cAMP hydrolysis → ↑ cAMP in platelets Intermittent claudication, stroke prevention, cardiac stress testing, prevention of coronary stent restenosis" }
     status: unverified
     tags: [high-yield]
@@ -591,11 +643,14 @@ items:
       - Andexanet alfa
     answer: 2
     why:
-      - "Protamine reverses heparin."
-      - "Vitamin K reverses warfarin."
+      - "Protamine reverses heparin; alteplase works by making plasmin, which protamine does not touch."
+      - "Vitamin K restores warfarin-blocked factor synthesis; it cannot stop plasmin from breaking down clots."
       - "Right. Alteplase converts plasminogen to plasmin, so an antifibrinolytic such as tranexamic acid (or aminocaproic acid) counters it, with platelets and factor correction as needed."
-      - "Idarucizumab reverses dabigatran."
-      - "Andexanet alfa reverses direct factor Xa inhibitors."
+      - "Idarucizumab is a Fab fragment that reverses dabigatran, a thrombin inhibitor, not a thrombolytic."
+      - "Andexanet alfa is a decoy that reverses direct factor Xa inhibitors, not plasmin from alteplase."
+    explanation:
+      - "**Alteplase (tPA)** aids conversion of **plasminogen to plasmin**, which cleaves fibrin clots; its main adverse effect is **bleeding** (p442). There is no specific antidote, so reversal is **nonspecific**: **antifibrinolytics (aminocaproic acid, tranexamic acid)**, which block plasmin formation, plus platelet transfusions and factor correction (cryoprecipitate, FFP, PCC) (p442)."
+    objective: "Bleeding after a thrombolytic such as alteplase is reversed nonspecifically with antifibrinolytics (tranexamic or aminocaproic acid)."
     src: { page: 442, quote: "Nonspecific reversal with antifibrinolytics (eg, aminocaproic acid, tranexamic acid)" }
     status: unverified
   # ---------- p443: Cancer therapy—cell cycle ----------
@@ -637,11 +692,22 @@ items:
       - M
     answer: 4
     why:
-      - "Cell cycle–independent drugs include alkylating agents, platinum compounds and dactinomycin (bleomycin and anthracyclines act on G2/M), not vinca alkaloids."
+      - "Cell cycle-independent drugs are the alkylating agents, platinum compounds and dactinomycin; vinca alkaloids are M-phase specific."
       - "G1 is where Rb and p53 control the restriction point; vincristine does not act there."
       - "S phase is where antimetabolites (methotrexate, 5-FU, cytarabine, hydroxyurea, thiopurines) act."
       - "Topoisomerase inhibitors cause arrest in S and G2; vincristine is not one."
       - "Right. Vincristine (neuropathy and constipation, 'crisps the nerves') is a vinca alkaloid; it blocks microtubule polymerization and the mitotic spindle, so it acts in M phase."
+    explanation:
+      - "Peripheral neuropathy (tingling, absent ankle reflexes) and **severe constipation** with only mild marrow effects in a child on ALL induction point to **vincristine**: it \"crisps the nerves\" and causes constipation, even ileus (p445)."
+      - "Vincristine is a **vinca alkaloid**: it binds β-tubulin and blocks microtubule polymerization, so the mitotic spindle cannot form. **Microtubule inhibitors are all M-phase specific** (p443, p445)."
+      - table:
+          columns: ["Phase", "Drugs that act there"]
+          rows:
+            - ["G0 (cycle independent)", "Alkylating agents, platinum compounds, dactinomycin"]
+            - ["S", "Antimetabolites; topoisomerase inhibitors (S and G2)"]
+            - ["G2", "Bleomycin, anthracyclines"]
+            - ["**M**", "**Vinca alkaloids, taxanes**"]
+    objective: "Vincristine, a vinca alkaloid that blocks microtubule polymerization, kills cells in M phase and causes neuropathy and constipation."
     src: { page: 443, quote: "Microtubule inhibitors Taxanes Vinca alkaloids" }
     status: unverified
   # ---------- p443: Cancer therapy—targets ----------
@@ -680,11 +746,19 @@ items:
       - Inhibition of thymidylate synthase
     answer: 1
     why:
-      - "That is the vinca alkaloids (vincristine, vinblastine), which inhibit microtubule formation: the opposite of taxanes."
+      - "Blocking tubulin polymerization is the vinca alkaloid mechanism (vincristine, vinblastine), the opposite of taxanes."
       - "Right. Paclitaxel is a taxane: it hyperstabilizes polymerized microtubules so the mitotic spindle cannot break down (Taxes stabilize society). Its adverse effects include myelosuppression, neuropathy and hypersensitivity."
       - "Topoisomerase II is inhibited by etoposide and teniposide (and anthracyclines)."
       - "DNA cross-linking is the mechanism of alkylating agents and platinum compounds."
-      - "Thymidylate synthase is inhibited by 5-FU (through 5-FdUMP)."
+      - "Thymidylate synthase is inhibited by 5-FU (as 5-FdUMP), which causes hand-foot syndrome, not stocking neuropathy."
+    explanation:
+      - "Paclitaxel is a **taxane**: it **hyperstabilizes polymerized microtubules**, so the **mitotic spindle cannot break down** and the cell stalls in M phase (p445). Its adverse effects are **myelosuppression, neuropathy and hypersensitivity**, which match her low neutrophils and stocking-distribution numbness (p445). The book's mnemonic: **Taxes stabilize society**."
+      - table:
+          columns: ["Drug class", "Effect on microtubules"]
+          rows:
+            - ["**Taxanes** (paclitaxel, docetaxel)", "**Hyperstabilize; block breakdown**"]
+            - ["Vinca alkaloids (vincristine, vinblastine)", "Block polymerization; block formation"]
+    objective: "Taxanes such as paclitaxel hyperstabilize microtubules, preventing spindle breakdown; they cause neuropathy and myelosuppression."
     src: { page: 445, quote: "Taxanes Docetaxel, paclitaxel Hyperstabilize polymerized microtubules → prevent mitotic spindle breakdown Various tumors (eg, ovarian and breast carcinomas) Myelosuppression, neuropathy, hypersensitivity Taxes stabilize society" }
     status: unverified
     tags: [high-yield]
@@ -725,9 +799,13 @@ items:
     why:
       - "Monoclonal antibodies are eliminated by macrophages, not by the kidneys."
       - "Right. The antibody targets HER2, the conjugate is taken up by receptor-mediated endocytosis and the drug is released inside the tumor cell, sparing healthy cells (↑ efficacy, ↓ toxicity)."
-      - "Cell cycle specificity does not explain targeted delivery."
-      - "NK-cell ADCC does not target all dividing cells."
-      - "Liver bioactivation applies to cyclophosphamide and nitrosoureas."
+      - "Cell-cycle phase specificity would not spare normal dividing cells; the sparing comes from antibody targeting."
+      - "ADCC by NK cells is a feature of some antibodies, but it targets antigen-bearing cells, not all dividing cells."
+      - "Liver bioactivation applies to cyclophosphamide and nitrosoureas, not to antibody-drug conjugates."
+    explanation:
+      - "**Antibody-drug conjugates** link a monoclonal antibody to a cytotoxic drug. The antibody binds the **tumor antigen** (here HER2), the conjugate enters by **receptor-mediated endocytosis**, lysosomes degrade it, and the drug is **released inside the tumor cell** (p443)."
+      - "That **targeted delivery** spares healthy cells: **↑ efficacy and ↓ toxicity**. The book's example is **ado-trastuzumab emtansine (T-DM1)** for HER2⊕ breast cancer (p443)."
+    objective: "Antibody-drug conjugates such as T-DM1 deliver the cytotoxic drug only to antigen-bearing tumor cells, raising efficacy and lowering toxicity."
     src: { page: 443, quote: "Example: ado-trastuzumab emtansine (T-DM1) for HER2 ⊕ breast cancer." }
     status: unverified
   # ---------- p444: Antitumor antibiotics ----------
@@ -776,7 +854,16 @@ items:
       - "Right. Bleomycin generates free radicals → DNA strand breaks; its adverse effects are pulmonary fibrosis and skin hyperpigmentation."
       - "Etoposide, also used in testicular cancer, causes myelosuppression and alopecia."
       - "Methotrexate can cause pulmonary fibrosis, but it is not a testicular cancer drug and causes no hyperpigmentation."
-      - "Vinblastine causes myelosuppression."
+      - "Vinblastine blocks microtubule polymerization and mainly blasts the marrow; it does not cause lung fibrosis or hyperpigmentation."
+    explanation:
+      - "Testicular cancer drugs plus **pulmonary fibrosis** (dyspnea, dry cough, basal reticular changes) and **skin hyperpigmentation** point to **bleomycin**. Bleomycin **generates free radicals → DNA strand breaks**; it is used for testicular cancer and Hodgkin lymphoma, and its adverse effects are **pulmonary fibrosis and skin hyperpigmentation** (p444)."
+      - table:
+          columns: ["Testicular cancer drug", "Mechanism", "Key toxicity"]
+          rows:
+            - ["**Bleomycin**", "**Free radicals → DNA strand breaks**", "**Pulmonary fibrosis, hyperpigmentation**"]
+            - ["Cisplatin", "Cross-links DNA", "Nephrotoxicity, ototoxicity"]
+            - ["Etoposide", "Inhibits topoisomerase II", "Myelosuppression, alopecia"]
+    objective: "Bleomycin makes free radicals that break DNA and causes pulmonary fibrosis and skin hyperpigmentation."
     src: { page: 444, quote: "Bleomycin Generates free radicals → DNA strand breaks Testicular cancer, Hodgkin lymphoma Pulmonary fibrosis, skin hyperpigmentation" }
     status: unverified
   # ---------- p444: Antimetabolites ----------
@@ -941,11 +1028,15 @@ items:
       - Allopurinol causes autoimmune destruction of marrow precursors
     answer: 1
     why:
-      - "HGPRT activates 6-MP; allopurinol does not act on it."
+      - "HGPRT activates 6-MP, and allopurinol does not act on it; the interaction is at the inactivating enzyme."
       - "Right. 6-MP is inactivated by xanthine oxidase and thiopurine S-methyltransferase; allopurinol (or febuxostat) blocks xanthine oxidase → ↑ 6-MP toxicity (myelosuppression)."
       - "Inducing the enzyme would lower 6-MP levels, not raise toxicity."
-      - "Dihydrofolate reductase is the target of methotrexate."
-      - "The drop is a dose effect of 6-MP, not autoimmunity."
+      - "Dihydrofolate reductase is the target of methotrexate; allopurinol does not inhibit it."
+      - "The cytopenias are a dose effect of excess 6-MP, not autoimmune destruction of marrow precursors."
+    explanation:
+      - "**6-MP is activated by HGPRT** and **inactivated by thiopurine S-methyltransferase and xanthine oxidase** (p444). **Allopurinol (or febuxostat) inhibits xanthine oxidase**, so 6-MP is not broken down, its level rises and so does its toxicity: **myelosuppression**, as in this boy's leukopenia and thrombocytopenia (p444)."
+      - "So when allopurinol is added, the 6-MP (or azathioprine, which is converted to 6-MP) dose must be cut."
+    objective: "Allopurinol blocks xanthine oxidase, which inactivates 6-MP, so the combination raises 6-MP levels and causes myelosuppression."
     src: { page: 444, quote: "xanthine oxidase (↑ toxicity with allopurinol or febuxostat)" }
     status: unverified
   - id: heme.L05.068
@@ -963,11 +1054,15 @@ items:
       - Xanthine oxidase
     answer: 2
     why:
-      - "Methotrexate inhibits dihydrofolate reductase."
-      - "5-FU (as 5-FdUMP) inhibits thymidylate synthase."
+      - "Dihydrofolate reductase is the target of methotrexate, which is not used to raise fetal hemoglobin."
+      - "Thymidylate synthase is inhibited by 5-FU (as 5-FdUMP), a colon cancer drug, not a sickle cell drug."
       - "Right. Hydroxyurea inhibits ribonucleotide reductase → ↓ DNA synthesis; it is used in sickle cell disease because it ↑ HbF. Watch for severe myelosuppression and megaloblastic anemia."
-      - "Etoposide and anthracyclines inhibit topoisomerase II."
-      - "Allopurinol inhibits xanthine oxidase."
+      - "Topoisomerase II is inhibited by etoposide and anthracyclines, which are not used in sickle cell disease."
+      - "Xanthine oxidase is inhibited by allopurinol, which lowers uric acid but does not raise fetal hemoglobin."
+    explanation:
+      - "The daily oral drug that **↑ HbF** in **sickle cell disease** is **hydroxyurea**. It **inhibits ribonucleotide reductase → ↓ DNA synthesis**; it is also used in myeloproliferative disorders such as CML and polycythemia vera, and its adverse effects are **severe myelosuppression and megaloblastic anemia** (p444)."
+      - "More HbF in each red cell dilutes HbS and slows its polymerization, so crises become less frequent."
+    objective: "Hydroxyurea inhibits ribonucleotide reductase and is used in sickle cell disease because it raises HbF."
     src: { page: 444, quote: "Hydroxyurea Inhibits ribonucleotide reductase → ↓ DNA synthesis" }
     status: unverified
   # ---------- p445: Alkylating agents ----------
@@ -1033,11 +1128,22 @@ items:
       - Rasburicase
     answer: 3
     why:
-      - "Leucovorin rescues methotrexate myelosuppression."
-      - "Amifostine prevents platinum nephrotoxicity."
-      - "Dexrazoxane prevents anthracycline cardiotoxicity."
+      - "Leucovorin rescues the marrow from methotrexate; it does not protect the bladder from cyclophosphamide."
+      - "Amifostine prevents platinum nephrotoxicity; it does not bind acrolein in the bladder."
+      - "Dexrazoxane, an iron chelator, prevents anthracycline cardiotoxicity, not hemorrhagic cystitis."
       - "Right. Mesna is a sulfhydryl compound that binds acrolein, the toxic metabolite of cyclophosphamide and ifosfamide that causes hemorrhagic cystitis."
-      - "Rasburicase treats tumor lysis syndrome."
+      - "Rasburicase breaks down uric acid in tumor lysis syndrome; it does not protect the bladder."
+    explanation:
+      - "**Cyclophosphamide** (used in rheumatic disease such as SLE) causes **hemorrhagic cystitis** and bladder cancer (p445). Its toxic metabolite **acrolein** is excreted in urine and injures the bladder lining. **Mesna**, a **sulfhydryl compound that binds acrolein**, prevents it (p445, p447)."
+      - table:
+          columns: ["Protective drug", "Prevents"]
+          rows:
+            - ["**Mesna**", "**Hemorrhagic cystitis** (cyclophosphamide, ifosfamide)"]
+            - ["Amifostine", "Nephrotoxicity (platinum compounds)"]
+            - ["Dexrazoxane", "Cardiotoxicity (anthracyclines)"]
+            - ["Leucovorin", "Myelosuppression (methotrexate)"]
+            - ["Rasburicase", "Tumor lysis syndrome"]
+    objective: "Mesna binds acrolein, the cyclophosphamide/ifosfamide metabolite that causes hemorrhagic cystitis, and is given with each dose."
     src: { page: 445, quote: "hemorrhagic cystitis and bladder cancer (prevent with mesna)" }
     status: unverified
   # ---------- p445: Platinum compounds ----------
@@ -1089,6 +1195,10 @@ items:
       - "Dexrazoxane, an iron chelator, prevents anthracycline cardiotoxicity."
       - "Leucovorin rescues the bone marrow from methotrexate and enhances 5-FU."
       - "Rasburicase breaks down uric acid in tumor lysis syndrome; it does not prevent platinum nephrotoxicity."
+    explanation:
+      - "A drug that **cross-links DNA** used for **bladder cancer**, with **ototoxicity** and **nephrotoxicity**, is a **platinum compound** such as cisplatin (p445). Glucosuria with normal blood glucose plus low phosphate is proximal tubule damage: **Fanconi syndrome**, which the book names as platinum nephrotoxicity (p445)."
+      - "**Amifostine**, a **free radical scavenger**, prevents platinum nephrotoxicity (p445, p447). It does not prevent the hearing loss, which is often permanent."
+    objective: "Platinum compounds cause nephrotoxicity (eg, Fanconi syndrome) and ototoxicity; amifostine prevents the nephrotoxicity."
     src: { page: 445, quote: "Nephrotoxicity (eg, Fanconi syndrome; prevent with amifostine), peripheral neuropathy, ototoxicity." }
     status: unverified
   # ---------- p445: Microtubule inhibitors ----------
@@ -1138,9 +1248,13 @@ items:
     why:
       - "Right. Vincristine binds β-tubulin and blocks polymerization; it 'crisps the nerves' (axonal neuropathy) and causes constipation including ileus, with little marrow effect."
       - "Taxanes cause neuropathy too, but they are not ALL drugs and they cause myelosuppression."
-      - "Methotrexate causes myelosuppression and mucositis, not ileus."
+      - "Methotrexate inhibits dihydrofolate reductase and causes myelosuppression and mucositis, not neuropathy with ileus."
       - "Cyclophosphamide causes myelosuppression and hemorrhagic cystitis."
-      - "Irinotecan causes diarrhea and severe myelosuppression."
+      - "Irinotecan inhibits topoisomerase I and causes diarrhea and severe myelosuppression, not foot drop and ileus."
+    explanation:
+      - "Foot drop, absent ankle reflexes and **no stool for 5 days with distension** in a child on ALL induction, with **little marrow effect**, is **vincristine** toxicity: it \"crisps the nerves\" (axonal neuropathy) and causes **constipation, including ileus** (p445)."
+      - "Vinca alkaloids **bind β-tubulin and inhibit its polymerization into microtubules**, so the mitotic spindle cannot form (p445). The sister drug vinblastine \"blasts the marrow\" instead (p445)."
+    objective: "Vincristine binds β-tubulin and blocks microtubule polymerization; it causes neuropathy and constipation or ileus with little myelosuppression."
     src: { page: 445, quote: "Bind β-tubulin and inhibit its polymerization into microtubules → prevent mitotic spindle formation" }
     status: unverified
   # ---------- p445: Topoisomerase inhibitors ----------
@@ -1182,7 +1296,16 @@ items:
       - "Thymidylate synthase is inhibited by 5-FU (via 5-FdUMP); the book lists its toxicity as myelosuppression and hand-foot syndrome, which he does not have."
       - "Dihydrofolate reductase is inhibited by methotrexate, which is not in his regimen; leucovorin is a tetrahydrofolate precursor that enhances 5-FU."
       - "Topoisomerase II is inhibited by etoposide and teniposide, which cause myelosuppression and alopecia."
-      - "Ribonucleotide reductase is inhibited by hydroxyurea."
+      - "Ribonucleotide reductase is inhibited by hydroxyurea, which is not part of his colon cancer regimen."
+    explanation:
+      - "His regimen has three drugs, and the side-effect profile picks the culprit. **Irinotecan inhibits topoisomerase I** (\"-tecone\") and causes **severe myelosuppression and diarrhea** (p445). 5-FU also causes myelosuppression, but its signature is **hand-foot syndrome** (palmar-plantar erythrodysesthesia), which he does not have (p444). Leucovorin only enhances 5-FU (p444)."
+      - table:
+          columns: ["Drug", "Target", "Key toxicity"]
+          rows:
+            - ["**Irinotecan, topotecan**", "**Topoisomerase I**", "**Severe myelosuppression, diarrhea**"]
+            - ["Etoposide, teniposide", "Topoisomerase II", "Myelosuppression, alopecia"]
+            - ["5-FU", "Thymidylate synthase", "Myelosuppression, hand-foot syndrome"]
+    objective: "Irinotecan inhibits topoisomerase I and causes severe diarrhea and myelosuppression."
     src: { page: 445, quote: "Irinotecan, topotecan Inhibit topoisomerase I “-tecone” Colon, ovarian, small cell lung cancer Severe myelosuppression, diarrhea" }
     status: unverified
     tags: [high-yield]
@@ -1231,8 +1354,12 @@ items:
       - "If it were an antagonist everywhere, it would not stimulate the endometrium."
       - "Right. Tamoxifen is a SERM: antagonist in breast, partial agonist in endometrium and bone, which raises the risk of endometrial cancer and uterine sarcoma."
       - "Aromatase inhibitors lower estrogen and do not stimulate the endometrium."
-      - "HER2 is the target of trastuzumab."
-      - "A progestin would protect the endometrium."
+      - "HER2 is the target of trastuzumab, a breast cancer antibody that causes cardiotoxicity, not endometrial cancer."
+      - "A progestin opposes estrogen in the endometrium and would protect it, not cause adenocarcinoma."
+    explanation:
+      - "The drug is **tamoxifen**, a **selective estrogen receptor modulator** (SERM). It is an **antagonist in breast tissue** (which is why it treats ER⊕ breast cancer) but a **partial agonist in endometrium and bone** (p446)."
+      - "Its estrogen-like action on the endometrium raises the risk of **endometrial cancer and uterine sarcoma**; it also ↑ thromboembolic events and causes hot flashes (p446). Postmenopausal vaginal bleeding on tamoxifen needs endometrial evaluation."
+    objective: "Tamoxifen blocks estrogen in breast but is a partial agonist in endometrium, raising the risk of endometrial cancer."
     src: { page: 446, quote: "antagonist in breast tissue, partial agonist in endometrium and bone" }
     status: unverified
   # ---------- p446: Anticancer monoclonal antibodies ----------
@@ -1333,11 +1460,21 @@ items:
       - EGFR blockade in the gut epithelium
     answer: 1
     why:
-      - "Checkpoint inhibitors are not directly cytotoxic."
+      - "Checkpoint inhibitors are not directly cytotoxic; they act by releasing T cells, which then attack the thyroid."
       - "Right. Nivolumab blocks PD-1, and checkpoint blockade ↑ the risk of autoimmunity (endocrinopathies, enterocolitis, hepatitis, pneumonitis, dermatitis)."
-      - "CD20 is the target of rituximab."
-      - "VEGF is the target of bevacizumab."
+      - "Depleting CD20⊕ B cells is how rituximab works; nivolumab targets PD-1 on T cells."
+      - "VEGF blockade is bevacizumab, which causes bleeding, clots and poor wound healing, not hypothyroidism."
       - "EGFR blockade (cetuximab) causes rash and diarrhea, but not hypothyroidism."
+    explanation:
+      - "**Nivolumab** blocks **PD-1**, an immune checkpoint that normally keeps T cells in check. Releasing the brake lets T cells attack the tumor, and also the body's own tissues: checkpoint inhibitors **↑ the risk of autoimmunity** (eg, dermatitis, **enterocolitis**, hepatitis, pneumonitis, **endocrinopathies**) (p446)."
+      - "Here that means **autoimmune hypothyroidism** (high TSH, low free T4) and **colitis** (watery diarrhea)."
+      - table:
+          columns: ["Checkpoint target", "Drugs"]
+          rows:
+            - ["PD-1", "Pembrolizumab, nivolumab, cemiplimab"]
+            - ["PD-L1", "Atezolizumab, durvalumab, avelumab"]
+            - ["CTLA-4", "Ipilimumab"]
+    objective: "PD-1 inhibitors such as nivolumab release T-cell brakes and cause autoimmune adverse effects, eg, thyroiditis and colitis."
     src: { page: 446, quote: "Pembrolizumab, nivolumab, cemiplimab PD-1" }
     status: unverified
   - id: heme.L05.094
@@ -1355,11 +1492,14 @@ items:
       - Complement deficiency
     answer: 1
     why:
-      - "The book attributes the reaction to cytokine release, not IgE."
+      - "The book attributes rituximab's infusion reaction to cytokine release after it binds B cells, not to IgE."
       - "Right. Rituximab targets CD20, and its infusion reaction is due to cytokine release following its interaction with its target on B cells."
       - "Tumor lysis causes electrolyte and kidney problems, typically after days, not rigors in minutes."
-      - "That is HIT type 2, with heparin."
+      - "Antibodies against heparin-PF4 cause HIT type 2, which needs heparin and gives thrombosis, not rigors."
       - "Rituximab uses complement; it does not cause complement deficiency reactions."
+    explanation:
+      - "**Rituximab** targets **CD20** on B cells (non-Hodgkin lymphoma, CLL and others). Its key adverse effect is an **infusion reaction due to cytokine release following interaction of rituximab with its target on B cells** (p446): fever, rigors, flushing and hypotension early in the first infusion."
+    objective: "Rituximab (anti-CD20) causes infusion reactions from cytokine release after it binds B cells."
     src: { page: 446, quote: "Infusion reaction due to cytokine release following interaction of rituximab with its target on B cells" }
     status: unverified
   # ---------- p447: Anticancer small molecule inhibitors ----------
@@ -1424,11 +1564,15 @@ items:
       - Poly(ADP-ribose) polymerase
     answer: 1
     why:
-      - "Imatinib targets BCR-ABL in CML, ALL and GISTs."
+      - "BCR-ABL is the imatinib target in CML, ALL and GISTs; imatinib does not cause misfolded proteins to pile up."
       - "Right. Bortezomib (and ixazomib, carfilzomib) inhibits the proteasome → abnormal proteins accumulate → G2-M arrest and apoptosis; it is used in multiple myeloma and causes herpes zoster reactivation (↓ cell-mediated immunity)."
-      - "Ruxolitinib targets JAK1/2 in polycythemia vera."
-      - "Vemurafenib targets BRAF in melanoma."
+      - "JAK1/2 is the ruxolitinib target in polycythemia vera, not a drug used for multiple myeloma."
+      - "BRAF is the vemurafenib target in melanoma, not a myeloma drug that causes protein accumulation."
       - "Olaparib targets PARP in breast, ovarian, pancreatic and prostate cancer."
+    explanation:
+      - "Bone pain, anemia, hypercalcemia, an M spike and clonal marrow plasma cells mean **multiple myeloma**. Plasma cells make huge amounts of protein and depend on the **proteasome** to clear misfolded ones. **Bortezomib** (ixazomib, carfilzomib) **inhibits the proteasome**, so abnormal proteins accumulate, the cell arrests at G2-M and undergoes **apoptosis** (p447)."
+      - "Its adverse effects are peripheral neuropathy and **herpes zoster reactivation**, because it ↓ T-cell activation and cell-mediated immunity (p447), which explains the dermatomal vesicular rash."
+    objective: "Proteasome inhibitors such as bortezomib treat multiple myeloma and cause neuropathy and herpes zoster reactivation."
     src: { page: 447, quote: "Multiple myeloma, mantle cell lymphoma Peripheral neuropathy, herpes zoster reactivation" }
     status: unverified
   # ---------- p447: Chemotoxicity amelioration ----------
@@ -1483,8 +1627,18 @@ items:
       - "Amifostine, a free radical scavenger, protects against platinum nephrotoxicity."
       - "Dexrazoxane, an iron chelator, protects against anthracycline cardiotoxicity."
       - "Right. Leucovorin (folinic acid) is a tetrahydrofolate precursor, so it supplies folate past the blocked dihydrofolate reductase: the leucovorin rescue of methotrexate myelosuppression."
-      - "Mesna binds acrolein from cyclophosphamide and ifosfamide."
-      - "Rasburicase treats tumor lysis syndrome."
+      - "Mesna is the sulfhydryl that binds acrolein from cyclophosphamide and ifosfamide; it does not protect against methotrexate."
+      - "Rasburicase is a recombinant uricase for tumor lysis syndrome; it does not rescue cells from methotrexate."
+    explanation:
+      - "**Methotrexate** is a folic acid analog that **competitively inhibits dihydrofolate reductase**, so cells cannot make tetrahydrofolate, ↓ dTMP and ↓ DNA synthesis (p444). **Leucovorin (folinic acid)** is a **tetrahydrofolate precursor**: it enters the folate pathway past the blocked enzyme and rescues normal marrow and mucosa, the **leucovorin \"rescue\"** (p447)."
+      - table:
+          columns: ["Protective drug", "Mechanism", "Protects against"]
+          rows:
+            - ["**Leucovorin**", "**Tetrahydrofolate precursor**", "**Methotrexate myelosuppression**"]
+            - ["Amifostine", "Free radical scavenger", "Platinum nephrotoxicity"]
+            - ["Dexrazoxane", "Iron chelator", "Anthracycline cardiotoxicity"]
+            - ["Mesna", "Binds acrolein", "Hemorrhagic cystitis"]
+    objective: "Leucovorin (folinic acid) is a tetrahydrofolate precursor that bypasses dihydrofolate reductase to rescue normal cells from methotrexate."
     src: { page: 447, quote: "Leucovorin (folinic acid) Tetrahydrofolate precursor Myelosuppression from methotrexate (leucovorin “rescue”)" }
     status: unverified
   # ---------- p448: Key chemotoxicities ----------
@@ -1527,9 +1681,21 @@ items:
     answer: 0
     why:
       - "Right. Doxorubicin, daunorubicin and trastuzumab are the key causes of cardiotoxicity."
-      - "Vincristine's key toxicity is peripheral neuropathy."
-      - "Bleomycin (and busulfan) cause pulmonary fibrosis."
+      - "Vincristine's key toxicity is peripheral neuropathy, not the dilated cardiomyopathy seen here."
+      - "Bleomycin (with busulfan) is the key cause of pulmonary fibrosis, not heart failure."
       - "Cisplatin (and carboplatin) cause ototoxicity and nephrotoxicity."
-      - "Cyclophosphamide causes hemorrhagic cystitis."
+      - "Cyclophosphamide's key toxicity is hemorrhagic cystitis, not dilated cardiomyopathy."
+    explanation:
+      - "Exertional dyspnea, orthopnea, edema and a **dilated left ventricle with low ejection fraction** after **doxorubicin and trastuzumab** is chemotherapy **cardiotoxicity**. First Aid's key chemotoxicities pair **Doxorubicin, Daunorubicin → cardiotoxicity** and **Trastuzumab → cardiotoxicity** (p448)."
+      - "Anthracycline cardiomyopathy is often **irreversible** (prevent with dexrazoxane) (p444), while trastuzumab's is **often reversible** (p446)."
+      - table:
+          columns: ["Drug", "Key toxicity"]
+          rows:
+            - ["**Doxorubicin, daunorubicin, trastuzumab**", "**Cardiotoxicity**"]
+            - ["Bleomycin, busulfan", "Pulmonary fibrosis"]
+            - ["Cisplatin, carboplatin", "Nephrotoxicity, ototoxicity"]
+            - ["Vincristine", "Peripheral neuropathy"]
+            - ["Cyclophosphamide", "Hemorrhagic cystitis"]
+    objective: "Doxorubicin, daunorubicin and trastuzumab share cardiotoxicity (dilated cardiomyopathy)."
     src: { page: 448, quote: "Doxorubicin, Daunorubicin cardiotoxicity; Trastuzumab cardiotoxicity" }
     status: unverified

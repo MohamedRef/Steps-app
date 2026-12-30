@@ -57,11 +57,15 @@ items:
       - Natural killer cell
     answer: 1
     why:
-      - "Reticulocytes come from the erythroblast line."
+      - "Reticulocytes come from the erythroblast line; erythroblasts do not shed cytoplasmic fragments into sinusoids."
       - "Right. The megakaryoblast matures into the megakaryocyte, whose cytoplasmic fragments are platelets."
-      - "Monocytes come from the monoblast."
-      - "Bands come from the myeloblast (granulocytopoiesis)."
-      - "NK cells come from the lymphoid stem cell."
+      - "Monocytes come from the monoblast, a myeloid precursor that divides normally rather than becoming polyploid."
+      - "Bands come from the myeloblast (granulocytopoiesis); myeloblasts do not shed cytoplasmic fragments."
+      - "NK cells come from the lymphoid stem cell, not from a polyploid giant cell in the marrow."
+    explanation:
+      - "The cell described is the **megakaryocyte**: it copies its DNA without dividing (so it becomes huge and polyploid) and **sheds cytoplasmic fragments** into the marrow sinusoids. Those fragments are **platelets**: small, **anucleate** pieces of megakaryocyte cytoplasm (p412, p413)."
+      - "On the hematopoiesis chart, the myeloid stem cell gives **megakaryoblast → megakaryocyte → platelets** (thrombopoiesis), next to the erythroblast, myeloblast and monoblast lines (p412)."
+    objective: "Platelets are anucleate cytoplasmic fragments shed by marrow megakaryocytes (megakaryoblast → megakaryocyte → platelets)."
     src: { page: 412, quote: "Erythrocyte Platelets Megakaryocyte Megakaryoblast" }
     status: unverified
   # ---------- p412: neutrophils ----------
@@ -151,8 +155,17 @@ items:
       - "Infection gives a left shift with toxic granulation and Döhle bodies, but not nucleated RBCs."
       - "B12 deficiency gives hypersegmented neutrophils (5-6+ lobes), not a leukoerythroblastic picture."
       - "Right. A left shift with immature RBCs is a leukoerythroblastic reaction, which suggests marrow infiltration (metastasis, myelofibrosis)."
-      - "Demargination raises mature neutrophils, without immature red cells."
+      - "Glucocorticoid demargination raises mature neutrophils only; it does not bring myelocytes or nucleated RBCs into the blood."
       - "Iron deficiency does not release immature white or red cells into the blood."
+    explanation:
+      - "Immature white cells (myelocytes, metamyelocytes) plus **nucleated red cells** in the blood is a **leukoerythroblastic reaction**: a left shift accompanied by immature RBCs. First Aid says it **suggests bone marrow infiltration**, eg, myelofibrosis or **metastasis** (p412). With a history of breast cancer, back pain and cytopenias, marrow metastasis fits: tumor crowds the marrow and pushes immature cells out."
+      - table:
+          columns: ["Smear finding", "Points to"]
+          rows:
+            - ["Left shift, toxic granulation, Döhle bodies", "Infection or inflammation"]
+            - ["**Left shift + immature RBCs**", "**Marrow infiltration** (metastasis, myelofibrosis)"]
+            - ["Hypersegmented neutrophils (5-6+ lobes)", "Vitamin B12 or folate deficiency"]
+    objective: "A leukoerythroblastic smear (left shift plus nucleated RBCs) suggests marrow infiltration such as metastatic cancer or myelofibrosis."
     src: { page: 412, quote: "Leukoerythroblastic reaction—left shift accompanied by immature RBCs. Suggests bone marrow infiltration (eg, myelofibrosis, metastasis)." }
     status: unverified
   # ---------- p413: erythrocytes ----------
@@ -229,7 +242,11 @@ items:
       - "Right. RBCs are anucleate and lack organelles, so with no mitochondria they rely on glucose: 90% through glycolysis and 10% through the HMP shunt."
       - "The biconcave shape is for a large surface area-to-volume ratio and gas exchange."
       - "Residual ribosomal RNA is in reticulocytes (polychromasia), not mature RBCs."
-      - "The life span does not explain the energy source."
+      - "A 120-day life span is a fact about RBC turnover; it says nothing about why the cell cannot use oxidative phosphorylation."
+    explanation:
+      - "Mature red cells are **anucleate and lack organelles** (p413). With **no mitochondria** they cannot run oxidative phosphorylation, so their only energy source is **glucose: 90% through glycolysis, 10% through the HMP shunt** (p413)."
+      - "That is why an HMP shunt enzyme defect (G6PD deficiency, here unmasked by an antimalarial) leaves RBCs unable to make enough NADPH to handle oxidant stress, and they hemolyze."
+    objective: "Red cells lack mitochondria and other organelles, so they depend on glucose: 90% glycolysis and 10% HMP shunt."
     src: { page: 413, quote: "Anucleate and lack organelles" }
     status: unverified
   # ---------- p413: thrombocytes ----------
@@ -320,6 +337,16 @@ items:
       - "ADP from dense granules activates platelets, but the receptor that binds fibrinogen is GpIIb/IIIa."
       - "Platelet factor 4 is an α-granule content, not a surface receptor for fibrinogen."
       - "Thrombopoietin stimulates megakaryocyte proliferation; it does not mediate aggregation."
+    explanation:
+      - "Platelets use two receptors in sequence. **GpIb** binds vWF for **adhesion** to the injured vessel; then ADP acting on **P2Y12** induces **GpIIb/IIIa**, the **fibrinogen receptor**, and fibrinogen bridges neighbouring platelets: **aggregation**, the final common step (p413, p417)."
+      - "The IV drugs that block this step are eptifibatide and tirofiban (and abciximab), used in unstable angina and percutaneous coronary intervention (p442)."
+      - table:
+          columns: ["Platelet receptor", "Binds", "Step"]
+          rows:
+            - ["GpIb", "vWF", "Adhesion"]
+            - ["P2Y12", "ADP", "Activation (induces GpIIb/IIIa)"]
+            - ["**GpIIb/IIIa**", "**Fibrinogen**", "**Aggregation**"]
+    objective: "GpIIb/IIIa is the platelet fibrinogen receptor that mediates aggregation; IV eptifibatide and tirofiban block it."
     src: { page: 413, quote: "Fibrinogen receptor: GpIIb/IIIa." }
     status: unverified
   # ---------- p413: monocytes ----------
@@ -358,6 +385,17 @@ items:
       - "A bilobed nucleus with uniform eosinophilic granules is an eosinophil."
       - "A multilobed nucleus is a neutrophil, the acute inflammatory cell."
       - "Dense basophilic granules hiding the nucleus describe a basophil."
+    explanation:
+      - "Granulomas (eg, TB) are built by **macrophages**, which may **fuse to form giant cells** (p413). Macrophages **differentiate from circulating blood monocytes** (p413), so the question asks what a **monocyte** looks like on a smear: a **large, kidney-shaped nucleus** and **extensive \"frosted glass\" cytoplasm** (p413)."
+      - table:
+          columns: ["Smear appearance", "Cell"]
+          rows:
+            - ["**Kidney-shaped nucleus, frosted-glass cytoplasm**", "**Monocyte**"]
+            - ["Multilobed nucleus", "Neutrophil"]
+            - ["Bilobed nucleus, uniform pink granules", "Eosinophil"]
+            - ["Dense dark granules hiding the nucleus", "Basophil"]
+            - ["Eccentric nucleus, clock-face chromatin", "Plasma cell"]
+    objective: "Granuloma giant cells are fused macrophages derived from blood monocytes, which have a kidney-shaped nucleus and frosted-glass cytoplasm."
     src: { page: 413, quote: "Large, kidney-shaped nucleus A . Extensive “frosted glass” cytoplasm." }
     status: unverified
   # ---------- p413: macrophages ----------
@@ -430,10 +468,13 @@ items:
     answer: 0
     why:
       - "Right. Lipid A of the LPS of gram-negative bacteria binds CD14 on macrophages and initiates septic shock."
-      - "CD20 is a B-cell marker."
-      - "CD56 is an NK-cell marker."
-      - "GpIb is the platelet vWF receptor."
+      - "CD20 is a B-cell marker (the rituximab target); it does not recognize bacterial LPS."
+      - "CD56 marks NK cells, which kill cells lacking MHC class I; it is not a receptor for LPS."
+      - "GpIb is the platelet receptor for vWF, used in adhesion, not a macrophage receptor for LPS."
       - "MHC I presents endogenous antigen to CD8 T cells; it is not the LPS receptor."
+    explanation:
+      - "E coli is gram negative, and its outer membrane carries **LPS (endotoxin)**. **Lipid A from bacterial LPS binds CD14 on macrophages** to initiate **septic shock** (p413): the activated macrophages release the cytokines that cause fever, vasodilation and hypotension."
+    objective: "Lipid A of gram-negative LPS binds CD14 on macrophages, triggering the cytokine release of septic shock."
     src: { page: 413, quote: "Lipid A from bacterial LPS binds CD14 on macrophages to initiate septic shock." }
     status: unverified
   # ---------- p414: dendritic cells ----------
@@ -473,11 +514,15 @@ items:
       - Mast cell degranulation after IgE cross-linking
     answer: 1
     why:
-      - "MHC II presents to CD4 T cells, not CD8 T cells."
+      - "Macrophage MHC II presentation activates CD4 helper T cells; the stem's effector cells are CD8 T cells, which need MHC I."
       - "Right. Dendritic cells can present exogenous (engulfed) antigen on MHC class I to CD8 T cells: cross-presentation."
-      - "B cells present on MHC II to helper T cells."
-      - "NK cells kill cells lacking MHC I; they do not prime CD8 T cells."
-      - "Mast cell degranulation is a type I hypersensitivity event."
+      - "B-cell MHC II presentation activates helper T cells, not the CD8 cytotoxic T cells found in the wart."
+      - "NK cells kill cells that lack MHC I; they are innate killers and do not prime CD8 T cells in the lymph node."
+      - "IgE cross-linking on mast cells drives type I hypersensitivity, not priming of virus-specific CD8 T cells."
+    explanation:
+      - "CD8 T cells recognize antigen on **MHC class I**, which normally shows proteins made inside the presenting cell. Here the virus infects only keratinocytes, so the skin antigen-presenting cells that reached the lymph node were **not infected**: they engulfed the viral protein from outside."
+      - "**Dendritic cells can present exogenous antigens on MHC class I (cross-presentation)** (p414), so they can prime CD8 T cells against viruses that never infect them. Dendritic cells are the link between innate and adaptive immunity (p414)."
+    objective: "Dendritic cells can cross-present engulfed (exogenous) antigen on MHC class I to prime CD8 cytotoxic T cells."
     src: { page: 414, quote: "Can present exogenous antigens on MHC class I (cross-presentation)." }
     status: unverified
   # ---------- p414: eosinophils ----------
@@ -555,9 +600,13 @@ items:
     why:
       - "Histaminase breaks down histamine; it is not the helminthotoxin."
       - "Right. This is a tissue-invading helminth (Strongyloides) with eosinophilia; eosinophils defend against helminths with major basic protein (MBP), their helminthotoxin."
-      - "Myeloperoxidase is in neutrophil azurophilic granules."
-      - "Heparin is in basophil and mast cell granules."
-      - "Tryptase is released by mast cells."
+      - "Myeloperoxidase is in neutrophil azurophilic granules, used against bacteria, not the eosinophil helminthotoxin."
+      - "Heparin is an anticoagulant in basophil and mast cell granules; it does not kill helminths."
+      - "Tryptase is a mast cell product (raised in mastocytosis), not the eosinophil toxin against worms."
+    explanation:
+      - "Rhabditiform larvae in stool, eosinophilia, abdominal symptoms, cough and a creeping buttock rash point to **Strongyloides**, a tissue-invading helminth. Eosinophils **defend against helminthic infections** and produce **major basic protein (MBP), a helminthotoxin** (p414)."
+      - "Eosinophils also make histaminase, eosinophil cationic protein, eosinophil-derived neurotoxin and IL-5 (p414), but the book names MBP as the toxin against helminths. Parasites are the first cause in **PACMAN Eats** (p414)."
+    objective: "Eosinophils kill helminths with major basic protein, their helminthotoxin."
     src: { page: 414, quote: "major basic protein (MBP, a helminthotoxin)" }
     status: unverified
   # ---------- p414: basophils ----------
@@ -605,8 +654,20 @@ items:
       - "Major basic protein and eosinophil cationic protein are eosinophil products; eosinophils have pink granules of uniform size."
       - "Right. The cells are basophils, whose rise (basophilia) can be a sign of a myeloproliferative disorder, particularly CML, as here. Their densely basophilic granules hold heparin (anticoagulant) and histamine (vasodilator)."
       - "Myeloperoxidase and acid phosphatase are in the azurophilic granules (lysosomes) of neutrophils."
-      - "LAP and lactoferrin are in the specific granules of neutrophils."
-      - "Perforin and granzymes are in the lytic granules of NK cells."
+      - "LAP and lactoferrin sit in neutrophil specific granules; neutrophils have a multilobed nucleus, not dark granules hiding it."
+      - "Perforin and granzymes are in the lytic granules of NK cells, which are large lymphocytes, not dark-granuled cells."
+    explanation:
+      - "Massive splenomegaly and a very high white count with neutrophils at **all stages of maturation** suggest **CML**. The extra cells with **dense dark purple granules that hide the nucleus** are **basophils**. Basophilia is uncommon but can be a sign of myeloproliferative disorders, **particularly CML** (p414)."
+      - "Basophil granules contain **heparin (anticoagulant) and histamine (vasodilator)**; leukotrienes are made on demand, not stored (p414)."
+      - table:
+          columns: ["Cell", "Granule contents"]
+          rows:
+            - ["**Basophil**", "**Heparin, histamine**"]
+            - ["Eosinophil", "Major basic protein, eosinophil cationic protein"]
+            - ["Neutrophil (azurophilic)", "Myeloperoxidase, acid phosphatase"]
+            - ["Neutrophil (specific)", "LAP, lactoferrin, lysozyme"]
+            - ["NK cell", "Perforin, granzymes"]
+    objective: "Basophilia suggests a myeloproliferative disorder, particularly CML; basophil granules store heparin and histamine."
     src: { page: 414, quote: "Densely basophilic granules A contain heparin (anticoagulant) and histamine (vasodilator). Leukotrienes synthesized and released on demand. Basophilic—stains readily with basic stains. Basophilia is uncommon, but can be a sign of myeloproliferative disorders, particularly CML." }
     status: unverified
     tags: [high-yield]
@@ -708,9 +769,13 @@ items:
     why:
       - "JAK2 mutations drive other myeloproliferative neoplasms; First Aid ties mastocytosis to c-KIT."
       - "Right. Mastocytosis (mast cell proliferation in skin and organs) is associated with c-KIT mutations and ↑ serum tryptase; ↑ histamine gives flushing, pruritus, hypotension, diarrhea and peptic ulcer disease."
-      - "BCR-ABL is the fusion of CML."
-      - "BRAF is not the mutation tied to mastocytosis."
-      - "RET is the gene of MEN 2 and medullary thyroid cancer."
+      - "BCR-ABL is the fusion gene of CML, which gives leukocytosis, not mast cell skin lesions and raised tryptase."
+      - "BRAF mutations are tied to melanoma and other tumors, not to mast cell proliferation with raised tryptase."
+      - "RET is the gene of MEN 2 and medullary thyroid cancer, not of mast cell proliferation."
+    explanation:
+      - "Skin macules that **urticate when stroked**, flushing, diarrhea, peptic ulcer and **raised serum tryptase** describe **mastocytosis**: proliferation of mast cells in skin and/or other organs, **associated with c-KIT mutations and ↑ serum tryptase** (p414)."
+      - "The symptoms come from **↑ histamine**: flushing, pruritus, hypotension, abdominal pain, diarrhea and **peptic ulcer disease** (p414). Histamine also drives gastric acid secretion, which explains the duodenal ulcer."
+    objective: "Mastocytosis is associated with c-KIT mutations and high serum tryptase; histamine excess causes flushing, diarrhea and peptic ulcers."
     src: { page: 414, quote: "Mastocytosis—rare; proliferation of mast cells in skin and/or extracutaneous organs. Associated with c-KIT mutations and ↑ serum tryptase." }
     status: unverified
   - id: heme.L02.048
@@ -729,11 +794,14 @@ items:
       - Delayed T-cell-mediated hypersensitivity
     answer: 1
     why:
-      - "This is his first exposure, so no drug-specific IgE exists."
+      - "IgE-mediated reactions need prior sensitization, and this is his first exposure, so no drug-specific IgE exists."
       - "Right. Vancomycin, opioids and radiocontrast dye can trigger IgE-independent mast cell degranulation, releasing histamine (flushing, itching)."
-      - "Immune complex disease (type III) takes days, not minutes."
-      - "Hemolysis would cause anemia and dark urine, not flushing."
-      - "Delayed hypersensitivity (type IV) takes 48-72 hours."
+      - "Immune complex (type III) disease needs antibodies and takes days, not 20 minutes on a first dose."
+      - "Complement-mediated hemolysis would give anemia and dark urine, not flushing and itching of the upper body."
+      - "Delayed (type IV) hypersensitivity is T-cell mediated and appears after 48-72 hours, not 20 minutes."
+    explanation:
+      - "Flushing and itching of the face, neck and upper trunk minutes into a **first** vancomycin infusion is the classic infusion reaction. With no prior exposure there is no IgE, so this is not true allergy: **vancomycin, opioids and radiocontrast dye can elicit IgE-independent mast cell degranulation** (p414), releasing histamine directly."
+    objective: "Vancomycin, opioids and radiocontrast dye trigger IgE-independent mast cell degranulation, so a reaction can occur on first exposure."
     src: { page: 414, quote: "Vancomycin, opioids, and radiocontrast dye can elicit IgE-independent mast cell degranulation." }
     status: unverified
   # ---------- p415: lymphocytes ----------
@@ -774,8 +842,12 @@ items:
       - "Humoral immunity needs B cells (CD19+), which are almost absent."
       - "Cell-mediated adaptive immunity needs T cells (CD3+), which are almost absent."
       - "Right. CD56+ cells are NK cells, which belong to innate immunity; B and T cells mediate adaptive immunity."
-      - "Memory B cells come from B cells, which are missing."
-      - "Helper T cells (CD3+ CD4+) are missing."
+      - "Memory B cells are made from B cells after antigen exposure, and his CD19+ B cells are nearly absent."
+      - "Helper T cells are CD3+ CD4+ T cells, which are almost absent, so they cannot help B cells."
+    explanation:
+      - "Lymphocytes (round, densely staining nucleus, scant pale cytoplasm) include **B cells, T cells and NK cells**. **B and T cells mediate adaptive immunity; NK cells are part of the innate immune response** (p415). CD19 marks B cells, CD3 marks T cells and CD56 marks NK cells (p415)."
+      - "With almost only CD56+ cells left, adaptive immunity (humoral and cell-mediated) is lost, and only **innate NK-cell immunity** remains."
+    objective: "B and T cells mediate adaptive immunity; CD56+ NK cells belong to innate immunity."
     src: { page: 415, quote: "B cells and T cells mediate adaptive immunity. NK cells are part of the innate immune response." }
     status: unverified
   # ---------- p415: natural killer cells ----------
@@ -836,9 +908,13 @@ items:
     why:
       - "Right. NK cells kill cells lacking MHC class I; their lytic granules contain perforin and granzymes, which induce apoptosis."
       - "Histamine and heparin are basophil and mast cell granule contents."
-      - "These are eosinophil products."
-      - "These are neutrophil azurophilic granule contents."
-      - "These are neutrophil specific granule contents."
+      - "Major basic protein and eosinophil cationic protein are eosinophil products aimed at helminths, not virus-infected cells."
+      - "Myeloperoxidase and acid phosphatase are in neutrophil azurophilic granules, used to kill engulfed bacteria."
+      - "Lysozyme and lactoferrin are in neutrophil specific granules, used against bacteria, not to induce apoptosis."
+    explanation:
+      - "Large granular lymphocytes that kill cells which have **downregulated MHC class I** are **NK cells** (p415). Cytotoxic T cells need MHC I to see the virus, so this viral escape trick leaves the cells open to NK killing instead."
+      - "NK cells release **lytic granules containing perforin and granzymes**, which act on target cells to **induce apoptosis** (p415)."
+    objective: "NK cells kill cells lacking MHC class I (eg, virus-infected cells) with perforin and granzymes that induce apoptosis."
     src: { page: 415, quote: "lytic granules (containing perforin and granzymes) that, when released, act on target cells to induce apoptosis." }
     status: unverified
   # ---------- p415: B cells ----------
@@ -879,9 +955,13 @@ items:
     why:
       - "Thymus-matured T cells sit in the paracortex, which is normal here."
       - "Right. B cells originate and mature in the marrow and migrate to lymph node follicles; without them there are no follicles, no plasma cells, and low antibodies."
-      - "NK cells are innate and do not make antibodies."
+      - "NK cells are innate killers of cells lacking MHC I; they do not form follicles or make antibodies."
       - "Mast cells mediate type I hypersensitivity, not antibody production."
-      - "Macrophages do not make immunoglobulins."
+      - "Splenic macrophages clear old red cells; they do not form follicles or make immunoglobulins."
+    explanation:
+      - "**Absent follicles** with a normal paracortex and very low immunoglobulins point to missing **B cells**. B cells **originate and mature in the bone marrow** and **migrate to the follicles of lymph nodes**, the white pulp of the spleen and unencapsulated lymphoid tissue; on meeting antigen they become antibody-making plasma cells (p415)."
+      - "T cells, which mature in the thymus, sit in the paracortex, which is normal here. Recurrent infections with encapsulated bacteria after maternal IgG wanes (around 6 months) fit an antibody defect."
+    objective: "B cells mature in the bone marrow and home to lymph node follicles; absent follicles and low immunoglobulins mean missing B cells."
     src: { page: 415, quote: "Migrate to peripheral lymphoid tissue (follicles of lymph nodes, white pulp of spleen, unencapsulated lymphoid tissue)." }
     status: unverified
   # ---------- p415: T cells ----------
@@ -950,11 +1030,15 @@ items:
       - CD19
     answer: 1
     why:
-      - "MHC I is recognized by CD8 cytotoxic T cells."
+      - "MHC I is recognized by CD8 cytotoxic T cells, while HIV's primary target is the CD4 helper T cell."
       - "Right. CD4+ helper T cells, the primary target of HIV, recognize MHC II (rule of 8: MHC II × CD4 = 8)."
-      - "CD14 is the macrophage LPS receptor."
-      - "CD16 is an Fc receptor on NK cells."
-      - "CD19 is a B-cell marker."
+      - "CD14 is the macrophage receptor for LPS; it is not the molecule CD4 T cells use to recognize antigen."
+      - "CD16 is an Fc receptor on NK cells; T cells do not recognize antigen presented on it."
+      - "CD19 is a B-cell marker, not a molecule that presents antigen to HIV's target cells."
+    explanation:
+      - "**CD4+ helper T cells are the primary target of HIV** (p415); their loss explains Pneumocystis pneumonia after years of untreated infection. Helper T cells **express CD4 and recognize MHC II**, while cytotoxic T cells express CD8 and recognize MHC I (p415)."
+      - "The book's **rule of 8**: MHC II × CD4 = 8; MHC I × CD8 = 8 (p415)."
+    objective: "HIV targets CD4+ helper T cells, which recognize antigen on MHC class II (rule of 8)."
     src: { page: 415, quote: "CD4+ helper T cells are the primary target of HIV." }
     status: unverified
   # ---------- p415: plasma cells ----------
@@ -1002,9 +1086,13 @@ items:
     why:
       - "Lysosomes dominate phagocytes such as macrophages and neutrophils."
       - "Right. Plasma cells make large amounts of antibody, so they have abundant RER and a well-developed Golgi apparatus (the pale perinuclear zone)."
-      - "Smooth ER and lipid droplets mark steroid-making cells."
-      - "Abundant mitochondria are not the plasma cell feature."
-      - "Perforin granules are in NK cells and cytotoxic T cells."
+      - "Smooth ER and lipid droplets mark steroid-making cells such as adrenal cortex cells, not antibody-secreting cells."
+      - "Mitochondria and glycogen suit energy-hungry cells like muscle; the plasma cell's job is protein secretion."
+      - "Perforin granules belong to NK cells and cytotoxic T cells, which kill targets rather than secrete antibody."
+    explanation:
+      - "Bone pain, anemia and hypercalcemia with sheets of cells showing **clock-face chromatin and an eccentric nucleus** is **multiple myeloma**, a plasma cell dyscrasia (p415)."
+      - "Plasma cells **produce large amounts of antibody**, a secreted protein, so they have **abundant RER and a well-developed Golgi apparatus**; the Golgi is the pale perinuclear zone (p415)."
+    objective: "Plasma cells secrete large amounts of antibody, so they have abundant RER and a prominent Golgi (pale perinuclear zone)."
     src: { page: 415, quote: "abundant RER, and well-developed Golgi apparatus" }
     status: unverified
   # ---------- coverage pass 2026-11-05 ----------
