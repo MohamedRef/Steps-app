@@ -27,8 +27,16 @@ pub(super) fn busy() -> bool {
 }
 
 /// Answered, drafted or moved in: there is a place to lose.
-fn touched(p: &super::Paper) -> bool {
+pub(super) fn touched(p: &super::Paper) -> bool {
     p.at > 0 || p.draft.is_some() || p.answers.iter().any(|a| a.chosen.is_some())
+}
+
+/// The paper on hand was submitted: nothing is left to keep, so a waiting
+/// question goes instead of asking about nothing.
+pub(super) fn settle() {
+    if WAITING.peek().is_some() && !busy() {
+        *WAITING.write() = None;
+    }
 }
 
 /// Keep the paper on hand: the left one comes back on screen.
