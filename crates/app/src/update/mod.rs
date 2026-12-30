@@ -76,6 +76,9 @@ use crate::diag::report;
 const RELEASE_KEY: &str = include_str!("../../update-key.pub");
 /// How often a running Steps looks for an update by itself.
 const CHECK_EVERY: Duration = Duration::from_secs(6 * 3600);
+/// A check the network stopped is tried again after this, at the loop's
+/// next step (it wakes every half hour).
+const RETRY_OFFLINE: Duration = Duration::from_secs(25 * 60);
 /// First automatic check after launch: late enough not to slow the start.
 const FIRST_CHECK_AFTER: Duration = Duration::from_secs(20);
 /// Android's background job runs about every four hours
@@ -355,9 +358,14 @@ fn installed_pack_in(dir: &Path, info: &BuildInfo) -> Option<Pack> {
         let _ = fs::remove_file(dir.join(PACK_INFO));
         return recovery::restore_last_good(dir, info);
     };
-    let drop = |why: &str| {
+    // `refuse`: the pack itself is at fault (it doesn't open, or Steps
+    // doesn't start on it), so it is never taken again. A file the disk lost
+    // or tore (power cut mid-write) isn't: the next check fetches it again.
+    let drop = |why: &str, refuse: bool| {
         report!("content pack {why}; using the built-in one");
-        reject(dir, &meta.sha256);
+        if refuse {
+            reject(dir, &meta.sha256);
+        }
         let _ = fs::remove_file(dir.join(PACK_FILE));
         let _ = fs::remove_file(dir.join(PACK_INFO));
         let _ = fs::remove_file(dir.join(PACK_STARTS));
@@ -368,26 +376,26 @@ fn installed_pack_in(dir: &Path, info: &BuildInfo) -> Option<Pack> {
     let starts =
         fs::read_to_string(dir.join(PACK_STARTS)).ok().and_then(|s| s.trim().parse::<u8>().ok()).unwrap_or(0);
     if starts >= MAX_PACK_STARTS {
-        return drop("didn't let Steps start");
+        return drop("didn't let Steps start", true);
     }
     let _ = fs::write(dir.join(PACK_STARTS), (starts + 1).to_string());
     let fits = Version::parse(&meta.version) == Some(info.version) && meta.ui_build == Some(info.build);
     let bytes = match fs::read(dir.join(PACK_FILE)) {
         Ok(bytes) => bytes,
-        Err(_) => return drop("missing on disk"),
+        Err(_) => return drop("missing on disk", false),
     };
     if !sha256_hex(&bytes).eq_ignore_ascii_case(&meta.sha256) {
-        return drop("changed on disk");
+        return drop("changed on disk", false);
     }
     match Pack::decode(&bytes) {
-        Err(e) => drop(&format!("doesn't open ({e})")),
-        Ok(p) if !p.problems().is_empty() => drop(&format!("isn't sound ({})", p.problems()[0])),
+        Err(e) => drop(&format!("doesn't open ({e})"), true),
+        Ok(p) if !p.problems().is_empty() => drop(&format!("isn't sound ({})", p.problems()[0]), true),
         Ok(mut p) => {
             // The stylesheets style this build's screens only.
             if !fits {
                 p.look.clear();
             } else if let Some(bad) = crate::look::unsafe_sheet(&p.look) {
-                return drop(&format!("stylesheet {bad} isn't allowed"));
+                return drop(&format!("stylesheet {bad} isn't allowed"), true);
             }
             Some(p)
         }
@@ -632,10 +640,20 @@ fn load_pack_info(dir: &Path) -> Option<PackInfo> {
 
 fn write_json(dir: &Path, name: &str, value: &impl Serialize) -> Result<(), String> {
     fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-    let tmp = dir.join(format!("{name}.part"));
-    fs::write(&tmp, serde_json::to_vec_pretty(value).map_err(|e| e.to_string())?)
-        .map_err(|e| e.to_string())?;
-    fs::rename(&tmp, dir.join(name)).map_err(|e| e.to_string())
+    write_whole(&dir.join(name), &serde_json::to_vec_pretty(value).map_err(|e| e.to_string())?)
+        .map_err(|e| e.to_string())
+}
+
+/// Writes `bytes` to `<path>.part`, flushes them to the disk, then renames
+/// the file into place: a power cut leaves the old file or the whole new
+/// one, never a renamed file whose bytes never reached the disk.
+fn write_whole(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    let tmp = part_of(path);
+    let mut file = fs::File::create(&tmp)?;
+    file.write_all(bytes)?;
+    file.sync_all()?;
+    drop(file);
+    fs::rename(&tmp, path)
 }
 
 #[cfg(test)]
