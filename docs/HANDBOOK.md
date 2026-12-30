@@ -279,6 +279,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-30. `StudyData` (Today, the lecture page and its refs, progress, the planner; loaded on every render, twice on Today) shares one book-order `Arc<[Lecture]>` per library (`stats::book_lectures`, built through `content::Derived`) instead of copying every lecture each time, and compares it by pointer first. Release build, 83 lectures / 9,965 items, empty log (`stats::perf`, ignored, run by hand with `cargo test --release -p steps-app stats::perf -- --ignored --nocapture`): load 5.7 ms → 0.002 ms, props compare 1.9 ms → ~0. Ported from Batna #1620.
+
 2026-12-30. Bank (ported from Batna): the «keep or start» card goes once the paper on hand is submitted (`bank::waiting::settle`), and a left paper never answered is dropped when a new one starts instead of saved as 0 / N.
 
 2026-12-30. Review fixes (same as Batna): `same_as` twins share one weak mark (`weak::weak_ids` keys the log by group); Today's «بكرة» counts reviews due on tomorrow's study day, not ones coming back later today; a catch-up share is cut only from the due items the session can play (`study::planning::playable_due`: picked lectures and topics, playable kinds, not hidden, one per twin group), and a session on explicit ids plays a twin pair once.
