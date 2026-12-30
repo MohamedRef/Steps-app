@@ -199,6 +199,10 @@ items:
       - "Erythromycin is a motilin agonist that increases peristalsis, worsening diarrhea."
       - "Metoclopramide is a prokinetic; it would not stop secretory diarrhea."
       - "Loperamide slows transit but doesn't stop the hormone; the book's treatment is octreotide."
+    explanation:
+      - "Large-volume watery diarrhea that **persists during fasting** is secretory, and with **hypokalemia** and **achlorhydria** it is the **WDHA syndrome** of a **VIPoma**, a non-α, non-β islet cell tumor of the pancreas. VIP drives intestinal water and electrolyte secretion and lowers gastric acid (p378)."
+      - "**Octreotide**, a long-acting **somatostatin analog**, inhibits the secretion of many hormones, VIP included, and First Aid lists **VIPoma** among its uses (with acromegaly, carcinoid syndrome and variceal bleeding) (p378). It treats the cause of the diarrhea rather than just slowing transit, which makes it the bridge to surgery."
+    objective: "VIPoma gives watery diarrhea, hypokalemia and achlorhydria (WDHA); octreotide, a somatostatin analog, suppresses VIP secretion."
     src: { page: 378, quote: "Octreotide is an analog used to treat acromegaly, carcinoid syndrome, VIPoma, and variceal bleeding" }
     status: unverified
   - id: gi.L03.017
@@ -218,10 +222,21 @@ items:
     answer: 0
     why:
       - "Right. CCK from I cells contracts the gallbladder, relaxes the sphincter of Oddi, increases pancreatic secretion and decreases gastric emptying."
-      - "Increased gastric acid is gastrin's action."
+      - "Increased gastric acid is gastrin's action (G cells); CCK, released by fat, slows the stomach rather than stimulating acid."
       - "CCK relaxes, not contracts, the sphincter of Oddi so bile can enter the duodenum."
-      - "Increased appetite is ghrelin's action."
+      - "Increased appetite is ghrelin's action, high in the fasting state; CCK is released after a fatty meal."
       - "Migrating motor complexes are produced by motilin in the fasting state."
+    explanation:
+      - "Pain within an hour of a **fatty meal** in a patient with gallstones is biliary colic: fat in the duodenum releases **cholecystokinin** from **I cells** (duodenum, jejunum), the gallbladder contracts against a stone, and pain follows (p378)."
+      - "CCK's job is to deliver bile and pancreatic enzymes to fat in the duodenum and give them time to work, so it does four things: **↑ pancreatic secretion, ↑ gallbladder contraction, ↑ sphincter of Oddi relaxation and ↓ gastric emptying** (p378). Slowing the stomach is the effect asked for."
+      - table:
+          columns: ["Hormone", "Source", "Key action"]
+          rows:
+            - ["**CCK**", "I cells", "Gallbladder contracts, Oddi relaxes, **gastric emptying slows**"]
+            - ["Gastrin", "G cells", "↑ gastric acid"]
+            - ["Ghrelin", "Stomach", "↑ appetite"]
+            - ["Motilin", "Small intestine", "Migrating motor complexes (fasting)"]
+    objective: "CCK (I cells, released by fat) contracts the gallbladder, relaxes the sphincter of Oddi, increases pancreatic secretion and slows gastric emptying."
     src: { page: 378, quote: "↑ pancreatic secretion ↑ gallbladder contraction ↓ gastric emptying ↑ sphincter of Oddi relaxation" }
     status: unverified
   - id: gi.L03.018
@@ -244,6 +259,10 @@ items:
       - "GRP does stimulate gastrin, but the PPI's effect is loss of acid feedback."
       - "Somatostatin is stimulated by acid; with low acid it falls, and it inhibits, not raises, gastrin."
       - "Parietal cell hypertrophy can follow high gastrin; it is not the cause."
+    explanation:
+      - "**Gastrin** from antral G cells is under **negative feedback by acid**: First Aid lists it as **↓ by pH < 1.5** and **↑ by chronic PPI use** (p378). With the pump blocked, the stomach stays near neutral (pH 6 here), the acid brake is gone, and G cells keep releasing gastrin."
+      - "The high pH is the deciding clue: in a gastrinoma (Zollinger-Ellison syndrome) gastrin is high **and** the stomach is very acidic. Chronic atrophic gastritis also raises gastrin by the same loss of acid (p378)."
+    objective: "Chronic PPI use raises gastrin because low acid removes its feedback inhibition (gastrin is suppressed by pH < 1.5)."
     src: { page: 378, quote: "↓ by pH <1.5 ↑ by chronic PPI use" }
     status: unverified
   # ---------- p379: GI secretory products ----------
@@ -305,10 +324,14 @@ items:
     answer: 0
     why:
       - "Right. Autoimmune destruction of parietal cells, which are pink/eosinophilic, causes chronic gastritis and pernicious anemia (no intrinsic factor, so no B12 uptake)."
-      - "Basophilic cells are chief cells, which make pepsinogen."
+      - "Basophilic cells with zymogen granules are chief cells, which make pepsinogen; their loss would not cause B12 deficiency."
       - "G cells are in the antrum; autoimmune gastritis spares them, so gastrin rises."
-      - "Surface mucous cells make mucus and bicarbonate."
+      - "Surface mucous cells make mucus and bicarbonate; they do not make intrinsic factor, so their loss would not cause this anemia."
       - "ECL cells release histamine; they are not the target that causes B12 deficiency."
+    explanation:
+      - "Macrocytic anemia with numb feet (B12 neuropathy), **anti-intrinsic factor antibodies** and other autoimmune disease (vitiligo, Hashimoto) is **pernicious anemia**. It comes from **autoimmune destruction of parietal cells**, which leads to chronic gastritis and loss of intrinsic factor, the protein B12 needs for uptake in the terminal ileum (p379)."
+      - "On histology **parietal cells are eosinophilic (pink)** and **chief cells basophilic** (p369, p379). The body and fundus glands lose their pink parietal cells, while the antral G cells survive, so gastrin rises."
+    objective: "Pernicious anemia is autoimmune destruction of parietal cells (pink, eosinophilic), which make acid and intrinsic factor."
     src: { page: 379, quote: "Autoimmune destruction of parietal cells (pink/ eosinophilic histology) → chronic gastritis and pernicious anemia" }
     status: unverified
     tags: [high-yield]
@@ -351,8 +374,12 @@ items:
       - "Right. Gastrin increases acid primarily through ECL cells releasing histamine, not through its direct effect on parietal cells, so blocking H2 receptors blunts it."
       - "Chief cells make pepsinogen; gastrin's acid effect is through ECL cells."
       - "H2 blockers act on parietal cell receptors; they do not block G cells."
-      - "Histamine comes from ECL cells, not parietal cells."
+      - "Histamine comes from ECL cells near the parietal cells, not from the parietal cells, which carry the H2 receptor it acts on."
       - "Vagal ACh is a separate pathway, also partly via histamine; it is not how gastrin works."
+    explanation:
+      - "Parietal cells answer three signals: gastrin, histamine and ACh. But First Aid stresses that **gastrin raises acid primarily through ECL cells**, making them release **histamine**, **rather than by its direct effect on parietal cells** (p380)."
+      - "Histamine then acts on the parietal cell's **H2 receptor**. Block that receptor with famotidine and most of gastrin's effect is lost too, which is why H2 blockers blunt meal-stimulated acid even though gastrin still rises."
+    objective: "Gastrin raises acid mainly by making ECL cells release histamine, so H2 blockers blunt gastrin-driven secretion."
     src: { page: 380, quote: "Gastrin ↑ acid secretion primarily through its effects on enterochromaffin-like (ECL) cells (leading to histamine release)" }
     status: unverified
   # ---------- p380: pancreatic secretions ----------
@@ -406,9 +433,13 @@ items:
     why:
       - "Right. Enterokinase, a duodenal and jejunal brush-border enzyme, converts trypsinogen to trypsin, which then activates the other proteases; without it all protease activity falls."
       - "Trypsinogen is present; the brush-border extract activates it, so the missing piece is the activator."
-      - "Amylase is secreted in its active form and is normal here."
-      - "Lipase is secreted active and is normal here."
-      - "Pepsin is a gastric enzyme, not part of duodenal fluid activation."
+      - "α-amylase is secreted in its active form, needs no activator, and was measured as normal here."
+      - "Pancreatic lipase is secreted active, needs no activator, and its activity in the fluid was normal."
+      - "Pepsin is made from pepsinogen by acid in the stomach; it is not part of the duodenal protease cascade."
+    explanation:
+      - "Pancreatic **amylase and lipase are secreted active**, but the **proteases are secreted as proenzymes** (zymogens) (p380). The cascade starts at the brush border: **enterokinase (enteropeptidase)** on duodenal and jejunal mucosa converts **trypsinogen to trypsin**, and trypsin activates the other proenzymes (chymotrypsinogen, procarboxypeptidases) and more trypsinogen (p380)."
+      - "So when **every protease is low** but amylase and lipase are normal, and a **brush-border extract restores them**, the missing piece is the activator, enterokinase. Without protein digestion the infant fails to thrive with low protein (edema); a normal sweat test rules out cystic fibrosis."
+    objective: "Enterokinase (enteropeptidase) on the duodenal brush border activates trypsinogen to trypsin, which activates the other pancreatic proteases."
     src: { page: 380, quote: "Trypsinogen Converted to active enzyme trypsin → activation of other proenzymes and cleavage of additional trypsinogen molecules into active trypsin (positive feedback loop) Converted to trypsin by enterokinase/ enteropeptidase, a brush-border enzyme on duodenal and jejunal mucosa" }
     status: unverified
   # ---------- p381: carbohydrate absorption ----------
@@ -453,10 +484,19 @@ items:
     answer: 0
     why:
       - "Right. D-xylose is a simple sugar absorbed passively in the proximal small intestine, so levels are normal in pancreatic insufficiency."
-      - "D-xylose needs no digestion; that is the point of the test."
+      - "D-xylose needs no enzyme to be absorbed; that is exactly why the test can separate mucosal disease from pancreatic disease."
       - "Low levels point to mucosal damage (eg, celiac disease), not pancreatic disease."
       - "The book describes no high result; levels fall only with mucosal damage."
-      - "D-xylose absorption is passive; GLUT5 carries fructose."
+      - "D-xylose absorption is passive; GLUT5 carries fructose, and its loss would not be caused by pancreatitis."
+    explanation:
+      - "**D-xylose** is a simple sugar that is **absorbed passively in the proximal small intestine** without any digestion. Its blood and urine levels therefore test **mucosal absorption** alone: they **fall with mucosal damage** (eg, celiac disease) and stay **normal in pancreatic insufficiency** (p381)."
+      - "This man's steatorrhea comes from chronic pancreatitis (no lipase), while his mucosa is healthy, so his D-xylose result is normal."
+      - table:
+          columns: ["Cause of malabsorption", "D-xylose"]
+          rows:
+            - ["Mucosal damage", "**↓** blood and urine levels"]
+            - ["**Pancreatic insufficiency**", "**Normal**"]
+    objective: "D-xylose is absorbed passively without digestion, so it is low in mucosal disease and normal in pancreatic insufficiency."
     src: { page: 381, quote: "blood and urine levels ↓ with mucosal damage, normal in pancreatic insufficiency." }
     status: unverified
   # ---------- p381: vitamin and mineral absorption ----------
@@ -527,6 +567,16 @@ items:
       - "Iron is absorbed in the duodenum, and iron deficiency is microcytic."
       - "Intrinsic factor comes from gastric parietal cells, not the ileum."
       - "Folate does not depend on bile salts; B12 is absorbed along with them."
+    explanation:
+      - "**Vitamin B12 is absorbed in the terminal ileum** together with bile salts and needs **intrinsic factor** from gastric parietal cells. Resecting the terminal ileum removes the only absorption site, so **B12 deficiency** follows and **needs supplementation** (p381)."
+      - "Body stores last years, which is why it appears 3 years later: macrocytic anemia, a smooth red tongue and loss of vibration sense (dorsal column damage) are B12, not folate, because folate deficiency spares the nerves."
+      - table:
+          columns: ["Nutrient", "Absorbed in"]
+          rows:
+            - ["Iron (Fe2+)", "Duodenum"]
+            - ["Folate", "Duodenum and jejunum"]
+            - ["**Vitamin B12**", "**Terminal ileum** (with intrinsic factor and bile salts)"]
+    objective: "B12 is absorbed in the terminal ileum (with intrinsic factor and bile salts), so ileal resection causes B12 deficiency needing supplements."
     src: { page: 381, quote: "Vitamin B12 absorbed in terminal ileum along with bile salts, requires intrinsic factor." }
     status: unverified
   # ---------- p381: Peyer patches ----------
@@ -575,8 +625,12 @@ items:
       - "Right. Peyer patch B cells become IgA-secreting plasma cells in the lamina propria; IgA gets secretory component and crosses the epithelium to deal with luminal antigens such as Giardia."
       - "M cells sample antigen normally; the defect is downstream, in IgA production."
       - "Defensins come from Paneth cells and are not immunoglobulins."
-      - "Kupffer cells are liver macrophages."
-      - "Goblet cell mucus is unrelated to IgA deficiency."
+      - "Kupffer cells are liver macrophages that clear bacteria from portal blood; they have nothing to do with IgA in the gut lumen."
+      - "Goblet cell mucus is a barrier that does not depend on IgA, so it is intact in IgA deficiency."
+    explanation:
+      - "In the gut, **M cells** over the Peyer patches sample luminal antigen; **B cells** in the germinal centers become **IgA-secreting plasma cells** that settle in the lamina propria. The IgA then **receives secretory component** and is **transported across the epithelium** into the lumen to deal with antigens there (p381)."
+      - "With **no IgA** (selective IgA deficiency) that last, protective step is missing: mucosal surfaces are poorly defended, hence recurrent **Giardia** and sinus infections, while IgG and IgM are normal."
+    objective: "Gut plasma cells secrete IgA, which gains secretory component and crosses the epithelium to neutralize luminal antigens such as Giardia."
     src: { page: 381, quote: "IgA receives protective secretory component and is then transported across the epithelium to the gut to deal with intraluminal antigen." }
     status: unverified
   # ---------- p382: bile ----------
@@ -628,9 +682,13 @@ items:
     why:
       - "Right. With ↓ bile salt absorption at the distal ileum, fat stays in the lumen and binds calcium, so free oxalate is absorbed and calcium oxalate stones form."
       - "Uric acid stones are not the bile-salt complication the book describes, and the crystals here are envelope-shaped (oxalate)."
-      - "Struvite stones come from urease-positive infections."
-      - "Calcium is bound by fat in the gut, not absorbed more."
-      - "Cystinuria gives hexagonal crystals and is hereditary."
+      - "Urease-producing bacteria (eg, Proteus) make struvite stones in infected alkaline urine; envelope-shaped crystals are calcium oxalate."
+      - "In fat malabsorption calcium is bound by fat in the gut, so less, not more, calcium is absorbed."
+      - "Cystinuria is a hereditary transport defect with hexagonal crystals; envelope crystals after ileal disease point to oxalate."
+    explanation:
+      - "Bile salts are reabsorbed in the **distal ileum**. With ileal Crohn disease or resection they are lost, so **fat is not absorbed** (greasy stools) and bile acid diarrhea can follow (p382)."
+      - "Normally **calcium binds dietary oxalate** in the gut and carries it out in stool. Here the unabsorbed **fat binds calcium instead**, leaving **free oxalate** to be absorbed by the colon and excreted in urine, so **calcium oxalate stones** (envelope-shaped crystals) form (p382)."
+    objective: "Ileal disease causes fat malabsorption; fat binds calcium, so free oxalate is absorbed and calcium oxalate stones form."
     src: { page: 382, quote: "↓ absorption of enteric bile salts at distal ileum (as in short bowel syndrome, Crohn disease) prevents normal fat absorption and may cause bile acid diarrhea. Calcium, which normally binds oxalate, binds fat instead, so free oxalate is absorbed by gut → ↑ frequency of calcium oxalate kidney stones." }
     status: unverified
   # ---------- p382: bilirubin ----------
@@ -683,8 +741,17 @@ items:
       - "Right. Obstruction backs up direct (conjugated) bilirubin, which is water soluble and so appears in urine; no bile reaching the gut gives pale stools."
       - "Unconjugated bilirubin rides on albumin and is not filtered into urine."
       - "Biliverdin is the green intermediate reduced to bilirubin; it is not what darkens urine here."
-      - "Stercobilin stays in feces and gives stool its brown color."
-      - "Water-insoluble (indirect) bilirubin cannot pass into urine."
+      - "Stercobilin is made by gut bacteria and stays in feces, giving brown stool; this patient has pale stools because bile isn't arriving."
+      - "Water-insoluble (indirect) bilirubin travels on albumin and cannot be filtered into urine, so it never darkens it."
+    explanation:
+      - "Heme becomes biliverdin, then **unconjugated (indirect) bilirubin**, which is **water insoluble** and travels on albumin. The liver **conjugates** it with glucuronic acid to **direct bilirubin**, which is **water soluble**, and excretes it in bile (p382)."
+      - "When bile flow is **obstructed**, conjugated bilirubin backs up into the blood. Being water soluble, it is filtered by the kidney and **darkens the urine** (positive dipstick), while no bile reaches the gut, so no stercobilin forms and stools are **pale** (p382)."
+      - table:
+          columns: ["Bilirubin", "Water soluble?", "In urine?"]
+          rows:
+            - ["Unconjugated (indirect)", "No, bound to albumin", "No"]
+            - ["**Conjugated (direct)**", "**Yes**", "**Yes**, dark urine"]
+    objective: "Conjugated (direct) bilirubin is water soluble, so in obstructive jaundice it spills into urine, while stools turn pale."
     src: { page: 382, quote: "Direct bilirubin: conjugated with glucuronic acid; water soluble (dissolves in water)." }
     status: unverified
     tags: [high-yield]
