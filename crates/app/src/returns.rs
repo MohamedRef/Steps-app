@@ -11,6 +11,9 @@
 //! through, a review session, a question paper, an open case or a lecture
 //! page. A jump from a list (Today, the lessons list) needs no way back
 //! beyond the usual navigation.
+//!
+//! The bar stays out of the way while a timed block runs, and never
+//! offers a review session or a paper that has ended.
 
 use std::cell::Cell;
 
@@ -52,7 +55,8 @@ pub fn here(ui: Ui) -> Option<Spot> {
         Screen::Learn => {
             crate::learn::spot().map(|(id, step)| Spot::Lesson { id, step, from: crate::learn::from() })
         }
-        Screen::Study if crate::study::in_session() => Some(Spot::Screen(Screen::Study)),
+        // A summary is a finished session: nothing to come back to.
+        Screen::Study if crate::study::running() => Some(Spot::Screen(Screen::Study)),
         Screen::Bank if crate::bank::in_paper() => Some(Spot::Screen(Screen::Bank)),
         Screen::Cases => crate::case::spot().map(Spot::Case),
         _ => None,
@@ -111,7 +115,12 @@ fn place(spot: &Spot) -> String {
         },
         Spot::Page { stack, .. } => match stack.last().map(String::as_str) {
             Some(crate::lecture::REFERENCES) => tx::REFERENCES.to_string(),
-            Some(id) => lib.title(id).to_string(),
+            // A tool's page (notes, exam night, the dictionary) by its name,
+            // never its id.
+            Some(id) => match crate::more::TOOLS.iter().find(|t| t.page == Some(id)) {
+                Some(tool) => tool.label.to_string(),
+                None => lib.title(id).to_string(),
+            },
             None => String::new(),
         },
         Spot::Case(case) => crate::case::spot_title(case)
@@ -122,18 +131,41 @@ fn place(spot: &Spot) -> String {
     }
 }
 
+/// Whether the spot can still be reopened as it was: a review session
+/// that ended or a paper that was closed is gone.
+fn live(spot: &Spot) -> bool {
+    match spot {
+        Spot::Screen(Screen::Study) => crate::study::running(),
+        Spot::Screen(Screen::Bank) => crate::bank::in_paper(),
+        _ => true,
+    }
+}
+
+/// A timed block on show: the bar would only push its question down.
+fn busy(now: Option<&Spot>) -> bool {
+    matches!(now, Some(Spot::Screen(Screen::Bank))) && crate::bank::running()
+}
+
 /// The bar, first in the scrolling content. It shows while a spot waits,
 /// and goes once he is back on it however he got there.
 #[component]
 pub fn ReturnBar() -> Element {
     let ui = use_context::<Ui>();
     // Re-read on every move: the screen, an open lesson's step, a page.
-    let _ = ui.screen.read();
+    let screen = *ui.screen.read();
     let _ = crate::learn::spot_rev();
+    let _ = crate::lecture::shown(screen);
     let now = here(ui);
     let top = TRAIL.read().top().cloned();
     let arrived = matches!((&top, &now), (Some(t), Some(n)) if t == n);
-    use_effect(use_reactive!(|arrived| {
+    let stale = top.as_ref().is_some_and(|t| !live(t));
+    use_effect(use_reactive!(|arrived, stale| {
+        if stale {
+            let mut trail = TRAIL.write();
+            while trail.top().is_some_and(|t| !live(t)) {
+                trail.take();
+            }
+        }
         if arrived {
             let now = here(ui);
             if let Some(now) = now {
@@ -141,7 +173,7 @@ pub fn ReturnBar() -> Element {
             }
         }
     }));
-    let Some(spot) = top.filter(|_| !arrived) else {
+    let Some(spot) = top.filter(|_| !arrived && !stale && !busy(now.as_ref())) else {
         return rsx! {};
     };
     rsx! {
@@ -171,6 +203,15 @@ mod tests {
         assert_eq!(place(&page), lib.title(lecture));
         let refs = Spot::Page { stack: vec![crate::lecture::REFERENCES.into()], on: Screen::Today };
         assert_eq!(place(&refs), tx::REFERENCES);
+        // Tool pages go by the name the rail gives them, never their id.
+        for (page, name) in [
+            (crate::notes::PAGE, crate::i18n::notes::LIST_TITLE),
+            (crate::examnight::PAGE, crate::i18n::examnight::TITLE),
+            (crate::abbrdict::PAGE, crate::i18n::abbr::DICT_TITLE),
+        ] {
+            let spot = Spot::Page { stack: vec![page.into()], on: Screen::Today };
+            assert_eq!(place(&spot), name);
+        }
         assert_eq!(place(&Spot::Screen(Screen::Study)), tx::STUDY);
         assert_eq!(place(&Spot::Screen(Screen::Bank)), tx::BANK);
         assert_eq!(place(&Spot::Screen(Screen::Oral)), Screen::Oral.label());

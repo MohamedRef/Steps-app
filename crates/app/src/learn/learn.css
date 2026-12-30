@@ -890,6 +890,13 @@ button.ls-slot:hover { border-color: var(--accent); }
 .ls-tools.ls-find { flex-wrap: nowrap; align-items: center; margin-block: 0; }
 .ls-find .ls-search { flex: 1 1 auto; min-inline-size: 0; }
 .ls-find .abd-open { flex: none; }
+/* On a phone the row has no room for a usable field beside two chips:
+   the search takes its own full line and the chips wrap under it. */
+@media (max-width: 599.98px) {
+  .ls-tools.ls-find { flex-wrap: wrap; }
+  .ls-find .ls-search { flex: 1 1 100%; }
+}
+.ls-tools .xn-open { display: inline-flex; align-items: center; min-block-size: var(--target, 48px); }
 
 /* ---------- reading: text size, line spacing, line width ----------
    learn/reading.rs; values adapted from kabar-app main:

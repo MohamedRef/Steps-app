@@ -234,6 +234,12 @@ pub fn in_paper() -> bool {
     !matches!(*PHASE.peek(), Phase::Setup)
 }
 
+/// A timed block is running (not its setup or its results): the return bar
+/// stays out of the way (`returns.rs`).
+pub fn running() -> bool {
+    matches!(*PHASE.peek(), Phase::Running(_))
+}
+
 // Globals, so a paper survives switching tabs mid-exam.
 pub static PHASE: GlobalSignal<Phase> = Signal::global(|| Phase::Setup);
 pub static HISTORY: GlobalSignal<History> = Signal::global(History::default);

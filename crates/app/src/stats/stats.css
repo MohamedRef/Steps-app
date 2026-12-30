@@ -280,3 +280,10 @@ button.st-activity { gap: var(--sp-2); }
 .score-fields > .score-narrow { flex: 0 1 7rem; }
 .score-field :is(input, select) { inline-size: 100%; }
 .score-form .score-actions > .btn { flex: 1 1 7rem; }
+/* Five tabs don't fit a phone without breaking «خطة الامتحان» over two
+   lines: on compact they keep their one-line labels and the row scrolls. */
+@media (max-width: 599.98px) {
+  .tabs { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; white-space: nowrap; overflow-wrap: normal; padding-inline: var(--sp-3); scroll-snap-align: start; }
+}
