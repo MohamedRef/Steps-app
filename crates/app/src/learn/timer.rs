@@ -206,10 +206,15 @@ fn counted(delta_ms: i64) {
     add_lesson_time(delta_ms, false);
 }
 
-/// Answer time in the log on `today`.
+/// Answer time in the log on `today`, each answer capped like the time
+/// dashboard caps it (`study_ui::time_stats::answer_ms`: a card left open
+/// over lunch is not an hour of study).
 pub fn answers_ms(log: &[steps_core::review::ReviewEvent], clock: Clock) -> u64 {
     let today = clock.today();
-    log.iter().filter(|e| clock.day_of(e.at_ms) == today).map(|e| u64::from(e.took_ms)).sum()
+    log.iter()
+        .filter(|e| clock.day_of(e.at_ms) == today)
+        .map(|e| study_ui::time_stats::answer_ms(u64::from(e.took_ms)))
+        .sum()
 }
 
 fn words(t: TimerText) -> String {
@@ -236,8 +241,11 @@ fn words(t: TimerText) -> String {
 pub fn LessonTimer(lesson: String) -> Element {
     let review = try_use_context::<crate::store::Review>();
     let revision = review.as_ref().map(|r| (r.revision)());
-    let answers = use_memo(use_reactive!(|(revision)| {
-        let _ = revision;
+    // Recounted after each answer and when the study day rolls over (4 am),
+    // so the pill never carries yesterday's answers into today.
+    let today = clock().today().0;
+    let answers = use_memo(use_reactive!(|(revision, today)| {
+        let _ = (revision, today);
         try_consume_context::<crate::store::Review>()
             .map_or(0, |r| answers_ms(&r.backend.borrow().log(), clock()))
     }));
@@ -248,7 +256,6 @@ pub fn LessonTimer(lesson: String) -> Element {
         *LESSON.write() = lesson.clone();
     }
     use_drop(|| add_lesson_time(0, true));
-    let today = clock().today().0;
     let lessons: u64 = LESSON_TIME.read().values().filter(|l| l.day == today).map(DayLog::total_ms).sum();
     let goal = crate::plan::SETTINGS.read().daily_minutes.clamp(5, 720);
     rsx! {
@@ -279,6 +286,18 @@ mod tests {
             ReviewEvent::new("c", Grade::Good, Origin::Study, clock.now_ms - 3 * 86_400_000, 99_000),
         ];
         assert_eq!(answers_ms(&log, clock), 60_000);
+    }
+
+    #[test]
+    fn an_answer_left_open_counts_at_most_the_dashboards_cap() {
+        let clock =
+            Clock { now_ms: 1_800_000_000_000, zone: steps_core::zone::Zone::fixed(0), rollover_hour: 4 };
+        // A question left open for three hours, then answered.
+        let log = vec![
+            ReviewEvent::new("a", Grade::Good, Origin::Bank, clock.now_ms - 60_000, 3 * 3_600_000),
+            ReviewEvent::new("b", Grade::Good, Origin::Bank, clock.now_ms - 30_000, 30_000),
+        ];
+        assert_eq!(answers_ms(&log, clock), study_ui::time_stats::ANSWER_CAP_MS + 30_000);
     }
 
     #[test]
