@@ -392,3 +392,55 @@ fn an_answer_to_a_twin_counts_for_both_and_once_on_today() {
     assert!(b.session_due(later + 60_000).is_empty(), "reviewing the key settles the twin");
     assert_eq!(b.states["cvs.L05.001"].reps, 2);
 }
+
+/// The sample lecture with `cvs.L05.001`, a `same_as` twin of `cvs.L04.001`.
+fn backend_with_twin() -> ReviewBackend {
+    let lec: Lecture =
+        serde_yaml_ng::from_str(include_str!("../../../../../fixtures/content/sample.yaml")).unwrap();
+    let mut catalog: Catalog = lec
+        .items
+        .iter()
+        .map(|i| (i.id.clone(), Entry { lecture: lec.lecture.clone(), item: i.clone() }))
+        .collect();
+    let mut twin = catalog["cvs.L04.001"].item.clone();
+    twin.id = "cvs.L05.001".into();
+    twin.same_as = Some("cvs.L04.001".into());
+    catalog.insert(twin.id.clone(), Entry { lecture: "cvs.L05".into(), item: twin });
+    let store: &'static Store = Box::leak(Box::new(Store::open_in_memory().unwrap()));
+    ReviewBackend::new(store, catalog)
+}
+
+/// Twins share one schedule, so they share the weak mark: a miss on one
+/// marks both pages, and a right answer to the other clears both.
+#[test]
+fn a_right_answer_to_a_twin_clears_the_weak_mark_on_both() {
+    let mut b = backend_with_twin();
+    answer(&mut b, "cvs.L05.001", Grade::Again, T0);
+    let both: std::collections::BTreeSet<String> = ["cvs.L04.001".into(), "cvs.L05.001".into()].into();
+    assert_eq!(b.weak(), both, "a miss on the twin marks the key's page too");
+    answer(&mut b, "cvs.L04.001", Grade::Good, T0 + 3_600_000);
+    assert!(b.weak().is_empty(), "the review counted for both: {:?}", b.weak());
+    answer(&mut b, "cvs.L04.002", Grade::Again, T0 + 3_700_000);
+    assert_eq!(b.weak(), ["cvs.L04.002".to_string()].into(), "unlinked items keep their own mark");
+}
+
+/// "Tomorrow" on the recap is tomorrow's study day: a short interval that
+/// comes back later today is not tomorrow's, one that lands after
+/// tomorrow's start (an evening miss) is.
+#[test]
+fn due_tomorrow_counts_tomorrows_study_day() {
+    let mut b = backend();
+    let day = b.scheduler.day;
+    let tomorrow_starts = day.day_start_ms(day.day(T0) + 1);
+    // Late in the evening: a miss comes back after tomorrow's start.
+    let evening = tomorrow_starts - 30 * 60_000;
+    answer(&mut b, "cvs.L04.001", Grade::Again, evening - 60_000);
+    // In the morning: a miss comes back later today.
+    answer(&mut b, "cvs.L04.002", Grade::Again, T0);
+    let due = |id: &str| b.states[id].due_ms.unwrap();
+    assert_eq!(day.day(due("cvs.L04.001")), day.day(T0) + 1);
+    assert!(due("cvs.L04.001") > tomorrow_starts, "lands after tomorrow's start");
+    assert_eq!(day.day(due("cvs.L04.002")), day.day(T0), "back later today");
+    let o = b.overview(Library::get(), evening);
+    assert_eq!(o.due_tomorrow, 1, "only the evening miss is tomorrow's");
+}

@@ -1,9 +1,9 @@
 //! Session selection decisions shared by the study setup and start requests.
 //! Keep composition and item filtering separate from Dioxus rendering.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
-use steps_core::content::Lecture;
+use steps_core::content::{Item, Lecture, Status};
 use steps_core::session::{Inputs, Planned, compose};
 
 use super::{PLAYABLE, StudyStoreHandle, find, now_ms};
@@ -21,16 +21,17 @@ pub(super) fn plan(
     let hidden: HashSet<String> = all.filter(|i| s.is_hidden(&i.id)).map(|i| i.id.clone()).collect();
     // A running catch-up plan (catchup.rs) cuts today's reviews to its
     // share and may pause new items.
+    let due = playable_due(lectures, topics, &hidden, s.due(now));
     let (due, max_new) = match dioxus::prelude::try_consume_context::<crate::store::Review>() {
         Some(r) => {
             let b = r.backend.borrow();
             let today = b.study_day(now);
             (
-                crate::catchup::share_of(today, b.answers_today(now), s.due(now)),
+                crate::catchup::share_of(today, b.answers_today(now), due),
                 crate::catchup::new_left(today, crate::plan::new_left_today(&*s, now)),
             )
         }
-        None => (s.due(now), crate::plan::new_left_today(&*s, now)),
+        None => (due, crate::plan::new_left_today(&*s, now)),
     };
     compose(&Inputs {
         lectures,
@@ -45,15 +46,43 @@ pub(super) fn plan(
     })
 }
 
+/// The due items (most overdue first) this session can play: in the picked
+/// lectures and topics, a kind the player shows, not hidden, and one of each
+/// `same_as` group. A catch-up share is cut from these, so it is never spent
+/// on a case, another lecture's review or a twin the session won't show.
+pub(super) fn playable_due(
+    lectures: &[&Lecture],
+    topics: &HashSet<String>,
+    hidden: &HashSet<String>,
+    due: Vec<String>,
+) -> Vec<String> {
+    let here: HashMap<&str, (&Lecture, &Item)> =
+        lectures.iter().flat_map(|l| l.items.iter().map(move |i| (i.id.as_str(), (*l, i)))).collect();
+    let mut groups = HashSet::new();
+    due.into_iter()
+        .filter(|id| {
+            let Some((l, i)) = here.get(id.as_str()) else { return false };
+            let topic = i.topic.as_ref().map_or_else(|| l.lecture.clone(), |t| format!("{}/{t}", l.lecture));
+            PLAYABLE.contains(&i.body.kind())
+                && i.status != Status::Rejected
+                && !hidden.contains(&i.id)
+                && (topics.is_empty() || topics.contains(&topic))
+                && groups.insert(i.same_as.as_deref().unwrap_or(&i.id).to_owned())
+        })
+        .collect()
+}
+
 /// A session on exactly the given items, in order, skipping duplicates and
-/// anything this player can't show or the learner hid.
+/// anything this player can't show or the learner hid. Items linked by
+/// `same_as` share one schedule, so only the first of each group plays
+/// (Today's due list names every member, one per lecture).
 pub(super) fn plan_items(store: &StudyStoreHandle, ids: &[String]) -> Vec<Planned> {
     let s = store.0.borrow();
     let mut seen = HashSet::new();
     ids.iter()
-        .filter(|id| seen.insert(id.as_str()))
         .filter_map(|id| find(id))
         .filter(|(_, i)| PLAYABLE.contains(&i.body.kind()) && !s.is_hidden(&i.id))
+        .filter(|(_, i)| seen.insert(i.same_as.as_deref().unwrap_or(&i.id)))
         .map(|(l, i)| Planned {
             item_id: i.id.clone(),
             lecture: l.lecture.clone(),
