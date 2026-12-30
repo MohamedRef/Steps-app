@@ -94,10 +94,19 @@ items:
     answer: 0
     why:
       - "Right. Comparing people with and without disease for prior exposure is a case-control study, which uses the odds ratio."
-      - "Relative risk needs incidence in exposed vs unexposed groups, as in a cohort study."
-      - "Incidence cannot be measured when subjects are chosen by disease status."
-      - "Attributable risk is a difference in risk, which needs a cohort design."
-      - "Prevalence is measured by a cross-sectional study."
+      - "Relative risk compares incidence in exposed vs unexposed people followed forward, as in a cohort study. Here subjects were chosen by disease status, so incidence cannot be calculated."
+      - "An incidence rate needs a population at risk followed for new cases. Choosing 200 cases and 400 controls fixes the disease proportion by design, so incidence is meaningless here."
+      - "Attributable risk is the difference in risk between exposed and unexposed groups, which needs cohort data. It would fit if smokers and nonsmokers were followed for new cancers."
+      - "Prevalence comes from a cross-sectional study that measures disease and risk factors at one point in the present. This study selects by disease and looks back at past exposure."
+    explanation:
+      - "Starting from **disease status** (cancer vs no cancer) and looking **back** at prior exposure (30 years of smoking) is a **case-control study**. Its measure is the **odds ratio**: the odds of exposure among cases (a/c) vs among controls (b/d) (p256, p258). Because the investigators chose how many cases and controls to enroll, risk and incidence cannot be calculated; only odds of exposure can be compared."
+      - table:
+          columns: ["Design", "Starts from", "Measure"]
+          rows:
+            - ["**Case-control**", "Disease vs no disease, looks back at exposure", "**Odds ratio**"]
+            - ["Cohort", "Exposure vs no exposure, follows for disease", "Relative risk, incidence"]
+            - ["Cross-sectional", "Disease and risk factors measured now", "Prevalence"]
+    objective: "Subjects selected by disease status and asked about past exposure define a case-control study, which reports an odds ratio."
     src: { page: 256, quote: "Looks to see if odds of prior exposure or risk factor differ by disease state. Odds ratio (OR)." }
     status: unverified
   - id: phs.L01.094
@@ -206,10 +215,19 @@ items:
     answer: 0
     why:
       - "Right. Intention-to-treat analysis keeps everyone in their randomized group (once randomized, always analyzed), avoiding bias from attrition, crossover and noncompliance."
-      - "Intention-to-treat may dilute the true effect of the intervention, not maximize it."
-      - "Excluding non-completers is per-protocol analysis, which ↑ risk of bias."
-      - "Analyzing by treatment received is as-treated analysis, which ↑ risk of bias."
-      - "Blinding is a separate design feature."
+      - "Intention-to-treat keeps dropouts and crossovers in the assigned group, which tends to dilute the drug's true effect, not maximize it. The largest effect would come from analyzing only adherent patients."
+      - "Excluding patients who did not complete their assigned treatment is per-protocol analysis, which ↑ risk of bias. This trial kept every randomized patient in the analysis."
+      - "Analyzing patients by the treatment they actually took is as-treated analysis, which ↑ risk of bias. Here the patients who switched to the control drug were still counted in the drug group."
+      - "Blinding is a separate design feature that hides group assignment from subjects and researchers. How patients are counted after randomization does nothing to replace it."
+    explanation:
+      - "Analyzing every patient in the group to which they were **originally randomized**, whatever they later took, is **intention-to-treat** analysis: \"once randomized, always analyzed\" (p257). Randomization balances known and unknown factors between groups; dropping or moving patients who stop the drug (often the sicker or the ones with side effects) would break that balance. So it **avoids bias from attrition, crossover and noncompliance**, at the cost of possibly **diluting** the true effect."
+      - table:
+          columns: ["Analysis", "Who is analyzed where", "Bias"]
+          rows:
+            - ["**Intention-to-treat**", "Original randomized group, no one excluded", "Avoids attrition and crossover bias; may dilute effect"]
+            - ["As-treated", "Treatment actually received", "↑ risk of bias"]
+            - ["Per-protocol", "Only those who completed the assigned treatment", "↑ risk of bias"]
+    objective: "Analyzing all patients in their randomized group (intention-to-treat) protects against attrition, crossover and noncompliance bias, though it may dilute the effect."
     src: { page: 257, quote: "Attempts to avoid bias from attrition, crossover, and nonrandom noncompliance, but may dilute the true effects of intervention." }
     status: unverified
   - id: phs.L01.097
@@ -274,10 +292,13 @@ items:
     answer: 0
     why:
       - "Right. Using a TCA for neuropathic/chronic pain is the book's example of off-label use, here after failure of approved options."
-      - "Phase 4 is postmarketing surveillance in a study, not individual prescribing."
-      - "A crossover trial gives each subject several treatments in randomized order."
-      - "Per-protocol is a way to analyze a trial."
-      - "Nothing here describes an adverse reaction."
+      - "Phase 4 is postmarketing surveillance of patients with the disease to find long-term or rare adverse effects. One physician prescribing for one patient is not a study."
+      - "A crossover trial gives each subject a series of treatments in randomized order with a washout between them. No trial is being run here."
+      - "Per-protocol is a way of analyzing trial data that excludes subjects who did not complete their assigned treatment. It does not describe a prescription."
+      - "An adverse drug reaction is harm from a drug; nothing in the stem describes a side effect. The question asks about using the drug outside its approved indication."
+    explanation:
+      - "**Off-label** use is using a drug for a disease, form, population or dosage **not specifically approved by the FDA**. Reasons include an illness with no approved drug, or **failure of approved options**, as here. The book's own example is a **tricyclic antidepressant for neuropathic or chronic pain** (p257). Off-label prescribing is legal and common; it is a description of the indication, not a trial or an error."
+    objective: "Prescribing a TCA for neuropathic pain after approved agents fail is off-label drug use: a drug used outside its FDA-approved indication."
     src: { page: 257, quote: "Example: use of tricyclic antidepressants for treating neuropathic/chronic pain." }
     status: unverified
   # ---------- p257: Bradford Hill ----------
@@ -322,10 +343,13 @@ items:
     answer: 0
     why:
       - "Right. A greater effect with greater exposure is the biological gradient (dose-response relationship)."
-      - "Temporality is that the cause precedes the effect by an expected time."
-      - "Consistency is the same finding repeated in multiple distinct samples."
+      - "Temporality is the cause preceding the effect by an expected time. It would be the answer if the finding were that exposure came years before the mesothelioma, not that more exposure gives more risk."
+      - "Consistency is the same finding repeated in multiple distinct samples. It would fit if several different cohorts had found the asbestos link; this is one cohort's dose pattern."
       - "Biological plausibility is a conceivable mechanism by which the cause leads to the effect; this finding is about dose, not mechanism."
-      - "Analogy is similarity to an established cause and effect."
+      - "Analogy is similarity to an established cause and effect, such as reasoning from another mineral fiber. Nothing here compares asbestos with another exposure."
+    explanation:
+      - "Risk rising step by step with **dose** (1 year → 2-fold, 10 years → 5-fold, 20 years → 10-fold) is the **biological gradient**, the dose-response criterion: greater effect with greater exposure to the presumed cause (p257). The Bradford Hill criteria are **necessary but not sufficient** support for causation; a gradient makes a causal link more believable because confounding rarely produces a smooth dose-response."
+    objective: "Risk that climbs with increasing duration or dose of exposure supports causation through the biological gradient (dose-response) criterion."
     src: { page: 257, quote: "Biological gradient Greater effect observed with greater exposure to the presumed cause (dose-response relationship)." }
     status: unverified
   # ---------- p258-259: quantifying risk ----------
@@ -399,10 +423,20 @@ items:
     answer: 0
     why:
       - "Right. ARR = 10% – 6% = 4% = 0.04; NNT = 1/ARR = 1/0.04 = 25."
-      - "4 is the ARR in percent, not the NNT."
-      - "RRR = 0.04/0.10 = 0.4 (40%), which is not the NNT."
-      - "16 ≈ 1/0.06 inverts the drug group's event rate, not the ARR."
-      - "60 is the RR (6%/10% = 0.6) as a percent, not the NNT; 1 – RR = 0.4 is the RRR."
+      - "4 is the absolute risk reduction expressed in percent (10% − 6%). The NNT is its reciprocal, 1/0.04, not the number itself."
+      - "40% is the relative risk reduction (0.04/0.10). The NNT comes from the absolute, not the relative, reduction."
+      - "16 is roughly 1/0.06, the reciprocal of the drug group's event rate. The NNT uses the difference between the two groups."
+      - "60% is the relative risk (6%/10% = 0.6) written as a percent. The NNT is 1 divided by the absolute risk reduction."
+    explanation:
+      - "The **number needed to treat** is **1/ARR**, where the absolute risk reduction is the plain difference in event rates between control and treatment (p258). Here ARR = 10% − 6% = **4% = 0.04**, so NNT = 1/0.04 = **25**: treat 25 patients for 5 years to prevent one MI. Always convert the percentage to a decimal before taking the reciprocal; a lower NNT means a better treatment."
+      - table:
+          columns: ["Measure", "Formula", "Value here"]
+          rows:
+            - ["Relative risk", "ART/ARC", "6/10 = 0.6"]
+            - ["Relative risk reduction", "1 − RR", "0.4"]
+            - ["Absolute risk reduction", "ARC − ART", "0.04"]
+            - ["**NNT**", "**1/ARR**", "**25**"]
+    objective: "NNT = 1/ARR: a fall in MI from 10% to 6% (ARR 0.04) gives an NNT of 25."
     src: { page: 258, quote: "Number of patients who need to be treated for 1 patient to benefit. Lower number = better treatment. NNT = 1/ARR" }
     status: unverified
   - id: phs.L01.023
@@ -420,10 +454,13 @@ items:
     answer: 0
     why:
       - "Right. a = 40, c = 10, b = 20, d = 30. OR = ad/bc = (40 × 30)/(20 × 10) = 1200/200 = 6."
-      - "2 is the ratio of exposure proportions (80%/40%), which is not an odds ratio."
-      - "4 is a/c (odds of exposure in cases) alone."
-      - "0.17 is the inverse (bc/ad)."
-      - "8 does not follow from ad/bc."
+      - "2 is the ratio of the exposure proportions (80%/40%), which treats a case-control study like a cohort. The OR compares odds of exposure, not proportions."
+      - "4 is a/c, the odds of exposure among cases. It must be divided by the odds among controls (b/d = 2/3)."
+      - "0.17 is the inverse, bc/ad, which would mean exposure was more common in controls. Here exposure is more common among the cases."
+      - "8 does not come from the table; it is the OR of the book's smoking example (p258), not of these numbers."
+    explanation:
+      - "Set up the 2 × 2 table: exposed cases **a = 40**, unexposed cases **c = 10**, exposed controls **b = 20**, unexposed controls **d = 30**. The **odds ratio** is (a/c)/(b/d) = **ad/bc** = (40 × 30)/(20 × 10) = **6** (p258). Odds of aniline exposure are 6 times higher among patients with bladder cancer than among controls."
+    objective: "In a case-control 2 × 2 table, OR = ad/bc; 40/50 exposed cases vs 20/50 exposed controls gives an OR of 6."
     src: { page: 258, quote: "Represents the odds of exposure among cases (a/c) vs odds of exposure among controls (b/d)." }
     status: unverified
   - id: phs.L01.024
@@ -528,10 +565,20 @@ items:
     answer: 0
     why:
       - "Right. RR = 4%/16% = 0.25, and RRR = 1 – RR = 0.75 (or (ARC – ART)/ARC = 12/16)."
-      - "0.25 is the RR, not the RRR."
-      - "0.12 is the absolute risk reduction (16% – 4%)."
-      - "8 is roughly the NNT (1/0.12 ≈ 8.3), not the RRR."
-      - "4 is the inverse of the RR (16/4), not a risk reduction."
+      - "0.25 is the relative risk (4%/16%). The relative risk reduction is what is left after subtracting it from 1."
+      - "0.12 is the absolute risk reduction (16% − 4%), a difference in risk rather than a proportion of the control risk."
+      - "About 8 is the NNT (1/0.12 ≈ 8.3), the number of patients treated to prevent one DVT, not a risk reduction."
+      - "4 is the control risk divided by the treated risk (16/4), the inverse of the relative risk, not a reduction."
+    explanation:
+      - "The **relative risk reduction** is the proportion of the control group's risk removed by treatment: **RRR = 1 − RR** = (ARC − ART)/ARC (p258). RR = 4%/16% = 0.25, so RRR = **0.75**; the same answer comes from 12/16. Keep the three measures apart:"
+      - table:
+          columns: ["Measure", "Calculation", "Value"]
+          rows:
+            - ["Relative risk", "4/16", "0.25"]
+            - ["**Relative risk reduction**", "1 − 0.25", "**0.75**"]
+            - ["Absolute risk reduction", "16% − 4%", "0.12"]
+            - ["NNT", "1/0.12", "≈ 8"]
+    objective: "RRR = 1 − RR: a fall in DVT from 16% to 4% (RR 0.25) is an RRR of 0.75."
     src: { page: 258, quote: "The proportion of risk reduction attributable to the intervention/ treatment (ART) as compared to a control (ARC)." }
     status: unverified
   # ---------- p259: demographic transition ----------
@@ -564,10 +611,19 @@ items:
     answer: 0
     why:
       - "Right. A very low birth rate (↓↓) with low mortality and long life expectancy gives a declining population."
-      - "A growing population has ↑↑ birth rate and a wide-based pyramid."
-      - "A stable population has a ↓ (not ↓↓) birth rate and a column shape."
-      - "Life expectancy is long in developed countries."
-      - "Mortality declines with development."
+      - "A growing population has a very high birth rate and a wide-based pyramid. This country's base is narrower than its middle."
+      - "A stable population has a falling (not sharply falling) birth rate and a column-shaped pyramid. A base narrower than the middle means fewer births than in past generations."
+      - "Life expectancy is short only in the early, growing stage. The stem states it is long, as expected in a developed country."
+      - "Mortality falls as a country develops, and the stem states it is low. A rising mortality rate does not fit."
+    explanation:
+      - "With development, **birth and mortality rates decline** and the age structure shifts (demographic transition, p259). A **sharp fall in births** (↓↓) with low mortality and long life expectancy makes the pyramid **narrower at the base than in the middle**: each new generation is smaller than the one before, so the population is **declining**."
+      - table:
+          columns: ["Stage", "Birth rate", "Mortality", "Life expectancy", "Population"]
+          rows:
+            - ["Early", "↑↑", "↑", "Short", "Growing"]
+            - ["Middle", "↓", "↓", "Long", "Stable"]
+            - ["**Late**", "**↓↓**", "↓", "Long", "**Declining**"]
+    objective: "A pyramid narrower at the base, with a sharply falling birth rate, low mortality and long life expectancy, marks a declining population."
     src: { page: 259, quote: "As a country proceeds to higher levels of development, birth and mortality rates decline to varying degrees, changing the age composition of the population." }
     status: unverified
   - id: phs.L01.111
@@ -613,10 +669,13 @@ items:
     answer: 0
     why:
       - "Right. Pretest odds = 0.5/0.5 = 1; posttest odds = 1 × 3 = 3; posttest probability = 3/(3 + 1) = 75%."
-      - "A positive result with LR+ > 1 must raise the probability."
-      - "60% does not follow from the odds calculation."
-      - "90% would need posttest odds of 9."
-      - "A probability cannot exceed 100%; multiplying probability (not odds) by LR is the error."
+      - "50% is the pretest probability. A positive result on a test with LR above 1 must raise it."
+      - "60% comes from no valid step; it often results from adding to the probability instead of converting to odds."
+      - "90% would need posttest odds of 9, that is, an LR of 9 with these pretest odds. The LR here is 3."
+      - "Multiplying the probability (0.5) by the LR gives 1.5, which is impossible. The LR multiplies odds, never probability."
+    explanation:
+      - "A likelihood ratio works on **odds**, not on probability: **pretest odds × LR = posttest odds**, then **posttest probability = posttest odds/(posttest odds + 1)** (p259). Pretest probability 50% = odds 0.5/0.5 = **1**; × 3 = posttest odds **3**; 3/(3 + 1) = **75%**."
+    objective: "Convert probability to odds before using a likelihood ratio: 50% pretest (odds 1) × LR 3 = odds 3 = 75% posttest probability."
     src: { page: 259, quote: "Pretest odds × LR = posttest odds. Posttest probability = posttest odds / (posttest odds + 1)." }
     status: unverified
   # ---------- p259: Kaplan-Meier ----------
@@ -643,10 +702,13 @@ items:
     answer: 0
     why:
       - "Right. The P value for the survival difference on Kaplan-Meier curves uses the log rank test (or Cox regression)."
-      - "A t-test compares means of 2 groups, not time-to-event curves."
-      - "Chi-square compares proportions at one time, not survival over time."
-      - "Fisher's exact test compares 2 proportions in small samples."
-      - "ANOVA compares means of 3 or more groups."
+      - "A t-test compares the means of 2 groups, such as mean blood pressure. Survival curves are time-to-event data, not means."
+      - "Chi-square compares proportions of a categorical outcome, for example the percentage alive at one fixed time. It ignores when the events happened."
+      - "Fisher's exact test compares 2 proportions in small samples. Like chi-square, it uses no time-to-event information."
+      - "ANOVA compares the means of 3 or more groups. There are 2 survival curves here and no means."
+    explanation:
+      - "Plotting the proportion still alive against time is a **Kaplan-Meier curve**, used for **time-to-event** data (p259). The book names the tests for the P value of the difference between survival curves: the **log rank test** or **Cox regression** (p259). The usual tests for means and proportions cannot handle events that occur at different times."
+    objective: "The P value for a difference between Kaplan-Meier survival curves comes from the log rank test (or Cox regression)."
     src: { page: 259, quote: "P value for the survival difference can be calculated using log rank test or Cox regression." }
     status: unverified
   - id: phs.L01.112
@@ -685,10 +747,13 @@ items:
     answer: 0
     why:
       - "Right. HR < 1 means the event occurs less frequently in the treatment group (protective effect), and the CI excludes 1."
-      - "That would be HR > 1."
-      - "No difference would be HR = 1."
-      - "The HR compares rates between groups; it is not a proportion of patients."
-      - "The 95% CI excludes 1, so the result is significant."
+      - "An HR above 1 would mean stroke occurred more often with the new drug. 0.65 is below 1."
+      - "No difference would be an HR of 1, and the CI here (0.52–0.81) does not include 1."
+      - "The HR compares how often the event occurs between groups over time; it is not the proportion of patients who had a stroke."
+      - "For a ratio, significance means the 95% CI excludes 1. This CI lies entirely below 1, so the result is significant."
+    explanation:
+      - "The **hazard ratio** measures how often an event occurs in one group compared with another, **over time** (p260). **HR < 1** means the event occurs **less often** in the treatment group (protective). Because the 95% CI for a ratio (0.52–0.81) **excludes 1**, the result is statistically significant (p267)."
+    objective: "An HR below 1 with a 95% CI that excludes 1 means the event occurs significantly less often in the treatment group."
     src: { page: 260, quote: "HR < 1—event occurs less frequently in the treatment/exposure group (protective effect)." }
     status: unverified
   - id: phs.L01.113
@@ -770,10 +835,20 @@ items:
     answer: 0
     why:
       - "Right. TP = 180, FP = 80. PPV = TP/(TP + FP) = 180/260 ≈ 69%."
-      - "90% is the sensitivity (180/200)."
-      - "97% is the NPV: TN = 720, FN = 20, so 720/740."
-      - "18% is TP/total (180/1000), not PPV."
-      - "26% is the proportion testing positive (260/1000)."
+      - "90% is the sensitivity, TP/(TP + FN) = 180/200. It answers how many with cancer test positive, not how many positives have cancer."
+      - "97% is the NPV: TN = 720 and FN = 20, so 720/740. It describes negative results, not positive ones."
+      - "18% is true positives over everyone tested (180/1000). The PPV's denominator is only those who tested positive."
+      - "26% is the share of all subjects who tested positive (260/1000), not the share of positives who truly have cancer."
+    explanation:
+      - "Fill the 2 × 2 table: **TP = 180**, FN = 20, **FP = 80**, TN = 720. The **positive predictive value** is the probability that a positive result is truly disease: **TP/(TP + FP)** = 180/260 ≈ **69%** (p260). Note that PPV depends on prevalence; this study's 20% prevalence was set by design."
+      - table:
+          columns: ["Measure", "Formula", "Value"]
+          rows:
+            - ["Sensitivity", "TP/(TP + FN)", "180/200 = 90%"]
+            - ["Specificity", "TN/(TN + FP)", "720/800 = 90%"]
+            - ["**PPV**", "**TP/(TP + FP)**", "**180/260 ≈ 69%**"]
+            - ["NPV", "TN/(TN + FN)", "720/740 ≈ 97%"]
+    objective: "PPV = TP/(TP + FP): 180 true positives among 260 positive results gives a PPV of about 69%."
     src: { page: 260, quote: "Positive predictive value Probability that a person who has a positive test result actually has the disease. PPV = TP / (TP + FP)" }
     status: unverified
   - id: phs.L01.041
@@ -791,10 +866,13 @@ items:
     answer: 0
     why:
       - "Right. Lowering the cutoff catches more true cases (↓ FN, ↑ FP), so sensitivity and NPV rise while specificity and PPV fall."
-      - "That is what raising the cutoff does."
-      - "Sensitivity and specificity move in opposite directions when the cutoff changes."
-      - "PPV falls with more false positives."
-      - "Sensitivity and specificity are fixed for a given cutoff; changing the cutoff changes them."
+      - "Raising the cutoff (fewer positives) is what increases specificity and PPV. This program lowered it."
+      - "Moving a cutoff trades one against the other: more true positives come with more false positives. Both cannot rise together."
+      - "Lowering the cutoff adds false positives, so PPV falls even as NPV rises."
+      - "Sensitivity and specificity are fixed for a given cutoff, but changing the cutoff changes both."
+    explanation:
+      - "Diabetes is diagnosed by **high** glucose, so **lowering the cutoff** labels more people positive: false negatives fall and false positives rise (p260). Fewer missed cases means **↑ sensitivity and ↑ NPV**; more false alarms means **↓ specificity and ↓ PPV**. Raising the cutoff does the reverse."
+    objective: "Lowering a positivity cutoff (for a disease of high values) raises sensitivity and NPV and lowers specificity and PPV."
     src: { page: 260, quote: "Lowering the cutoff value: B A (↑ FP FN)" }
     status: unverified
   - id: phs.L01.114
@@ -860,10 +938,13 @@ items:
     answer: 0
     why:
       - "Right. The better test has the higher AUC, with the curve closer to the upper left corner."
-      - "AUC = 0.5 means no predictive value; the ideal test has AUC = 1."
-      - "Marker X's curve, with the highest AUC, is closest to the upper left."
-      - "A higher AUC means better discrimination, with high sensitivity at low false-positive rates."
-      - "AUC = 0.5 is the no-predictive-value diagonal."
+      - "An AUC of 0.5 is the diagonal line: the marker has no predictive value, no better than chance. The ideal test has an AUC of 1."
+      - "The curve closest to the upper left corner belongs to the marker with the highest AUC, which is marker X, not Y."
+      - "A higher AUC means better discrimination: high sensitivity at a low false-positive rate, not more false positives."
+      - "An AUC of 0.5 means sensitivity equals the false-positive rate at every cutoff, so the marker separates nothing; it is not perfectly specific."
+    explanation:
+      - "The **ROC curve** plots sensitivity (true-positive rate) against 1 − specificity (false-positive rate) across cutoffs, showing how well a test separates two groups (p261). The better test has the **higher AUC**, with its curve **closer to the upper left corner**. AUC = 1 is ideal; **AUC = 0.5 is no predictive value**. So marker X (0.92) discriminates best."
+    objective: "On ROC curves, the test with the largest AUC (closest to the upper left corner) best distinguishes disease from no disease; AUC 0.5 has no predictive value."
     src: { page: 261, quote: "The better performing test will have a higher area under the curve (AUC), with the curve closer to the upper left corner." }
     status: unverified
   - id: phs.L01.119
@@ -898,11 +979,14 @@ items:
       - Neither precise nor accurate
     answer: 2
     why:
-      - "The readings vary very little, so there is little random error."
-      - "Reproducibility is precision; accuracy is closeness to the true value."
+      - "The readings vary by only 0.1 kg, so random error is small and the scale is precise. Its problem is that every reading is off from 10 kg."
+      - "Reproducible readings show precision, not accuracy. Accuracy is closeness to the true value, and these readings miss it by about 1.1 kg."
       - "Right. The readings are consistent (precise) but all off from the true value (inaccurate): a systematic error ↓ accuracy."
-      - "They are all about 1.1 kg too high, so the scale is not accurate."
-      - "They are very reproducible, so the scale is precise."
+      - "The scale is precise, but every reading is about 1.1 kg too high, so it is not accurate."
+      - "The readings agree closely with one another, so the scale is precise even though it is inaccurate."
+    explanation:
+      - "**Precision** is reproducibility (absence of random error); **accuracy** is closeness to the true value (absence of systematic error) (p261). Readings of 11.1–11.2 kg cluster tightly (**precise**) but are all about 1.1 kg above the 10-kg reference (**not accurate**). A constant offset in one direction is **systematic error**, which ↓ accuracy; random error would scatter the readings."
+    objective: "Tightly clustered readings that are all off from the true value mean a precise but inaccurate test, caused by systematic error."
     src: { page: 261, quote: "Precision (reliability) The consistency and reproducibility of a test. The absence of random variation in a test." }
     status: unverified
     tags: [high-yield]
@@ -953,11 +1037,21 @@ items:
       - Both increased
     answer: 3
     why:
-      - "Survival does not change the rate of new infections."
-      - "That pattern fits vaccination or ↓ risk factors, which prevent new cases."
-      - "A cure or ↑ mortality would lower prevalence; prolonged survival raises it."
+      - "New infections depend on transmission, which the drug does not reduce, so incidence does not rise. Longer survival changes prevalence instead."
+      - "Both falling fits measures that prevent new cases, such as vaccination or ↓ risk factors. This drug prevents neither infection nor transmission."
+      - "Prevalence falls with a cure, faster recovery or ↑ mortality. A drug that keeps people alive longer without curing them does the opposite."
       - "Right. ↑ survival time leaves new cases unchanged but keeps existing cases alive longer, so prevalence rises."
-      - "Both rise with ↑ diagnostic sensitivity, not with longer survival."
+      - "Both rising fits ↑ diagnostic sensitivity, which finds more new and existing cases. A treatment that only prolongs survival does not change detection."
+    explanation:
+      - "**Prevalence ≈ incidence × duration** of disease (p262). The drug neither cures nor reduces transmission, so the rate of new cases (**incidence**) is unchanged; but people with HIV live longer, so **duration** rises and **prevalence rises**. The book's table lists **↑ survival time** as incidence unchanged, prevalence ↑ (p262)."
+      - table:
+          columns: ["Situation", "Incidence", "Prevalence"]
+          rows:
+            - ["**↑ survival time**", "—", "**↑**"]
+            - ["↑ mortality rate or new curative treatment", "—", "↓"]
+            - ["Extensive vaccination or ↓ risk factors", "↓", "↓"]
+            - ["↑ diagnostic sensitivity", "↑", "↑"]
+    objective: "A treatment that prolongs survival without curing or stopping transmission leaves incidence unchanged and raises prevalence (prevalence ≈ incidence × duration)."
     src: { page: 262, quote: "↑ survival time — ↑" }
     status: unverified
   - id: phs.L01.120
@@ -1029,10 +1123,14 @@ items:
     answer: 0
     why:
       - "Right. Early detection is interpreted as ↑ survival, but the disease course (and age at death) has not changed."
-      - "Length-time bias is screening preferentially detecting slowly progressive disease."
-      - "Recall bias is altered memory of exposure in subjects aware of their disease."
-      - "Berkson bias is selecting cases or controls from hospitals."
-      - "Observer-expectancy is a researcher's belief altering the outcome."
+      - "Length-time bias is screening preferentially finding slowly progressive disease with a long latency. It would fit if screen-detected cancers were milder, not if the same disease is simply diagnosed earlier."
+      - "Recall bias is altered memory of exposure in subjects aware of their disease, a problem of retrospective studies. Survival after screening involves no recall."
+      - "Berkson bias is selecting cases or controls from hospitals, whose patients are sicker and differently exposed. Nothing here concerns hospital recruitment."
+      - "Observer-expectancy bias is a researcher's belief in a treatment changing the recorded outcome. Age at death is an objective endpoint that does not depend on the observer."
+    explanation:
+      - "**Lead-time bias**: **early detection is interpreted as ↑ survival, but the disease course has not changed** (p263). Screening moves the date of diagnosis earlier, so \"survival after diagnosis\" lengthens (4 vs 2 years), yet death comes at the **same age**. The fix is to measure \"back-end\" survival, adjusted for disease severity at diagnosis (p263)."
+      - "**Length-time bias** is the near miss: it arises because slow-growing cancers are more likely to be caught by screening. The deciding clue here is the identical age at death, which shows only the start point moved."
+    objective: "Longer survival after screening-detected diagnosis with an unchanged age at death is lead-time bias."
     src: { page: 263, quote: "Lead-time bias Early detection interpreted as ↑ survival, but the disease course has not changed" }
     status: unverified
     tags: [high-yield]
@@ -1097,10 +1195,13 @@ items:
     answer: 0
     why:
       - "Right. This is recall bias (awareness of the disorder alters recall); use medical records and shorten the time from exposure to follow-up."
-      - "Hospital controls introduce Berkson (selection) bias rather than fixing recall."
-      - "Blinding reduces procedure and observer-expectancy bias, not the subjects' recall."
-      - "A bigger sample improves power but does not remove a systematic recall error."
-      - "Stratification handles confounding or effect modification, not recall bias."
+      - "Choosing controls from hospital wards introduces Berkson bias, because hospitalized controls are less healthy and differently exposed. It does nothing for the mothers' memory."
+      - "Blinding the investigators reduces procedure and observer-expectancy bias. The distortion here comes from the mothers' recall, not from the researchers."
+      - "A larger sample improves power against chance error, but a systematic difference in recall persists however many mothers are interviewed."
+      - "Stratification handles confounding or effect modification by a third variable such as maternal age. The problem here is how exposure is remembered."
+    explanation:
+      - "Mothers of affected infants, who know about similar cases, remember and report more drug use: **awareness of the disorder alters recall**, the definition of **recall bias**, common in retrospective studies (p263). The book's strategies are to **use medical records as sources** and to shorten the time from exposure to follow-up. Prenatal records were written before the outcome was known, so they cannot be colored by it."
+    objective: "Recall bias in a case-control study (cases remember exposures differently) is reduced by taking exposure data from medical records."
     src: { page: 263, quote: "Recall bias Awareness of disorder alters recall by subjects; common in retrospective studies Patients with disease recall exposure after learning of similar cases Decrease time from exposure to follow-up; use medical records as sources" }
     status: unverified
   # ---------- p264: confounding vs effect modification ----------
@@ -1133,10 +1234,19 @@ items:
     answer: 0
     why:
       - "Right. Smoking is related to both the exposure (matches) and the outcome (lung cancer), and the association disappears after stratification."
-      - "With effect modification, a true association remains and differs between strata."
-      - "Recall bias is altered memory of exposures."
-      - "Lead-time bias is about early detection and survival."
-      - "A confounder is not on a causal pathway; matches do not cause smoking-related cancer."
+      - "With effect modification a true association remains and differs between strata, as with OCPs and DVT among smokers only. Here the association disappears in both strata."
+      - "Recall bias is altered memory of exposure by subjects who know their disease. Nothing here depends on what people remember."
+      - "Lead-time bias is earlier diagnosis mistaken for longer survival in screening. This is an exposure-outcome association, not survival time."
+      - "Smoking is not caused by carrying matches; matches are a marker of smoking. A confounder sits outside the causal pathway."
+    explanation:
+      - "A **confounder** is related to **both the exposure and the outcome** (not on the causal pathway) and distorts the apparent effect; the sign is **no association after stratification** (p264). Smokers carry matches and smokers get lung cancer, so matches look harmful until the data are split by smoking. The book's example is the same: coffee appears linked to lung cancer because coffee drinkers smoke more (p264)."
+      - table:
+          columns: ["Feature", "Confounding", "Effect modification"]
+          rows:
+            - ["After stratification", "**Association disappears**", "Association differs between strata"]
+            - ["True association?", "No", "Yes"]
+            - ["Book's example", "Coffee and lung cancer (smoking)", "OCPs and DVT (smokers only)"]
+    objective: "An association that vanishes in every stratum of a third factor linked to both exposure and outcome is confounding."
     src: { page: 264, quote: "Coffee appears to be linked to lung cancer, but smoking is the true cause, as coffee drinkers tend to smoke more" }
     status: unverified
   - id: phs.L01.129
@@ -1224,10 +1334,13 @@ items:
     answer: 0
     why:
       - "Right. A long right tail is positive skew (mean > median > mode); for skewed data the median is the better measure of central tendency."
-      - "In positive skew the mean is pulled toward the right tail, so it is higher."
-      - "The mean is most affected by outliers, so it misrepresents skewed data."
-      - "The mean equals the mode only in a normal distribution."
-      - "A lower mean than median is negative skew."
+      - "In positive skew the long right tail pulls the mean toward it, so the mean is higher than the median, not lower."
+      - "The mean is the measure most affected by outliers; a few 40-day stays drag it far above the typical stay."
+      - "Mean = median = mode only in a normal distribution. In this right-skewed data the mean is the highest of the three."
+      - "A mean lower than the median is negative skew, with a long left tail. Here the tail of long stays is on the right."
+    explanation:
+      - "A few very long stays make a **long tail on the right**: **positive skew**, where typically **mean > median > mode** and the mean falls closer to the tail (p265). The mean is **most affected by outliers**, so for skewed data the **median** is the better measure of central tendency; for a normal distribution the mean is best (p265)."
+    objective: "Right-skewed data (a few extreme high values) have mean > median > mode, and the median best represents the typical value."
     src: { page: 265, quote: "For skewed data, median is a better measure of central tendency than mean." }
     status: unverified
   - id: phs.L01.131
@@ -1274,10 +1387,13 @@ items:
     answer: 0
     why:
       - "Right. The P value is the probability of results at least as extreme as observed, assuming H0 is correct."
-      - "The P value does not give the probability that the drug works."
-      - "You can never prove H1; the P value is calculated assuming H0."
-      - "It says nothing about individual responders."
-      - "It says nothing about the proportion of patients who respond."
+      - "The P value is calculated assuming no true difference, so it cannot give the probability that the drug works."
+      - "The P value is not the probability that the alternative hypothesis is true; it assumes the null hypothesis, and the alternative can never be proven."
+      - "The P value concerns the group comparison as a whole and says nothing about how many individual patients responded."
+      - "The P value does not describe the proportion of patients who respond; a mean difference of 6 mm Hg can hide many nonresponders."
+    explanation:
+      - "The **P value** is the probability of obtaining results **at least as extreme** as those observed, **assuming the null hypothesis is correct** (no true difference) (p265). P = 0.03 means that if the drug truly did nothing, a difference of 6 mm Hg or more would appear about 3% of the time by chance. Below the usual α of 0.05, the null hypothesis is rejected, but that is not a probability that the drug works (p266)."
+    objective: "A P value is the chance of results at least this extreme if there were no true difference, not the probability that a treatment works."
     src: { page: 265, quote: "P value Probability of obtaining test results at least as extreme as those observed in the sample, assuming that H0 is correct." }
     status: unverified
   - id: phs.L01.133
@@ -1349,10 +1465,18 @@ items:
     answer: 0
     why:
       - "Right. Failing to reject H0 when a difference exists is a type II (false-negative) error; small sample size means low power."
-      - "A type I error is finding an effect that doesn't exist."
-      - "The first trial found no effect, so it could not be a false positive."
-      - "Lead-time bias concerns early detection and survival time."
-      - "Confounding distorts an association; here the issue is sample size."
+      - "A type I error is finding an effect that does not exist. The first trial found no significant effect, so it could not have made one."
+      - "A false-positive (type I) error needs a significant result. The small trial's result was not significant."
+      - "Lead-time bias concerns earlier diagnosis mistaken for longer survival in screening, not trial mortality between two drugs."
+      - "Confounding distorts an association through a third factor. Here the larger trial with the same question found the effect, so the problem was sample size."
+    explanation:
+      - "Failing to reject the null hypothesis when a real difference exists is a **type II error** (false negative, β) (p266). **Power (1 − β)** rises with **sample size**, expected effect size, precision of measurement and α level: \"there is power in numbers\" (p266). With 30 patients the trial lacked power to detect the benefit that 3,000 patients later showed."
+      - table:
+          columns: ["Error", "What happens", "Also called"]
+          rows:
+            - ["Type I (α)", "Effect declared when none exists", "False positive"]
+            - ["**Type II (β)**", "**No effect declared when one exists**", "**False negative**"]
+    objective: "A small trial that misses a real effect later shown by a large trial made a type II error from low power."
     src: { page: 266, quote: "If you ↑ sample size, you ↑ power. There is power in numbers." }
     status: unverified
     tags: [high-yield]
@@ -1395,10 +1519,13 @@ items:
     answer: 0
     why:
       - "Right. Statistical significance ≠ clinical significance; the book's example is lowering blood sugar by 1 mg/dL."
-      - "A small P value says the result is unlikely due to chance, not that it matters clinically."
-      - "P < 0.001 is statistically significant."
-      - "A large sample increases power; it does not make the result a false positive."
-      - "You can never prove H1, only reject H0."
+      - "A small P value says the result is unlikely to be due to chance; it says nothing about whether the effect matters to patients."
+      - "P < 0.001 is well below 0.05, so the result is statistically significant despite the small effect."
+      - "A large sample increases power and narrows the CI; it does not make a result a false positive."
+      - "The alternative hypothesis can never be proven; a study can only reject the null hypothesis as very unlikely."
+    explanation:
+      - "**Statistical significance ≠ clinical significance** (p266). Statistical significance reflects how unlikely the result is to be due to chance; clinical significance is the size of the effect on patient outcomes. With 40,000 patients, even a trivial difference becomes highly significant, and the book's own example is lowering **blood sugar by 1 mg/dL**: statistically significant, but of limited clinical importance (p266)."
+    objective: "A tiny effect (glucose ↓ 1 mg/dL) can be highly statistically significant in a huge trial yet not clinically significant."
     src: { page: 266, quote: "eg, a study might show a statistical significance of lowered blood sugar levels by 1 mg/dL correlated with better outcomes, but this may not be clinically as important." }
     status: unverified
   - id: phs.L01.136
@@ -1462,10 +1589,13 @@ items:
     answer: 0
     why:
       - "Right. For RR or OR, H0 is not rejected when the 95% CI includes 1."
-      - "The point estimate is 1.4, but the CI includes 1, so it is not significant."
-      - "Protection would need an RR < 1 with a CI excluding 1."
-      - "Excluding 0 is the rule for a mean difference, not a ratio."
-      - "The study is described as a cohort study, which uses RR."
+      - "The point estimate is 1.4, but the 95% CI (0.9–2.1) includes 1, so the 40% increase is not statistically significant."
+      - "A protective effect needs an RR below 1 with a CI entirely below 1. This estimate is above 1 and the CI crosses 1."
+      - "Excluding 0 is the rule for a mean difference. For a ratio such as RR, the no-effect value is 1, and this CI includes it."
+      - "The stem calls it a cohort study, which reports RR; a case-control study would report an OR."
+    explanation:
+      - "For a **ratio** (RR or OR), the no-effect value is **1**: the null hypothesis is rejected only when the 95% CI **excludes 1**; for a **mean difference** the no-effect value is 0 (p267). The CI 0.9–2.1 **includes 1**, so the association is not statistically significant, whatever the point estimate."
+    objective: "An RR or OR whose 95% CI includes 1 is not statistically significant."
     src: { page: 267, quote: "95% CI OR or RR includes 1" }
     status: unverified
   # ---------- p267: meta-analysis ----------
@@ -1510,10 +1640,13 @@ items:
     answer: 0
     why:
       - "Right. A meta-analysis is limited by the quality of the individual studies and bias in study selection."
-      - "Pooling improves power."
-      - "Meta-analysis also estimates heterogeneity of effect sizes."
-      - "It improves generalizability (external validity)."
-      - "Bias in study selection is itself a limitation."
+      - "Pooling trials improves power and gives a more precise estimate than any single small trial."
+      - "Meta-analysis also estimates the heterogeneity of effect sizes between studies, so this is not a limitation."
+      - "Pooling studies from different settings improves generalizability (external validity), not reduces it."
+      - "Meta-analysis does not remove selection bias; bias in which studies are selected is one of its own limitations."
+    explanation:
+      - "A **meta-analysis** pools summary data from many studies for a more precise effect estimate; it **improves power, strength of evidence and generalizability** and estimates heterogeneity (p267). It is **limited by the quality of the individual studies** and by bias in study selection (p267). Pooling 14 poorly randomized, unblinded trials adds up their biases, so the pooled estimate is only as good as its inputs."
+    objective: "A meta-analysis is limited by the quality of its included studies: pooling biased trials gives a biased estimate."
     src: { page: 267, quote: "Limited by quality of individual studies and bias in study selection." }
     status: unverified
   # ---------- p267: common statistical tests ----------
@@ -1547,10 +1680,18 @@ items:
     answer: 0
     why:
       - "Right. ANOVA compares the means of 3 or more groups."
-      - "A t-test compares the means of only 2 groups."
-      - "Chi-square compares proportions of categorical outcomes, not means."
-      - "Fisher's exact test compares 2 proportions in small samples."
-      - "The log rank test compares survival curves."
+      - "A t-test compares the means of exactly 2 groups; here there are 3 (two statins and placebo)."
+      - "Chi-square compares proportions of a categorical outcome. LDL is a continuous value compared as means."
+      - "Fisher's exact test compares 2 proportions in small samples, not means of 3 large groups."
+      - "The log rank test compares survival curves (time-to-event data), not mean LDL values."
+    explanation:
+      - "Pick the test by **what is compared** and **how many groups** (p267). Mean LDL is a numerical outcome compared as **means**, across **3 groups**, so the test is **ANOVA** (ANalysis Of VAriance: 3 words for 3 or more groups)."
+      - table:
+          columns: ["Outcome compared", "2 groups", "3 or more groups"]
+          rows:
+            - ["Means (numerical)", "t-test", "**ANOVA**"]
+            - ["Proportions (categorical)", "Chi-square (Fisher's exact if sample is small)", "Chi-square"]
+    objective: "Comparing means across 3 or more groups calls for ANOVA."
     src: { page: 267, quote: "ANOVA Checks differences between means of 3 or more groups." }
     status: unverified
   - id: phs.L01.137
@@ -1578,9 +1719,12 @@ items:
     answer: 0
     why:
       - "Right. Two proportions of a categorical outcome in a small sample: Fisher's exact test is used instead of chi-square."
-      - "Chi-square compares categorical proportions in large samples."
-      - "A t-test compares the means of 2 groups, not proportions."
-      - "ANOVA compares the means of 3 or more groups."
-      - "The log rank test compares Kaplan-Meier survival curves."
+      - "Chi-square compares proportions of categorical outcomes, but with only 22 subjects Fisher's exact test is used instead."
+      - "A t-test compares the means of 2 groups; cough (yes or no) is a categorical outcome compared as proportions."
+      - "ANOVA compares the means of 3 or more groups; here there are 2 groups and a yes-or-no outcome."
+      - "The log rank test compares Kaplan-Meier survival curves; there is no time-to-event outcome here."
+    explanation:
+      - "Cough is a **categorical (yes or no)** outcome, so the comparison is between **2 proportions**. Chi-square would fit a large sample, but with **only 22 subjects** the book says to use **Fisher's exact test** instead of chi-square (p267). Its example is the same size: comparing the percentage of 20 men and 20 women with hypertension."
+    objective: "Two proportions of a categorical outcome in a small sample are compared with Fisher's exact test rather than chi-square."
     src: { page: 267, quote: "Fisher’s exact test Checks differences between 2 percentages or proportions of categorical, nominal outcomes. Use instead of chi-square test with small samples." }
     status: unverified

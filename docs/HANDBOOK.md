@@ -280,6 +280,7 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 ## 12. State, roadmap and known issues
 
 2026-12-30. Bank (ported from Batna): the «keep or start» card goes once the paper on hand is submitted (`bank::waiting::settle`), and a left paper never answered is dropped when a new one starts instead of saved as 0 / N.
+2026-12-30. Deep explanations, second half: every open MCQ in path, pharm, phs, psych, renal, repro, resp and rr (644) now carries `explanation:` and `objective:`, and thin wrong-option whys were rewritten (the first half is #940), so every open MCQ in Steps now has both. rr.L03.005's cystic fibrosis patient is now 17, since First Aid places Pseudomonas colonisation in adulthood and S aureus in early childhood (p58). Glossary: resp adds DNA and SSRIs, rr adds mRNA and RIPE.
 
 2026-12-30. Deep explanations, first half of the courses (bio, cvs, endo, gi, heme, imm, mic, msk, neuro): every MCQ there now carries `explanation:` and `objective:` (about 1,030 more, model `cvs.L04`, how-to `steps-expl-howto.md`), checked against the First Aid pages, and thin wrong-option whys were rewritten. A few misleading wrong-option whys were corrected (endo.L03.055, endo.L04.069, gi.L04.080, heme.L04.111, mic.L06.052, msk.L04.031, neuro.L01.033); no keyed answer was wrong. Gap: `validate` checks MCQ abbreviations only against other courses' glossaries, not for terms no glossary defines. The other courses follow in their own PR.
 
