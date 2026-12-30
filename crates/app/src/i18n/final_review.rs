@@ -14,6 +14,8 @@ pub const START: &str = "ابدأ المراجعة النهائية";
 pub const EMPTY: &str = "لسه مفيش غلطات ولا حاجات ضعيفة ولا \u{2066}high-\u{2060}yield\u{2069} تتراجع في المواد دي. المستحق العادي كفاية النهارده.";
 pub const HINT: &str =
     "جلسة على غلطاتك والحاجات الضعيفة والـ \u{2066}high-\u{2060}yield\u{2069}، المادة الأقرب الأول";
+/// Everything the session would bring was answered today.
+pub const DONE_TODAY: &str = "خلّصت المراجعة النهائية بتاعة النهارده، برافو! اللي راجعته هيرجعلك بكرة.";
 
 /// The exam line: "الامتحان بعد 9 أيام".
 pub fn course_line(days_left: i32) -> String {

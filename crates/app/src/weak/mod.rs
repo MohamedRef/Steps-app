@@ -15,6 +15,7 @@ use std::collections::{BTreeSet, HashMap};
 use dioxus::prelude::*;
 use steps_core::content::Item;
 use steps_core::review::{Grade, LoggedReview};
+use steps_core::srs::Twins;
 
 use crate::content::Library;
 use crate::i18n::weak as tx;
@@ -24,12 +25,23 @@ pub(crate) const CSS: Css = css!("src/weak/weak.css");
 const KEY: &str = "weak_marks";
 
 /// Items whose last logged answer was a miss. `log` comes oldest first.
-pub fn weak_ids<'a>(log: impl IntoIterator<Item = &'a LoggedReview>) -> BTreeSet<String> {
+/// Items linked by `same_as` share one schedule, so they share the mark
+/// too: a miss on either marks both, a right answer to either clears both.
+pub fn weak_ids<'a>(log: impl IntoIterator<Item = &'a LoggedReview>, twins: &'a Twins) -> BTreeSet<String> {
     let mut last = HashMap::new();
     for l in log {
-        last.insert(l.event.item_id.as_str(), l.event.grade == Grade::Again);
+        last.insert(twins.key(l.event.item_id.as_str()), l.event.grade == Grade::Again);
     }
-    last.into_iter().filter(|&(_, missed)| missed).map(|(id, _)| id.to_string()).collect()
+    let mut weak = BTreeSet::new();
+    for (key, _) in last.into_iter().filter(|&(_, missed)| missed) {
+        match twins.members(key) {
+            [] => {
+                weak.insert(key.to_string());
+            }
+            members => weak.extend(members.iter().cloned()),
+        }
+    }
+    weak
 }
 
 /// The weak items of `lecture` cited on `page`, in book order.

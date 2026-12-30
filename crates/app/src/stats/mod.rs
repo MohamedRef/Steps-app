@@ -14,13 +14,14 @@ mod uworld;
 pub use uworld::reload as reload_uworld;
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use dioxus::prelude::*;
 use steps_core::content::{Lecture, Status};
 use steps_core::review::{ReviewEvent, StudyStore};
 use steps_core::stats::{self, Clock, Counts, LectureStats, Ratio, WeakTopic};
 
-use crate::content::{Library, lecture_no};
+use crate::content::{Derived, Library, lecture_no};
 use crate::i18n::stats as tx;
 use crate::look::{Css, css};
 use crate::plan::Planner;
@@ -33,9 +34,9 @@ const STATS_CSS: Css = css!("src/stats/stats.css");
 
 /// What the stats read: the content, the review log, Mohamed's marks and the
 /// scheduler's due forecast. Rebuilt after every answer or verdict.
-#[derive(PartialEq)]
 pub struct StudyData {
-    pub lectures: Vec<Lecture>,
+    /// Every written lecture in book order, shared: [`book_lectures`].
+    pub lectures: Arc<[Lecture]>,
     pub events: Vec<ReviewEvent>,
     pub marks: BTreeMap<String, Status>,
     /// Reviews due per study day from FSRS, today first. `None` in demo mode,
@@ -49,10 +50,7 @@ pub struct StudyData {
 impl StudyData {
     /// Today's data from the review store, or demo numbers for previews.
     pub fn load(store: &dyn StudyStore) -> StudyData {
-        let lib = Library::get();
-        // Book order, from the index.
-        let lectures: Vec<Lecture> =
-            lib.index.lectures.iter().filter_map(|e| lib.lectures.get(&e.id).cloned()).collect();
+        let lectures = book_lectures();
         let now_ms = web_time::SystemTime::now()
             .duration_since(web_time::UNIX_EPOCH)
             .map(|d| d.as_millis() as i64)
@@ -83,6 +81,31 @@ impl StudyData {
     pub fn stats(&self) -> Vec<LectureStats> {
         stats::lecture_stats(&self.lectures, &self.events, &self.marks, self.clock)
     }
+}
+
+/// Two loads of one library share the lectures, so the props compare a
+/// re-render makes skips them; anything else is compared in full.
+impl PartialEq for StudyData {
+    fn eq(&self, other: &Self) -> bool {
+        let StudyData { lectures, events, marks, forecast, clock, demo } = self;
+        (Arc::ptr_eq(lectures, &other.lectures) || **lectures == *other.lectures)
+            && *events == other.events
+            && *marks == other.marks
+            && *forecast == other.forecast
+            && *clock == other.clock
+            && *demo == other.demo
+    }
+}
+
+/// The library's written lectures in book order (the index's), built once
+/// per library and shared: Today, the lecture page and the progress screen
+/// load [`StudyData`] on every render, and copying all the content each time
+/// cost more than the stats themselves (`stats::perf`).
+/// Adapted from batna-app main: crates/app/src/stats/mod.rs.
+pub fn book_lectures() -> Arc<[Lecture]> {
+    static BOOK: Derived<Arc<[Lecture]>> = Derived::new();
+    BOOK.get(|lib| lib.index.lectures.iter().filter_map(|e| lib.lectures.get(&e.id).cloned()).collect())
+        .clone()
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -424,8 +447,28 @@ pub fn pct(r: Ratio) -> String {
 }
 
 #[cfg(test)]
+mod perf;
+#[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Loads share one copy of the lectures, in the index's book order.
+    #[test]
+    fn book_lectures_are_shared_and_in_book_order() {
+        let a = book_lectures();
+        let b = book_lectures();
+        assert!(Arc::ptr_eq(&a, &b));
+        let lib = Library::get();
+        let want: Vec<&str> = lib
+            .index
+            .lectures
+            .iter()
+            .filter(|e| lib.lectures.contains_key(&e.id))
+            .map(|e| e.id.as_str())
+            .collect();
+        let got: Vec<&str> = a.iter().map(|l| l.lecture.as_str()).collect();
+        assert_eq!(got, want);
+    }
 
     #[test]
     fn lecture_numbers() {

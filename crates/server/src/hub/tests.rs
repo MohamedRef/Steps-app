@@ -19,8 +19,40 @@ fn item_op(id: &str, device: &str, wall_ms: i64, item: &str, status: &str) -> Op
         kind: OpKind::Upsert,
         hlc: Hlc { wall_ms, counter: 0, device: device.into() },
         relay: false,
-        payload: Some(json!({ "item_id": item, "status": status })),
+        payload: Some(stamped(json!({ "item_id": item, "status": status }), wall_ms, device)),
     }
+}
+
+/// A row as the device's store sends it: stamped with the op's clock.
+fn stamped(mut row: serde_json::Value, wall_ms: i64, device: &str) -> serde_json::Value {
+    row["hlc_wall"] = json!(wall_ms);
+    row["hlc_counter"] = json!(0);
+    row["device_id"] = json!(device);
+    row
+}
+
+#[test]
+fn a_row_that_would_not_merge_on_a_device_is_refused() {
+    let db = MemSql::new();
+    let hub = Hub::new(&db).unwrap();
+    let mut phone = conn("s24u");
+    send(&hub, &mut phone, &hello(0));
+    let fine = item_op("ok", "s24u", NOW_I, "rumah", "known");
+    let with = |id: &str, payload| Op { id: id.into(), payload: Some(payload), ..fine.clone() };
+    let not_a_row = with("a", json!("known"));
+    let empty = with("b", json!({}));
+    let later_stamp = with("c", stamped(json!({ "item_id": "rumah" }), NOW_I + 60_000, "s24u"));
+    let other_device = with("d", stamped(json!({ "item_id": "rumah" }), NOW_I, "tab"));
+    let out = send(
+        &hub,
+        &mut phone,
+        &ClientMsg::Push { batch: 1, ops: vec![not_a_row, empty, later_stamp, other_device, fine] },
+    );
+    let ServerMsg::Ack { done, rejected, .. } = &out.replies[0] else { panic!("{out:?}") };
+    assert_eq!(done, &["ok".to_owned()]);
+    assert_eq!(rejected.iter().map(|r| r.op_id.as_str()).collect::<Vec<_>>(), ["a", "b", "c", "d"]);
+    assert!(rejected.iter().all(|r| r.reason == RejectReason::MissingPayload));
+    assert_eq!(hub.head_seq().unwrap(), 1, "nothing a device can't merge reaches the log");
 }
 
 fn send(hub: &Hub<'_, MemSql>, c: &mut Conn, msg: &ClientMsg) -> Outcome {
@@ -255,7 +287,7 @@ fn answers_and_tombstones_round_trip() {
         kind: OpKind::Append,
         hlc: Hlc { wall_ms: NOW_I, counter: 0, device: "tab".into() },
         relay: false,
-        payload: Some(json!({ "item_id": "cvs.L04.001", "took_ms": 0.5 })),
+        payload: Some(stamped(json!({ "item_id": "cvs.L04.001", "took_ms": 0.5 }), NOW_I, "tab")),
     };
     let erase = Op { id: "s2".into(), kind: OpKind::Delete, payload: None, ..stroke.clone() };
     let out = send(&hub, &mut tab, &ClientMsg::Push { batch: 1, ops: vec![stroke, erase] });

@@ -147,3 +147,25 @@ fn reads_the_recorded_fixture() {
     assert_eq!(s.reviews().unwrap()[0].event.item_id, "cvs.L04.003");
     assert_eq!(s.review_settings().new_per_day, 45);
 }
+
+/// A backup from a newer Steps holds a table this build doesn't know: the
+/// plan names it apart from the tables that stay local on purpose.
+#[test]
+fn a_backup_from_a_newer_steps_names_what_stays_behind() {
+    let phone = Store::open_in_memory().unwrap();
+    phone.append_review(ev("cvs.L04.001", 10)).unwrap();
+    let mut doc = round_trip(&phone);
+    let tablet = Store::open_in_memory().unwrap();
+    let plan = tablet.plan_import(&doc).unwrap();
+    assert!(plan.unknown.is_empty(), "{:?}", plan.skipped);
+    assert!(plan.skipped.contains(&"meta".to_string()));
+
+    doc["tables"]["future_feature"] = serde_json::json!({
+        "columns": ["id", "value", "device_id", "hlc_wall", "hlc_counter", "deleted"],
+        "rows": [{"id": "a", "value": "{}", "device_id": "d", "hlc_wall": 1, "hlc_counter": 0, "deleted": 0}],
+    });
+    let plan = tablet.plan_import(&doc).unwrap();
+    assert_eq!(plan.unknown, ["future_feature"]);
+    assert!(plan.skipped.contains(&"future_feature".to_string()));
+    assert_eq!(plan.table("review_events").unwrap().new, 1);
+}

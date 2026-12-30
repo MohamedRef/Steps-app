@@ -103,6 +103,16 @@ impl<'a, S: Sql> Login<'a, S> {
         Ok(Self { db })
     }
 
+    /// Opens a username's object only if it was ever given out: `None` for
+    /// a name nobody has, without creating any storage, so guessing names
+    /// costs nothing. Only a missing table says no.
+    pub fn existing(db: &'a S) -> Option<Self> {
+        match db.exec("SELECT 1 FROM login LIMIT 1", &[]) {
+            Err(e) if e.0.contains("no such table") => None,
+            _ => Some(Self { db }),
+        }
+    }
+
     fn owner(&self) -> Result<Option<(String, String, String, String)>, SqlError> {
         let rows = self.db.exec("SELECT account_id, email, salt, verifier FROM login WHERE one = 1", &[])?;
         let Some(row) = rows.first() else { return Ok(None) };
@@ -240,6 +250,20 @@ mod tests {
             Checked::Ok { account_id: "gacc".into(), email: "me@example.com".into() }
         );
         assert_eq!(l.check(&[8; 32], NOW).unwrap(), Checked::Wrong);
+    }
+
+    #[test]
+    fn guessing_a_username_nobody_has_writes_nothing() {
+        let db = MemSql::new();
+        assert!(Login::existing(&db).is_none());
+        assert!(db.exec("SELECT name FROM sqlite_master", &[]).unwrap().is_empty());
+        let l = Login::new(&db).unwrap();
+        assert!(set(&l, "gacc", &KEY));
+        let l = Login::existing(&db).expect("given out");
+        assert!(matches!(l.check(&KEY, NOW).unwrap(), Checked::Ok { .. }));
+        // Released again, it still answers (wrong) from its empty table.
+        assert!(l.clear("gacc").unwrap());
+        assert_eq!(Login::existing(&db).unwrap().check(&KEY, NOW).unwrap(), Checked::Wrong);
     }
 
     #[test]

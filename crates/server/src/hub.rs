@@ -301,6 +301,9 @@ impl<'a, S: Sql> Hub<'a, S> {
             Ok(s) => s,
             Err(reason) => return reject(&op, reason),
         };
+        if !payload_fits(&op) {
+            return reject(&op, RejectReason::MissingPayload);
+        }
         if !self.db.exec("SELECT 1 FROM ops WHERE op_id = ?", &[op.id.as_str().into()])?.is_empty() {
             return Ok(Ok((op.id, None)));
         }
@@ -358,6 +361,23 @@ impl<'a, S: Sql> Hub<'a, S> {
         let id = op.id.clone();
         Ok(Ok((id, Some(SeqOp { seq, op }))))
     }
+}
+
+/// An upsert's or append's payload is the row itself, as the device's store
+/// keeps it: an object stamped with the op's own clock. Anything else would
+/// be kept here and sent to every device, where a row that won't merge stops
+/// that device's catch-up for good (`Store::apply_remote` retries the page),
+/// and a row stamped later than its op would win there by a clock the hub
+/// never checked.
+// adapted from batna-app main: crates/server/src/hub.rs
+fn payload_fits(op: &Op) -> bool {
+    if op.kind == OpKind::Delete {
+        return true;
+    }
+    let Some(serde_json::Value::Object(row)) = &op.payload else { return false };
+    row.get("hlc_wall").and_then(serde_json::Value::as_i64) == Some(op.hlc.wall_ms)
+        && row.get("hlc_counter").and_then(serde_json::Value::as_u64) == Some(u64::from(op.hlc.counter))
+        && row.get("device_id").and_then(serde_json::Value::as_str) == Some(op.hlc.device.as_str())
 }
 
 /// A stored JSON column (`None` for a missing row or NULL).
