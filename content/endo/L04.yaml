@@ -93,10 +93,14 @@ items:
     answer: 0
     why:
       - "Right. A small cell lung cancer making ectopic ADH causes SIADH (euvolemic hyponatremia, urine osm > serum osm, continued urine Na+); fluid restriction is first line."
-      - "Desmopressin is an ADH analog and would worsen the water retention."
-      - "Isotonic saline is not on the book's list and the Na+ is excreted while the water is kept."
-      - "Diuretics are on the list, but not first line."
-      - "Aldosterone is already ↓ in SIADH as the body sheds volume; a mineralocorticoid isn't the treatment."
+      - "Desmopressin is an ADH analog; adding ADH action would retain more free water and drop his sodium further."
+      - "Isotonic saline is not on First Aid's list: in SIADH the kidney excretes the sodium and keeps the water, so the sodium can fall further."
+      - "Diuretics are on First Aid's treatment list for SIADH, but they come after fluid restriction, which is first line."
+      - "Aldosterone is already ↓ in SIADH as the body sheds volume; adding a mineralocorticoid does not correct the water excess."
+    explanation:
+      - "A smoker with a central hilar mass, euvolemic **hyponatremia**, low serum osmolality, urine osmolality **higher than serum** and continued urine sodium has **SIADH** from **ectopic ADH (small cell lung cancer)**, the E of HEELD-up water (p342)."
+      - "ADH makes the collecting duct keep free water. The body answers the extra volume with ↓ aldosterone and ↑ ANP and BNP, so it excretes sodium and stays **euvolemic** while sodium falls. The problem is too much water, so the first-line treatment is **fluid restriction**; then salt tablets, hypertonic saline, diuretics and ADH antagonists (p342)."
+    objective: "SIADH (eg, ectopic ADH from small cell lung cancer) gives euvolemic hyponatremia with concentrated urine; fluid restriction is first-line treatment."
     src: { page: 342, quote: "Treatment: fluid restriction (first line), salt tablets, IV hypertonic saline, diuretics" }
     status: unverified
   # ---------- p342: primary polydipsia and DI ----------
@@ -155,10 +159,20 @@ items:
     answer: 0
     why:
       - "Right. Lithium causes nephrogenic DI (ADH resistance; minimal response to desmopressin). Treatment manages the cause and uses a low-solute diet, HCTZ, amiloride or indomethacin."
-      - "Desmopressin treats central DI; her kidneys do not respond to it."
-      - "Water restriction treats primary polydipsia; her serum osmolality is high, not low."
-      - "Demeclocycline itself causes nephrogenic DI; it is used for SIADH."
+      - "Desmopressin treats central DI; her urine osmolality barely rose after it, showing the kidney does not respond to ADH."
+      - "Water restriction treats primary polydipsia, where serum osmolality is low; hers is high, and restriction did not concentrate her urine."
+      - "Demeclocycline is an ADH antagonist used for SIADH; it itself causes nephrogenic DI and would worsen her water loss."
       - "Tolvaptan is an ADH antagonist for SIADH and would worsen her water loss."
+    explanation:
+      - "Years of **lithium** for bipolar disorder, high serum osmolality and dilute urine that **does not concentrate with water restriction or desmopressin** is **nephrogenic DI** (ADH resistance) (p342):"
+      - table:
+          columns: ["", "Primary polydipsia", "Central DI", "Nephrogenic DI"]
+          rows:
+            - ["Serum osmolality", "↓", "↑", "↑"]
+            - ["After desmopressin", "—", "**Rise >50%**", "**Minimal change**"]
+            - ["Treatment", "Water restriction", "Desmopressin", "**Manage the cause; low-solute diet, HCTZ, amiloride, indomethacin**"]
+      - "So the answer comes from the nephrogenic DI treatment list: **amiloride** (p342). Demeclocycline and tolvaptan block ADH and are used for SIADH; they would make her water loss worse."
+    objective: "Lithium causes nephrogenic DI (no response to desmopressin); treatment includes a low-solute diet, HCTZ, amiloride or indomethacin."
     src: { page: 342, quote: "Manage the underlying cause; low-solute diet, HCTZ, amiloride, indomethacin" }
     status: unverified
   # ---------- p343: hypopituitarism ----------
@@ -208,9 +222,13 @@ items:
     why:
       - "Right. Sheehan syndrome: the pituitary grows during pregnancy, so it is more sensitive to hypoperfusion, and severe postpartum hemorrhage infarcts it, mainly hitting anterior pituitary hormones (no lactation, amenorrhea, cold intolerance)."
       - "Her losses are anterior pituitary hormones, and nothing points to autoimmunity; the trigger was blood loss."
-      - "A craniopharyngioma is a slowly growing mass with no link to delivery or hemorrhage."
-      - "Prolactin excess would cause galactorrhea, but she cannot lactate at all."
+      - "A craniopharyngioma is a slowly growing sellar mass; it has no link to delivery or hemorrhage and would not appear abruptly postpartum."
+      - "Prolactin excess would cause galactorrhea and suppress GnRH, but she cannot lactate at all, which means prolactin is low."
       - "She has not been on glucocorticoids, and that would not stop lactation or cause cold intolerance."
+    explanation:
+      - "Failure to lactate, amenorrhea and cold intolerance after a massive postpartum hemorrhage is **Sheehan syndrome**: an ischemic infarct of the pituitary (p343)."
+      - "The pituitary is at risk because it **grows during pregnancy**, so it is **more susceptible to hypoperfusion**; severe blood loss then infarcts it. The **anterior pituitary hormones** are mainly affected: no prolactin (no milk), no FSH and LH (no menses), no TSH (feels cold) (p343). Treatment replaces the missing hormones."
+    objective: "Sheehan syndrome: pregnancy-enlarged pituitary infarcts after severe postpartum hemorrhage, causing failure to lactate, amenorrhea and cold intolerance."
     src: { page: 343, quote: "pregnancy-induced pituitary growth → ↑ susceptibility to hypoperfusion. Usually presents with failure to lactate, amenorrhea, cold intolerance (anterior pituitary hormones mainly affected)." }
     status: unverified
   # ---------- p343: acromegaly ----------
@@ -287,10 +305,21 @@ items:
     answer: 0
     why:
       - "Right. Pegvisomant is a GH receptor antagonist, used for acromegaly not cured by surgery."
-      - "Octreotide is also used, but it is a somatostatin analog that lowers GH release, not a receptor blocker."
-      - "Cabergoline is a dopamine agonist, another option, but not a receptor antagonist."
-      - "Tesamorelin is a GHRH analog and would raise GH."
-      - "Desmopressin is an ADH analog for central DI."
+      - "Octreotide is also used after failed surgery, but it is a somatostatin analog that lowers GH release; it does not block the GH receptor."
+      - "Cabergoline is a dopamine agonist and another option for persistent acromegaly, but it lowers GH secretion rather than blocking its receptor."
+      - "Tesamorelin is a GHRH analog used for HIV-associated lipodystrophy; it would raise GH and worsen acromegaly."
+      - "Desmopressin is an ADH analog for central DI; it has no effect on GH or IGF-1."
+    explanation:
+      - "Coarse features, a large furrowed tongue, deep voice and sweating, with **↑ IGF-1** and **GH that fails to suppress after oral glucose**, is **acromegaly** from a pituitary adenoma (p343)."
+      - "Resection is first; if it fails, First Aid lists three drugs (p343):"
+      - table:
+          columns: ["Drug", "How it works"]
+          rows:
+            - ["Octreotide", "Somatostatin analog: ↓ GH release"]
+            - ["**Pegvisomant**", "**GH receptor antagonist**: blocks GH action"]
+            - ["Cabergoline", "Dopamine agonist: ↓ GH release"]
+      - "Only pegvisomant blocks the hormone's receptor."
+    objective: "Acromegaly not cured by surgery is treated with octreotide, cabergoline, or pegvisomant, the GH receptor antagonist."
     src: { page: 343, quote: "pegvisomant (GH receptor antagonist)" }
     status: unverified
   # ---------- p344: hypothyroidism vs hyperthyroidism ----------
@@ -377,10 +406,14 @@ items:
     answer: 0
     why:
       - "Right. Hypothyroid myopathy gives proximal weakness with ↑ CK (thyrotoxic myopathy has normal CK)."
-      - "Hypothyroidism causes hyponatremia (↓ free water clearance), not hypernatremia."
-      - "↓ LDL receptor expression raises cholesterol in hypothyroidism; low cholesterol is hyperthyroidism."
-      - "Hypercalcemia isn't on the hypothyroid list; bone resorption rises in hyperthyroidism."
-      - "Her proximal weakness and the expected CK rise don't fit this."
+      - "Hypothyroidism causes hyponatremia by ↓ free water clearance, not hypernatremia."
+      - "Hypothyroidism ↓ LDL receptor expression and raises cholesterol; low LDL is a hyperthyroid finding."
+      - "Hypercalcemia is not on First Aid's hypothyroid list; ↑ bone resorption and calcium release go with hyperthyroidism."
+      - "She has proximal weakness (trouble climbing stairs), and hypothyroid myopathy raises CK, so a low CK with normal strength does not fit."
+    explanation:
+      - "High TSH with low free T4 is **primary hypothyroidism**, and the slow-relaxing reflexes, dry cool skin and constipation fit. Her trouble climbing stairs is **proximal weakness** (p344)."
+      - "First Aid separates the two thyroid myopathies by CK: **hypothyroid myopathy has ↑ CK**, thyrotoxic myopathy has **normal CK** (p344). The other choices are the reverse of hypothyroid labs, which show hyponatremia and hypercholesterolemia."
+    objective: "Hypothyroid myopathy causes proximal weakness with a raised CK, unlike thyrotoxic myopathy, where CK is normal."
     src: { page: 344, quote: "Hypothyroid myopathy (proximal weakness, ↑ CK)" }
     status: unverified
   # ---------- p345: hypothyroidism ----------
@@ -549,10 +582,20 @@ items:
     answer: 0
     why:
       - "Right. A very tender thyroid with ↑ ESR and jaw pain after a viral infection is subacute granulomatous (de Quervain) thyroiditis, starting with transient hyperthyroidism; histology shows granulomatous inflammation."
-      - "Hürthle cells and germinal centers are Hashimoto thyroiditis, which is nontender."
-      - "Fibrous replacement is Riedel thyroiditis: hard, fixed and nontender."
-      - "Tall crowded cells with scalloped colloid are Graves disease, which is painless."
-      - "Pleomorphic cells with mitoses are anaplastic carcinoma in older patients."
+      - "Hürthle cells and lymphoid aggregates with germinal centers are Hashimoto thyroiditis, which gives a nontender thyroid."
+      - "Fibrous replacement is Riedel thyroiditis: a hard, fixed, nontender thyroid, not a tender gland after a viral illness."
+      - "Tall, crowded cells with scalloped colloid are Graves disease, which is painless and has no fever or raised ESR."
+      - "Pleomorphic cells with mitoses are anaplastic carcinoma, a rapidly growing mass in older patients, not a tender gland after a cold."
+    explanation:
+      - "A **very tender thyroid**, fever, **jaw pain** and a high ESR **after a viral infection** is **subacute granulomatous (de Quervain) thyroiditis**; de Quervain is the thyroiditis associated with pain (p345)."
+      - "Inflamed follicles release stored hormone, so it starts with **transient hyperthyroidism** (suppressed TSH, high free T4), then passes through euthyroid and hypothyroid phases before recovery. Histology shows **granulomatous inflammation** (p345)."
+      - table:
+          columns: ["Thyroiditis", "Thyroid on exam", "Histology"]
+          rows:
+            - ["De Quervain", "**Very tender**", "**Granulomatous inflammation**"]
+            - ["Hashimoto", "Nontender, moderately enlarged", "Hürthle cells, lymphoid aggregates with germinal centers"]
+            - ["Riedel", "Hard, fixed, nontender", "Fibrous tissue and inflammatory infiltrate"]
+    objective: "A painful, tender thyroid with high ESR after a viral illness is de Quervain thyroiditis, with granulomatous inflammation on histology."
     src: { page: 345, quote: "Findings: ↑ ESR, jaw pain, very tender thyroid (de Quervain is associated with pain). Histology: granulomatous inflammation C ." }
     status: unverified
     tags: [high-yield]
@@ -573,10 +616,14 @@ items:
     answer: 0
     why:
       - "Right. Hashimoto thyroiditis ↑ the risk of primary thyroid lymphoma, typically diffuse large B-cell lymphoma."
-      - "Papillary carcinoma is the most common thyroid cancer, but the book links Hashimoto to lymphoma."
-      - "Medullary carcinoma arises from C cells and is linked to MEN 2, not Hashimoto."
-      - "An adenoma is benign and doesn't grow fast."
-      - "Parathyroid carcinoma would cause hypercalcemia; it isn't linked to Hashimoto."
+      - "Papillary carcinoma is the most common thyroid cancer overall, but First Aid links Hashimoto thyroiditis to primary thyroid lymphoma."
+      - "Medullary carcinoma arises from C cells and is linked to MEN 2 (RET mutations), not to autoimmune thyroiditis."
+      - "A follicular adenoma is a benign solitary nodule; it does not grow rapidly over 2 months on a background of Hashimoto."
+      - "Parathyroid carcinoma would cause marked hypercalcemia and is not linked to Hashimoto thyroiditis."
+    explanation:
+      - "Long-standing hypothyroidism with positive antithyroid peroxidase antibodies is **Hashimoto thyroiditis** (p345). Its chronic lymphocytic infiltrate, with germinal centers, is the soil for a lymphoid tumor."
+      - "First Aid states Hashimoto **↑ the risk of primary thyroid lymphoma, typically diffuse large B-cell lymphoma** (p345). A **rapidly enlarging** firm mass in a woman with known Hashimoto points to it."
+    objective: "Hashimoto thyroiditis raises the risk of primary thyroid lymphoma, typically diffuse large B-cell lymphoma, presenting as a rapidly enlarging thyroid."
     src: { page: 345, quote: "↑ risk of primary thyroid lymphoma (typically diffuse large B-cell lymphoma)." }
     status: unverified
   # ---------- p346: hyperthyroidism ----------
@@ -699,10 +746,21 @@ items:
     answer: 0
     why:
       - "Right. In Graves disease, TSI (IgG, type II hypersensitivity) stimulates TSH receptors on dermal fibroblasts → pretibial myxedema."
-      - "Vasodilation causes warm, moist skin, not shin plaques."
-      - "Generalized myxedema from GAGs is a hypothyroid finding."
-      - "Graves is type II hypersensitivity, not immune complex (type III)."
-      - "Keratinocytes are not the target; fibroblasts are."
+      - "Excess thyroid hormone causes vasodilation and warm, moist skin; it does not form waxy plaques on the shins."
+      - "Generalized nonpitting myxedema from interstitial GAGs is a hypothyroid finding; she is clearly hyperthyroid."
+      - "Graves disease is a type II hypersensitivity (antibody against a receptor), not immune complex (type III) deposition."
+      - "In Graves disease the antibody acts on fibroblasts, not keratinocytes, and no cytotoxic T-cell attack causes the plaques."
+    explanation:
+      - "Hyperthyroidism with a diffuse goiter with a bruit, **proptosis** and **pretibial myxedema** is **Graves disease** (p346)."
+      - "Its **thyroid-stimulating immunoglobulin** (IgG, type II hypersensitivity) binds the **TSH receptor wherever it sits** (p346):"
+      - table:
+          columns: ["Where TSH receptor is", "Result"]
+          rows:
+            - ["Thyroid follicular cells", "Hyperthyroidism, diffuse goiter"]
+            - ["**Dermal fibroblasts**", "**Pretibial myxedema**"]
+            - ["Orbital fibroblasts", "Graves orbitopathy"]
+      - "Stimulated fibroblasts lay down GAGs locally, producing the thick waxy shin plaques."
+    objective: "In Graves disease, TSH-receptor antibodies stimulate dermal fibroblasts, causing pretibial myxedema."
     src: { page: 346, quote: "stimulates TSH receptors on thyroid (hyperthyroidism, diffuse goiter), dermal fibroblasts (pretibial myxedema)" }
     status: unverified
   - id: endo.L04.050
@@ -722,10 +780,14 @@ items:
     answer: 0
     why:
       - "Right. Thyroid storm is treated with the 4 P's; the iodide load ↓ T4 synthesis through the Wolff-Chaikoff effect."
-      - "PTU, glucocorticoids and β-blockers inhibit 5′-deiodinase; potassium iodide doesn't."
-      - "β1 blockade is propranolol's job."
-      - "Potassium iodide is not radioactive."
-      - "Nothing in the 4 P's blocks antibody binding."
+      - "PTU, glucocorticoids and β-blockers inhibit 5′-deiodinase; potassium iodide acts in the gland by the Wolff-Chaikoff effect."
+      - "β1 blockade to slow the heart is propranolol's job; iodide has no effect on adrenergic receptors."
+      - "Potassium iodide is not radioactive; ablation of follicular cells is done with radioactive iodine, not in a storm."
+      - "None of the 4 P's blocks antibody binding; iodide lowers synthesis inside the gland, whatever drives it."
+    explanation:
+      - "Untreated Graves disease that flares after surgery with fever, delirium, diarrhea and a fast irregular pulse is **thyroid storm** (p346)."
+      - "First Aid treats it with the **4 P's**: propranolol, propylthiouracil, prednisolone and **potassium iodide**. A sudden **iodide load temporarily switches off thyroid peroxidase**, so the gland makes less T4: the **Wolff-Chaikoff effect** (p335, p346)."
+    objective: "In thyroid storm, potassium iodide lowers T4 synthesis through the Wolff-Chaikoff effect (one of the 4 P's)."
     src: { page: 346, quote: "Iodide load → ↓ T4 synthesis → Wolff-Chaikoff effect." }
     status: unverified
   # ---------- p346: causes of goiter ----------
@@ -756,10 +818,14 @@ items:
     answer: 0
     why:
       - "Right. A smooth goiter with high T4 and an inappropriately high TSH, plus a sellar mass, is a TSH-secreting pituitary adenoma."
-      - "Graves gives a smooth goiter but suppresses TSH."
-      - "Toxic multinodular goiter is nodular and suppresses TSH."
-      - "Hashimoto causes hypothyroidism."
-      - "Iodine deficiency causes hypothyroidism."
+      - "Graves disease gives a smooth goiter and hyperthyroidism, but TSI drives the gland, so TSH is suppressed and there is no sellar mass."
+      - "Toxic multinodular goiter is nodular, works independently of TSH and suppresses it."
+      - "Hashimoto thyroiditis gives a smooth goiter but causes hypothyroidism, not a high free T4."
+      - "Iodine deficiency gives a smooth goiter with hypothyroidism, not a high free T4."
+    explanation:
+      - "In hyperthyroidism, a high TSH is **inappropriate**: normally excess T4 would suppress it. Thyroid hormone and TSH both high means the **pituitary** is the source, and headaches with bitemporal hemianopia show a sellar mass pressing on the chiasm."
+      - "First Aid's smooth, diffuse goiters are Graves disease, Hashimoto thyroiditis, iodine deficiency and a **TSH-secreting pituitary adenoma** (p346). Only the adenoma gives high T4 with high TSH."
+    objective: "A smooth goiter with high T4 and an inappropriately high TSH, plus a sellar mass, is a TSH-secreting pituitary adenoma."
     src: { page: 346, quote: "Smooth/diffuse: Graves disease, Hashimoto thyroiditis, iodine deficiency, TSH-secreting pituitary adenoma." }
     status: unverified
   # ---------- p346: thyroid adenoma ----------
@@ -794,10 +860,14 @@ items:
     answer: 0
     why:
       - "Right. A follicular adenoma lacks capsular and vascular invasion; follicular carcinoma invades both, and cytology alone cannot tell them apart."
-      - "Follicular carcinoma also has uniform follicles."
-      - "Colloid content doesn't separate adenoma from carcinoma."
-      - "Both are follicular-cell lesions."
-      - "Psammoma bodies point to papillary carcinoma; their absence doesn't exclude follicular carcinoma."
+      - "Follicular carcinoma also has uniform follicles, so uniformity cannot separate it from an adenoma."
+      - "Colloid content does not separate adenoma from carcinoma; invasion does."
+      - "Both lesions come from follicular cells and stain for thyroglobulin, so the stain cannot tell them apart."
+      - "Psammoma bodies point to papillary carcinoma; their absence does not exclude follicular carcinoma."
+    explanation:
+      - "A cold solitary nodule with a **follicular lesion** on FNA could be a follicular adenoma or a follicular carcinoma, and **cytology cannot tell them apart** (p347). Both have uniform follicles."
+      - "The difference is behavior: follicular carcinoma **invades the tumor capsule and vasculature** (and spreads in blood); a follicular adenoma has **no capsular or vascular invasion** (p346, p347). Only the whole resected specimen shows the capsule, which is why a lobectomy is needed to confirm a benign diagnosis."
+    objective: "Follicular adenoma is distinguished from follicular carcinoma only by the absence of capsular and vascular invasion on the resected specimen."
     src: { page: 346, quote: "absence of capsular or vascular invasion (unlike follicular carcinoma)." }
     status: unverified
   # ---------- p347: thyroid cancer ----------
@@ -858,10 +928,14 @@ items:
     answer: 0
     why:
       - "Right. Orphan Annie nuclei, grooves and psammoma bodies are papillary carcinoma, linked to RET/PTC rearrangements, BRAF mutations and childhood irradiation; it spreads to lymph nodes."
-      - "RAS mutation is follicular carcinoma."
-      - "PAX8-PPAR-γ is follicular carcinoma."
-      - "Germline RET with MEN 2 gives medullary carcinoma (amyloid stroma, calcitonin)."
-      - "N-myc amplification is neuroblastoma."
+      - "RAS mutation goes with follicular carcinoma, which spreads in blood and lacks the nuclear features seen here."
+      - "PAX8-PPAR-γ translocation goes with follicular carcinoma, not with clear nuclei, grooves and psammoma bodies."
+      - "Germline RET mutation with MEN 2B gives medullary carcinoma: polygonal cells in amyloid stroma and high calcitonin."
+      - "N-myc amplification goes with neuroblastoma, a childhood adrenal tumor, not a thyroid carcinoma."
+    explanation:
+      - "Empty-appearing nuclei (**Orphan Annie eyes**), **nuclear grooves** and laminated calcified bodies (**psammoma bodies**) are **papillary carcinoma**, the most common thyroid cancer, which typically spreads to **lymph nodes** (p347)."
+      - "First Aid lists its risks: **RET/PTC rearrangements, BRAF mutations and childhood irradiation**, which this woman had for Hodgkin lymphoma (p347). Follicular carcinoma goes with RAS and PAX8-PPAR-γ instead."
+    objective: "Papillary thyroid carcinoma (Orphan Annie nuclei, grooves, psammoma bodies) is linked to BRAF mutations, RET/PTC rearrangements and childhood irradiation."
     src: { page: 347, quote: "↑ risk with RET/ PTC rearrangements and BRAF mutations, childhood irradiation." }
     status: unverified
   - id: endo.L04.061
@@ -880,10 +954,20 @@ items:
     answer: 0
     why:
       - "Right. Transecting the recurrent laryngeal nerve while ligating the inferior thyroid artery causes dysphagia and dysphonia (hoarseness)."
-      - "Superior laryngeal nerve injury at the superior pedicle causes loss of tenor, not hoarseness and dysphagia."
-      - "Hypoglossal injury causes tongue deviation, and it isn't on the book's list."
-      - "Phrenic injury paralyzes the diaphragm, not the voice."
-      - "The book's listed complications don't include the vagus trunk."
+      - "Injury to the external branch of the superior laryngeal nerve at the superior pedicle causes loss of tenor, not hoarseness with dysphagia."
+      - "Hypoglossal nerve injury would make the tongue deviate; it is not among the thyroidectomy complications First Aid lists."
+      - "Phrenic nerve injury paralyzes the hemidiaphragm and causes dyspnea; it does not change the voice or swallowing."
+      - "The vagus trunk is not among First Aid's listed thyroidectomy injuries; hoarseness after ligation points to its recurrent laryngeal branch."
+    explanation:
+      - "First Aid lists three complications of thyroidectomy, each tied to a surgical step (p347):"
+      - table:
+          columns: ["Structure injured", "Step", "Result"]
+          rows:
+            - ["Parathyroid glands", "Removal with the thyroid", "Hypocalcemia"]
+            - ["**Recurrent laryngeal nerve**", "**Ligation of the inferior thyroid artery**", "**Dysphagia, dysphonia (hoarseness)**"]
+            - ["External branch of superior laryngeal nerve", "Ligation of the superior thyroid pedicle", "Loss of tenor"]
+      - "His calcium is normal, so the parathyroids are fine; hoarseness with trouble swallowing points to the recurrent laryngeal nerve, which runs close to the inferior thyroid artery."
+    objective: "Transecting the recurrent laryngeal nerve while ligating the inferior thyroid artery causes hoarseness and dysphagia after thyroidectomy."
     src: { page: 347, quote: "transection of recurrent laryngeal nerve during ligation of inferior thyroid artery (leads to dysphagia and dysphonia [hoarseness])" }
     status: unverified
   # ---------- p348: diagnosing parathyroid disease ----------
@@ -917,10 +1001,21 @@ items:
     answer: 0
     why:
       - "Right. High calcium with low PTH is PTH-independent hypercalcemia; cancer is a cause (here PTHrP from a squamous cell lung cancer)."
-      - "Primary hyperparathyroidism has ↑ Ca2+ with ↑ PTH."
-      - "Secondary hyperparathyroidism has ↓ Ca2+ with ↑ PTH."
-      - "Tertiary hyperparathyroidism has ↑ Ca2+ with ↑↑ PTH in end-stage renal disease."
-      - "FHH has mild hypercalcemia with normal to ↑ PTH."
+      - "Primary hyperparathyroidism has high calcium with high PTH; his PTH is suppressed."
+      - "Secondary hyperparathyroidism has low or normal calcium with high PTH, as in kidney disease or vitamin D deficiency."
+      - "Tertiary hyperparathyroidism has ↑ calcium with ↑↑ PTH in end-stage renal disease; his PTH is low."
+      - "Familial hypocalciuric hypercalcemia gives mild hypercalcemia with normal to ↑ PTH, not a calcium of 14 with suppressed PTH."
+    explanation:
+      - "Read calcium and PTH together (p348):"
+      - table:
+          columns: ["Pattern", "Calcium", "PTH"]
+          rows:
+            - ["1° hyperparathyroidism", "↑", "↑"]
+            - ["2° hyperparathyroidism", "↓", "↑"]
+            - ["3° hyperparathyroidism (kidney disease)", "↑", "↑↑"]
+            - ["**PTH-independent hypercalcemia**", "**↑**", "**↓**"]
+      - "His calcium is very high and the parathyroids have correctly shut off, so the calcium comes from elsewhere: excess intake, **cancer** or ↑ vitamin D (p348). A central lung mass in a heavy smoker suggests squamous cell carcinoma making **PTHrP**, which acts like PTH but is not measured as PTH (p336)."
+    objective: "High calcium with suppressed PTH is PTH-independent hypercalcemia, such as PTHrP from squamous cell lung cancer."
     src: { page: 348, quote: "PTH-independent hypercalcemia (excess Ca2+ intake, cancer, ↑ vitamin D)" }
     status: unverified
   # ---------- p348: hypoparathyroidism ----------
@@ -997,10 +1092,19 @@ items:
     answer: 0
     why:
       - "Right. Pseudohypoparathyroidism type 1A: maternally transmitted GNAS1-inactivating mutation → no adenylate cyclase activation → end-organ PTH resistance with ↑ PTH, plus Albright hereditary osteodystrophy."
-      - "Autoimmune hypoparathyroidism has low PTH and no Albright features."
-      - "A calcium-sensing receptor defect is familial hypocalciuric hypercalcemia, with high, not low, calcium."
-      - "1α-hydroxylase deficiency isn't described here and wouldn't cause short 4th/5th digits."
-      - "DiGeorge (pouch failure) gives low PTH."
+      - "Autoimmune hypoparathyroidism destroys the glands, so PTH is low, and it does not cause short 4th/5th metacarpals or round face."
+      - "An activating calcium-sensing receptor mutation would make the glands read calcium as high and lower PTH; her PTH is high."
+      - "1α-hydroxylase deficiency is not described in First Aid's pattern here, and it would not cause short 4th/5th digits or subcutaneous calcifications."
+      - "Failure of the 3rd and 4th pouches (DiGeorge syndrome) leaves no parathyroids, so PTH is low, not high."
+    explanation:
+      - "Low calcium and high phosphate with a **high PTH** mean the hormone is made but **not obeyed**: end-organ resistance. Short 4th/5th metacarpals, short stature, round face and subcutaneous calcifications are **Albright hereditary osteodystrophy** (p348)."
+      - "This is **pseudohypoparathyroidism type 1A**: a maternally transmitted **GNAS1-inactivating mutation** in the **Gs α subunit** coupled to the PTH receptor, so PTH binding cannot activate adenylate cyclase in kidney and bone (p348)."
+      - table:
+          columns: ["Disorder", "Inherited from", "Calcium, PTH"]
+          rows:
+            - ["Pseudohypoparathyroidism 1A", "**Mother**", "↓ Ca2+, **↑ PTH**"]
+            - ["Pseudopseudohypoparathyroidism", "Father", "Normal (same body habitus)"]
+    objective: "Pseudohypoparathyroidism type 1A is a maternally inherited Gs α (GNAS1) defect giving PTH resistance (low Ca2+, high PTH) with Albright hereditary osteodystrophy."
     src: { page: 348, quote: "GNAS1-inactivating mutation (coupled to PTH receptor) that encodes the Gs protein α subunit → inactivation of adenylate cyclase when PTH binds to its receptor → end-organ resistance (kidney and bone) to PTH." }
     status: unverified
   # ---------- p348: lab values in hypocalcemic disorders ----------
@@ -1033,10 +1137,19 @@ items:
     answer: 0
     why:
       - "Right. In 2° hyperparathyroidism from CKD, the kidney can't make 1,25(OH)2D: Ca2+ ↓, PO4 ↑, PTH ↑, ALP ↑, 25(OH)D normal, 1,25(OH)2D ↓."
-      - "↑ calcitriol does not happen with failed kidneys."
-      - "It isn't normal in CKD on the table."
-      - "Normal or ↑ 1,25(OH)2D is the vitamin D deficiency pattern."
-      - "PTH is already high and the kidney still can't respond."
+      - "Failing kidneys cannot raise calcitriol, whatever the PTH level; an increase does not happen in kidney disease."
+      - "Calcitriol is not normal in kidney disease: the kidney is the site of 1α-hydroxylase, and its loss lowers 1,25(OH)2D."
+      - "Normal or ↑ 1,25(OH)2D is the vitamin D deficiency pattern, where 25(OH)D is low; his 25(OH)D is normal."
+      - "His PTH is already high and the failed kidney still cannot make calcitriol, so no later rise follows."
+    explanation:
+      - "In chronic kidney disease the kidney loses **1α-hydroxylase**, so it cannot turn 25(OH)D into **1,25(OH)2D (calcitriol)**, and it retains phosphate. Low calcitriol and high phosphate lower calcium, which drives **2° hyperparathyroidism** (p349)."
+      - table:
+          columns: ["Disorder", "Ca2+", "PO4", "PTH", "25(OH)D", "1,25(OH)2D"]
+          rows:
+            - ["Vitamin D deficiency", "—/↓", "—/↓", "↑", "↓", "—/↑"]
+            - ["**2° hyperparathyroidism (kidney disease)**", "↓", "↑", "↑", "—", "**↓**"]
+      - "His 25(OH)D is normal (liver and diet are fine), so the defect is the renal step: calcitriol is **decreased** (p348)."
+    objective: "In 2° hyperparathyroidism from chronic kidney disease, 1,25(OH)2D is low because the kidney cannot hydroxylate 25(OH)D, with low Ca2+, high PO4 and high PTH."
     src: { page: 348, quote: "2° hyperpara thyroidism (CKD)" }
     status: unverified
   # ---------- p349: hyperparathyroidism ----------
@@ -1146,10 +1259,14 @@ items:
     answer: 0
     why:
       - "Right. Familial hypocalciuric hypercalcemia (autosomal dominant): defective Ca2+-sensing receptors need more Ca2+ to suppress PTH, and the kidney over-reabsorbs Ca2+ → mild hypercalcemia with hypocalciuria."
-      - "Primary hyperparathyroidism causes hypercalciuria (stones), not hypocalciuria."
-      - "PTHrP suppresses PTH."
-      - "Tertiary hyperparathyroidism needs end-stage renal disease and gives ↑↑ PTH."
-      - "Vitamin D excess is PTH-independent and suppresses PTH."
+      - "A parathyroid adenoma (primary hyperparathyroidism) causes hypercalciuria and kidney stones, not a very low urine calcium."
+      - "Ectopic PTHrP causes marked hypercalcemia that suppresses PTH; his PTH is mildly high and the family has had it for years."
+      - "Tertiary hyperparathyroidism needs end-stage renal disease and gives ↑↑ PTH; he is healthy with only a mild rise."
+      - "Vitamin D intoxication is PTH-independent hypercalcemia, so PTH would be suppressed, and urine calcium would be high."
+    explanation:
+      - "Mild, lifelong, asymptomatic hypercalcemia in several relatives, with normal to slightly high PTH and a **very low urine calcium**, is **familial hypocalciuric hypercalcemia** (autosomal dominant) (p349)."
+      - "The defect is in the **G-coupled Ca2+-sensing receptor** in parathyroids and kidneys. The parathyroids need a **higher calcium to switch PTH off**, and the kidneys **over-reabsorb calcium**, so blood calcium sits a little high and urine calcium is low (p349). Low urine calcium is the clue that separates it from primary hyperparathyroidism, where urine calcium is high."
+    objective: "Familial hypocalciuric hypercalcemia (defective calcium-sensing receptor) gives mild hypercalcemia, low urine calcium and normal to high PTH."
     src: { page: 349, quote: "Excessive renal Ca2+ reabsorption → mild hypercalcemia and hypocalciuria with normal to ↑ PTH levels." }
     status: unverified
   - id: endo.L04.079
@@ -1168,10 +1285,14 @@ items:
     answer: 0
     why:
       - "Right. Primary hyperparathyroidism (↑ Ca2+, ↓ PO4, ↑ PTH) causes osteitis fibrosa cystica: cystic spaces of brown fibrous tissue, osteoclasts and hemosiderin (brown tumor)."
-      - "Unmineralized osteoid is osteomalacia from vitamin D deficiency, with low calcium."
-      - "Mosaic bone is Paget disease of bone."
-      - "Plasma cells are multiple myeloma, which gives PTH-independent hypercalcemia."
-      - "Caseating granulomas are TB, not a PTH effect."
+      - "Unmineralized osteoid seams are osteomalacia from vitamin D deficiency, with low or normal calcium, not hypercalcemia."
+      - "A mosaic pattern of woven and lamellar bone is Paget disease of bone, which does not cause high calcium with high PTH."
+      - "Sheets of monoclonal plasma cells are multiple myeloma, which gives PTH-independent hypercalcemia with suppressed PTH."
+      - "Caseating granulomas with giant cells are tuberculosis; granulomas raise calcium through vitamin D, with low PTH."
+    explanation:
+      - "High calcium, low phosphate and **high PTH** is **primary hyperparathyroidism**, and she has its features: stones, groans (constipation) and psychiatric overtones (depression) (p349)."
+      - "Chronically high PTH drives osteoclasts hard, producing **osteitis fibrosa cystica**: cystic bone spaces filled with **brown fibrous tissue**, the \"brown tumor\" made of **osteoclasts and hemosiderin** from old hemorrhages, typically in the jaw and phalanges (p349)."
+    objective: "Primary hyperparathyroidism causes osteitis fibrosa cystica: cystic brown tumors of fibrous tissue, osteoclasts and hemosiderin."
     src: { page: 349, quote: "Osteitis fibrosa cystica—cystic bone spaces filled with brown fibrous tissue A (“brown tumor” consisting of osteoclasts and deposited hemosiderin from hemorrhages; causes bone pain)." }
     status: unverified
     tags: [high-yield]
@@ -1240,10 +1361,14 @@ items:
     answer: 0
     why:
       - "Right. Osmotic damage: aldose reductase turns glucose to sorbitol, which builds up in tissues with ↓ or absent sorbitol dehydrogenase → cataracts and neuropathy."
-      - "Sorbitol dehydrogenase clears sorbitol; its low activity is why sorbitol accumulates."
-      - "Glucokinase traps glucose in the liver and β cells; it doesn't cause cataracts."
-      - "Galactokinase deficiency causes galactosemia cataracts in infants, not diabetic ones."
-      - "Lipoprotein lipase handles triglycerides, not lens damage."
+      - "Sorbitol dehydrogenase clears sorbitol; it is its low or absent activity that lets sorbitol accumulate."
+      - "Glucokinase traps glucose in the liver and β cells; it does not make sorbitol or cause cataracts."
+      - "Galactokinase deficiency causes cataracts in infants with galactosemia, not cataracts with neuropathy in long-standing diabetes."
+      - "Lipoprotein lipase clears triglycerides from lipoproteins; it plays no part in lens or nerve osmotic damage."
+    explanation:
+      - "Diabetes damages tissue by two routes: **nonenzymatic glycation** (small and large vessel disease) and **osmotic damage** (p350)."
+      - "In osmotic damage, **aldose reductase** converts excess glucose to **sorbitol**. Tissues with **↓ or absent sorbitol dehydrogenase** cannot clear it, so sorbitol pulls in water and injures the cells: the lens (**cataracts**) and nerves (**glove-and-stocking neuropathy**) (p350). One enzyme explains both his findings."
+    objective: "Aldose reductase turns glucose into sorbitol, which accumulates in lens and nerve (low sorbitol dehydrogenase) and causes diabetic cataracts and neuropathy."
     src: { page: 350, quote: "Osmotic damage (sorbitol accumulation in organs with aldose reductase and ↓ or absent sorbitol dehydrogenase)" }
     status: unverified
   # ---------- p351: type 1 vs type 2 ----------
@@ -1286,10 +1411,20 @@ items:
     answer: 0
     why:
       - "Right. Type 2 DM shows islet amyloid polypeptide deposits, with variable β-cell numbers."
-      - "Leukocytic infiltrate (insulitis) is type 1 DM."
-      - "β-cell numbers in type 2 are variable and decline with β-cell failure."
-      - "Granulomas aren't a feature of either type."
-      - "Fat necrosis with calcium soaps is acute pancreatitis."
+      - "An islet leukocytic infiltrate (insulitis) is the histology of type 1 diabetes, not long-standing type 2 in an obese adult."
+      - "β-cell numbers in type 2 are variable and fall with progressive β-cell failure; an increase is not the expected finding."
+      - "Granulomas are not a feature of either type of diabetes, and Congo red stains amyloid, not granulomas."
+      - "Fat necrosis with calcium soaps is acute pancreatitis, not a change of the islets in diabetes."
+    explanation:
+      - "First Aid contrasts the islet histology of the two types (p351):"
+      - table:
+          columns: ["", "Type 1", "Type 2"]
+          rows:
+            - ["Primary defect", "Autoimmune T-cell destruction of β cells", "Insulin resistance, progressive β-cell failure"]
+            - ["β-cell numbers", "↓", "Variable"]
+            - ["Histology", "Islet leukocytic infiltrate", "**Islet amyloid polypeptide deposits**"]
+      - "Congo red stains amyloid, and in an obese man with 20 years of type 2 diabetes it shows **islet amyloid polypeptide** deposits."
+    objective: "Type 2 diabetes shows islet amyloid polypeptide deposits; type 1 shows an islet leukocytic infiltrate."
     src: { page: 351, quote: "HISTOLOGY Islet leukocytic infiltrate Islet amyloid polypeptide deposits" }
     status: unverified
   # ---------- p351: hyperglycemic emergencies ----------
@@ -1339,9 +1474,13 @@ items:
     why:
       - "Right. Serum K+ looks normal (or high) from transcellular shift, but total body K+ is depleted; insulin drives K+ back into cells, so DKA treatment includes K+."
       - "A normal serum K+ hides a total body deficit; once insulin drives K+ into cells the level falls, so withholding K+ risks dangerous hypokalemia and arrhythmias."
-      - "Glucose is added later to prevent hypoglycemia on insulin, not first."
-      - "Bicarbonate isn't part of the book's treatment."
-      - "Tachycardia comes from dehydration and is treated with fluids."
+      - "Glucose is added later, once glucose falls on insulin, to prevent hypoglycemia; it is not given before insulin at 540 mg/dL."
+      - "Sodium bicarbonate is not part of First Aid's DKA treatment; fluids and insulin clear the ketoacids and correct the pH."
+      - "Her tachycardia comes from dehydration and is treated with fluids; a β-blocker would hide shock and does nothing for DKA."
+    explanation:
+      - "Type 1 diabetes, infection, Kussmaul breathing, fruity breath, high glucose and an **anion gap acidosis** is **diabetic ketoacidosis** (p351)."
+      - "Her serum K+ looks normal, but that is misleading: lack of insulin and acidosis **shift K+ out of cells**, while osmotic diuresis loses it in urine, so **total body K+ is depleted** (p351). Insulin drives K+ back into cells and the serum level falls fast. That is why First Aid's treatment is **IV fluids, IV insulin and K+**, with glucose later to prevent hypoglycemia (p351)."
+    objective: "In DKA a normal serum K+ hides a total body deficit; treatment is IV fluids, IV insulin and potassium replacement."
     src: { page: 351, quote: "IV fluids, IV insulin, and K+ (to replete intracellular stores)." }
     status: unverified
   # ---------- p352: hypoglycemia in diabetes ----------
@@ -1387,10 +1526,19 @@ items:
     answer: 0
     why:
       - "Right. β-blockers blunt the autonomic (neurogenic) response, so neuroglycopenic symptoms like seizures can come without warning: hypoglycemia unawareness."
-      - "Statins don't blunt autonomic warning symptoms."
-      - "Aspirin doesn't mask adrenergic symptoms."
-      - "ACE inhibitors don't block the adrenergic warning."
-      - "Clopidogrel is an antiplatelet with no adrenergic effect."
+      - "Atorvastatin lowers cholesterol and has no effect on the autonomic warning symptoms of low glucose."
+      - "Aspirin is an antiplatelet drug and does not mask the adrenergic response to hypoglycemia."
+      - "ACE inhibitors such as lisinopril do not block the adrenergic warning symptoms of hypoglycemia."
+      - "Clopidogrel is an antiplatelet drug with no adrenergic effect, so it cannot hide tremor or palpitations."
+    explanation:
+      - "Hypoglycemia gives two kinds of symptoms (p352):"
+      - table:
+          columns: ["Type", "Symptoms", "Role"]
+          rows:
+            - ["**Neurogenic (autonomic)**", "Sweating, tachycardia, tremor, anxiety, hunger", "**Warning**: let the patient notice low glucose"]
+            - ["Neuroglycopenic", "Confusion, seizures, death", "Brain lacks glucose"]
+      - "The warning symptoms are adrenergic, so a **β-blocker** (metoprolol, started after his MI) blunts them. Glucose can then fall to a seizure with no warning: **hypoglycemia unawareness** (p352)."
+    objective: "β-blockers blunt the neurogenic warning symptoms of hypoglycemia, so neuroglycopenia such as seizures can occur without warning (hypoglycemia unawareness)."
     src: { page: 352, quote: "May occur in the absence of preceding neurogenic symptoms in patients with attenuated autonomic response, eg, β-blocker use (ie, hypoglycemia unawareness)." }
     status: unverified
   # ---------- p352: Cushing syndrome ----------
@@ -1474,10 +1622,21 @@ items:
     answer: 0
     why:
       - "Right. ACTH-dependent Cushing syndrome that suppresses with high-dose dexamethasone is Cushing disease; the next step is pituitary MRI to find the adenoma."
-      - "Chest/abdomen/pelvis CT looks for ectopic ACTH, which does not suppress."
-      - "Adrenal CT is for ACTH-independent (suppressed ACTH) disease."
-      - "Exogenous glucocorticoids suppress ACTH; hers is high."
-      - "Metanephrines are for pheochromocytoma."
+      - "CT of the chest, abdomen and pelvis looks for an ectopic ACTH source, which does not suppress with high-dose dexamethasone."
+      - "Adrenal CT is for ACTH-independent Cushing syndrome, where ACTH is suppressed; her ACTH is high."
+      - "Exogenous glucocorticoids suppress ACTH and cause adrenal atrophy; her ACTH is high."
+      - "Plasma metanephrines screen for pheochromocytoma, not for the source of cortisol excess."
+    explanation:
+      - "High 24-hour urine free cortisol confirms **Cushing syndrome**; then First Aid's ladder sorts the cause (p352):"
+      - table:
+          columns: ["Step", "Result", "Meaning, next step"]
+          rows:
+            - ["Serum ACTH", "Suppressed", "ACTH-independent: exogenous steroids or adrenal tumor → adrenal CT"]
+            - ["Serum ACTH", "**Elevated**", "ACTH-dependent → high-dose dexamethasone test"]
+            - ["High-dose dexamethasone", "**ACTH, cortisol fall**", "**Cushing disease → MRI of the pituitary**"]
+            - ["High-dose dexamethasone", "No fall", "Ectopic ACTH → CT chest/abdomen/pelvis"]
+      - "A pituitary adenoma still obeys strong feedback, so it **suppresses with high-dose dexamethasone**; an ectopic tumor does not. Her pattern is Cushing disease, and the next step is pituitary MRI to find the adenoma."
+    objective: "ACTH-dependent Cushing syndrome that suppresses with high-dose dexamethasone is Cushing disease; the next step is MRI of the pituitary."
     src: { page: 352, quote: "Cushing disease MRI of the pituitary (to identify adenoma)" }
     status: unverified
   # ---------- p353: adrenal insufficiency ----------
@@ -1549,10 +1708,14 @@ items:
     answer: 0
     why:
       - "Right. Primary adrenal insufficiency (↑ ACTH, hyperkalemia, hyperpigmentation) that is chronic is Addison disease, most commonly autoimmune adrenalitis in high-income countries."
-      - "TB is the most common cause in low-income countries."
-      - "Stopping glucocorticoids causes 3° insufficiency, without hyperkalemia or hyperpigmentation."
-      - "A pituitary cause is 2°, with low ACTH and no hyperpigmentation."
-      - "Bilateral adrenal hemorrhage (Waterhouse-Friderichsen) is acute, in sepsis."
+      - "Tuberculosis is the most common cause of Addison disease in low-income countries, not in a high-income country."
+      - "Stopping chronic glucocorticoids causes 3° insufficiency: ACTH is low, with no hyperkalemia or hyperpigmentation."
+      - "A pituitary cause is 2° insufficiency, with low ACTH, preserved aldosterone (no hyperkalemia) and no hyperpigmentation."
+      - "Bilateral adrenal hemorrhage (Waterhouse-Friderichsen) is acute, in sepsis, not a 4-month illness."
+    explanation:
+      - "Low cortisol with **high ACTH** places the problem in the adrenal itself: **primary adrenal insufficiency** (p353). Losing aldosterone too gives hypotension, salt craving, hyponatremia and **hyperkalemia**. Low cortisol removes feedback, so POMC output rises and **↑ MSH darkens the skin and mucosa** (gums, palmar creases)."
+      - "When it is chronic, it is **Addison disease**, most commonly from **autoimmune adrenalitis** in high-income countries and TB in low-income countries (p353). 2° and 3° insufficiency keep aldosterone (intact RAAS) and lack hyperpigmentation."
+    objective: "Chronic primary adrenal insufficiency (Addison disease: high ACTH, hyperkalemia, hyperpigmentation) is most often autoimmune adrenalitis in high-income countries."
     src: { page: 353, quote: "Most commonly due to autoimmune adrenalitis (high-income countries) or TB (low-income countries)." }
     status: unverified
     tags: [high-yield]
@@ -1623,10 +1786,19 @@ items:
     answer: 0
     why:
       - "Right. ↑ aldosterone with ↓ renin is primary hyperaldosteronism; an adrenal adenoma is Conn syndrome, causing treatment-resistant hypertension without edema."
-      - "Renovascular hypertension is secondary, with ↑ renin."
-      - "A juxtaglomerular tumor makes renin, so renin would be high."
-      - "Pheochromocytoma causes episodic hypertension and doesn't suppress renin with hypokalemia."
-      - "Cushing disease would show cortisol excess features."
+      - "Renovascular hypertension causes secondary hyperaldosteronism, with ↑ renin rather than suppressed renin."
+      - "A juxtaglomerular cell tumor makes renin, so renin would be high, as in all secondary hyperaldosteronism."
+      - "Pheochromocytoma causes episodic hypertension with spells; it does not suppress renin and cause hypokalemic alkalosis."
+      - "Cushing disease would show cortisol excess (moon facies, striae, central obesity) and a pituitary, not adrenal, lesion."
+    explanation:
+      - "Hypertension with **hypokalemia** and **metabolic alkalosis** suggests too much aldosterone (p354). Renin tells you where it comes from:"
+      - table:
+          columns: ["Type", "Aldosterone", "Renin", "Causes"]
+          rows:
+            - ["**Primary**", "↑", "**↓**", "Adrenal adenoma (Conn syndrome), bilateral adrenal hyperplasia"]
+            - ["Secondary", "↑", "↑", "Renovascular hypertension, renin-secreting juxtaglomerular tumor, edema states"]
+      - "High aldosterone with suppressed renin and a unilateral adrenal nodule is **Conn syndrome**, causing **treatment-resistant hypertension**. There is **no edema** because of aldosterone escape (p354)."
+    objective: "High aldosterone with low renin and an adrenal adenoma is Conn syndrome: resistant hypertension, hypokalemia, alkalosis and no edema."
     src: { page: 354, quote: "↑ aldosterone, ↓ renin. Leads to treatment-resistant hypertension." }
     status: unverified
   # ---------- p354: neuroendocrine tumors ----------
@@ -1670,9 +1842,13 @@ items:
     why:
       - "Right. Neuroendocrine cells (APUD) secrete chromogranin A, NSE and synaptophysin, which mark neuroendocrine tumors such as carcinoid."
       - "Cytokeratin 7 marks glandular epithelium (adenocarcinomas such as lung or breast), not neuroendocrine cells."
-      - "Desmin marks muscle tumors."
-      - "HMB-45 marks melanoma."
-      - "CD20 marks B-cell lymphoma."
+      - "Desmin marks muscle tumors (leiomyoma, rhabdomyosarcoma), not nests of uniform round neuroendocrine cells."
+      - "HMB-45 marks melanoma; an ileal tumor of uniform round cells with no pigment is not melanoma."
+      - "CD20 marks B-cell lymphoma, which forms sheets of lymphoid cells rather than nests of neuroendocrine cells."
+    explanation:
+      - "A small terminal ileal mass made of **nests of uniform round cells** is a **carcinoid**, a neuroendocrine tumor; with a normal liver there is no carcinoid syndrome yet (p357)."
+      - "Neuroendocrine cells share the **APUD** function and their secretory products serve as markers: **chromogranin A**, neuron-specific enolase and **synaptophysin** (p354). A positive chromogranin A stain confirms the neuroendocrine origin."
+    objective: "Neuroendocrine tumors such as carcinoid are confirmed by chromogranin A (also synaptophysin, neuron-specific enolase) staining."
     src: { page: 354, quote: "secretory products (eg, chromogranin A, neuron-specific enolase [NSE], synaptophysin, serotonin, histamine, calcitonin)" }
     status: unverified
   # ---------- p354: neuroblastoma ----------
@@ -1743,10 +1919,14 @@ items:
     answer: 0
     why:
       - "Right. A midline-crossing mass with opsoclonus-myoclonus and ↑ HVA/VMA in a toddler is neuroblastoma, associated with N-myc amplification."
-      - "WT1 is Wilms tumor, which is smooth and unilateral."
-      - "RET is MEN 2 (pheochromocytoma, medullary carcinoma)."
-      - "BRAF is papillary thyroid carcinoma here."
-      - "RB1 loss gives retinoblastoma."
+      - "WT1 deletion goes with Wilms tumor, a smooth unilateral renal mass that does not cross the midline or raise HVA and VMA."
+      - "RET activating mutations go with MEN 2 (pheochromocytoma, medullary thyroid carcinoma), not a toddler's midline mass."
+      - "BRAF mutation is linked here to papillary thyroid carcinoma, not to a childhood adrenal tumor."
+      - "Loss of both RB1 alleles causes retinoblastoma, an eye tumor, not an abdominal mass with opsoclonus-myoclonus."
+    explanation:
+      - "A child under 4 with a **firm, irregular abdominal mass that crosses the midline**, **opsoclonus-myoclonus** (\"dancing eyes, dancing feet\"), **↑ urinary HVA and VMA** and normal blood pressure has **neuroblastoma**, the most common extracranial solid tumor of childhood, arising from neural crest cells of the adrenal medulla or sympathetic chain (p354)."
+      - "First Aid ties it to **amplification of the N-myc oncogene** (p354). Wilms tumor, the main differential, is smooth and unilateral."
+    objective: "Neuroblastoma (midline-crossing mass, opsoclonus-myoclonus, high HVA and VMA in a toddler) is associated with N-myc amplification."
     src: { page: 354, quote: "Bombesin and NSE ⊕. Associated with amplification of N-myc oncogene." }
     status: unverified
   # ---------- p355: pheochromocytoma ----------
@@ -1859,10 +2039,14 @@ items:
     answer: 0
     why:
       - "Right. Pheochromocytoma (5 P's, ↑ metanephrines) is prepared with an irreversible α-antagonist, phenoxybenzamine, before any β-blocker: A before B."
-      - "A β-blocker first leaves α-receptors unopposed and can cause a hypertensive crisis."
-      - "Same problem: no β-blocker before α-blockade."
-      - "A thiazide doesn't block catecholamine effects."
-      - "Spironolactone treats hyperaldosteronism, not catecholamine excess."
+      - "A β-blocker first leaves α-receptors unopposed to the catecholamines, so vasoconstriction worsens and a hypertensive crisis can follow."
+      - "Metoprolol is also a β-blocker; started before α-blockade it leaves α-mediated vasoconstriction unopposed."
+      - "A thiazide lowers volume but does not block catecholamine effects; it is not the preparation for surgery."
+      - "Spironolactone blocks aldosterone and treats hyperaldosteronism; it does nothing for catecholamine excess."
+    explanation:
+      - "Spells of headache, sweating, palpitations and pallor with very high blood pressure (the 5 P's), high metanephrines and an adrenal mass is **pheochromocytoma** (p355)."
+      - "Before surgery the catecholamine effect must be blocked **in order**: first an **irreversible α-antagonist, phenoxybenzamine**, then β-blockers. A β-blocker first removes β2 vasodilation and leaves α-mediated vasoconstriction unopposed, risking a **hypertensive crisis**: **A before B** (p355)."
+    objective: "Pheochromocytoma is prepared for surgery with phenoxybenzamine (irreversible α-blockade) before any β-blocker: A before B."
     src: { page: 355, quote: "α-blockade must be achieved before giving β-blockers to avoid a hypertensive crisis. A before B." }
     status: unverified
   # ---------- p356: MEN ----------
@@ -1902,10 +2086,20 @@ items:
     answer: 0
     why:
       - "Right. Medullary thyroid carcinoma, mucosal neuromas and marfanoid habitus are MEN2B (RET), which also includes pheochromocytoma (1 P, 2 M's)."
-      - "Parathyroid tumors are in MEN1 and MEN2A, not MEN2B."
-      - "Pituitary tumors are MEN1."
-      - "Pancreatic endocrine tumors are MEN1."
-      - "MEN2B's thyroid tumor is medullary, from C cells."
+      - "Parathyroid tumors belong to MEN1 and MEN2A; MEN2B, with neuromas and marfanoid habitus, has no parathyroid disease."
+      - "Pituitary tumors such as prolactinoma belong to MEN1, which does not include medullary thyroid carcinoma."
+      - "Pancreatic endocrine tumors such as insulinoma belong to MEN1, not to the RET-driven MEN2 syndromes."
+      - "MEN2B's thyroid tumor is medullary, from C cells, and he already has it; papillary carcinoma is not part of MEN."
+    explanation:
+      - "Polygonal cells in an **amyloid stroma** with high calcitonin is **medullary thyroid carcinoma** (p347). With **mucosal neuromas** of the lips and tongue and a **marfanoid habitus** it is **MEN2B**, from a RET mutation (p356)."
+      - table:
+          columns: ["Syndrome", "Tumors", "Mnemonic"]
+          rows:
+            - ["MEN1", "Pituitary, pancreatic endocrine, parathyroid", "3 P's"]
+            - ["MEN2A", "Parathyroid hyperplasia, pheochromocytoma, medullary thyroid carcinoma", "2 P's, 1 M"]
+            - ["MEN2B", "**Pheochromocytoma**, medullary thyroid carcinoma, mucosal neuromas", "1 P, 2 M's"]
+      - "MEN2B's one P is **pheochromocytoma** (p356)."
+    objective: "MEN2B (RET) combines medullary thyroid carcinoma, mucosal neuromas and marfanoid habitus with pheochromocytoma."
     src: { page: 356, quote: "Mucosal neuromas A (oral/intestinal ganglioneuromatosis) Associated with marfanoid habitus; mutation in RET gene" }
     status: unverified
   # ---------- p357: pancreatic islet cell tumors ----------
@@ -1991,10 +2185,14 @@ items:
     answer: 0
     why:
       - "Right. Necrolytic migratory erythema, diabetes, DVT and weight loss are the 6 D's of glucagonoma, a tumor of α cells."
-      - "β-cell tumors (insulinoma) cause hypoglycemia."
-      - "δ-cell tumors (somatostatinoma) cause gallstones, steatorrhea and achlorhydria."
-      - "G cells make gastrin (Zollinger-Ellison)."
-      - "Acinar tumors don't cause this hormone syndrome."
+      - "A β-cell tumor (insulinoma) makes insulin and causes hypoglycemia, the opposite of her new diabetes."
+      - "A δ-cell tumor (somatostatinoma) gives diabetes too, but with gallstones, steatorrhea and achlorhydria, not a migratory rash or DVT."
+      - "G cells make gastrin; a gastrinoma (Zollinger-Ellison) causes refractory ulcers, not a rash with diabetes."
+      - "Acinar cells are exocrine and make enzymes; their tumors do not cause a hormone syndrome like this one."
+    explanation:
+      - "First Aid's **6 D's of glucagonoma**: dermatitis (**necrolytic migratory erythema**), diabetes, **DVT**, declining weight, depression and diarrhea (p357). She has four of them."
+      - "Glucagonoma is a tumor of the pancreatic **α cells**, which overproduce **glucagon**; glucagon raises blood glucose, which explains her diabetes (p357). Treatment is octreotide and surgical resection."
+    objective: "Glucagonoma, a tumor of pancreatic α cells, presents with the 6 D's: necrolytic migratory erythema, diabetes, DVT, declining weight, depression and diarrhea."
     src: { page: 357, quote: "Glucagonoma Tumor of pancreatic α cells → overproduction of glucagon." }
     status: unverified
   # ---------- p357: carcinoid tumors ----------
@@ -2079,10 +2277,14 @@ items:
     answer: 0
     why:
       - "Right. Carcinoid syndrome with liver metastases and tricuspid regurgitation; telotristat inhibits tryptophan hydroxylase, the step that makes 5-HT."
-      - "Octreotide also controls symptoms, but as a somatostatin analog, not by blocking 5-HT synthesis."
-      - "Ondansetron blocks 5-HT3 receptors and isn't the book's treatment."
-      - "Cyproheptadine is a receptor antagonist and isn't on this page."
-      - "Niacin treats the pellagra the tumor can cause, not the syndrome."
+      - "Octreotide also controls carcinoid symptoms, but as a somatostatin analog that lowers hormone release, not by blocking 5-HT synthesis."
+      - "Ondansetron blocks 5-HT3 receptors (an antiemetic); it does not block 5-HT synthesis and is not First Aid's treatment here."
+      - "Cyproheptadine blocks 5-HT receptors rather than serotonin synthesis, and it is not on First Aid's treatment list."
+      - "Niacin treats the pellagra caused by tryptophan depletion; it does not control flushing or diarrhea."
+    explanation:
+      - "Flushing, diarrhea, wheezing and **tricuspid regurgitation** with an ileal mass and **liver metastases** is **carcinoid syndrome**. 5-HT from the gut is normally cleared in the liver, so symptoms appear once metastases release it into the systemic circulation (p357)."
+      - "Serotonin is made from tryptophan, and the first step uses **tryptophan hydroxylase**. **Telotristat** inhibits that enzyme, so it **blocks 5-HT synthesis**; octreotide controls symptoms differently, as a somatostatin analog (p357)."
+    objective: "Carcinoid syndrome symptoms are controlled with octreotide or telotristat, which inhibits tryptophan hydroxylase and blocks serotonin synthesis."
     src: { page: 357, quote: "somatostatin analog (eg, octreotide) or tryptophan hydroxylase inhibitor (eg, telotristat) for symptom control." }
     status: unverified
   # ---------- p357: Zollinger-Ellison syndrome ----------
@@ -2152,9 +2354,13 @@ items:
     answer: 0
     why:
       - "Right. Zollinger-Ellison (gastrinoma, with MEN1 in the family) gives a positive secretin stimulation test: gastrin rises, though secretin normally inhibits it."
-      - "A fall in gastrin is the normal response."
-      - "H. pylori isn't the cause of jejunal ulcers resistant to PPIs."
-      - "5-HIAA is for carcinoid; low levels say nothing here."
-      - "High C-peptide with fasting points to insulinoma."
+      - "A fall in gastrin after secretin is the normal response, because secretin inhibits gastrin release from normal G cells."
+      - "A urea breath test detects H. pylori, which causes ordinary duodenal ulcers, not jejunal ulcers refractory to PPIs with steatorrhea."
+      - "Urinary 5-HIAA is the test for carcinoid; a low value says nothing about a gastrinoma."
+      - "High C-peptide during fasting points to an insulinoma, which causes hypoglycemia, not ulcers."
+    explanation:
+      - "Recurrent ulcers in the **distal duodenum and jejunum**, refractory to standard PPIs, with steatorrhea (acid inactivates pancreatic enzymes) and a high gastrin, is **Zollinger-Ellison syndrome**. A brother with a pituitary tumor and a father with a parathyroid adenoma point to **MEN1** (p356, p357)."
+      - "Secretin normally **inhibits** gastrin release. A gastrinoma does the reverse: **gastrin rises after secretin**, a **positive secretin stimulation test**, which confirms the diagnosis (p357)."
+    objective: "Zollinger-Ellison syndrome (gastrinoma, often with MEN1) is confirmed by a paradoxical rise in gastrin after secretin."
     src: { page: 357, quote: "Positive secretin stimulation test (↑ gastrin levels after secretin administration, which normally inhibits gastrin release)." }
     status: unverified

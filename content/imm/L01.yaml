@@ -47,10 +47,20 @@ items:
     answer: 0
     why:
       - "Right. The missing cells are B cells (CD19+), and B cells mature in the bone marrow, a 1° lymphoid organ; here they fail to mature (X-linked agammaglobulinemia)."
-      - "The thymus is where T cells mature, and his CD3+ T cells are normal."
+      - "The thymus is where T cells mature, and his CD3+ T cells are normal, so the thymic pathway is intact."
       - "The spleen is a 2° lymphoid organ, where B cells meet antigen; the book names the bone marrow, a 1° organ, as the site of B cell maturation."
       - "Lymph nodes are 2° lymphoid organs where mature lymphocytes meet antigen; their small size here is a result, not the site of maturation."
-      - "Peyer patches are 2° lymphoid tissue in the gut where mature lymphocytes meet antigen."
+      - "Peyer patches are 2° lymphoid tissue in the gut where mature lymphocytes meet antigen; B cells only arrive there after maturing in the marrow."
+    explanation:
+      - "No CD19+ cells, all immunoglobulin classes low, tiny tonsils and no nodes, starting at 6 months when maternal IgG wanes: the **B cells are missing** while CD3+ T cells are normal (the picture of X-linked agammaglobulinemia). First Aid splits lymphoid organs into **1° organs**, where cells are made and mature, and **2° organs**, where mature cells meet antigen (p94)."
+      - table:
+          columns: ["Lymphoid organ", "Type", "Role"]
+          rows:
+            - ["**Bone marrow**", "1°", "Immune cell production, **B cell maturation**"]
+            - ["Thymus", "1°", "T cell maturation"]
+            - ["Spleen, lymph nodes, tonsils, Peyer patches", "2°", "Mature cells interact with antigen"]
+      - "A maturation block in the marrow empties the 2° organs of B cells, which is why the tonsils are small and nodes are not felt: they are the result, not the site."
+    objective: "B cells mature in the bone marrow and T cells in the thymus (1° lymphoid organs); spleen, nodes, tonsils and Peyer patches are 2° organs where mature cells meet antigen."
     src: { page: 94, quote: "1° organs: Bone marrow—immune cell production, B cell maturation Thymus—T cell maturation 2° organs: Spleen, lymph nodes, tonsils, adenoids, appendix, Peyer patches Allow immune cells to interact with antigen" }
     status: unverified
     tags: [high-yield]
@@ -134,8 +144,18 @@ items:
       - "Primary follicles hold B cells, which mature in the bone marrow and are spared in DiGeorge syndrome."
       - "Germinal centers are B-cell zones; they may be smaller from lack of T-cell help, but the zone the book names as underdeveloped is the T-cell zone."
       - "Right. This is DiGeorge syndrome (no thymus, hypocalcemia, conotruncal defect). The paracortex is the T-cell zone, and it is underdeveloped."
-      - "Medullary cords hold lymphocytes and plasma cells (B-cell lineage); they are not the classic finding."
-      - "The subcapsular sinus is where afferent lymph enters; it is not a T-cell zone."
+      - "Medullary cords hold lymphocytes and plasma cells of the B-cell lineage, which are spared when only the thymus is missing."
+      - "The subcapsular sinus is the lymph channel where afferent lymph enters the node; it is not a lymphocyte zone and does not depend on the thymus."
+    explanation:
+      - "Hypocalcemic seizures, a conotruncal heart defect and **no thymic shadow** add up to **DiGeorge syndrome**: the 3rd and 4th pharyngeal pouches fail, so the thymus and parathyroids are missing and T cells are few. The infant's viral and fungal infections are the T-cell infections."
+      - "Each zone of a lymph node belongs to one cell type (p94). The **paracortex**, between the follicles and the medulla, is the **T-cell zone** and holds the high endothelial venules; First Aid states it is **underdeveloped in DiGeorge syndrome**. The follicles of the outer cortex are B-cell zones, and the medulla holds plasma cells in its cords."
+      - table:
+          columns: ["Lymph node region", "Main cells"]
+          rows:
+            - ["Follicles (outer cortex)", "B cells; germinal centers when active"]
+            - ["**Paracortex**", "**T cells**; high endothelial venules"]
+            - ["Medullary cords", "Lymphocytes and plasma cells"]
+    objective: "The lymph node paracortex is the T-cell zone, so it is underdeveloped in DiGeorge syndrome (absent thymus)."
     src: { page: 94, quote: "Paracortex Contains T cells. Region of cortex between follicles and medulla. Contains high endothelial venules through which T and B cells enter from blood. Underdeveloped in patients with DiGeorge syndrome." }
     status: unverified
   # ---------- p95: lymphatic drainage associations ----------
@@ -251,9 +271,13 @@ items:
     why:
       - "Superficial inguinal nodes drain the scrotum, not the testis; a scrotal skin cancer would go there."
       - "Right. The testes drain to the para-aortic nodes, because they descend from the posterior abdominal wall and keep their lymphatics."
-      - "Internal iliac nodes drain the cervix, prostate, inferior bladder and anal canal above the pectinate line."
-      - "External iliac nodes drain the body of the uterus, cervix and superior bladder."
-      - "Inferior mesenteric nodes drain the colon from the splenic flexure to the upper rectum."
+      - "Internal iliac nodes drain the cervix, prostate, inferior bladder and anal canal above the pectinate line, not the gonads."
+      - "External iliac nodes drain the body of the uterus, cervix and superior bladder; the testis bypasses the pelvic nodes."
+      - "Inferior mesenteric nodes drain the colon from the splenic flexure to the upper rectum, not the testis."
+    explanation:
+      - "Lymph follows the blood supply an organ had where it developed. The testes form on the **posterior abdominal wall** near the kidneys and descend, taking the testicular vessels and lymphatics with them, so testicular cancer spreads first to the **para-aortic nodes** (p95)."
+      - "The scrotal skin is a different story: it drains to the **superficial inguinal** nodes. So an intratesticular germ cell tumor skips the groin, while a scrotal skin cancer goes there (p95)."
+    objective: "The testes (like the ovaries and kidneys) drain to the para-aortic nodes, while the scrotum drains to the superficial inguinal nodes."
     src: { page: 95, quote: "Para-aortic Pair of testes, ovaries, kidneys, fallopian tubes, fundus of uterus Metastasis" }
     status: unverified
   # ---------- p96: spleen ----------
@@ -334,8 +358,12 @@ items:
       - "Bite cells and Heinz bodies point to oxidative hemolysis (G6PD deficiency); losing the spleen does not cause them."
       - "Right. Without a spleen, nuclear remnants stay in RBCs (Howell-Jolly bodies), and platelets are no longer sequestered or removed (thrombocytosis)."
       - "Spherocytes point to hereditary spherocytosis or autoimmune hemolysis, and splenectomy does not lower the reticulocyte count."
-      - "Ringed sideroblasts are a bone marrow finding of sideroblastic anemia, unrelated to the spleen."
-      - "Hypersegmented neutrophils point to B12 or folate deficiency."
+      - "Ringed sideroblasts are a bone marrow finding of sideroblastic anemia (iron trapped in mitochondria), unrelated to the spleen."
+      - "Hypersegmented neutrophils point to B12 or folate deficiency (impaired DNA synthesis), not to loss of the spleen."
+    explanation:
+      - "The spleen filters the blood: its red pulp pits nuclear remnants out of RBCs and it holds a pool of platelets. After splenectomy both jobs stop, so First Aid lists the **postsplenectomy findings** as **Howell-Jolly bodies** (nuclear remnants), **target cells**, **thrombocytosis** (loss of sequestration and removal) and lymphocytosis (p96)."
+      - "The other clinically important result is ↓ IgM and C3b opsonization, which leaves the patient open to encapsulated organisms (pneumococci, meningococci, Hib), so he should be vaccinated against them (p96)."
+    objective: "After splenectomy, the smear shows Howell-Jolly bodies and target cells, and the count shows thrombocytosis (and lymphocytosis)."
     src: { page: 96, quote: "Postsplenectomy findings: Howell-Jolly bodies (nuclear remnants) Target cells Thrombocytosis (loss of sequestration and removal)" }
     status: unverified
   # ---------- p96: thymus ----------
@@ -420,10 +448,14 @@ items:
     answer: 0
     why:
       - "Right. This is myasthenia gravis, which is associated with thymoma; the thymus sits in the anterosuperior mediastinum."
-      - "Posterior mediastinal masses are classically neurogenic tumors, not thymus."
-      - "Carinal masses are lymph nodes or bronchogenic lesions, not the thymus."
+      - "Posterior mediastinal masses are classically neurogenic tumors along the paravertebral chain; the thymus lies in front."
+      - "Masses at the carina are lymph nodes or bronchogenic lesions in the middle mediastinum, not the thymus."
       - "An apical lung (Pancoast) tumor causes Horner syndrome, not fatigable ptosis with AChR antibodies."
-      - "The LUQ holds the spleen, not the thymus."
+      - "The left upper quadrant holds the spleen, a 2° lymphoid organ with no link to myasthenia gravis."
+    explanation:
+      - "Fatigable ptosis and diplopia that improve with cold (the ice pack test) and **acetylcholine receptor antibodies** mean **myasthenia gravis**. First Aid links **thymoma** with myasthenia gravis, as well as with superior vena cava syndrome, pure red cell aplasia and Good syndrome (p96)."
+      - "The **thymus sits in the anterosuperior mediastinum** (p96), so a CT of the chest looks for an anterior mediastinal mass in every new case of myasthenia gravis."
+    objective: "Myasthenia gravis is associated with thymoma, a mass in the anterosuperior mediastinum where the thymus lies."
     src: { page: 96, quote: "Thymoma—neoplasm of thymus. Associated with myasthenia gravis" }
     status: unverified
     tags: [high-yield]
