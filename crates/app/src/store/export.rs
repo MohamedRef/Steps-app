@@ -56,11 +56,26 @@ pub(super) fn cell(v: ValueRef<'_>) -> Value {
     }
 }
 
+#[cfg(test)]
+type Hook = Box<dyn FnOnce()>;
+
+#[cfg(test)]
+thread_local! {
+    /// Test-only: runs once, after the first table is read.
+    static MID_EXPORT: std::cell::RefCell<Option<Hook>> = std::cell::RefCell::new(None);
+}
+
 impl Store {
     /// The whole local store as one JSON document.
     pub fn export(&self, app_version: &str, now_ms: i64) -> Result<Export> {
         let device = self.device();
-        let conn = self.conn.lock().unwrap();
+        let guard = self.conn.lock().unwrap();
+        // One read transaction: the sync thread writes through its own
+        // connection, and an export must be one moment, not tables read
+        // before and after a merge.
+        // Deferred: a read snapshot that never takes the write lock (other
+        // transactions start IMMEDIATE, contention.rs).
+        let conn = rusqlite::Transaction::new_unchecked(&guard, rusqlite::TransactionBehavior::Deferred)?;
         let schema_version: u32 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
         let names: Vec<String> = {
             let mut stmt = conn.prepare(
@@ -100,6 +115,12 @@ impl Store {
                 }
                 rows.push(Value::Object(obj));
             }
+            #[cfg(test)]
+            MID_EXPORT.with(|h| {
+                if let Some(hook) = h.borrow_mut().take() {
+                    hook();
+                }
+            });
             total += rows.len() as u64;
             let kept: Vec<&String> = columns.iter().zip(&keep).filter(|(_, k)| **k).map(|(c, _)| c).collect();
             tables.insert(name, json!({ "columns": kept, "rows": rows }));
@@ -171,6 +192,31 @@ mod tests {
         let counted: u64 = tables.values().map(|t| t["rows"].as_array().unwrap().len() as u64).sum();
         assert_eq!(export.rows, counted);
         assert_eq!(doc["row_count"], counted);
+    }
+
+    /// Another connection (the sync thread's) writing mid-export doesn't
+    /// tear the file: every table is read at the same moment.
+    #[test]
+    fn the_export_is_one_moment() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("steps.db");
+        let store = Store::open(&path).unwrap();
+        let other = Store::open(&path).unwrap();
+        let ev = |at_ms| ReviewEvent::new("cvs.L04.003", Grade::Good, Origin::Review, at_ms, 4000);
+        store.append_review(ev(1)).unwrap();
+        MID_EXPORT.with(|h| {
+            *h.borrow_mut() = Some(Box::new(move || {
+                // A later wall time: `other` shares the device id and has its
+                // own clock, so in the same millisecond it would mint the very
+                // id the first write got, and the insert would be ignored.
+                other.append_review(ev(crate::store::now_ms() + 60_000)).unwrap();
+            }))
+        });
+        let export = store.export("0.1.0", 2).unwrap();
+        let reviews = export.document["tables"]["review_events"]["rows"].as_array().unwrap();
+        assert_eq!(reviews.len(), 1, "a write after the export began leaked into it");
+        // The write itself landed.
+        assert_eq!(store.reviews().unwrap().len(), 2);
     }
 
     #[test]

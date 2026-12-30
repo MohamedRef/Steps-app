@@ -150,3 +150,52 @@ fn leaving_study_and_coming_back_keeps_the_item_the_answers_and_undo() {
     let undo = dom.in_scope(ScopeId::APP, || SESSION.peek().clone().undo().and_then(|u| u.event));
     assert_eq!(undo, answer, "Undo still takes back that answer");
 }
+
+/// Today's due list names every `same_as` member (one per lecture), but a
+/// session plays the group once.
+#[test]
+fn explicit_items_play_one_member_of_each_same_as_group() {
+    let Some((twin, key)) = items()
+        .values()
+        .filter(|(_, i)| PLAYABLE.contains(&i.body.kind()))
+        .find_map(|(_, i)| i.same_as.clone().map(|k| (i.id.clone(), k)))
+    else {
+        return; // no linked items embedded
+    };
+    let store = StudyStoreHandle(std::rc::Rc::new(std::cell::RefCell::new(backend::MemoryStore::default())));
+    let plan = plan_items(&store, &[twin.clone(), key.clone()]);
+    let got: Vec<&str> = plan.iter().map(|p| p.item_id.as_str()).collect();
+    assert_eq!(got, [twin.as_str()], "the key is the same review");
+    let plan = plan_items(&store, &[key.clone(), twin]);
+    assert_eq!(plan.len(), 1);
+    assert_eq!(plan[0].item_id, key);
+}
+
+/// A catch-up share is cut from the reviews a session can play: other
+/// lectures, other topics, hidden items and a second twin don't use it up.
+#[test]
+fn playable_due_keeps_what_the_session_can_show_once() {
+    let yaml = r#"
+schema: steps.content/v1
+lecture: cvs.L04
+title: T
+author: A
+book: { chapter: 1, pages: [1, 2] }
+items:
+  - { id: cvs.L04.001, kind: card, topic: a, front: F, back: B, src: { page: 1 }, status: unverified }
+  - { id: cvs.L04.002, kind: card, topic: a, front: F, back: B, src: { page: 1 }, status: unverified, same_as: cvs.L04.001 }
+  - { id: cvs.L04.003, kind: card, topic: b, front: F, back: B, src: { page: 1 }, status: unverified }
+  - { id: cvs.L04.004, kind: card, topic: a, front: F, back: B, src: { page: 1 }, status: unverified }
+"#;
+    let lec: Lecture = serde_yaml_ng::from_str(yaml).unwrap();
+    let ids = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+    let due = ids(&["cvs.L09.001", "cvs.L04.002", "cvs.L04.001", "cvs.L04.003", "cvs.L04.004"]);
+    let none = HashSet::new();
+    assert_eq!(
+        planning::playable_due(&[&lec], &none, &none, due.clone()),
+        ids(&["cvs.L04.002", "cvs.L04.003", "cvs.L04.004"])
+    );
+    let topic_a: HashSet<String> = ["cvs.L04/a".to_string()].into();
+    let hidden: HashSet<String> = ["cvs.L04.004".to_string()].into();
+    assert_eq!(planning::playable_due(&[&lec], &topic_a, &hidden, due), ids(&["cvs.L04.002"]));
+}

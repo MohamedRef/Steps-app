@@ -500,6 +500,46 @@ fn a_final_rejection_drops_the_op_and_an_unreadable_one_is_skipped() {
 }
 
 #[test]
+fn a_remote_row_that_never_merges_is_skipped_and_sync_goes_on() {
+    // The tablet's setting with a null `value` (NOT NULL here), as a broken
+    // or newer build could leave in the account's log, then a review after it.
+    let mut ops = tablet_ops(1);
+    let bad = ops[0].op.id.clone();
+    if let Some(serde_json::Value::Object(row)) = &mut ops[0].op.payload {
+        row.insert("value".into(), serde_json::Value::Null);
+    }
+    let tab = Store::open_in_memory().unwrap();
+    tab.append_review(ReviewEvent::new("cvs.L04.001", Grade::Good, Origin::Study, 10, 3000)).unwrap();
+    let seq = ops.len() as u64 + 1;
+    ops.extend(tab.outbox(50).unwrap().into_iter().map(|op| SeqOp { seq, op }));
+    let head = seq;
+    let fake = Fake::start();
+    fake.on_message(move |m| match m {
+        ClientMsg::Hello { last_seq, .. } => vec![
+            Reply::Msg(ServerMsg::Ops {
+                ops: ops.iter().filter(|o| o.seq > *last_seq).cloned().collect(),
+                more: false,
+            }),
+            Reply::Msg(ServerMsg::CaughtUp { head_seq: head }),
+        ],
+        _ => Vec::new(),
+    });
+    let s = store();
+    let me = s.device();
+    let mut run = start(&fake, s, Some(session(&me, "acc-1", now() + DAY)), None);
+    let st = run.status("live", |st| st.sync == SyncState::Live);
+    // Read past it: the review after it arrived, rather than the same page
+    // being fetched again on every connection.
+    assert_eq!(st.problem, None);
+    assert_eq!(s.last_seq(), head);
+    assert_eq!(s.reviews().unwrap().len(), 1);
+    assert_eq!(s.skipped_remote().unwrap(), [bad]);
+    // And it stays live: no reconnect loop.
+    std::thread::sleep(Duration::from_millis(500));
+    assert_eq!(fake.sockets().len(), 1);
+}
+
+#[test]
 fn an_older_hub_keeps_unknown_table_ops_without_blocking_the_rest() {
     let fake = Fake::start();
     // A hub that doesn't know `settings` yet takes everything else.

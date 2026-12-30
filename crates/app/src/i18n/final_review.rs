@@ -13,6 +13,8 @@ pub const BODY: &str = "مفيش دروس جديدة للمواد دي لحد ا
 pub const START: &str = "ابدأ المراجعة النهائية";
 pub const EMPTY: &str =
     "لسه مفيش غلطات ولا حاجات ضعيفة ولا high-yield تتراجع في المواد دي. المستحق العادي كفاية النهارده.";
+/// Everything the session would bring was answered today.
+pub const DONE_TODAY: &str = "خلّصت المراجعة النهائية بتاعة النهارده، برافو! اللي راجعته هيرجعلك بكرة.";
 pub const HINT: &str = "جلسة على غلطاتك والحاجات الضعيفة والـ high-yield، المادة الأقرب الأول";
 
 /// The exam line: "الامتحان بعد 9 أيام".
