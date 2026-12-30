@@ -541,6 +541,40 @@ fn a_new_paper_scores_the_one_left_first() {
     app.assert_lacks(tx::PAUSED_TITLE);
 }
 
+/// Papers saved to the history on this device.
+fn saved_papers() -> usize {
+    crate::store::shared().settings_with_prefix::<serde_json::Value>("bank.paper.").len()
+}
+
+#[test]
+fn the_question_goes_once_the_paper_on_hand_is_submitted() {
+    let mut app = paper(tx::MODE_TIMED_NAME, tx::START_TIMED);
+    let (right, _) = options(&shown(&app));
+    app.answer(&right);
+    app.tap(tx::LEAVE);
+    app.tap(tx::START_TIMED);
+    app.assert_has(tx::WAITING_TITLE);
+    // Handed in from the setup instead: nothing is on hand to keep, so the
+    // card no longer asks about it.
+    app.tap(tx::SUBMIT_NOW);
+    app.assert_has(tx::RESULT);
+    app.assert_lacks(tx::WAITING_TITLE);
+}
+
+#[test]
+fn a_paper_left_untouched_is_dropped_not_scored_as_zero() {
+    let mut app = paper(tx::MODE_TIMED_NAME, tx::START_TIMED);
+    app.tap(tx::LEAVE);
+    app.assert_has(tx::PAUSED_TITLE);
+    let before = saved_papers();
+    // Nothing answered: nothing to ask about, and no empty paper in his history.
+    app.tap(tx::START_TIMED);
+    app.assert_lacks(tx::WAITING_TITLE);
+    app.assert_has(tx::TIME_LEFT);
+    app.assert_lacks(tx::PAUSED_TITLE);
+    assert_eq!(saved_papers(), before);
+}
+
 #[test]
 fn a_tutor_paper_left_waits_and_comes_back_where_it_was() {
     // UX-03: ✕ (or Android Back) on a tutor block used to end it for good.
@@ -1313,16 +1347,16 @@ fn a_question_opened_from_search_comes_with_its_mark() {
 }
 
 #[test]
-fn a_question_opened_from_search_never_drops_a_paper_the_app_was_killed_in() {
+fn a_question_opened_from_search_drops_an_untouched_paper_the_app_was_killed_in() {
     crate::store::shared().put_local_setting("bank.open_paper", &Some(open_paper(60_000))).unwrap();
     let mut app = App::open(Screen::Today);
-    // Nothing answered in it, so nothing to ask about: it goes in as it is.
+    // Nothing answered in it, so nothing to ask about and nothing to lose.
     open_vq_from_search(&mut app);
-    // As when a new paper starts from the setup: the left one is scored first.
+    // As when a new paper starts from the setup: an untouched left paper is
+    // dropped, not saved as 0 / N in his history.
     let papers = crate::store::shared().settings_with_prefix::<steps_core::exam::Outcome>("bank.paper.");
-    assert_eq!(papers.len(), 1, "the killed paper is kept with the finished ones");
-    assert_eq!(papers[0].1.total.total, KEPT as u32);
-    // It went in once: the paper left now is the one-question set, not it.
+    assert!(papers.is_empty(), "an untouched paper is not scored as zero");
+    // The paper left now is the one-question set, not it.
     app.tap(tx::LEAVE);
     app.assert_has(tx::PAUSED_TITLE);
     let left = app.run(|| {

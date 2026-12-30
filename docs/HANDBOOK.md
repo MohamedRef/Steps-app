@@ -279,6 +279,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-30. Bank (ported from Batna): the «keep or start» card goes once the paper on hand is submitted (`bank::waiting::settle`), and a left paper never answered is dropped when a new one starts instead of saved as 0 / N.
+
 2026-12-30. Review fixes (same as Batna): `same_as` twins share one weak mark (`weak::weak_ids` keys the log by group); Today's «بكرة» counts reviews due on tomorrow's study day, not ones coming back later today; a catch-up share is cut only from the due items the session can play (`study::planning::playable_due`: picked lectures and topics, playable kinds, not hidden, one per twin group), and a session on explicit ids plays a twin pair once.
 
 2026-12-30. Final review fixes (`steps_core::final_review::session`): every course shares one exam day, so the session now takes all courses together source by source (every mistake before any high-yield item, so Biochemistry's long high-yield list no longer crowds out later courses' mistakes); a `same_as` pair is one item; items answered today wait for tomorrow, so a second tap brings the next 40 and an empty card says the day's review is done (`Counts::done_today`).
