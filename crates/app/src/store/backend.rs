@@ -381,7 +381,7 @@ impl ReviewBackend {
     /// Items whose last answer was a miss, hidden ones left out
     /// (`crate::weak`).
     pub fn weak(&self) -> std::collections::BTreeSet<String> {
-        let mut weak = crate::weak::weak_ids(&self.log);
+        let mut weak = crate::weak::weak_ids(&self.log, &self.scheduler.twins);
         weak.retain(|id| !self.hidden(id));
         weak
     }
@@ -475,11 +475,15 @@ impl ReviewBackend {
                     if self.startable(lib, e) { (open + 1, shut) } else { (open, shut + 1) }
                 },
             );
-        let tomorrow = self.scheduler.day.day_start_ms(self.scheduler.day.day(now_ms) + 1);
+        // Due on tomorrow's study day: a short interval that lands later
+        // today is today's, one that lands after tomorrow's start is still
+        // tomorrow's.
+        let tomorrow = self.scheduler.day.day(now_ms) + 1;
         let due_tomorrow = twins
             .first_per_group(
                 self.states.values().filter(|s| {
-                    s.due_ms.is_some_and(|d| d > now_ms && d <= tomorrow) && self.comes_back(&s.item_id)
+                    s.due_ms.is_some_and(|d| d > now_ms && self.scheduler.day.day(d) == tomorrow)
+                        && self.comes_back(&s.item_id)
                 }),
                 |s| s.item_id.as_str(),
             )
