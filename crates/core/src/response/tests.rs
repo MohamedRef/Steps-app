@@ -300,3 +300,33 @@ fn quote_waits_for_the_answer() {
     let plain = StepBody::Table { title, columns, rows, hide: vec![] };
     assert!(!quote_held(&plain, StepState::Plain, None));
 }
+
+/// A content update added a step before where he was: he reopens on the
+/// same step, with his answers to the steps still there.
+#[test]
+fn a_lesson_that_gained_a_step_keeps_his_place_and_answers() {
+    let l = lesson();
+    let mut a = Attempt::new(l.steps.len(), 500);
+    a.put(1, sig(&l.steps[1].body), Draft::Check { pick: Some(1), checked: true });
+    a.answer(1, true);
+    a.put(2, sig(&l.steps[2].body), Draft::Order { placed: vec![0], checked: false });
+    a.at = 2;
+    let mut grown = l.clone();
+    grown.steps.insert(0, step(StepBody::Explain { title: None, text: "New intro".into() }));
+    let b = reopen(&grown, &a);
+    assert_eq!((b.at, b.started_ms), (3, 500), "still on the order step, now step 4");
+    assert_eq!(b.answers[2], Some(true));
+    assert_eq!(b.state(&grown, 2), StepState::Done);
+    assert_eq!(b.drafts[3].draft, Draft::Order { placed: vec![0], checked: false });
+    assert_eq!(b.answers.len(), grown.steps.len());
+    // A lesson that lost steps keeps him near where he was, never past its end.
+    let mut short = l.clone();
+    short.steps.truncate(2);
+    a.at = 6;
+    let c = reopen(&short, &a);
+    assert_eq!((c.at, c.answers[1]), (1, Some(true)));
+    // Nothing left of the lesson: a fresh, empty attempt.
+    let mut empty = l.clone();
+    empty.steps.clear();
+    assert_eq!(reopen(&empty, &a).at, 0);
+}
