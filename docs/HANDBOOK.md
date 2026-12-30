@@ -279,6 +279,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-30. Lesson resume after a content update (ported from Batna): when a lesson gains or loses steps, `Attempt::restore` remaps the saved attempt by step fingerprint (`Attempt::regrown`), so he reopens on the step he was on with his answers instead of a fresh attempt at step 1. Test: `response::tests::a_lesson_that_gained_a_step_keeps_his_place_and_answers`.
+
 2026-12-30. Updates (from Batna #1605): a check that found no network is tried again at the loop's next half-hourly step (`RETRY_OFFLINE`, was 6 h), and in automatic mode on Wi-Fi a download the network cut resumes then from its `.part`. Every content and update file is written to `<name>.part`, flushed (`sync_all`) and renamed (`write_whole`). A pack found torn or missing on disk at start is dropped for that start but not refused, so the next check fetches it again; only a pack that fails to open, isn't sound or stops Steps starting is refused.
 
 2026-12-30. Deep explanations, second half: every open MCQ in path, pharm, phs, psych, renal, repro, resp and rr (644) now carries `explanation:` and `objective:`, and thin wrong-option whys were rewritten (the first half is #940), so every open MCQ in Steps now has both. rr.L03.005's cystic fibrosis patient is now 17, since First Aid places Pseudomonas colonisation in adulthood and S aureus in early childhood (p58). Glossary: resp adds DNA and SSRIs, rr adds mRNA and RIPE.
