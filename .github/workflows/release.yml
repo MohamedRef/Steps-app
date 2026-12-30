@@ -73,8 +73,6 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-      # To check Nightly checks and Mac passed on this commit.
-      actions: read
     outputs:
       version: ${{ steps.v.outputs.version }}
       channels: ${{ steps.v.outputs.channels }}
@@ -130,22 +128,6 @@ jobs:
           echo "channels=$channels" >> "$GITHUB_OUTPUT"
           echo "build=$build" >> "$GITHUB_OUTPUT"
           echo "Steps $v (build $build) → $channels"
-      # Nightly checks (Android, web, Worker, coverage) and Mac on this
-      # commit (#341). Since 2026-11-26 a missing or red run only warns, as in
-      # Batna and Kabar: the release builds and checks both platforms itself.
-      - name: Nightly checks and Mac on this commit (warning only)
-        if: ${{ !inputs.dry_run }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          for wf in nightly.yml mac.yml; do
-            # The Actions status filter can omit completed runs returned by the commit lookup.
-            if ! runs="$(gh run list --workflow "$wf" --commit "$GITHUB_SHA" --limit 100 --json headSha,status,conclusion)" ||
-               ! jq -e --arg sha "$GITHUB_SHA" 'any(.[]; .headSha == $sha and .status == "completed" and .conclusion == "success")' <<<"$runs" >/dev/null; then
-              echo "::warning::$wf has no green run on ${GITHUB_SHA::7} (docs/RELEASE.md §4)."
-            fi
-          done
       - name: Every key is there
         env:
           HAVE_UPDATE: ${{ secrets.STEPS_UPDATE_SECRET != '' }}

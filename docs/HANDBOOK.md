@@ -145,8 +145,8 @@ On Linux the desktop app needs `libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev li
 |---|---|---|
 | `ci.yml` (CI) | every PR and push to `main` | "fmt, clippy, tests, content", about 5 to 13 minutes; the app is checked with `--no-default-features`, so no WebKitGTK install |
 | `screens-browser.yml` | every PR and push to `main` | lesson and study browser check; a red run on `main` opens an alert issue |
-| `nightly.yml` (Nightly checks) | daily (see below) + by hand | Android arm64, web wasm32 and Worker compiles; the 90% coverage gate; tests on later dates; README and §12 counts within 5% of the content |
-| `mac.yml` (Mac) | daily at 04:41 UTC + a second try at 14:19 UTC that builds only when no Mac run passed that day, on `macos-26` + by hand (input `runner`: `macos-15` or `macos-26`) | Mac clippy, tests and `dx bundle`; never on PRs, Mac runners are slow |
+| `nightly.yml` (Nightly checks) | by hand only (no schedule since 2026-12-30) | Android arm64, web wasm32 and Worker compiles; the 90% coverage gate; tests on later dates; README and §12 counts within 5% of the content |
+| `mac.yml` (Mac) | by hand only (no schedule since 2026-12-30; input `runner`: `macos-15` or `macos-26`) | Mac clippy, tests and `dx bundle`; never on PRs, Mac runners are slow |
 | `steps-android-preview.yml` | by hand only (no schedule since 2026-12-07: releases carry every change) | signed preview APK on the `steps-preview` prerelease; PRs touching `android/` build it as a check. It and `release.yml` build the APK through `scripts/android-bundle.sh`, which also has Gradle search Google's mirror of Maven Central (an init script in `~/.gradle/init.d`) and, when Gradle still couldn't fetch, runs Gradle again in dx's project with `--refresh-dependencies`, after 1 and 3 minutes. Every job that bundles (these two and `mac.yml`) gets dx from `.github/actions/dx`: the Actions cache, keyed by version, OS and architecture, else a prebuilt download on Linux (with the job's token) or a build from source on macOS |
 | `settings-browser.yml`, `android-webview-regression.yml` | daily + by hand | Settings browser check; Android WebView renderer-loss tests |
 | `web-deploy.yml` | after green CI on `main`, when app or content changed, and after a release | deploys the web app to `https://steps-web.hamorefaat85.workers.dev` |
@@ -252,7 +252,7 @@ CI computes and applies calendar versions through the pinned study-libs release-
 
 **Release day:**
 1. A PR sets the new `version` in `Cargo.toml` with its `changes/` line; merge it.
-2. On that commit of `main`: Nightly checks and Mac are best green (the Release only warns if Nightly or Mac didn't run green on it; since 2026-11-26 the flow matches Batna and Kabar). A dry run (tick "Dry run") is optional.
+2. Optional: run Nightly checks or Mac by hand on that commit, or a dry run (tick "Dry run"). The Release builds and checks both platforms itself, as in Batna and Kabar.
 3. Actions › Release (publishes by default; "Dry run" unticked). It builds the content pack, the signed APK and Steps.app, and publishes the `v<version>` release (download table by platform, `Steps-<version>-android-arm64.apk`, `Steps-<version>-macos-arm64.zip`) and the signed channel feed (`steps-alpha`, …). "Mac runner" picks the hosted image for Steps.app: `macos-15` by default, `macos-26` when `macos-15` gets no runner (same input as Batna).
 4. Web and Cloud deploy by themselves after green CI on `main`.
 5. Update the README's version and links, and §12 here.
@@ -278,6 +278,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 - Labels live in `crates/app/src/i18n/` (`THEME_*`, `APPEARANCE_*`). Feature stylesheets use tokens only (`--bg`, `--surface`, `--accent`, …), never their own colours or copies of shared parts. I prefer minimal looks, and alternatives offered as options rather than a single pick.
 
 ## 12. State, roadmap and known issues
+
+2026-12-30. The nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `nightly.yml` (Nightly checks) and `mac.yml` run by hand only; the Mac afternoon second try, its "Mac run needed?" gate and the Release's "Nightly checks and Mac on this commit" warning are gone. The Release still builds and checks Android and Mac. The daily WebView regression and Settings check, the weekly advisories and QBank sync keep their schedules.
 
 2026-12-26. Final review (Mohamed; Batna has the same with an exam day per course): from 21 days before the exam (`steps_core::final_review::FINAL_REVIEW_DAYS`, inside dedicated, which already brings no new items) Today offers no new lessons (its lesson card and "get ahead" skip every course) and shows «المراجعة النهائية»: one session of at most 40 items, course by course in First Aid order, from the mistakes log, the weak items (last answer a miss) and the seen items of each course's weakest topics, then its `high-yield` items (seen first). Today also has a card with the three weakest topics (`stats::weakest_topics`), each opening a session on that topic; it is hidden until there are enough answers.
 
