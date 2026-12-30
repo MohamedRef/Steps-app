@@ -105,7 +105,11 @@ items:
       - "Kinases transfer a phosphate from ATP; none sits on the propionyl-CoA → succinyl-CoA path."
       - "Right. Methylmalonic acidemia with normal B12 points to methylmalonyl-CoA mutase, a mutase: it relocates a functional group within a molecule (B12-dependent)."
       - "Synthases build molecules without using ATP; none is missing here."
-      - "Phosphorylases add inorganic phosphate, as glycogen phosphorylase does."
+      - "Phosphorylases add inorganic phosphate to break a bond without ATP, as glycogen phosphorylase does; none acts here."
+    explanation:
+      - "High anion gap acidosis, hypoglycemia and hyperammonemia in an infant with **↑ methylmalonic acid** and a **normal B12** point to **methylmalonic acidemia**, a defect of **methylmalonyl-CoA mutase** (propionyl-CoA → methylmalonyl-CoA → succinyl-CoA) (p71, p83)."
+      - "First Aid uses this very enzyme as its example of a **mutase**: an enzyme that **relocates a functional group within a molecule** (here, the B12-dependent rearrangement of methylmalonyl-CoA into succinyl-CoA) (p71). The carboxylase one step earlier would cause propionic acidemia, where methylmalonic acid is low."
+    objective: "Methylmalonyl-CoA mutase, deficient in methylmalonic acidemia, is a B12-dependent mutase: it relocates a functional group within a molecule."
     src: { page: 71, quote: "Mutase Relocates a functional group within a molecule (eg, vitamin B12–dependent methylmalonyl-CoA mutase)." }
     status: unverified
   # ---------- p71: rate-determining enzymes ----------
@@ -177,10 +181,14 @@ items:
     answer: 0
     why:
       - "Right. Citrate and insulin activate acetyl-CoA carboxylase; its product malonyl-CoA inhibits carnitine acyltransferase I, so new fatty acids aren't oxidized."
-      - "HMG-CoA reductase is inhibited by glucagon and cholesterol."
+      - "HMG-CoA reductase is inhibited by glucagon and cholesterol, not by malonyl-CoA from fatty acid synthesis."
       - "Glycogen phosphorylase is inhibited by insulin, G6P and ATP, not malonyl-CoA."
-      - "Isocitrate dehydrogenase is inhibited by ATP and NADH."
+      - "Isocitrate dehydrogenase (TCA cycle) is inhibited by ATP and NADH, not by malonyl-CoA."
       - "Citrate inhibits PFK-1 directly, but that isn't the product of the enzyme it activates."
+    explanation:
+      - "After a carbohydrate meal, **insulin and citrate activate acetyl-CoA carboxylase**, the rate-determining enzyme of **fatty acid synthesis** (p71). Its product is **malonyl-CoA**."
+      - "Malonyl-CoA then **inhibits carnitine acyltransferase I** (carnitine palmitoyltransferase I), the rate-determining step of **fatty acid oxidation**, which carries fatty acids into the mitochondria (p71). So the liver never burns the fatty acids it has just made: synthesis on, oxidation off."
+    objective: "Citrate and insulin activate acetyl-CoA carboxylase; its product malonyl-CoA inhibits carnitine acyltransferase I, blocking fatty acid oxidation during synthesis."
     src: { page: 71, quote: "Fatty acid synthesis Acetyl-CoA carboxylase (ACC) Insulin ⊕, citrate ⊕ Glucagon ⊝, palmitoyl-CoA ⊝ Fatty acid oxidation Carnitine acyltransferase I Malonyl-CoA ⊝" }
     status: unverified
   - id: bio.L06.009
@@ -202,8 +210,12 @@ items:
       - "AMP inhibits fructose-1,6-bisphosphatase 1, the gluconeogenic enzyme."
       - "Glycogen synthase is activated by G6P, insulin and cortisol."
       - "Right. AMP and fructose-2,6-bisphosphate activate PFK-1, the rate-limiting step of glycolysis (AMP also activates glycogen phosphorylase)."
-      - "HMG-CoA reductase controls cholesterol synthesis."
-      - "G6PD is controlled by NADP+/NADPH."
+      - "HMG-CoA reductase is the rate-determining enzyme of cholesterol synthesis, not of glucose breakdown."
+      - "G6PD runs the HMP shunt to make NADPH, is regulated by NADP+ and NADPH, and is not activated by AMP."
+    explanation:
+      - "As working muscle uses ATP, **AMP rises**, a signal of low energy. First Aid lists the activators of **phosphofructokinase-1 (PFK-1)**, the rate-determining enzyme of **glycolysis**, as **AMP and fructose-2,6-bisphosphate**; ATP and citrate inhibit it (p71)."
+      - "The same AMP **inhibits fructose-1,6-bisphosphatase 1**, the opposing gluconeogenic step, so the cell does not run both directions at once (p71). AMP also activates glycogen phosphorylase, freeing more glucose for glycolysis."
+    objective: "AMP and fructose-2,6-bisphosphate activate PFK-1, the rate-determining enzyme of glycolysis, while AMP inhibits fructose-1,6-bisphosphatase 1."
     src: { page: 71, quote: "Glycolysis Phosphofructokinase-1 (PFK-1) AMP ⊕, fructose-2,6-bisphosphate ⊕" }
     status: unverified
   # ---------- p72: metabolic compartmentation ----------
@@ -242,11 +254,21 @@ items:
       - Fatty acid β-oxidation
     answer: 2
     why:
-      - "Ketogenesis is mitochondrial."
-      - "Heme synthesis uses both the mitochondria and the cytoplasm."
-      - "Right. Cholesterol synthesis (on the SER) runs in the cytoplasm, like glycolysis, the HMP shunt and fatty acid synthesis."
-      - "The urea cycle uses both compartments."
-      - "β-oxidation is mitochondrial."
+      - "Ketogenesis takes place in mitochondria, not in the cytoplasm where cholesterol is made."
+      - "Heme synthesis uses both the mitochondria and the cytoplasm, so it does not share one compartment with cholesterol synthesis."
+      - "Right. Statins block HMG-CoA reductase; cholesterol synthesis (on the SER) runs in the cytoplasm, like glycolysis, the HMP shunt and fatty acid synthesis."
+      - "The urea cycle uses both the mitochondria and the cytoplasm, so it does not share one compartment with cholesterol synthesis."
+      - "Fatty acid β-oxidation runs in mitochondria, the opposite compartment from fatty acid and cholesterol synthesis."
+    explanation:
+      - "The drug is a **statin**, which inhibits **HMG-CoA reductase**, the rate-determining enzyme of cholesterol synthesis. First Aid places **cholesterol synthesis in the cytoplasm** (on the SER), together with **glycolysis, the HMP shunt, protein synthesis, fatty acid synthesis and nucleotide synthesis** (p72)."
+      - table:
+          columns: ["Compartment", "Pathways (p72)"]
+          rows:
+            - ["Cytoplasm", "Glycolysis, HMP shunt, synthesis of cholesterol, proteins, **fatty acids** and nucleotides"]
+            - ["Mitochondria", "Fatty acid β-oxidation, acetyl-CoA production, TCA cycle, oxidative phosphorylation, ketogenesis"]
+            - ["Both", "Heme synthesis, urea cycle, gluconeogenesis"]
+      - "Building (synthesis) is cytoplasmic and burning (oxidation) is mitochondrial; the three that use both are First Aid's \"Hugs take two\": **H**eme synthesis, **U**rea cycle, **G**luconeogenesis (p72)."
+    objective: "Cholesterol synthesis runs in the cytoplasm, like glycolysis, the HMP shunt and fatty acid synthesis; heme synthesis, the urea cycle and gluconeogenesis use both compartments."
     src: { page: 72, quote: "Cytoplasm Glycolysis, HMP shunt, and synthesis of cholesterol (SER), proteins (ribosomes, RER), fatty acids, and nucleotides." }
     status: unverified
   # ---------- p72: summary of pathways ----------
@@ -308,11 +330,20 @@ items:
       - Phosphoenolpyruvate carboxykinase
     answer: 3
     why:
-      - "Pyruvate dehydrogenase needs thiamine (TPP), not biotin."
-      - "α-ketoglutarate dehydrogenase needs thiamine (TPP)."
-      - "Transketolase (HMP shunt) needs thiamine (TPP)."
+      - "Pyruvate dehydrogenase needs thiamine (TPP), not biotin, so raw egg whites leave it working."
+      - "α-Ketoglutarate dehydrogenase needs thiamine (TPP), not biotin, so avidin does not impair it."
+      - "Transketolase (HMP shunt) needs thiamine (TPP); it is the test enzyme for B1 deficiency, not biotin."
       - "Right. Avidin in raw egg whites binds biotin. Pyruvate carboxylase, acetyl-CoA carboxylase and propionyl-CoA carboxylase need biotin; less pyruvate carboxylase means less gluconeogenesis and more lactate."
       - "PEP carboxykinase needs no biotin; it acts after pyruvate carboxylase."
+    explanation:
+      - "Dermatitis, alopecia and enteritis in someone eating **raw egg whites** is **biotin deficiency**: **avidin** binds biotin in the gut (p66). First Aid's summary of pathways marks three enzymes that **require biotin**: **pyruvate carboxylase, acetyl-CoA carboxylase and propionyl-CoA carboxylase** (p72)."
+      - table:
+          columns: ["Cofactor", "Enzymes (p72)"]
+          rows:
+            - ["Biotin", "**Pyruvate carboxylase**, acetyl-CoA carboxylase, propionyl-CoA carboxylase"]
+            - ["Thiamine (TPP)", "Pyruvate dehydrogenase, α-ketoglutarate dehydrogenase, transketolase, branched-chain ketoacid dehydrogenase"]
+      - "Pyruvate carboxylase makes oxaloacetate, the first committed step of **gluconeogenesis**, so less of it means low-normal fasting glucose and pyruvate backing up into **lactate**. The three thiamine enzymes in the options are the classic carboxylase-versus-dehydrogenase trap."
+    objective: "Biotin (lost to raw egg white avidin) is the cofactor of the carboxylases: pyruvate carboxylase, acetyl-CoA carboxylase and propionyl-CoA carboxylase."
     src: { page: 72, quote: "Requires thiamine cofactor (TPP) Requires biotin cofactor" }
     status: unverified
   # ---------- p73: activated carriers ----------
@@ -346,11 +377,15 @@ items:
       - Coenzyme A
     answer: 2
     why:
-      - "Biotin carries CO2."
+      - "Biotin carries CO2 for carboxylations; it does not donate methyl groups to catechols."
       - "Tetrahydrofolates carry 1-carbon units for nucleotide synthesis, not the direct methyl donor here."
       - "Right. SAM carries activated CH3 groups for methyltransferases such as COMT."
-      - "TPP carries aldehydes."
-      - "CoA carries acyl groups."
+      - "TPP carries aldehydes in dehydrogenase and transketolase reactions; it does not donate methyl groups."
+      - "Coenzyme A carries acyl groups, not the methyl group that COMT transfers."
+    explanation:
+      - "COMT inactivates L-DOPA and catecholamines by adding a methyl group. First Aid's table of activated carriers lists **S-adenosylmethionine (SAM)** as the carrier of **CH3 groups** (p73); SAM is the universal methyl donor for methyltransferases."
+      - "Other carriers on the same table: **biotin** carries CO2, **tetrahydrofolates** carry 1-carbon units, **TPP** carries aldehydes and **coenzyme A** carries acyl groups (p73). COMT inhibitors such as entacapone are used in Parkinson disease to keep L-DOPA from being methylated."
+    objective: "S-adenosylmethionine (SAM) is the activated carrier of methyl groups, used by methyltransferases such as COMT."
     src: { page: 73, quote: "S-adenosylmethionine (SAM) CH3 groups" }
     status: unverified
   # ---------- p73: universal electron acceptors ----------
@@ -395,11 +430,15 @@ items:
       - Urea cycle
     answer: 2
     why:
-      - "Glycolysis yields NADH, not NADPH."
-      - "The TCA cycle yields NADH and FADH2."
+      - "Glycolysis yields NADH for catabolism, not the NADPH that NADPH oxidase uses."
+      - "The TCA cycle yields NADH and FADH2 for the electron transport chain, not NADPH."
       - "Right. NADPH oxidase (defective in chronic granulomatous disease) uses NADPH for the respiratory burst; NADPH is a product of the HMP shunt."
-      - "β-oxidation yields NADH and FADH2."
-      - "The urea cycle disposes of nitrogen."
+      - "β-Oxidation yields NADH and FADH2 for the electron transport chain, not NADPH for the respiratory burst."
+      - "The urea cycle disposes of nitrogen as urea and makes no NADPH."
+    explanation:
+      - "Recurrent infections with catalase-positive organisms (Staphylococcus aureus, Aspergillus) and neutrophils that cannot make superoxide are **chronic granulomatous disease**, a defect of **NADPH oxidase**, which uses NADPH as its electron donor for the respiratory burst."
+      - "First Aid separates the universal electron acceptors: **NAD+** is used in **catabolic** processes to carry reducing equivalents away as NADH, while **NADPH** is used in **anabolic** processes, the **respiratory burst**, cytochrome P-450 and glutathione reductase, and **NADPH is a product of the HMP shunt** (p73)."
+    objective: "NADPH, made by the HMP shunt, is the electron donor for NADPH oxidase in the neutrophil respiratory burst (defective in chronic granulomatous disease)."
     src: { page: 73, quote: "NADPH is a product of the HMP shunt." }
     status: unverified
   # ---------- p73: hexokinase vs glucokinase ----------
@@ -439,11 +478,21 @@ items:
       - Pyruvate kinase
     answer: 1
     why:
-      - "Hexokinase deficiency isn't a described cause of MODY."
+      - "Hexokinase works in most tissues with high affinity; First Aid does not list its deficiency as a cause of MODY."
       - "Right. Glucokinase deficiency means ↑↑ glucose is needed to activate β-cell glucose sensing, so insulin release is impaired: a cause of MODY and gestational diabetes."
-      - "That is von Gierke disease, with fasting hypoglycemia."
-      - "PFK-1 deficiency affects muscle glycolysis."
-      - "Pyruvate kinase deficiency causes hemolytic anemia."
+      - "Glucose-6-phosphatase deficiency is von Gierke disease, with severe fasting hypoglycemia, not mild hyperglycemia."
+      - "PFK-1 deficiency affects muscle glycolysis (a glycogen storage disease with exercise intolerance), not insulin release."
+      - "Pyruvate kinase deficiency causes hemolytic anemia in red cells, not inherited mild hyperglycemia."
+    explanation:
+      - "Mild, stable fasting hyperglycemia in a lean young person, passed down through **three generations**, with negative islet antibodies and no need for insulin, is **maturity onset diabetes of the young (MODY)**."
+      - table:
+          columns: ["Feature", "Hexokinase", "Glucokinase"]
+          rows:
+            - ["Location", "Most tissues", "Liver and **β cells** of the pancreas"]
+            - ["Affinity for glucose", "High (low Km)", "**Low (high Km)**: a glucose sensor"]
+            - ["Regulation", "Inhibited by glucose-6-phosphate", "Induced by insulin, inhibited by fructose-6-phosphate"]
+      - "Because glucokinase is the β cell's **glucose sensor**, a deficient enzyme means **↑↑ glucose is needed to activate it**, so insulin is released only at a higher glucose set point. First Aid names glucokinase deficiency as a cause of **MODY and gestational diabetes** (p73)."
+    objective: "Glucokinase deficiency raises the glucose level needed to trigger insulin release and causes MODY (and gestational diabetes)."
     src: { page: 73, quote: "Glucokinase deficiency (→ ↑↑ glucose needed for activation → impaired insulin release [vs. diabetes mellitus]) is a cause of maturity onset diabetes of the young (MODY) and gestational diabetes." }
     status: unverified
   # ---------- p74: glycolysis regulation ----------
@@ -483,11 +532,15 @@ items:
       - Triose phosphate isomerase
     answer: 2
     why:
-      - "Hexokinase is inhibited by glucose-6-phosphate."
-      - "Phosphoglycerate kinase isn't a regulated step."
+      - "Hexokinase is inhibited by glucose-6-phosphate, not by glucagon or alanine."
+      - "Phosphoglycerate kinase makes ATP in glycolysis but is not one of the regulated steps First Aid lists."
       - "Right. Pyruvate kinase is inhibited by ATP, alanine, glucagon and epinephrine, and activated by fructose-1,6-bisphosphate."
-      - "Glucokinase is inhibited by fructose-6-phosphate."
-      - "Triose phosphate isomerase isn't regulated this way."
+      - "Glucokinase is induced by insulin and inhibited by fructose-6-phosphate, not by alanine."
+      - "Triose phosphate isomerase interconverts DHAP and glyceraldehyde-3-phosphate and is not regulated by glucagon or alanine."
+    explanation:
+      - "In fasting, glucagon tells the liver to stop burning glucose and make it instead. One brake is on **pyruvate kinase**, the last step of glycolysis (PEP → pyruvate). First Aid lists its regulators: **fructose-1,6-bisphosphate ⊕**; **ATP, alanine, glucagon and epinephrine ⊝** (p74)."
+      - "**Alanine** arriving from muscle is a gluconeogenic substrate; inhibiting pyruvate kinase keeps PEP from being turned back into pyruvate, so the carbon flows toward glucose. Glucagon adds its own inhibition through protein kinase A phosphorylation of the liver enzyme."
+    objective: "Pyruvate kinase is activated by fructose-1,6-bisphosphate and inhibited by ATP, alanine, glucagon and epinephrine."
     src: { page: 74, quote: "Fructose-1,6-bisphosphate ⊕. ATP ⊝, alanine ⊝, glucagon ⊝, epinephrine ⊝." }
     status: unverified
   # ---------- p74: fructose-2,6-bisphosphate ----------
@@ -527,11 +580,20 @@ items:
       - No change; the enzyme isn't regulated by phosphorylation
     answer: 1
     why:
-      - "That is the fed state with insulin."
+      - "↑ PFK-2 activity and glycolysis is the fed state under insulin, when protein kinase A is quiet."
       - "Right. Phosphorylation by protein kinase A turns on FBPase-2 and turns off PFK-2, so fructose-2,6-BP falls: less glycolysis, more gluconeogenesis."
       - "Fructose-2,6-BP falls in fasting, removing the push on PFK-1."
-      - "Glucagon raises cAMP."
-      - "The book states its function is reversed by protein kinase A phosphorylation."
+      - "Glucagon raises cAMP, which activates protein kinase A; cAMP does not fall in fasting."
+      - "First Aid states that the enzyme's function is reversed by protein kinase A phosphorylation, so it does change."
+    explanation:
+      - "**PFK-2 and FBPase-2 are one bifunctional enzyme** whose function is **reversed by protein kinase A phosphorylation** (p74). Its product, **fructose-2,6-bisphosphate**, is the strongest activator of PFK-1 (glycolysis) and an inhibitor of FBPase-1 (gluconeogenesis)."
+      - table:
+          columns: ["State", "Hormone", "Active half", "Fructose-2,6-BP", "Net effect"]
+          rows:
+            - ["Fasting", "Glucagon → cAMP → protein kinase A", "**FBPase-2**", "↓", "**↑ Gluconeogenesis**"]
+            - ["Fed", "Insulin", "PFK-2", "↑", "↑ Glycolysis"]
+      - "She has not eaten for 18 hours, so glucagon is high: protein kinase A phosphorylates the enzyme, FBPase-2 wins, fructose-2,6-bisphosphate falls and her liver makes glucose (p74)."
+    objective: "In fasting, glucagon and protein kinase A switch the bifunctional enzyme to FBPase-2, lowering fructose-2,6-bisphosphate and favouring gluconeogenesis."
     src: { page: 74, quote: "Fructose bisphosphatase-2 (FBPase-2) and phosphofructokinase-2 (PFK-2) are the same bifunctional enzyme whose function is reversed by phosphorylation by protein kinase A." }
     status: unverified
   # ---------- p74: pyruvate dehydrogenase complex ----------
@@ -579,11 +641,15 @@ items:
       - NAD+
     answer: 1
     why:
-      - "TPP is lost in thiamine deficiency, not arsenic poisoning."
+      - "TPP is lost in thiamine deficiency (Wernicke, beriberi); arsenic targets lipoic acid instead."
       - "Right. Arsenic inhibits lipoic acid: pigmentary skin changes and skin cancer, vomiting and diarrhea, QT prolongation and garlic breath."
-      - "FAD isn't arsenic's target."
-      - "CoA isn't arsenic's target."
-      - "NAD+ isn't arsenic's target."
+      - "FAD is a pyruvate dehydrogenase cofactor too, but First Aid names lipoic acid as the target of arsenic."
+      - "CoA is a pyruvate dehydrogenase cofactor, but arsenic acts on lipoic acid, not on CoA."
+      - "NAD+ is a pyruvate dehydrogenase cofactor, but arsenic acts on lipoic acid, not on NAD+."
+    explanation:
+      - "Rice-water diarrhea, vomiting, **garlic breath**, **QT prolongation** and **pigmentary skin changes** after exposure to old pesticides is **arsenic poisoning**. First Aid states that **arsenic inhibits lipoic acid**, one of the cofactors of the pyruvate dehydrogenase complex (p74)."
+      - "The book's memory picture: **imagine a vampire** (pigmentary skin changes, skin cancer), **vomiting and having diarrhea**, **running away from a cutie** (QT prolongation) **with garlic breath** (p74). The complex needs B1, B2, B3, B5 and lipoic acid; arsenic picks off the last one, so pyruvate cannot enter the TCA cycle."
+    objective: "Arsenic inhibits lipoic acid, a pyruvate dehydrogenase cofactor, and presents with vomiting, rice-water diarrhea, QT prolongation, garlic breath and skin pigment changes."
     src: { page: 74, quote: "Arsenic inhibits lipoic acid. Arsenic poisoning clinical findings: imagine a vampire (pigmentary skin changes, skin cancer), vomiting and having diarrhea, running away from a cutie (QT prolongation) with garlic breath." }
     status: unverified
   # ---------- p75: PDH complex deficiency ----------
@@ -629,9 +695,13 @@ items:
     why:
       - "More carbohydrate makes more pyruvate, which turns into lactate."
       - "Right. In PDH complex deficiency, ketogenic nutrients (high fat, the purely ketogenic lysine and leucine) bypass pyruvate; also give B1 and lipoic acid."
-      - "That treats PKU."
-      - "That treats maple syrup urine disease."
-      - "That treats hereditary fructose intolerance."
+      - "A low-phenylalanine diet treats PKU (musty odor, fair skin), not lactic acidosis that worsens with carbohydrate."
+      - "Restricting isoleucine, leucine and valine treats maple syrup urine disease; here leucine is actually helpful."
+      - "Avoiding fructose and sucrose treats hereditary fructose intolerance, with hypoglycemia after fruit."
+    explanation:
+      - "High **lactate and alanine** that rise further after carbohydrate, with neurologic deficits in an infant, is **pyruvate dehydrogenase complex deficiency**: pyruvate cannot become acetyl-CoA, so it is shunted to lactate (by LDH) and alanine (by ALT) (p75)."
+      - "Treatment feeds the TCA cycle by a route that skips pyruvate: **↑ ketogenic nutrients** (a **high-fat** diet, and **lysine and leucine**, the purely ketogenic amino acids), plus **B1 and lipoic acid**, cofactors of the complex (p75). More carbohydrate only makes more pyruvate and more lactate."
+    objective: "Pyruvate dehydrogenase complex deficiency is treated with ketogenic nutrients (high fat, lysine and leucine) plus thiamine and lipoic acid; carbohydrate worsens the lactic acidosis."
     src: { page: 75, quote: "↑ intake of ketogenic nutrients (eg, high fat content or ↑ lysine and leucine), B1 and lipoic acid." }
     status: unverified
   # ---------- p75: pyruvate metabolism ----------
@@ -671,11 +741,15 @@ items:
       - They store glucose as glycogen
     answer: 1
     why:
-      - "RBCs do use hexokinase."
+      - "Red cells do use hexokinase to trap glucose; its presence is not what makes them vulnerable."
       - "Right. RBCs lack mitochondria, so anaerobic glycolysis ending in LDH (B3) is their major pathway and their only ATP source; a glycolytic block starves them."
-      - "LDH uses NAD (B3), not biotin."
-      - "Glycolysis makes NADH, which LDH re-oxidizes."
-      - "RBCs don't store glycogen."
+      - "Lactate dehydrogenase uses NAD (from B3), not biotin, and is present in red cells."
+      - "Glycolysis does make NADH, which lactate dehydrogenase re-oxidizes to NAD+ so glycolysis can continue."
+      - "Red cells do not store glycogen, and stored glycogen would still need glycolysis to make ATP."
+    explanation:
+      - "Hemolysis without spherocytes and low activity of glycolysis's last enzyme is **pyruvate kinase deficiency**. Red cells take the hit because they **lack mitochondria**: they cannot run the TCA cycle or oxidative phosphorylation, so **anaerobic glycolysis ending in lactate dehydrogenase** is their **major pathway** and their only source of ATP (p75)."
+      - "Other tissues can make ATP aerobically, so they cope; in red cells the ATP shortfall damages the membrane pumps and the spleen removes them. First Aid lists the cells that rely on anaerobic glycolysis: **RBCs, WBCs, kidney medulla, lens, cornea and Sertoli cells** (p75)."
+    objective: "Red cells lack mitochondria and depend on anaerobic glycolysis for ATP, so a glycolytic enzyme defect such as pyruvate kinase deficiency causes hemolysis."
     src: { page: 75, quote: "Lactic acid dehydrogenase (B3): end of anaerobic glycolysis (major pathway in RBCs, WBCs, kidney medulla, lens, cornea, and Sertoli cells in testes)" }
     status: unverified
   # ---------- p75: TCA cycle ----------
@@ -729,6 +803,10 @@ items:
       - "Pyridoxal phosphate (B6) serves transamination and B12 serves methylmalonyl-CoA mutase; neither is a cofactor of the dehydrogenase complexes."
       - "SAM and folate carry methyl and 1-carbon groups for methylation and nucleotide synthesis, not oxidative decarboxylation."
       - "Vitamin C, Fe2+ and O2 serve prolyl and lysyl hydroxylation in collagen synthesis; a deficiency gives scurvy, not a TCA block."
+    explanation:
+      - "**α-Ketoglutarate dehydrogenase** is built like the pyruvate dehydrogenase complex: both are α-keto acid dehydrogenases that oxidatively decarboxylate their substrate onto coenzyme A. First Aid states that it **requires the same cofactors**: **vitamins B1, B2, B3, B5 and lipoic acid** (p75)."
+      - "The book's mnemonic for the pyruvate dehydrogenase cofactors is \"**The Lovely Co-enzymes For Nerds**\": **T**hiamine pyrophosphate (B1), **L**ipoic acid, **Co**A (B5), **F**AD (B2), **N**AD+ (B3) (p74). Thiamine deficiency therefore slows both complexes, which is part of why it starves aerobic tissues of ATP."
+    objective: "α-Ketoglutarate dehydrogenase needs the same cofactors as pyruvate dehydrogenase: B1, B2, B3, B5 and lipoic acid."
     src: { page: 75, quote: "α-ketoglutarate dehydrogenase complex requires the same cofactors as the pyruvate dehydrogenase complex (vitamins B1, B2, B3, B5, lipoic acid)." }
     status: unverified
   # ---------- p76: electron transport chain ----------
@@ -794,11 +872,21 @@ items:
       - It inhibits the malate-aspartate shuttle
     answer: 1
     why:
-      - "That is cyanide or CO; electron transport stops entirely."
+      - "Complex IV block is cyanide or CO: electron transport stops entirely, so no heat is made."
       - "Right. Aspirin overdose uncouples oxidative phosphorylation: the proton gradient dissipates, electron transport continues, ATP synthesis stops and heat is made."
       - "With direct ATP synthase block, the gradient builds and electron flow slows; no heat."
-      - "Salicylates are antipyretic in normal doses."
-      - "The shuttles only move NADH electrons into mitochondria."
+      - "Normal doses of salicylate lower fever; in overdose the heat comes from uncoupling inside the cells, not from pyrogens."
+      - "The malate-aspartate shuttle only moves NADH electrons into mitochondria; blocking it would not dissipate the gradient."
+    explanation:
+      - "Electron transport pumps protons out of the matrix, and the **proton gradient**, coupled to oxidative phosphorylation, drives ATP synthase. **Uncoupling** makes the inner membrane leaky to protons: the **gradient falls**, **ATP synthesis stops but electron transport continues**, and the energy is released **as heat**. Uncoupling proteins in brown fat do this on purpose (p76)."
+      - table:
+          columns: ["Agent", "Electron transport", "Proton gradient", "Result"]
+          rows:
+            - ["Complex IV block (cyanide, CO) (p76)", "Stops", "Falls", "No ATP, no heat"]
+            - ["Direct ATP synthase block (eg, oligomycin; standard physiology)", "Slows", "**Builds up**", "No ATP, no heat"]
+            - ["**Uncoupling** (brown fat proteins, **aspirin overdose**) (p76)", "**Continues**", "**Dissipates**", "**Heat**"]
+      - "Tinnitus and tachypnea with a high fever after an aspirin overdose fit this: First Aid notes that **aspirin overdose can uncouple oxidative phosphorylation, resulting in hyperthermia** (p76)."
+    objective: "Aspirin overdose uncouples oxidative phosphorylation: the proton gradient dissipates, electron transport continues, ATP synthesis stops and heat is produced."
     src: { page: 76, quote: "Aspirin overdose can also cause uncoupling of oxidative phosphorylation resulting in hyperthermia." }
     status: unverified
   # ---------- p76: gluconeogenesis ----------
@@ -858,11 +946,15 @@ items:
       - Pyruvate dehydrogenase
     answer: 1
     why:
-      - "PEP carboxykinase needs GTP; acetyl-CoA isn't its activator."
+      - "PEP carboxykinase needs GTP and is induced by glucagon and cortisol; acetyl-CoA is not its activator."
       - "Right. Pyruvate carboxylase (mitochondria; biotin, ATP) is activated by acetyl-CoA, so fat oxidation pushes pyruvate toward glucose."
-      - "FBPase-1 is activated by citrate."
-      - "Glucose-6-phosphatase isn't described as activated by acetyl-CoA."
+      - "FBPase-1 is activated by citrate and inhibited by AMP and fructose-2,6-bisphosphate, not by acetyl-CoA."
+      - "Glucose-6-phosphatase, in the ER, frees glucose at the last step; First Aid does not list acetyl-CoA as its activator."
       - "Pyruvate dehydrogenase isn't gluconeogenic, and it is inactive in fasting."
+    explanation:
+      - "During a fast, fatty acids are oxidized in the liver and **acetyl-CoA accumulates** in the mitochondria. First Aid lists **pyruvate carboxylase** (in mitochondria; pyruvate → oxaloacetate; requires **biotin and ATP**) as **activated by acetyl-CoA** (p76)."
+      - "This is a neat signal: plenty of acetyl-CoA means the cell has fuel from fat, so pyruvate should go to **glucose** rather than be burned. At the same time acetyl-CoA inhibits pyruvate dehydrogenase, closing the other exit for pyruvate."
+    objective: "Acetyl-CoA from fatty acid oxidation activates pyruvate carboxylase (biotin, ATP), pushing pyruvate toward gluconeogenesis in the fasting liver."
     src: { page: 76, quote: "Pyruvate carboxylase In mitochondria. Pyruvate → oxaloacetate. Requires biotin, ATP. Activated by acetyl-CoA." }
     status: unverified
   # ---------- p77: pentose phosphate pathway ----------
@@ -904,6 +996,10 @@ items:
       - "Methylmalonic acid rises in B12 deficiency (subacute combined degeneration: lost vibration and position sense, spasticity, ataxia), but B12 deficiency doesn't cause the ophthalmoplegia or nystagmus of Wernicke, and B12 isn't the transketolase cofactor."
       - "Ceruloplasmin is a copper protein; it tests Wilson or Menkes disease, not a vitamin."
       - "Glutathione depends on NADPH from G6PD; it tests oxidant defense in red cells, not thiamine."
+    explanation:
+      - "Confusion, ataxia and nystagmus in a malnourished drinker, with numb feet (dry beriberi neuropathy), point to **thiamine (B1) deficiency** with Wernicke encephalopathy."
+      - "Thiamine pyrophosphate is the cofactor of **transketolase**, an enzyme of the **nonoxidative** half of the HMP shunt (p77). First Aid's diagnostic test uses it: **RBC transketolase activity rises after vitamin B1 is added** (p64), showing the enzyme was short of its cofactor. G6PD, in the oxidative half, uses NADP+ and has nothing to do with thiamine."
+    objective: "Thiamine deficiency is confirmed by a rise in RBC transketolase activity after B1 is added, because transketolase (nonoxidative HMP shunt) needs TPP."
     src: { page: 77, quote: "Transketolase, B₁" }
     status: unverified
   # ---------- p77: G6PD deficiency ----------
@@ -960,10 +1056,14 @@ items:
     answer: 0
     why:
       - "Right. G6PD deficiency → ↓ NADPH → glutathione reductase can't regenerate reduced glutathione (GSH) to detoxify peroxides; bite cells come from splenic removal of Heinz bodies."
-      - "↓ ATP is pyruvate kinase deficiency (no oxidant trigger)."
-      - "2,3-BPG changes O2 affinity; it isn't the defense against oxidants."
-      - "NADH comes from glycolysis; the HMP shunt makes NADPH."
-      - "Spectrin defects are hereditary spherocytosis."
+      - "Low ATP in red cells is pyruvate kinase deficiency, which causes hemolysis without an oxidant trigger or bite cells."
+      - "2,3-BPG lowers hemoglobin's oxygen affinity; it is not the red cell's defense against oxidant drugs."
+      - "NADH comes from glycolysis; the HMP shunt makes NADPH, and NADPH is what keeps glutathione reduced."
+      - "Spectrin defects cause hereditary spherocytosis, with spherocytes and no oxidant drug trigger."
+    explanation:
+      - "Hemolysis 3 days after **primaquine** in a man of African descent, with **bite cells**, is **G6PD deficiency** (X-linked, common where malaria is endemic). G6PD runs the first step of the HMP shunt, the red cell's only source of **NADPH** (p77)."
+      - "**NADPH keeps glutathione reduced**, and reduced glutathione **detoxifies free radicals and peroxides** (p77). Without it, oxidant drugs denature hemoglobin into **Heinz bodies**, which splenic macrophages pluck out, leaving **bite cells**. First Aid's oxidant triggers include fava beans, sulfonamides, nitrofurantoin and primaquine, and infection is the most common cause of a hemolytic episode (p77)."
+    objective: "In G6PD deficiency, ↓ NADPH prevents regeneration of reduced glutathione, so oxidant drugs such as primaquine cause hemolysis with Heinz bodies and bite cells."
     src: { page: 77, quote: "NADPH is necessary to keep glutathione reduced, which in turn detoxifies free radicals and peroxides." }
     status: unverified
   # ---------- p78: fructose disorders ----------
@@ -1013,8 +1113,12 @@ items:
       - "Galactitol builds up in galactosemia, which would show from the first milk feeds."
       - "Right. Aldolase B deficiency (hereditary fructose intolerance): fructose-1-P traps phosphate, blocking glycogenolysis and gluconeogenesis → hypoglycemia after fruit, juice or honey."
       - "G6P builds up in von Gierke disease, with hypoglycemia on fasting, not after fruit."
-      - "Sorbitol builds up in lens and nerves in diabetes."
-      - "That is Cori disease (limit dextrin)."
+      - "Sorbitol builds up in the lens, retina, kidneys and Schwann cells in chronic hyperglycemia, not in the liver after fruit."
+      - "Glycogen with short outer branches (limit dextrin) is Cori disease, with fasting hypoglycemia, not hypoglycemia after fruit."
+    explanation:
+      - "Symptoms that start **only after fruit, juice or honey** (vomiting, jaundice, hepatomegaly, hypoglycemia), with a positive reducing-sugar test but a negative glucose dipstick (fructose in urine), are **hereditary fructose intolerance**: **aldolase B deficiency** (p78)."
+      - "Fructokinase still phosphorylates fructose, so **fructose-1-phosphate accumulates** and **traps phosphate**. With phosphate used up, **glycogenolysis and gluconeogenesis are inhibited**, so glucose falls after a fruit meal (p78). Treatment is to remove fructose, sucrose and sorbitol from the diet. Essential fructosuria (fructokinase deficiency) is benign by contrast."
+    objective: "Hereditary fructose intolerance (aldolase B deficiency) traps phosphate as fructose-1-phosphate, blocking glycogenolysis and gluconeogenesis and causing hypoglycemia after fruit, juice or honey."
     src: { page: 78, quote: "Hypoglycemia, jaundice, cirrhosis, vomiting. Symptoms only present following consumption of fruit, juice, or honey." }
     status: unverified
   # ---------- p78: galactose disorders ----------
@@ -1062,8 +1166,12 @@ items:
       - "Galactokinase deficiency is mild: cataracts without liver failure or sepsis."
       - "Right. Classic galactosemia: toxic galactitol and galactose-1-P; failure to thrive, jaundice, hepatomegaly, cataracts, and a risk of E coli sepsis."
       - "Aldolase B deficiency presents only after fruit, juice or honey."
-      - "Fructokinase deficiency is benign."
-      - "Lactase deficiency causes diarrhea and bloating, not liver disease."
+      - "Fructokinase deficiency (essential fructosuria) is benign, with fructose in the urine, and has nothing to do with milk."
+      - "Lactase deficiency gives bloating and osmotic diarrhea after dairy, not jaundice, cataracts and sepsis."
+    explanation:
+      - "Poor feeding, vomiting, jaundice, hepatomegaly and cataracts in a newborn on milk is **classic galactosemia**: **galactose-1-phosphate uridyltransferase** deficiency (autosomal recessive). Galactose-1-phosphate and **galactitol** accumulate; galactitol in the lens causes the cataracts (p78)."
+      - "First Aid adds that classic galactosemia **can predispose neonates to E coli sepsis** (p78). Galactokinase deficiency is the mild form: galactose appears in blood and urine and infantile cataracts may be the only sign, without liver disease or sepsis. Treatment of both is to exclude galactose and lactose from the diet."
+    objective: "Classic galactosemia (galactose-1-phosphate uridyltransferase deficiency) gives jaundice, hepatomegaly, cataracts and a risk of E coli sepsis in a milk-fed newborn."
     src: { page: 78, quote: "Can predispose neonates to E coli sepsis." }
     status: unverified
   # ---------- p79: sorbitol ----------
@@ -1098,11 +1206,15 @@ items:
       - Glucose-6-phosphatase
     answer: 1
     why:
-      - "Aldose reductase is present; it makes the sorbitol."
+      - "Aldose reductase is present in Schwann cells; it is the enzyme that makes the sorbitol."
       - "Right. Schwann cells have only aldose reductase, so sorbitol can't be converted to fructose and builds up, drawing in water."
-      - "Hexokinase traps glucose but doesn't make an osmotic alcohol."
-      - "Galactokinase deficiency gives galactitol cataracts in infants."
-      - "Glucose-6-phosphatase is a liver gluconeogenic enzyme."
+      - "Hexokinase phosphorylates glucose to trap it; it does not form the osmotic sugar alcohol sorbitol."
+      - "Galactokinase deficiency causes galactitol cataracts in infants, not neuropathy in an adult with diabetes."
+      - "Glucose-6-phosphatase is a liver enzyme of gluconeogenesis; Schwann cells do not need it to clear sorbitol."
+    explanation:
+      - "In the polyol pathway, **aldose reductase** turns glucose into **sorbitol**, and **sorbitol dehydrogenase** turns sorbitol into fructose (p79). Tissues with **too little sorbitol dehydrogenase** (Schwann cells, the lens, retina and kidneys) cannot clear the sorbitol."
+      - "With chronic hyperglycemia, sorbitol builds up inside these cells and draws in water: **osmotic damage** that gives **cataracts, retinopathy and peripheral neuropathy** in diabetes (p79). His stocking-distribution numbness and early cataracts are this mechanism."
+    objective: "Schwann cells, lens, retina and kidneys lack enough sorbitol dehydrogenase, so in hyperglycemia sorbitol accumulates and causes osmotic damage (neuropathy, cataracts, retinopathy)."
     src: { page: 79, quote: "tissues with an insufficient amount/activity of this enzyme are at risk of intracellular sorbitol accumulation, causing osmotic damage (eg, cataracts, retinopathy, and peripheral neuropathy seen with chronic hyperglycemia in diabetes)." }
     status: unverified
   # ---------- p79: lactase deficiency ----------
@@ -1134,11 +1246,15 @@ items:
       - Fat globules in stool
     answer: 1
     why:
-      - "Bacterial fermentation acidifies stool, so pH falls."
+      - "Bacterial fermentation of lactose makes acids, so stool pH falls rather than rises."
       - "Right. Primary lactase deficiency: colonic bacteria ferment undigested lactose → H2 in breath, gas and osmotic diarrhea."
       - "Biopsy is normal in hereditary lactose intolerance; villous atrophy suggests celiac disease."
-      - "Lactose isn't absorbed, so glucose isn't spilled into urine."
-      - "Fat malabsorption isn't part of lactose intolerance."
+      - "Undigested lactose stays in the gut and is not absorbed, so no glucose spills into the urine."
+      - "Lactose intolerance is a sugar digestion problem; fat digestion is normal, so stool fat is not increased."
+    explanation:
+      - "Bloating, cramps, flatulence and watery diarrhea after dairy that clear on avoiding it, in a young adult of African descent, is **primary lactase deficiency**, the age-dependent decline of lactase after childhood (p79)."
+      - "Undigested lactose reaches the colon, where **bacteria ferment it**: the gas causes bloating and flatulence, and the unabsorbed sugar causes **osmotic diarrhea**. Fermentation makes hydrogen and acids, so the tests show **↓ stool pH** and **↑ breath hydrogen** on a lactose hydrogen breath test; intestinal biopsy is normal in hereditary lactose intolerance (p79)."
+    objective: "Lactase deficiency lets colonic bacteria ferment lactose: bloating, osmotic diarrhea, ↓ stool pH and ↑ breath hydrogen, with a normal biopsy."
     src: { page: 79, quote: "Bloating, cramps, flatulence (all due to fermentation of lactose by colonic bacteria → gas), and osmotic diarrhea (undigested lactose)." }
     status: unverified
   # ---------- p79: amino acids ----------
@@ -1220,11 +1336,15 @@ items:
       - Histidine and arginine
     answer: 1
     why:
-      - "Methionine and valine are glucogenic."
-      - "Right. Leucine and lysine are the only purely ketogenic amino acids."
-      - "These are both glucogenic and ketogenic."
-      - "Aspartate and glutamate are the acidic amino acids."
-      - "Histidine and arginine are basic, and needed during growth."
+      - "Methionine and valine are glucogenic; they feed propionyl-CoA and succinyl-CoA, which can become glucose."
+      - "Right. Leucine and lysine are the only purely ketogenic amino acids: their carbon ends as acetyl-CoA or acetoacetate, never glucose."
+      - "Phenylalanine and tryptophan are both glucogenic and ketogenic, so part of their carbon can make glucose."
+      - "Aspartate and glutamate are acidic and glucogenic, entering the TCA cycle as oxaloacetate and α-ketoglutarate."
+      - "Histidine and arginine are basic and glucogenic; arginine and histidine are needed during growth."
+    explanation:
+      - "A very low-carbohydrate diet drives the liver to make **ketone bodies**. Amino acids are classed by where their carbon goes: **glucogenic** ones feed TCA intermediates that can become glucose, **ketogenic** ones give acetyl-CoA or acetoacetate, which cannot."
+      - "First Aid lists **leucine and lysine** as **the only purely ketogenic amino acids**; isoleucine, phenylalanine, threonine and tryptophan are both glucogenic and ketogenic (p79). Acetyl-CoA cannot be turned back into glucose in humans, because pyruvate dehydrogenase is irreversible."
+    objective: "Leucine and lysine are the only purely ketogenic amino acids; their carbon can make ketone bodies but never glucose."
     src: { page: 79, quote: "Ketogenic: leucine, lysine. The only purely ketogenic amino acids." }
     status: unverified
     tags: [high-yield]
@@ -1267,11 +1387,15 @@ items:
       - Carbamoyl phosphate synthetase II
     answer: 1
     why:
-      - "OTC deficiency would raise orotic acid."
+      - "OTC deficiency would spill carbamoyl phosphate into orotic acid, which is normal here."
       - "Right. N-acetylglutamate is the allosteric activator of CPS I, the urea cycle's rate-limiting enzyme; without it, carbamoyl phosphate isn't made, so orotic acid stays normal."
-      - "This would raise citrulline and argininosuccinate."
-      - "Arginase deficiency raises arginine."
+      - "Argininosuccinate lyase deficiency would raise citrulline and argininosuccinate, not lower citrulline."
+      - "Arginase deficiency raises arginine and gives progressive spastic diplegia, not a newborn crisis with absent N-acetylglutamate."
       - "CPS II is the cytosolic pyrimidine enzyme; it isn't controlled by N-acetylglutamate."
+    explanation:
+      - "**N-acetylglutamate** is the **required allosteric activator of carbamoyl phosphate synthetase I (CPS1)**, the rate-limiting enzyme of the urea cycle (p80). If N-acetylglutamate is not made, CPS1 is structurally normal but **functionally inactive**, so the result looks exactly like CPS1 deficiency."
+      - "No carbamoyl phosphate is made, so **citrulline is very low** and, unlike in OTC deficiency, there is **no excess carbamoyl phosphate to spill into orotic acid**: hyperammonemia with **normal orotic acid**. That pairing separates the proximal (CPS1, N-acetylglutamate) defects from OTC deficiency."
+    objective: "N-acetylglutamate is the required activator of CPS1; its deficiency gives hyperammonemia with low citrulline and normal orotic acid, like CPS1 deficiency."
     src: { page: 80, quote: "N-acetylglutamate Carbamoyl phosphate synthetase I*" }
     status: unverified
   # ---------- p80: ammonia transport ----------
@@ -1298,11 +1422,15 @@ items:
       - Free ammonia
     answer: 1
     why:
-      - "Lactate carries carbon in the Cori cycle but no nitrogen."
+      - "Lactate carries carbon to the liver in the Cori cycle but carries no nitrogen."
       - "Right. In the Cahill cycle, muscle transfers NH3 onto pyruvate to make alanine; the liver uses the pyruvate for glucose and the nitrogen for urea."
-      - "Urea is made in the liver, not muscle."
-      - "Ketone bodies carry no nitrogen."
-      - "Free ammonia is toxic and isn't the carrier."
+      - "Urea is made in the liver from the nitrogen that arrives; it is the end product, not the carrier from muscle."
+      - "Ketone bodies are made in the liver from fat and carry no nitrogen."
+      - "Free ammonia is toxic to the brain, so muscle hands its nitrogen to alanine (and glutamine) rather than releasing it."
+    explanation:
+      - "Muscle that breaks down amino acids must send their nitrogen to the liver safely. In the **Cahill cycle** (glucose-alanine cycle), muscle transfers the amino group via glutamate onto **pyruvate**, making **alanine**, which travels to the liver (p80)."
+      - "The liver takes the amino group off for the **urea cycle** and turns the remaining **pyruvate into glucose**, which goes back to the muscle. So alanine carries both nitrogen and a gluconeogenic carbon skeleton. The **Cori cycle**, shown beside it, returns **lactate** to the liver for glucose but carries no nitrogen (p80)."
+    objective: "In the Cahill cycle, alanine carries nitrogen from muscle to the liver and provides pyruvate for gluconeogenesis; the Cori cycle's lactate carries no nitrogen."
     src: { page: 80, quote: "Transport of ammonia by alanine Cori cycle Cahill cycle Amino acids (NH3) α-Ketoacids α-Ketoglutarate Glutamate (NH3) Alanine (NH3) Pyruvate Glucose Alanine (NH3) Pyruvate Glucose α-Ketoglutarate Glutamate (NH3) Urea (NH3) Muscle Liver Lactate Lactate" }
     status: unverified
   - id: bio.L06.184
@@ -1362,11 +1490,21 @@ items:
       - It blocks glutamine synthesis in the brain
     answer: 1
     why:
-      - "That is rifaximin."
-      - "Right. Lactulose acidifies the GI tract, trapping NH4+ for excretion."
-      - "That is benzoate or phenylbutyrate."
-      - "Lactulose doesn't act on urea cycle enzymes."
-      - "Lactulose acts in the gut, not the brain."
+      - "Killing ammonia-producing gut bacteria is how rifaximin works, not a nonabsorbable disaccharide."
+      - "Right. Lactulose, a nonabsorbable disaccharide, acidifies the colon and traps NH4+ for excretion in stool."
+      - "Conjugating glycine or glutamine for renal excretion is how benzoate, phenylacetate and phenylbutyrate work."
+      - "Lactulose does not act on urea cycle enzymes; it works in the gut lumen."
+      - "Lactulose stays in the gut lumen and does not reach the brain to change glutamine synthesis."
+    explanation:
+      - "Confusion and asterixis with high ammonia in cirrhosis is **hepatic encephalopathy** from acquired hyperammonemia (p80). The nonabsorbable disaccharide is **lactulose**: colonic bacteria break it down into acids, and First Aid gives its action as **acidifying the GI tract to trap NH4+ for excretion** (p80). Charged ammonium cannot diffuse back into the blood, so it leaves in the stool."
+      - table:
+          columns: ["Treatment of hyperammonemia (p80)", "How it lowers ammonia"]
+          rows:
+            - ["Lactulose", "**Acidifies the GI tract**, trapping NH4+"]
+            - ["Antibiotics (eg, rifaximin)", "↓ Ammoniagenic gut bacteria"]
+            - ["Benzoate, phenylacetate, phenylbutyrate", "React with glycine or glutamine; products excreted renally"]
+            - ["Limiting protein in the diet", "Less nitrogen to clear"]
+    objective: "Lactulose lowers ammonia by acidifying the colon so NH4+ is trapped and excreted; rifaximin instead kills ammonia-producing bacteria."
     src: { page: 80, quote: "Lactulose to acidify GI tract and trap NH + 4 for excretion." }
     status: unverified
   # ---------- p81: OTC deficiency ----------
@@ -1419,10 +1557,20 @@ items:
     answer: 1
     why:
       - "CPS I deficiency gives hyperammonemia without ↑ orotic acid (no carbamoyl phosphate)."
-      - "Right. OTC deficiency (X-linked, so a maternal uncle): carbamoyl phosphate spills into orotic acid; hyperammonemia, ↓ BUN, no megaloblastic anemia."
+      - "Right. OTC deficiency (X-linked, so a maternal uncle): carbamoyl phosphate spills into orotic acid; hyperammonemia and ↓ BUN, no megaloblastic anemia."
       - "UMP synthase deficiency (orotic aciduria) has megaloblastic anemia and no hyperammonemia."
-      - "This is AR and gives ↑ citrulline."
-      - "Arginase deficiency gives spastic diplegia and ↑ arginine."
+      - "Argininosuccinate synthetase deficiency is autosomal recessive and raises citrulline, without the orotic acid spill."
+      - "Arginase deficiency raises arginine and gives spastic diplegia, without high orotic acid in a newborn."
+    explanation:
+      - "**Ornithine transcarbamylase (OTC) deficiency** is the **most common urea cycle disorder** and is **X-linked recessive**, unlike the other urea cycle defects (p81): a boy, with an affected **maternal uncle**."
+      - "OTC joins carbamoyl phosphate and ornithine into citrulline. When it is missing, **excess carbamoyl phosphate is converted to orotic acid** (it enters pyrimidine synthesis), so the findings are **↑ orotic acid in blood and urine, ↓ BUN and hyperammonemia** (p81)."
+      - table:
+          columns: ["Disorder", "Orotic acid", "Ammonia", "Megaloblastic anemia"]
+          rows:
+            - ["OTC deficiency", "↑", "**↑**", "**No**"]
+            - ["Orotic aciduria (UMP synthase)", "↑", "Normal", "**Yes**"]
+            - ["CPS1 deficiency", "Normal", "↑", "No"]
+    objective: "OTC deficiency (X-linked) gives hyperammonemia, ↓ BUN and ↑ orotic acid without megaloblastic anemia, unlike orotic aciduria."
     src: { page: 81, quote: "Findings: ↑ orotic acid in blood and urine, ↓ BUN, symptoms of hyperammonemia. No megaloblastic anemia (vs orotic aciduria)." }
     status: unverified
   # ---------- p81: amino acid derivatives ----------
@@ -1463,11 +1611,15 @@ items:
       - Arginine
     answer: 1
     why:
-      - "Tyrosine makes catecholamines, thyroxine and melanin."
+      - "Tyrosine makes catecholamines, thyroid hormones and melanin, not niacin or serotonin."
       - "Right. Tryptophan makes both serotonin and niacin (NAD+/NADP+); a carcinoid tumor uses it for serotonin, causing pellagra."
-      - "Histidine makes histamine."
-      - "Glycine makes porphyrin and heme."
-      - "Arginine makes creatine, urea and nitric oxide."
+      - "Histidine is decarboxylated to histamine; it does not make niacin."
+      - "Glycine makes porphyrin and heme (with succinyl-CoA); it does not make niacin."
+      - "Arginine makes creatine, urea and nitric oxide, not niacin or serotonin."
+    explanation:
+      - "First Aid's chart of amino acid derivatives shows **tryptophan** feeding two products: **niacin → NAD+/NADP+** and **serotonin → melatonin** (p81)."
+      - "A carcinoid tumor pours tryptophan into serotonin (flushing, diarrhea), leaving too little for niacin. The result is **pellagra**: dermatitis on sun-exposed skin, diarrhea and dementia (confusion) (p65)."
+    objective: "Tryptophan is the precursor of both niacin (NAD+/NADP+) and serotonin, so carcinoid tumors can cause pellagra."
     src: { page: 81, quote: "Amino acid derivatives Tryptophan Niacin NAD+ /NADP+ Serotonin Melatonin" }
     status: unverified
   # ---------- p81: catecholamine synthesis ----------
@@ -1534,9 +1686,20 @@ items:
     why:
       - "Tyrosine hydroxylase makes L-DOPA, upstream of the drug's target."
       - "Right. Carbidopa inhibits peripheral DOPA decarboxylase, a B6 (PLP) enzyme."
-      - "Dopamine β-hydroxylase makes NE from dopamine."
+      - "Dopamine β-hydroxylase (vitamin C) turns dopamine into norepinephrine, after the step the drug must block."
       - "COMT inhibitors (entacapone) are another add-on, but they don't block dopamine formation."
-      - "MAO-B inhibitors slow dopamine breakdown."
+      - "MAO-B inhibitors slow dopamine breakdown in the brain; they do not stop L-DOPA from becoming dopamine."
+    explanation:
+      - "L-DOPA given alone is mostly **decarboxylated to dopamine in the periphery**, where dopamine causes nausea and cannot cross the blood-brain barrier. **Carbidopa** blocks peripheral **DOPA decarboxylase** (p81), so more L-DOPA reaches the brain."
+      - table:
+          columns: ["Step in catecholamine synthesis (p81)", "Enzyme", "Cofactor"]
+          rows:
+            - ["Tyrosine → L-DOPA", "Tyrosine hydroxylase", "BH4"]
+            - ["L-DOPA → dopamine", "**DOPA decarboxylase**", "**B6**"]
+            - ["Dopamine → norepinephrine", "Dopamine β-hydroxylase", "Vitamin C"]
+            - ["Norepinephrine → epinephrine", "PNMT", "SAM"]
+      - "Like other amino acid decarboxylases, DOPA decarboxylase uses **pyridoxal phosphate (B6)**."
+    objective: "Carbidopa inhibits peripheral DOPA decarboxylase, a B6 (pyridoxal phosphate) enzyme, so more L-DOPA reaches the brain."
     src: { page: 81, quote: "DOPA decarboxylase Dopamine β-hydroxylase Carbidopa" }
     status: unverified
   # ---------- p82: phenylketonuria ----------
@@ -1613,9 +1776,13 @@ items:
     why:
       - "Phenylalanine is already essential and is the one she must restrict."
       - "Right. In PKU, phenylalanine can't become tyrosine, so tyrosine becomes essential; ↓ phenylalanine and ↑ tyrosine in the diet."
-      - "Tryptophan is always essential; it isn't affected here."
+      - "Tryptophan is always essential; PKU blocks the phenylalanine-to-tyrosine step and does not touch tryptophan."
       - "Cysteine becomes essential in homocystinuria (cystathionine synthase deficiency)."
-      - "Leucine is restricted in maple syrup urine disease."
+      - "Leucine is restricted in maple syrup urine disease (sweet-smelling urine), not in PKU."
+    explanation:
+      - "Developmental delay, seizures, eczema, **fair hair and skin** and a **musty odor** in an unscreened infant is **phenylketonuria**: **↓ phenylalanine hydroxylase**, the enzyme that converts phenylalanine to tyrosine (p82)."
+      - "Normally the body makes tyrosine from phenylalanine, so tyrosine is nonessential. With the enzyme missing, **tyrosine becomes essential** and must come from the diet, while phenylalanine builds up (p82). Treatment is **↓ phenylalanine and ↑ tyrosine** in the diet; tyrosine is also the precursor of melanin, which is why these children are fair."
+    objective: "In PKU, phenylalanine hydroxylase cannot make tyrosine, so tyrosine becomes essential; treat with ↓ phenylalanine and ↑ tyrosine."
     src: { page: 82, quote: "Caused by ↓ phenylalanine hydroxylase (PAH). Tyrosine becomes essential." }
     status: unverified
   # ---------- p82: maple syrup urine disease ----------
@@ -1650,10 +1817,14 @@ items:
     answer: 0
     why:
       - "Right. Maple syrup urine disease: ↓ branched-chain α-ketoacid dehydrogenase, a B1 (TPP) enzyme; restrict isoleucine, leucine and valine and give thiamine."
-      - "B6 helps one form of homocystinuria."
-      - "B12 helps some methylmalonic acidemias."
-      - "Biotin is the cofactor of propionyl-CoA carboxylase."
-      - "Folate helps MTHFR deficiency."
+      - "B6 helps the pyridoxine-responsive form of homocystinuria (cystathionine synthase), not maple syrup urine disease."
+      - "B12 helps some forms of methylmalonic acidemia, not a branched-chain ketoacid dehydrogenase defect."
+      - "Biotin is the cofactor of propionyl-CoA carboxylase (propionic acidemia), not of the enzyme deficient here."
+      - "Folate helps MTHFR deficiency (a homocystinuria), not maple syrup urine disease."
+    explanation:
+      - "A newborn with vomiting, poor feeding, then dystonia and seizures, and a **burnt-sugar (maple syrup) odor** has **maple syrup urine disease**: **↓ branched-chain α-ketoacid dehydrogenase** (autosomal recessive), so the branched-chain amino acids **isoleucine, leucine and valine** and their α-ketoacids accumulate (p82)."
+      - "This dehydrogenase is built like pyruvate dehydrogenase and uses **thiamine (B1)** as a cofactor. First Aid's treatment is **restriction of isoleucine, leucine and valine** in the diet and **thiamine supplementation** (p82). Book memory aid: \"I Love Vermont maple syrup from maple trees (with branches)\"."
+    objective: "Maple syrup urine disease (↓ branched-chain α-ketoacid dehydrogenase, a B1 enzyme) is treated by restricting isoleucine, leucine and valine and giving thiamine."
     src: { page: 82, quote: "Treatment: restriction of isoleucine, leucine, valine in diet, and thiamine supplementation." }
     status: unverified
   # ---------- p82: alkaptonuria ----------
@@ -1678,11 +1849,15 @@ items:
       - Cystine
     answer: 1
     why:
-      - "Phenylpyruvate is a phenyl ketone of PKU."
+      - "Phenylpyruvate and other phenyl ketones build up in PKU (musty odor), not in adults with dark urine and blue cartilage."
       - "Right. Alkaptonuria: homogentisate oxidase deficiency → homogentisic acid deposits (ochronosis) and is toxic to cartilage."
-      - "Homocysteine builds up in homocystinuria."
-      - "These build up in maple syrup urine disease."
-      - "Cystine stones are cystinuria."
+      - "Homocysteine builds up in homocystinuria (lens subluxation, thrombosis), which does not darken urine or cartilage."
+      - "Branched-chain α-ketoacids build up in maple syrup urine disease, a newborn crisis with sweet-smelling urine."
+      - "Cystine forms hexagonal kidney stones in cystinuria; it does not pigment cartilage."
+    explanation:
+      - "Slate-blue ear cartilage and sclerae, urine that darkens on standing and arthritis of the back and large joints are **alkaptonuria**: congenital deficiency of **homogentisate oxidase** in the breakdown of tyrosine to fumarate (autosomal recessive) (p82)."
+      - "**Homogentisic acid** builds up and forms pigment in connective tissue (**ochronosis**) and urine turns **black on prolonged exposure to air**. It is usually benign, but it **may cause debilitating arthralgias because homogentisic acid is toxic to cartilage** (p82)."
+    objective: "Alkaptonuria (homogentisate oxidase deficiency) deposits homogentisic acid: ochronosis, urine that blackens in air, and arthralgias from cartilage toxicity."
     src: { page: 82, quote: "May have debilitating arthralgias (homogentisic acid toxic to cartilage)." }
     status: unverified
   # ---------- p83: homocystinuria ----------
@@ -1739,9 +1914,19 @@ items:
     why:
       - "↑ methionine treats methionine synthase deficiency, where methionine is low."
       - "Right. High homocysteine and methionine point to cystathionine synthase deficiency: ↓ methionine, ↑ cysteine (now essential), and ↑ B6, B12 and folate."
-      - "That treats PKU."
-      - "That treats maple syrup urine disease."
-      - "Fructose has no role."
+      - "A low-phenylalanine diet treats PKU; it does not lower homocysteine."
+      - "Restricting branched-chain amino acids treats maple syrup urine disease, not homocystinuria."
+      - "Fructose plays no part in homocysteine metabolism; avoiding fructose treats hereditary fructose intolerance."
+    explanation:
+      - "A tall, thin boy with long fingers, intellectual disability, **thrombosis** and lenses dislocated **down and in** has **homocystinuria**, not Marfan syndrome (Marfan lenses go up and out) (p83)."
+      - table:
+          columns: ["Cause of homocystinuria (p83)", "Methionine", "Treatment"]
+          rows:
+            - ["**Cystathionine synthase deficiency**", "**↑**", "**↓ methionine, ↑ cysteine**, ↑ B6, B12 and folate"]
+            - ["↓ Affinity of cystathionine synthase for pyridoxal phosphate", "↑", "↑↑ B6 and ↑ cysteine"]
+            - ["Methionine synthase (homocysteine methyltransferase) deficiency", "**↓**", "↑ Methionine"]
+      - "Both homocysteine **and methionine are high**, so the block is downstream at **cystathionine synthase**: homocysteine cannot become cystathionine and then cysteine, so cysteine becomes essential and methionine, the source of homocysteine, is cut back."
+    objective: "Homocystinuria from cystathionine synthase deficiency (↑ homocysteine and ↑ methionine) is treated with ↓ methionine, ↑ cysteine and ↑ B6, B12 and folate."
     src: { page: 83, quote: "Cystathionine synthase deficiency (treatment: ↓ methionine, ↑ cysteine, ↑ B6, B12, and folate in diet)" }
     status: unverified
   # ---------- p83: cystinuria ----------
@@ -1793,11 +1978,15 @@ items:
       - Thiazide diuretic for hypercalciuria
     answer: 1
     why:
-      - "Acidic urine makes cystine less soluble."
+      - "Acidic urine makes cystine less soluble, so acidification would promote more stones."
       - "Right. Cystinuria (COLA transporter): urinary alkalinization (potassium citrate, acetazolamide) and chelators like penicillamine raise cystine solubility."
-      - "Allopurinol is for uric acid stones."
-      - "Diet should be low in methionine (cystine's source)."
-      - "Thiazides help calcium stones."
+      - "Allopurinol lowers uric acid production and treats uric acid stones, not cystine stones."
+      - "Methionine is the source of cystine, so the diet should be low in methionine, not high."
+      - "Thiazides lower urinary calcium and prevent calcium stones; they do not dissolve cystine."
+    explanation:
+      - "Recurrent stones, **hexagonal crystals** and a positive **cyanide-nitroprusside test** are **cystinuria**: a hereditary defect of the renal PCT and intestinal transporter for **C**ystine, **O**rnithine, **L**ysine and **A**rginine (**COLA**), so cystine is lost in the urine and precipitates (p83)."
+      - "Cystine dissolves better in alkaline urine. First Aid's treatment is **urinary alkalinization (eg, potassium citrate, acetazolamide)** and **chelating agents (eg, penicillamine)** to ↑ cystine solubility, plus **good hydration** and a **diet low in methionine** (p83)."
+    objective: "Cystinuria (COLA transporter defect) gives hexagonal cystine stones; treat with hydration, urinary alkalinization (potassium citrate, acetazolamide), chelation and a low-methionine diet."
     src: { page: 83, quote: "Treatment: urinary alkalinization (eg, potassium citrate, acetazolamide) and chelating agents (eg, penicillamine) ↑ solubility of cystine stones; good hydration; diet low in methionine." }
     status: unverified
   # ---------- p83: organic acidemias ----------
@@ -1840,6 +2029,10 @@ items:
       - "Leucine is the other purely ketogenic amino acid; it doesn't feed propionyl-CoA."
       - "Phenylalanine is restricted in PKU, which shows musty odor and intellectual disability, not a neonatal organic acidosis."
       - "Tyrosine becomes essential in PKU and is added to that diet; it is not a precursor of propionyl-CoA."
+    explanation:
+      - "A neonate with vomiting, hypotonia, **anion gap metabolic acidosis**, ketosis, hypoglycemia and hyperammonemia, with **↑ propionyl-CoA** and **low methylmalonic acid**, has **propionic acidemia**: deficiency of **propionyl-CoA carboxylase**, so propionyl-CoA cannot become methylmalonyl-CoA (p83)."
+      - "Treatment is a **low-protein diet limited in substances that are metabolized into propionyl-CoA**: First Aid's **VOMIT**, **V**aline, **O**dd-chain fatty acids, **M**ethionine, **I**soleucine, **T**hreonine (p83). Of the options, only **isoleucine** is on that list; leucine and lysine are purely ketogenic and end as acetyl-CoA."
+    objective: "Propionic acidemia (propionyl-CoA carboxylase deficiency) is treated with a low-protein diet limiting the propionyl-CoA precursors VOMIT: valine, odd-chain fatty acids, methionine, isoleucine, threonine."
     src: { page: 83, quote: "Treatment: low-protein diet limited in substances that metabolize into propionyl- CoA: Valine, Odd-chain fatty acids, Methionine, Isoleucine, Threonine (VOMIT)." }
     status: unverified
     tags: [high-yield]
@@ -1864,6 +2057,10 @@ items:
       - "Lactose and galactose are excluded in classic galactosemia, which shows jaundice, hepatomegaly and cataracts, not propionyl-CoA buildup."
       - "Fructose, sucrose and sorbitol are cut in hereditary fructose intolerance (aldolase B), which shows hypoglycemia and vomiting after fruit or sweets."
       - "Phenylalanine (and aspartame, which contains it) is restricted in PKU, with a musty odor and no neonatal acidosis."
+    explanation:
+      - "Neonatal vomiting, hypotonia and lethargy with **anion gap acidosis**, ketonuria, hypoglycemia and hyperammonemia, **elevated propionyl-CoA metabolites** and **low methylmalonic acid** with a normal B12 point to **propionic acidemia** (propionyl-CoA carboxylase deficiency). In methylmalonic acidemia, the next enzyme down, methylmalonic acid would be high (p83)."
+      - "The diet limits everything that is **metabolized into propionyl-CoA**, First Aid's **VOMIT**: **V**aline, **O**dd-chain fatty acids, **M**ethionine, **I**soleucine, **T**hreonine (p83). Leucine, lysine and even-chain fatty acids all end as acetyl-CoA, so they are not the problem."
+    objective: "In propionic acidemia, limit the propionyl-CoA precursors (VOMIT: valine, odd-chain fatty acids, methionine, isoleucine, threonine)."
     src: { page: 83, quote: "Treatment: low-protein diet limited in substances that metabolize into propionyl- CoA: Valine, Odd-chain fatty acids, Methionine, Isoleucine, Threonine (VOMIT)." }
     status: unverified
     tags: [high-yield]
@@ -1901,9 +2098,13 @@ items:
     why:
       - "Protein kinase A phosphorylates glycogen synthase too, but that inactivates it."
       - "Right. ↑ cAMP → protein kinase A → glycogen phosphorylase kinase → glycogen phosphorylase, releasing glucose-1-P."
-      - "Protein phosphatase is activated by insulin."
-      - "Glucokinase is induced by insulin."
-      - "Protein kinase A turns PFK-2 off and FBPase-2 on."
+      - "Protein phosphatase-1 is activated by insulin and dephosphorylates enzymes; it works against protein kinase A here."
+      - "Glucokinase is induced by insulin and is not activated by protein kinase A phosphorylation."
+      - "Protein kinase A phosphorylates PFK-2 too, but that turns PFK-2 off and FBPase-2 on."
+    explanation:
+      - "Glucagon binds its receptor on hepatocytes, ↑ **cAMP** and activates **protein kinase A**. Protein kinase A **phosphorylates and activates glycogen phosphorylase kinase**, which in turn phosphorylates and activates **glycogen phosphorylase**, the enzyme that releases glucose-1-phosphate from glycogen (p84)."
+      - "The same phosphorylation switches **glycogen synthase off**, so the liver breaks glycogen down instead of building it. Insulin reverses all of this through **protein phosphatase**, which removes the phosphates (p84)."
+    objective: "Glucagon → cAMP → protein kinase A phosphorylates and activates glycogen phosphorylase kinase, which activates glycogen phosphorylase to release glucose."
     src: { page: 84, quote: "Glycogen phosphorylase kinase Calcium-calmodulin" }
     status: unverified
   # ---------- p84: glycogen ----------
@@ -1952,11 +2153,15 @@ items:
       - Glycosidic bond of lactose
     answer: 1
     why:
-      - "Glycogen phosphorylase cleaves α-(1,4) bonds, and it works."
+      - "Glycogen phosphorylase cleaves the α-(1,4) bonds of linear chains, and it works normally here."
       - "Right. α-1,6-glucosidase (debranching enzyme) cleaves the α-(1,6) branch bond, freeing glucose; without it limit dextrin builds up (Cori disease)."
-      - "Glycogen has no β-(1,4) bonds."
-      - "That is glucose-6-phosphatase (von Gierke)."
-      - "That is lactase."
+      - "Glycogen has no β-(1,4) bonds; its chains are α-(1,4) with α-(1,6) branch points."
+      - "The phosphoester bond of glucose-6-phosphate is cut by glucose-6-phosphatase (von Gierke), not a branch-point enzyme."
+      - "Lactose's glycosidic bond is cut by lactase in the intestinal brush border, not in liver glycogen."
+    explanation:
+      - "Glycogen breakdown needs two steps. **Glycogen phosphorylase** cleaves **α-(1,4) bonds** along the chains, releasing glucose-1-phosphate, until it reaches 4 residues from a branch. The **debranching enzyme** then moves 3 of them to another chain (4-α-D-glucanotransferase) and **α-1,6-glucosidase cleaves off the last residue at the α-(1,6) bond, liberating a free glucose** (p84)."
+      - "Here phosphorylase works, but **branch points remain and no free glucose is released**, so **limit dextrin**-like structures with short outer chains accumulate: **Cori disease** (type III), debranching enzyme deficiency (p85)."
+    objective: "Debranching enzyme (α-1,6-glucosidase) cleaves the α-(1,6) branch bond to free glucose; its deficiency (Cori disease) leaves limit dextrin."
     src: { page: 84, quote: "Then α-1,6-glucosidase (debranching enzyme ) cleaves off the last residue, liberating a free glucose." }
     status: unverified
   # ---------- p85: glycogen storage diseases ----------
@@ -2053,10 +2258,14 @@ items:
     answer: 0
     why:
       - "Right. Von Gierke disease (type I): G6P can't become glucose, so fasting hypoglycemia, and G6P spills into lactate, TG and uric acid."
-      - "Pompe disease shows cardiomyopathy and hypotonia."
-      - "Cori disease is milder with normal lactate."
-      - "Andersen disease shows cirrhosis and failure to thrive."
-      - "McArdle disease affects muscle only."
+      - "Lysosomal acid α-1,4-glucosidase deficiency is Pompe disease: cardiomyopathy and hypotonia, not fasting hypoglycemia."
+      - "Debranching enzyme deficiency (Cori) is milder than this and keeps blood lactate normal."
+      - "Branching enzyme deficiency (Andersen) gives hepatosplenomegaly, failure to thrive and cirrhosis, not a doll face with high lactate."
+      - "Muscle glycogen phosphorylase deficiency (McArdle) affects only muscle: cramps and red urine on exercise."
+    explanation:
+      - "A doll-like face, **hepatomegaly and renomegaly**, **severe fasting hypoglycemia** a few hours after feeds, and **↑ lactate, ↑ triglycerides and ↑ uric acid** are **von Gierke disease** (type I): **glucose-6-phosphatase** deficiency (p85)."
+      - "Glucose-6-phosphatase is the last step of both **glycogenolysis and gluconeogenesis**, so the liver cannot release free glucose and **glucagon does not raise blood glucose**. The trapped glucose-6-phosphate is pushed into glycolysis (lactate), lipid synthesis (triglycerides) and the HMP shunt (purines → uric acid). Treatment is frequent oral glucose or cornstarch and avoiding fructose and galactose (p85)."
+    objective: "Von Gierke disease (glucose-6-phosphatase deficiency) gives severe fasting hypoglycemia unresponsive to glucagon, with ↑ lactate, triglycerides and uric acid and an enlarged liver and kidneys."
     src: { page: 85, quote: "Severe fasting hypoglycemia, ↑↑ Glycogen in liver and kidneys, ↑ blood lactate, ↑ triglycerides, ↑ uric acid (Gout), and hepatomegaly, renomegaly." }
     status: unverified
     tags: [high-yield]
@@ -2075,11 +2284,15 @@ items:
       - Skeletal muscle sarcoplasm
     answer: 1
     why:
-      - "Cytosolic enzymes are missing in Cori, Andersen and McArdle diseases."
+      - "Cytosolic glycogen enzymes are missing in Cori, Andersen and McArdle disease, none of which gives this massive cardiomegaly."
       - "Right. Pompe disease (type II): lysosomal acid α-1,4-glucosidase (acid maltase); cardiomyopathy, hypotonia, big tongue (Pompe trashes the pump)."
-      - "Glucose-6-phosphatase sits in the ER (von Gierke)."
-      - "No glycogen enzyme is mitochondrial."
-      - "Muscle glycogen phosphorylase is McArdle disease."
+      - "Glucose-6-phosphatase sits in the endoplasmic reticulum (von Gierke: fasting hypoglycemia), not the enzyme here."
+      - "No glycogen-handling enzyme is mitochondrial, so a matrix enzyme cannot cause glycogen storage."
+      - "Muscle glycogen phosphorylase is McArdle disease: exercise cramps and myoglobinuria, not infant cardiomegaly."
+    explanation:
+      - "A floppy infant with a **large tongue** and **massive cardiomegaly** has **Pompe disease** (type II): deficiency of **lysosomal acid α-1,4-glucosidase (acid maltase)**, so glycogen builds up inside lysosomes, especially in heart and muscle. Findings: **cardiomyopathy, hypotonia, exercise intolerance, enlarged tongue**, early death (p85)."
+      - "First Aid's memory aid: **Pompe trashes the pump** (1st and 4th letters; heart, liver and muscle) (p85). Pompe is the one glycogen storage disease that is also a **lysosomal** disease; the others lack cytosolic enzymes."
+    objective: "Pompe disease is a deficiency of lysosomal acid α-1,4-glucosidase (acid maltase): cardiomyopathy, hypotonia and an enlarged tongue in infancy."
     src: { page: 85, quote: "Cardiomyopathy, hypotonia, exercise intolerance, enlarged tongue, and systemic findings lead to early death." }
     status: unverified
   - id: bio.L06.120
@@ -2097,11 +2310,15 @@ items:
       - Hypoglycemia during exercise
     answer: 1
     why:
-      - "That is normal."
+      - "A normal rise in both lactate and ammonia is the normal response; it would not explain cramps and red urine."
       - "Right. McArdle disease (myophosphorylase deficiency): muscle can't break down glycogen, so lactate doesn't rise, while ammonia rises normally."
-      - "Lactate can't rise without glycogenolysis."
+      - "Lactate cannot rise more than normal when muscle cannot break down glycogen to feed glycolysis."
       - "Ammonia rises normally in McArdle; the block is in glycogen breakdown, so lactate is what stays flat."
-      - "Blood glucose is typically unaffected."
+      - "Blood glucose is typically unaffected in McArdle disease, because the liver enzyme is normal."
+    explanation:
+      - "Painful cramps and **red urine (myoglobinuria)** with strenuous exercise, easing if he slows and then continues (the **second-wind phenomenon**, from ↑ muscle blood flow), is **McArdle disease** (type V): deficiency of **skeletal muscle glycogen phosphorylase (myophosphorylase)** (p85)."
+      - "Muscle cannot break down its glycogen, so glycolysis has no fuel and **venous lactate stays flat** during exercise, while **ammonia rises normally** (from the purine nucleotide cycle in working muscle). First Aid describes exactly this: **a flat venous lactate curve with a normal rise in ammonia** (p85). Blood glucose is normal because the liver enzyme is intact."
+    objective: "McArdle disease (myophosphorylase deficiency) shows a flat venous lactate curve with a normal ammonia rise during exercise, plus cramps, myoglobinuria and a second wind."
     src: { page: 85, quote: "Characterized by a flat venous lactate curve with normal rise in ammonia levels during exercise." }
     status: unverified
   # ---------- p86: lysosomal storage diseases ----------
@@ -2257,11 +2474,15 @@ items:
       - α-galactosidase A
     answer: 2
     why:
-      - "Tay-Sachs is neurodegenerative without organomegaly."
-      - "Niemann-Pick has foam cells and neurodegeneration."
+      - "Hexosaminidase A deficiency (Tay-Sachs) is neurodegenerative in infancy, with a cherry-red macula and no organomegaly."
+      - "Sphingomyelinase deficiency (Niemann-Pick) gives foam cells and neurodegeneration in infancy, not adult bone crises."
       - "Right. Gaucher disease: glucocerebrosidase (β-glucosidase) deficiency; Gaucher cells, pancytopenia, bone crises and AVN; treat with recombinant enzyme."
-      - "Metachromatic leukodystrophy gives demyelination."
-      - "Fabry gives neuropathy, angiokeratomas and renal failure."
+      - "Arylsulfatase A deficiency (metachromatic leukodystrophy) gives demyelination with ataxia and dementia, not hypersplenism."
+      - "α-Galactosidase A deficiency (Fabry) gives neuropathy, angiokeratomas and renal failure, not a massive spleen."
+    explanation:
+      - "Massive splenomegaly, **pancytopenia**, bone pain and **avascular necrosis of the femur** with marrow macrophages that look like **crumpled tissue paper** (Gaucher cells) are **Gaucher disease**, the **most common** lysosomal storage disease and more frequent in Ashkenazi Jews (p86)."
+      - "The deficient enzyme is **glucocerebrosidase (β-glucosidase)**, so glucocerebroside builds up in macrophages of the spleen, liver and marrow. Treatment is **recombinant glucocerebrosidase** (p86)."
+    objective: "Gaucher disease (glucocerebrosidase deficiency) gives hepatosplenomegaly, pancytopenia, avascular necrosis and bone crises, with crumpled tissue-paper Gaucher cells."
     src: { page: 86, quote: "Glucocerebrosidase (β-glucosidase); treat with recombinant glucocerebrosidase." }
     status: unverified
   - id: bio.L06.127
@@ -2278,11 +2499,15 @@ items:
       - Glucocerebroside
     answer: 1
     why:
-      - "That is Tay-Sachs."
+      - "GM2 ganglioside builds up in Tay-Sachs disease, an infantile neurodegeneration with a cherry-red macula."
       - "Right. Fabry disease (XR α-galactosidase A): neuropathy, angiokeratomas and hypohidrosis early, then renal and cardiac disease."
-      - "That is metachromatic leukodystrophy."
-      - "That is Hurler or Hunter syndrome."
-      - "That is Gaucher disease."
+      - "Cerebroside sulfate builds up in metachromatic leukodystrophy, with demyelination, ataxia and dementia."
+      - "Heparan sulfate builds up in Hurler or Hunter syndrome, with coarse facies and organomegaly."
+      - "Glucocerebroside builds up in Gaucher disease, with splenomegaly, pancytopenia and bone crises."
+    explanation:
+      - "Burning pain in the hands and feet, **reduced sweating** and **angiokeratomas** (dark red papules around the umbilicus) in a boy are the early triad of **Fabry disease**: **episodic peripheral neuropathy, angiokeratomas and hypohidrosis**; later come **progressive renal failure** (the proteinuria) and cardiovascular disease (p86)."
+      - "Fabry disease is **X-linked recessive**, a deficiency of **α-galactosidase A**, so **ceramide trihexoside (globotriaosylceramide)** accumulates. It is treated with recombinant α-galactosidase (p86)."
+    objective: "Fabry disease (X-linked α-galactosidase A deficiency) accumulates ceramide trihexoside: neuropathy, angiokeratomas and hypohidrosis early, renal and cardiac disease later."
     src: { page: 86, quote: "α-galactosidase A; treat with recombinant α-galactosidase. Ceramide trihexoside (globotriaosylce- ramide). XR" }
     status: unverified
   - id: bio.L06.128
@@ -2299,11 +2524,22 @@ items:
       - Sphingomyelinase
     answer: 1
     why:
-      - "Hurler syndrome (AR) has clouded corneas."
+      - "α-L-iduronidase deficiency is Hurler syndrome (AR), with clouded corneas and no aggression."
       - "Right. Hunter syndrome: XR iduronate-2-sulfatase deficiency, mild Hurler + aggression, no corneal clouding (Hunters see clearly and aim for the X)."
-      - "Tay-Sachs has no organomegaly."
-      - "Krabbe gives neuropathy and globoid cells."
-      - "Niemann-Pick has neurodegeneration and foam cells."
+      - "Hexosaminidase A deficiency (Tay-Sachs) is neurodegenerative with a cherry-red macula and no organomegaly or coarse facies."
+      - "Galactocerebrosidase deficiency (Krabbe) gives peripheral neuropathy, optic atrophy and globoid cells, not coarse facies."
+      - "Sphingomyelinase deficiency (Niemann-Pick) gives neurodegeneration, a cherry-red macula and foam cells."
+    explanation:
+      - "Coarse facies, stiff joints and hepatosplenomegaly are a **mucopolysaccharidosis**. Two features choose between the two classic ones: **aggressive behavior with clear corneas**, and an affected **maternal cousin** (X-linked inheritance)."
+      - table:
+          columns: ["Feature", "Hurler syndrome", "Hunter syndrome"]
+          rows:
+            - ["Enzyme", "α-L-iduronidase", "**Iduronate-2-sulfatase**"]
+            - ["Inheritance", "Autosomal recessive", "**X-linked recessive**"]
+            - ["Corneas", "Clouding", "**Clear**"]
+            - ["Behavior", "Developmental delay", "**Aggressive**"]
+      - "First Aid's memory aid: **Hunters see clearly (no corneal clouding) and aggressively aim for the X (X-linked recessive)**; Hunter is \"mild Hurler + aggressive behavior\" (p86)."
+    objective: "Hunter syndrome (X-linked iduronate-2-sulfatase deficiency) is mild Hurler plus aggressive behavior, with no corneal clouding."
     src: { page: 86, quote: "Hunters see clearly (no corneal clouding) and aggressively aim for the X (X-linked recessive)." }
     status: unverified
     tags: [high-yield]
@@ -2369,11 +2605,15 @@ items:
       - High-protein diet
     answer: 1
     why:
-      - "That is hereditary fructose intolerance."
+      - "Avoiding fruit and honey treats hereditary fructose intolerance, with vomiting and hypoglycemia after fruit, not after fasting."
       - "Right. MCAD deficiency: hypoketotic hypoglycemia with fatty acyl carnitines and dicarboxylic acids; can cause sudden death; treat by avoiding fasting."
-      - "That is maple syrup urine disease."
-      - "That is galactosemia."
-      - "Protein won't fix a fasting fat-oxidation defect."
+      - "Restricting branched-chain amino acids treats maple syrup urine disease, a newborn crisis with sweet-smelling urine."
+      - "A lactose-free diet treats galactosemia, with jaundice, cataracts and liver failure in a milk-fed newborn."
+      - "Protein does not fix a fat-oxidation defect; the child must simply not go long without food."
+    explanation:
+      - "Hypoglycemia **without ketones** after a period of poor intake, with **↑ acylcarnitines and dicarboxylic acids**, is **medium-chain acyl-CoA dehydrogenase (MCAD) deficiency**: the liver cannot finish β-oxidation, so in fasting it cannot make ketones or fuel gluconeogenesis (p87)."
+      - "First Aid adds that it **can lead to sudden death in infants or children** and is **treated by avoiding fasting** (p87). Illness that stops a child eating, as here, is the classic trigger."
+    objective: "MCAD deficiency gives hypoketotic hypoglycemia with ↑ acylcarnitines and dicarboxylic acids during fasting; treatment is to avoid fasting."
     src: { page: 87, quote: "Can lead to sudden death in infants or children. Treat by avoiding fasting." }
     status: unverified
   # ---------- p88: ketone bodies ----------
@@ -2446,11 +2686,15 @@ items:
       - Her liver is using the ketone bodies
     answer: 1
     why:
-      - "It is the other way round."
+      - "The dipstick reads acetoacetate, not β-hydroxybutyrate, so this reverses the real limitation."
       - "Right. The urine test detects acetoacetate but not β-hydroxybutyrate, which predominates when NADH is high."
-      - "Ketones are filtered and appear in urine."
-      - "The test reads acetoacetate."
+      - "Ketone bodies are filtered and appear in urine; the problem is which ketone the test can read."
+      - "The test reads acetoacetate, not acetone, so it cannot be described as detecting acetone alone."
       - "Liver cells lack β-ketoacyl-CoA transferase and can't use ketones."
+    explanation:
+      - "The three ketone bodies are **acetone, acetoacetate and β-hydroxybutyrate**. First Aid states that the **urine test for ketones can detect acetoacetate, but not β-hydroxybutyrate** (p88)."
+      - "In diabetic ketoacidosis, the high NADH/NAD+ ratio shifts acetoacetate toward **β-hydroxybutyrate**, so most of her ketones are invisible to the dipstick (standard physiology). A high anion gap with Kussmaul breathing and only trace urine ketones therefore does not exclude severe ketoacidosis."
+    objective: "The urine ketone test detects acetoacetate but not β-hydroxybutyrate, so it can understate ketoacidosis."
     src: { page: 88, quote: "Urine test for ketones can detect acetoacetate, but not β-hydroxybutyrate." }
     status: unverified
   # ---------- p88: fasted vs fed lipid ----------
@@ -2479,9 +2723,13 @@ items:
     why:
       - "LPL works on circulating chylomicrons and VLDL in the fed state."
       - "Right. Glucagon and epinephrine → cAMP → protein kinase A → hormone-sensitive lipase, breaking stored TG into FFA and glycerol."
-      - "Pancreatic lipase digests dietary fat in the gut."
-      - "Hepatic lipase degrades TG in IDL and chylomicron remnants."
-      - "ACC makes fatty acids and is inhibited by glucagon."
+      - "Pancreatic lipase digests dietary fat in the gut lumen; it does not release fatty acids from adipocytes."
+      - "Hepatic lipase degrades triglycerides in IDL and chylomicron remnants, not in adipocytes."
+      - "Acetyl-CoA carboxylase makes fatty acids, and glucagon inhibits it; it does not release them from adipose tissue."
+    explanation:
+      - "In the fasting state, glucagon and epinephrine act through **cAMP and protein kinase A** to activate **hormone-sensitive lipase** in adipocytes, which **degrades stored triglycerides** into free fatty acids and glycerol (p91)."
+      - "The fatty acids fuel muscle and the liver (and make ketones), and First Aid adds that hormone-sensitive lipase **promotes gluconeogenesis by releasing glycerol** (p91), matching his raised free fatty acids and glycerol. **Lipoprotein lipase** is the fed-state enzyme that unloads circulating chylomicrons and VLDL."
+    objective: "In fasting, glucagon and epinephrine activate hormone-sensitive lipase via protein kinase A to break adipose triglycerides into free fatty acids and glycerol."
     src: { page: 91, quote: "Hormone-sensitive lipase Degrades TGs stored in adipocytes. Promotes gluconeogenesis by releasing glycerol." }
     status: unverified
   # ---------- p89: metabolic fuel use ----------
@@ -2510,10 +2758,14 @@ items:
     answer: 0
     why:
       - "Right. Stored ATP lasts about 2 seconds; creatine phosphate supplies energy up to about 10 seconds, then anaerobic and aerobic metabolism take over."
-      - "Fat oxidation powers long, aerobic exercise."
-      - "Ketones fuel the brain in starvation."
-      - "Protein is a fuel of late starvation."
-      - "Gluconeogenesis is far too slow for a sprint."
+      - "Fatty acid oxidation is slow and aerobic; it powers long exercise, not a 10-second sprint."
+      - "Ketone bodies fuel the brain and muscle in prolonged fasting, not a 10-second sprint."
+      - "Muscle protein is a fuel of late starvation, not of a sprint."
+      - "Liver gluconeogenesis is far too slow to supply a 10-second sprint."
+    explanation:
+      - "First Aid's timeline of **metabolic fuel use** in exercise: **stored ATP** lasts about **2 seconds**, **creatine phosphate** about **10 seconds**, then **anaerobic glycolysis** and finally **aerobic metabolism** (glucose, then fatty acids) take over for longer efforts (p89)."
+      - "A 100-m sprint in 10 seconds therefore runs on **creatine phosphate** after the first 2 seconds: creatine kinase moves its phosphate onto ADP to rebuild ATP almost instantly."
+    objective: "During maximal exercise, stored ATP lasts about 2 seconds and creatine phosphate supplies energy up to about 10 seconds before glycolysis and aerobic metabolism take over."
     src: { page: 89, quote: "Stored ATP 1 min 2 hr Creatine phosphate" }
     status: unverified
   # ---------- p89: fasting and starvation ----------
@@ -2563,11 +2815,22 @@ items:
       - Lactate
     answer: 1
     why:
-      - "Glycogen is used up after day 1."
+      - "Liver glycogen reserves are depleted after day 1 of fasting, so they cannot feed the brain on day 10."
       - "Right. After day 3 of starvation, adipose stores make ketone bodies, which become the brain's main fuel; protein breakdown accelerates only after fat is gone."
-      - "Fatty acids don't serve the brain directly."
-      - "Protein is preserved until fat is depleted."
-      - "Lactate is a gluconeogenic substrate, not the brain's main fuel."
+      - "Free fatty acids do not serve the brain as a direct fuel; the liver turns them into ketone bodies first."
+      - "Protein is preserved while fat stores last; vital protein breakdown accelerates only once fat is gone."
+      - "Lactate is a gluconeogenic substrate (Cori cycle), not the brain's main fuel in starvation."
+    explanation:
+      - "In fasting the priority is to **supply glucose to the brain and RBCs and to preserve protein** (p89). Fuel changes by phase:"
+      - table:
+          columns: ["Phase (p89)", "Main source"]
+          rows:
+            - ["Fed", "Glycolysis, aerobic respiration"]
+            - ["Fasting (days 1-3)", "Hepatic glycogenolysis (**glycogen depleted after day 1**), then gluconeogenesis; adipose releases fatty acids"]
+            - ["Starvation after day 3", "**Adipose stores**: **ketone bodies** become the brain's main energy source"]
+            - ["After fat is depleted", "Vital protein breakdown accelerates → organ failure, death"]
+      - "On day 10 of a hunger strike he is in the third phase: his liver turns fatty acids into **ketone bodies**, which the brain now uses as its main fuel, sparing muscle protein."
+    objective: "After about day 3 of starvation, ketone bodies from adipose stores become the brain's main fuel, sparing protein until fat runs out."
     src: { page: 89, quote: "Adipose stores (ketone bodies become the main source of energy for the brain)." }
     status: unverified
   - id: bio.L06.144
@@ -2625,6 +2888,10 @@ items:
       - "VLDL overproduction is type IV familial dyslipidemia; VLDL does not float as a creamy layer."
       - "IDL delivery by apoE is not the step in type I; chylomicrons pile up before LPL acts."
       - "If chylomicrons could not enter the lymphatics, they would not reach the plasma at all."
+    explanation:
+      - "A child with **recurrent pancreatitis**, **eruptive xanthomas** on the buttocks, **lipemia retinalis** (milky retinal vessels) and a **creamy layer** on top of refrigerated plasma has excess **chylomicrons**: **type I familial dyslipidemia** (hyperchylomicronemia) (p90, p92)."
+      - "In the lipid transport pathway, **chylomicron apo CII activates lipoprotein lipase**, which unloads triglycerides into tissues; First Aid marks this step as **impaired in type I** (p90). Without it, whole chylomicrons stay in plasma and float to the top as cream, while the clear bottom layer shows that VLDL is not the problem."
+    objective: "Type I familial dyslipidemia (lipoprotein lipase or apo CII deficiency) leaves chylomicrons uncleared: creamy plasma, pancreatitis and eruptive xanthomas."
     src: { page: 90, quote: "Chylomicron apo CII activates LPL (impaired in type I familial dyslipidemia) Liver releases VLDL (overproduction in type IV familial dyslipidemia)" }
     status: unverified
   - id: bio.L06.147
@@ -2645,9 +2912,13 @@ items:
     why:
       - "B48 deficiency (as in abetalipoproteinemia) stops chylomicrons forming, so remnants would be absent."
       - "Right. Type III dysbetalipoproteinemia (AR, defective apoE: type thrEE): apoE mediates remnant uptake, so chylomicron and VLDL remnants pile up; palmar and tuberoeruptive xanthomas, premature atherosclerosis."
-      - "AI on HDL activates LCAT; it doesn't clear remnants."
+      - "ApoAI on HDL activates LCAT for HDL maturation; it does not clear chylomicron or VLDL remnants."
       - "Defective B100 or LDL receptors cause type II: ↑ LDL, tendon xanthomas."
       - "ApoCII deficiency (type I) leaves whole chylomicrons uncleaved: pancreatitis and eruptive xanthomas, no ↑ atherosclerosis."
+    explanation:
+      - "Palmar crease xanthomas and **tuberoeruptive** nodules at the elbows, premature atherosclerosis and **↑ chylomicron and VLDL remnants** are **type III familial dyslipidemia (dysbetalipoproteinemia)**: autosomal recessive, with defective **apoE** (\"type thrEE\") (p92)."
+      - "**ApoE mediates remnant uptake** by the liver (p91): after lipoprotein lipase has unloaded chylomicrons and VLDL, the liver clears the remnants through apoE. With defective apoE, the remnants pile up, rich in cholesterol and triglycerides, and drive **premature atherosclerosis**. Autosomal recessive inheritance explains unaffected parents."
+    objective: "Type III dysbetalipoproteinemia (defective apoE) blocks hepatic remnant uptake: ↑ chylomicron and VLDL remnants, palmar and tuberoeruptive xanthomas, premature atherosclerosis."
     src: { page: 92, quote: "Premature atherosclerosis, tuberoeruptive and palmar xanthomas." }
     status: unverified
   # ---------- p91: key enzymes in lipid transport ----------
@@ -2682,11 +2953,15 @@ items:
       - LCAT
     answer: 1
     why:
-      - "Statins block HMG-CoA reductase; he is already on one."
+      - "Statins block HMG-CoA reductase, and he is already on a maximal dose of one."
       - "Right. PCSK9 degrades the LDL receptor; inhibiting it ↑ LDL receptor recycling → ↓ serum LDL."
-      - "CETP moves cholesteryl esters between lipoproteins."
-      - "LPL clears TG from chylomicrons and VLDL."
-      - "LCAT esterifies cholesterol for HDL maturation."
+      - "CETP moves cholesteryl esters from HDL to other lipoproteins; blocking it raises HDL, not LDL receptor recycling."
+      - "Lipoprotein lipase clears triglycerides from chylomicrons and VLDL; it does not regulate LDL receptors."
+      - "LCAT esterifies cholesterol for HDL maturation; it does not control LDL receptor recycling."
+    explanation:
+      - "**PCSK9 degrades the LDL receptor**, so less LDL is taken up and **serum LDL rises**. **Inhibiting PCSK9** lets more **LDL receptors recycle** to the cell surface and **↓ serum LDL** (p91)."
+      - "That is why anti-PCSK9 antibodies add to a statin: the statin lowers cell cholesterol and up-regulates LDL receptors, and the antibody stops those receptors from being destroyed."
+    objective: "PCSK9 degrades LDL receptors; inhibiting it increases LDL receptor recycling and lowers serum LDL."
     src: { page: 91, quote: "PCSK9 Degrades LDL receptor → ↑ serum LDL. Inhibition → ↑ LDL receptor recycling → ↓ serum LDL." }
     status: unverified
   # ---------- p91: major apolipoproteins ----------
@@ -2723,9 +2998,13 @@ items:
     why:
       - "B100 is only on particles from the liver (VLDL, IDL, LDL) and binds the LDL receptor."
       - "Right. Abetalipoproteinemia: no apo B48– (or B100–) containing lipoproteins. B48 mediates chylomicron secretion into lymphatics and is only on particles from the intestine."
-      - "AI is on HDL and activates LCAT."
-      - "ApoE mediates remnant uptake, after secretion."
-      - "CII is a lipoprotein lipase cofactor, acting in the circulation."
+      - "ApoAI sits on HDL and activates LCAT; it does not let enterocytes secrete chylomicrons."
+      - "ApoE mediates remnant uptake by the liver, a step that comes after chylomicron secretion."
+      - "ApoCII activates lipoprotein lipase in the circulation, after chylomicrons have been secreted."
+    explanation:
+      - "Failure to thrive, steatorrhea, **acanthocytes**, very low cholesterol and triglycerides and **lipid-laden enterocytes** on biopsy are **abetalipoproteinemia**: a deficiency of **apo B48- and apo B100-containing lipoproteins**, so chylomicrons, VLDL and LDL are absent (p92)."
+      - "**ApoB48 mediates chylomicron secretion into the lymphatics** and is found **only on particles from the intestine** (p91). Without it the enterocytes cannot export the fat they absorb, so it stays trapped inside them. ApoB100, by contrast, is on the liver's particles."
+    objective: "ApoB48, found only on intestinal particles, mediates chylomicron secretion into the lymphatics; its absence in abetalipoproteinemia leaves fat trapped in enterocytes."
     src: { page: 91, quote: "B48 Mediates chylomicron secretion into lymphatics Only on particles originating from the intestines" }
     status: unverified
   # ---------- p92: lipoprotein functions ----------
@@ -2793,11 +3072,22 @@ items:
       - HDL
     answer: 4
     why:
-      - "Chylomicrons carry dietary TG from the gut."
-      - "VLDL carries hepatic TG out to tissues."
+      - "Chylomicrons carry dietary triglycerides from the gut to tissues, not cholesterol from tissues back to the liver."
+      - "VLDL carries triglycerides made in the liver out to tissues, the opposite direction."
       - "IDL carries TG and cholesterol to the liver, but from VLDL, not from tissues."
-      - "LDL carries cholesterol out to tissues."
+      - "LDL delivers cholesterol from the liver to tissues; it is not raised by alcohol or protective."
       - "Right. HDL mediates reverse cholesterol transport and is raised by alcohol (HDL is Healthy)."
+    explanation:
+      - "**HDL mediates reverse cholesterol transport from peripheral tissues to the liver**, and First Aid notes that **alcohol ↑ its synthesis**; memory aid: **HDL is Healthy** (p92). It also acts as a repository for apoC and apoE."
+      - table:
+          columns: ["Lipoprotein", "Main job (p92)"]
+          rows:
+            - ["Chylomicron", "Delivers dietary triglycerides to tissues"]
+            - ["VLDL", "Delivers hepatic triglycerides to tissues"]
+            - ["IDL", "Delivers triglycerides and cholesterol to liver"]
+            - ["LDL", "Delivers hepatic cholesterol to tissues"]
+            - ["**HDL**", "**Reverse cholesterol transport** from tissues to liver"]
+    objective: "HDL carries cholesterol from peripheral tissues back to the liver (reverse cholesterol transport) and is raised by alcohol."
     src: { page: 92, quote: "HDL Mediates reverse cholesterol transport from peripheral tissues to liver." }
     status: unverified
   # ---------- p92: abetalipoproteinemia ----------
@@ -2847,9 +3137,13 @@ items:
     why:
       - "Right. Abetalipoproteinemia (MTP): no apo B lipoproteins, so fat-soluble vitamin E isn't carried → spinocerebellar degeneration; restrict long-chain fatty acids and give large doses of vitamin E."
       - "Pancreatic function is normal; the defect is packaging in enterocytes."
-      - "Celiac disease doesn't give near-absent lipoproteins."
-      - "Long-chain fatty acids should be restricted."
-      - "His cholesterol is already very low."
+      - "A gluten-free diet treats celiac disease, which causes malabsorption but not near-absent plasma lipoproteins."
+      - "Long-chain fatty acids need chylomicrons to leave the gut, so they are restricted, not increased."
+      - "Statins lower LDL; his cholesterol is already very low because LDL cannot be made."
+    explanation:
+      - "Steatorrhea and poor growth since infancy, **acanthocytes**, very low cholesterol and triglycerides and a new **ataxia** are **abetalipoproteinemia**, an autosomal recessive mutation of **microsomal transfer protein**: apo B48 and B100 lipoproteins cannot be assembled (p92)."
+      - "Vitamin E travels in those lipoproteins, so the neurologic signs (**spinocerebellar degeneration, progressive ataxia, retinitis pigmentosa**) come from **vitamin E deficiency**. First Aid's treatment is **restriction of long-chain fatty acids and large doses of oral vitamin E** (p92)."
+    objective: "Abetalipoproteinemia is treated by restricting long-chain fatty acids and giving large oral doses of vitamin E, whose deficiency causes the spinocerebellar degeneration."
     src: { page: 92, quote: "Treatment: restriction of long-chain fatty acids, large doses of oral vitamin E." }
     status: unverified
   # ---------- p92: familial dyslipidemias ----------
@@ -2903,9 +3197,19 @@ items:
     why:
       - "Type II gives tendon xanthomas and early MI, not pancreatitis in childhood."
       - "Right. Type I hyperchylomicronemia (AR): LPL or apo CII deficiency; pancreatitis, hepatosplenomegaly, eruptive xanthomas, creamy supernatant, no ↑ atherosclerosis."
-      - "Type III gives palmar xanthomas and atherosclerosis."
-      - "Type IV is AD and related to insulin resistance in adults."
+      - "Defective apoE is type III: palmar xanthomas and atherosclerosis, without pancreatitis in a child."
+      - "Hepatic VLDL overproduction is type IV (AD), related to insulin resistance in adults."
       - "MTP mutation is abetalipoproteinemia, with absent lipoproteins."
+    explanation:
+      - "Recurrent **pancreatitis**, **eruptive xanthomas**, **hepatosplenomegaly** and a **creamy layer in the supernatant** of refrigerated plasma in a child are **type I hyperchylomicronemia** (p92)."
+      - table:
+          columns: ["Type (p92)", "Defect", "Raised", "Key findings"]
+          rows:
+            - ["**I**", "**LPL or apo CII deficiency** (AR)", "Chylomicrons, TG", "**Pancreatitis**, eruptive xanthomas, creamy layer; no ↑ atherosclerosis"]
+            - ["II", "Absent or defective LDL receptor or apo B100 (AD)", "LDL", "Tendon xanthomas, corneal arcus, early MI"]
+            - ["III", "Defective apoE (AR)", "Chylomicron and VLDL remnants", "Palmar and tuberoeruptive xanthomas, atherosclerosis"]
+            - ["IV", "Hepatic VLDL overproduction (AD)", "VLDL, TG", "Pancreatitis risk with very high TG; insulin resistance"]
+    objective: "Type I hyperchylomicronemia (lipoprotein lipase or apo CII deficiency, AR) gives pancreatitis, eruptive xanthomas, hepatosplenomegaly and creamy plasma, without ↑ atherosclerosis."
     src: { page: 92, quote: "Pancreatitis, hepatosplenomegaly, and eruptive/pruritic xanthomas (no ↑ risk for atherosclerosis). Creamy layer in supernatant." }
     status: unverified
   - id: bio.L06.160
@@ -2922,10 +3226,14 @@ items:
       - PCSK9 loss of function
     answer: 1
     why:
-      - "That is type I, with chylomicrons and pancreatitis."
+      - "Lipoprotein lipase deficiency is type I: chylomicrons, pancreatitis and eruptive xanthomas, not tendon xanthomas."
       - "Right. Type II familial hypercholesterolemia (AD): defective LDL receptors or apo B100; tendon xanthomas, corneal arcus, early atherosclerosis."
-      - "Type III gives palmar xanthomas and remnant buildup."
-      - "Type IV raises VLDL and TG."
-      - "Loss of PCSK9 function would lower LDL."
+      - "An apoE defect is type III: remnant buildup with palmar xanthomas, not isolated very high LDL."
+      - "Hepatic VLDL overproduction is type IV: high triglycerides, whereas his triglycerides are normal."
+      - "Loss of PCSK9 function keeps more LDL receptors and would lower LDL, not raise it."
+    explanation:
+      - "**Achilles tendon xanthomas**, **corneal arcus**, a very high LDL with normal triglycerides and a father with an early MI are **type II familial hypercholesterolemia**: autosomal dominant, from **absent or defective LDL receptors or defective apo B100** (p92)."
+      - "Without working receptors the liver cannot clear LDL, so it stays high from birth and causes **accelerated atherosclerosis** (homozygotes **may have an MI before age 20**) (p92). PCSK9 loss of function does the opposite and lowers LDL."
+    objective: "Type II familial hypercholesterolemia (defective LDL receptor or apo B100, AD) gives very high LDL, tendon xanthomas, corneal arcus and early atherosclerosis."
     src: { page: 92, quote: "Accelerated atherosclerosis (may have MI before age 20), tendon (Achilles) xanthomas, and corneal arcus." }
     status: unverified

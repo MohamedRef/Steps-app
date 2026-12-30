@@ -114,10 +114,19 @@ items:
     answer: 0
     why:
       - "Right. Zileuton inhibits 5-lipoxygenase, so leukotriene synthesis (LTB4, LTC4, LTD4, LTE4) falls."
-      - "TXA2 comes from the COX arm, not 5-lipoxygenase."
-      - "Prostacyclin (PGI2) comes from the COX arm."
-      - "PGE2 comes from the COX arm."
+      - "TXA2 is made by the cyclooxygenase branch, which a 5-lipoxygenase inhibitor leaves untouched."
+      - "Prostacyclin (PGI2) is made by the cyclooxygenase branch, not by 5-lipoxygenase."
+      - "PGE2 is a cyclooxygenase product; blocking 5-lipoxygenase does not lower it."
       - "Arachidonic acid is made upstream by phospholipase A2; blocking 5-lipoxygenase does not lower it."
+    explanation:
+      - "Phospholipase A2 frees **arachidonic acid** from membranes, and it then goes down one of two branches (p495):"
+      - table:
+          columns: ["Branch", "Products", "Drugs"]
+          rows:
+            - ["Cyclooxygenase (COX-1, COX-2)", "Prostaglandins, PGI2, TXA2", "Aspirin, other NSAIDs, celecoxib"]
+            - ["**5-lipoxygenase**", "**Leukotrienes** (LTB4, LTC4, LTD4, LTE4)", "**Zileuton**"]
+      - "**Zileuton** blocks 5-lipoxygenase, so leukotriene synthesis falls (p495). Leukotrienes ↑ bronchial tone, which is why this helps asthma; montelukast and zafirlukast reach the same goal by blocking leukotriene receptors instead."
+    objective: "Zileuton inhibits 5-lipoxygenase and so lowers leukotriene synthesis, leaving the cyclooxygenase products alone."
     src: { page: 495, quote: "Zileuton LEUKOTRIENE SYNTHESIS (5-lipoxygenase)" }
     status: unverified
   # ---------- Acetaminophen (p495) ----------
@@ -166,9 +175,13 @@ items:
     why:
       - "Right. NAPQI depletes glutathione; N-acetylcysteine regenerates it."
       - "Bicarbonate is the overdose treatment for aspirin, not acetaminophen."
-      - "Fomepizole is for methanol or ethylene glycol."
-      - "Naloxone reverses opioids."
+      - "Fomepizole blocks alcohol dehydrogenase in methanol or ethylene glycol poisoning, not acetaminophen."
+      - "Naloxone reverses opioid overdose; over-the-counter pain tablets with liver injury point to acetaminophen."
       - "Charcoal binds drug in the gut; it does not act on NAPQI in the liver."
+    explanation:
+      - "**Acetaminophen** overdose produces hepatic necrosis: its metabolite **NAPQI depletes glutathione** and forms toxic byproducts in the liver (p495). Early on the patient may look well; the ALT climbs over the next 1-3 days, as here."
+      - "The antidote, **N-acetylcysteine, regenerates glutathione** (p495), which restores the liver's capacity to neutralize NAPQI."
+    objective: "Acetaminophen's metabolite NAPQI depletes hepatic glutathione; N-acetylcysteine is the antidote because it regenerates glutathione."
     src: { page: 495, quote: "N-acetylcysteine is antidote—regenerates glutathione." }
     status: unverified
   # ---------- Aspirin (p496) ----------
@@ -238,9 +251,13 @@ items:
     why:
       - "Right. Aspirin irreversibly acetylates COX, ↓ TXA2; bleeding time ↑ with normal PT and PTT until new platelets are made."
       - "Reversible COX inhibition describes other NSAIDs, not aspirin."
-      - "That is clopidogrel-type drugs, not in this section."
-      - "That is warfarin, which raises the PT."
-      - "That is the site of glucocorticoids."
+      - "P2Y12 blockers such as clopidogrel block ADP receptors; a daily \"low-dose\" tablet after MI is aspirin, which acts on COX."
+      - "Warfarin blocks vitamin K epoxide reductase and prolongs the PT; his PT is normal."
+      - "Phospholipase A2 is blocked by glucocorticoids, not by a daily antiplatelet tablet."
+    explanation:
+      - "**Aspirin** inhibits COX-1 and COX-2 **irreversibly by covalent acetylation**, so platelet **TXA2** synthesis falls (p496). Platelets have no nucleus and cannot make new COX, so the effect **lasts until new platelets are produced** (p496)."
+      - "That is why the **bleeding time** (a test of platelet plug formation) is ↑ while the **PT and PTT**, which test the clotting factors, are unaffected (p496). Other NSAIDs inhibit COX reversibly, so their effect wears off as the drug is cleared."
+    objective: "Aspirin irreversibly acetylates cyclooxygenase, ↓ TXA2 and prolonging the bleeding time with a normal PT and PTT."
     src: { page: 496, quote: "bleeding time. No effect on PT, PTT. Effect lasts until new platelets are produced." }
     status: unverified
   - id: msk.L04.018
@@ -260,9 +277,13 @@ items:
     why:
       - "Right. Salicylate toxicity: tinnitus, respiratory alkalosis then mixed metabolic acidosis; treat with NaHCO3."
       - "N-acetylcysteine is the acetaminophen antidote."
-      - "Flumazenil reverses benzodiazepines."
-      - "Protamine reverses heparin."
-      - "Deferoxamine treats iron overdose."
+      - "Flumazenil reverses benzodiazepines, which cause sedation, not tinnitus and rapid breathing."
+      - "Protamine sulfate reverses heparin; it has no role in a salicylate overdose."
+      - "Deferoxamine chelates iron in iron overdose, not salicylate toxicity."
+    explanation:
+      - "**Salicylate toxicity**: tinnitus (CN VIII), vomiting and rapid breathing after a large dose of aspirin. Toxic doses cause **respiratory alkalosis early** (salicylate stimulates the respiratory centre), then a **mixed metabolic acidosis-respiratory alkalosis** (p496). Her low PCO2 with a low bicarbonate fits that mixed picture."
+      - "The overdose treatment is **NaHCO3** (p496). Alkalinizing the blood and urine traps salicylate in its ionized form, so less enters the brain and more is excreted by the kidney (standard pharmacology)."
+    objective: "Salicylate overdose (tinnitus, early respiratory alkalosis then mixed metabolic acidosis) is treated with sodium bicarbonate."
     src: { page: 496, quote: "Toxic doses cause respiratory alkalosis early, but transitions to mixed metabolic acidosis-respiratory alkalosis. Overdose treatment: NaHCO3" }
     status: unverified
   # ---------- Celecoxib (p496) ----------
@@ -306,7 +327,11 @@ items:
       - "TXA2 depends on COX-1, which celecoxib spares."
       - "The book does not say COX-2 blockade shunts arachidonic acid into leukotrienes; leukotrienes cause neutrophil chemotaxis and bronchoconstriction, not thrombosis. The clot risk comes from less endothelial PGI2 while COX-1 still makes platelet TXA2."
       - "COX-1 is spared, so gastric protection is kept; that is the drug's advantage."
-      - "Celecoxib does not act on phospholipase A2."
+      - "Celecoxib acts on COX-2, downstream of phospholipase A2; it neither activates nor blocks that enzyme."
+    explanation:
+      - "**Celecoxib** reversibly and selectively inhibits **COX-2**, the isoform in inflammatory cells and **vascular endothelium**, and spares **COX-1**, which protects the gastric mucosa; that is why it suits a patient with a past ulcer (p496)."
+      - "The cost is in the vessels: endothelial COX-2 makes **prostacyclin (PGI2)**, a vasodilator and platelet aggregation inhibitor (p495), while platelet **TXA2 depends on COX-1** and is spared (p496). The balance tips toward aggregation, so celecoxib carries an **↑ risk of thrombosis** (p496)."
+    objective: "Celecoxib lowers endothelial prostacyclin while sparing platelet TXA2 from COX-1, which raises the risk of thrombosis."
     src: { page: 496, quote: "TXA2 production is dependent on COX-1. CLINICAL USE Rheumatoid arthritis, osteoarthritis. ADVERSE EFFECTS ↑ risk of thrombosis, sulfa allergy." }
     status: unverified
   # ---------- NSAIDs (p496) ----------
@@ -375,10 +400,14 @@ items:
     answer: 0
     why:
       - "Right. Prostaglandins vasodilate the afferent arteriole; blocking them causes renal ischemia."
-      - "NSAIDs do not act on the efferent arteriole; ACE inhibitors relax it."
-      - "Crystals fit acyclovir or methotrexate, not NSAIDs."
+      - "NSAIDs do not act on the efferent arteriole; angiotensin II constricts it and ACE inhibitors relax it."
+      - "Tubular crystals come from drugs such as acyclovir or methotrexate, not NSAIDs."
       - "Immune complexes in glomeruli cause glomerulonephritis, with hematuria and casts; the book's NSAID kidney lesions are interstitial nephritis and renal ischemia, not immune complex disease."
       - "The book names no toxic NSAID metabolite that poisons tubules; her creatinine rose because blocking prostaglandins took away afferent arteriole dilation (renal ischemia). Beyond First Aid: poorly perfused kidneys, as in heart failure, lean on that dilation most."
+    explanation:
+      - "**Prostaglandins vasodilate the afferent arteriole** and keep blood flowing into the glomerulus. NSAIDs such as ibuprofen block prostaglandin synthesis, so the afferent arteriole narrows and **renal ischemia** follows (p496)."
+      - "The other kidney injury on the NSAID list is **interstitial nephritis** (p496), but that usually brings rash, fever or eosinophiluria; she has none. Heart failure makes her kidneys lean on prostaglandin dilation more than usual (standard physiology), which is why she lost function quickly."
+    objective: "NSAIDs can cause renal ischemia by removing prostaglandin dilation of the afferent arteriole, especially in poorly perfused kidneys."
     src: { page: 496, quote: "renal ischemia (prostaglandins vasodilate afferent arteriole)" }
     status: unverified
   # ---------- Leflunomide (p496) ----------
@@ -412,10 +441,14 @@ items:
     answer: 0
     why:
       - "Right. Leflunomide inhibits dihydroorotate dehydrogenase (pyrimidine synthesis); diarrhea, hypertension, hepatotoxicity and teratogenicity."
-      - "That is methotrexate."
-      - "That is allopurinol and febuxostat."
-      - "That is cyclosporine and tacrolimus."
-      - "That is mycophenolate."
+      - "Dihydrofolate reductase is the target of methotrexate, which causes mouth ulcers and marrow suppression."
+      - "Xanthine oxidase is the target of allopurinol and febuxostat, gout drugs, not DMARDs."
+      - "Calcineurin is the target of cyclosporine and tacrolimus, transplant immunosuppressants."
+      - "Inosine monophosphate dehydrogenase is the target of mycophenolate, which blocks purine synthesis."
+    explanation:
+      - "**Leflunomide** reversibly inhibits **dihydroorotate dehydrogenase**, an enzyme of **pyrimidine synthesis**, so activated T cells cannot make enough DNA and stop proliferating. It is used for rheumatoid and psoriatic arthritis (p496)."
+      - "Its adverse effects match her picture: **diarrhea, hypertension, hepatotoxicity and teratogenicity** (p496), hence the advice to avoid pregnancy."
+    objective: "Leflunomide inhibits dihydroorotate dehydrogenase (pyrimidine synthesis) and causes diarrhea, hypertension, hepatotoxicity and teratogenicity."
     src: { page: 496, quote: "Reversibly inhibits dihydroorotate dehydrogenase, preventing pyrimidine synthesis." }
     status: unverified
   # ---------- Bisphosphonates (p496) ----------
@@ -476,9 +509,13 @@ items:
     why:
       - "Right. Bisphosphonates bind hydroxyapatite and inhibit osteoclasts; rare osteonecrosis of the jaw."
       - "That is teriparatide, which is not linked to jaw necrosis in the book."
-      - "Denosumab is not in this section of the book."
-      - "SERMs are not in this section."
-      - "That is vitamin D, not the drug described."
+      - "Denosumab is a twice-yearly injection, not a weekly oral drug; she took her drug by mouth every week."
+      - "SERMs such as raloxifene act on estrogen receptors and are taken daily; jaw necrosis is the bisphosphonate warning."
+      - "Vitamin D raises calcium absorption but does not cause osteonecrosis of the jaw after years of use."
+    explanation:
+      - "**Bisphosphonates** (alendronate, risedronate, ibandronate) are **pyrophosphate analogs**: they **bind hydroxyapatite** in bone, are taken up by resorbing osteoclasts and **inhibit osteoclast activity** and promote osteoclast apoptosis (p496). Weekly oral dosing for osteoporosis is the classic regimen."
+      - "Their adverse effects are gastroesophageal irritation and, rarely, **osteonecrosis of the jaw** and femoral stress fractures (p496). After 7 years a non-healing extraction socket with exposed bone is that complication; a \"drug holiday\" is considered in low-risk patients (p496)."
+    objective: "Bisphosphonates bind hydroxyapatite and inhibit osteoclasts; long-term use can rarely cause osteonecrosis of the jaw."
     src: { page: 496, quote: "Gastroesophageal irritation and, in rare instances, osteonecrosis of the jaw and femoral stress fractures." }
     status: unverified
   # ---------- Recombinant PTH (p497) ----------
@@ -519,9 +556,13 @@ items:
     why:
       - "Right. Teriparatide: intermittent PTH is anabolic on osteoblasts; transient hypercalcemia can occur."
       - "That is a bisphosphonate, which is antiresorptive."
-      - "That is a thiazide effect."
+      - "Blocking calcium excretion in the distal tubule is a thiazide effect; it does not build bone."
       - "Continuous high PTH is catabolic; the pulsatile pattern is what builds bone."
-      - "Xanthine oxidase is the target of gout drugs."
+      - "Xanthine oxidase is the target of gout drugs and has nothing to do with bone formation."
+    explanation:
+      - "**Teriparatide** (and abaloparatide) is a **recombinant PTH analog**. Given as a **daily, pulsatile** injection it ↑ **osteoblastic activity**, so it builds new bone rather than only slowing resorption as bisphosphonates do (p497)."
+      - "The pattern of PTH decides its effect: **low, intermittent** levels are anabolic, while **chronically ↑** PTH is catabolic, as in osteitis fibrosa cystica (p462). Its adverse effects include **transient hypercalcemia**, dizziness, tachycardia and muscle spasms (p497)."
+    objective: "Teriparatide is a PTH analog that builds bone when given in a pulsatile fashion, and it can cause transient hypercalcemia."
     src: { page: 497, quote: "Recombinant PTH analog. ↑ osteoblastic activity when administered in pulsatile fashion." }
     status: unverified
   # ---------- Gout drugs (p497) ----------
@@ -580,9 +621,18 @@ items:
     why:
       - "Right. Diuretics and low-dose salicylates ↓ tubular secretion of urate, so less is excreted."
       - "↓ reabsorption ↑ urate excretion; that is probenecid and high-dose salicylates."
-      - "Xanthine oxidase inhibitors (allopurinol, febuxostat) lower uric acid."
-      - "Salicylates do not act on xanthine oxidase."
+      - "Xanthine oxidase inhibitors such as allopurinol lower uric acid; aspirin does not act on that enzyme."
+      - "Salicylates do not act on xanthine oxidase; the problem is how the kidney handles urate."
       - "Uricase converts uric acid to allantoin; pegloticase is a recombinant uricase used to lower uric acid."
+    explanation:
+      - "Uric acid leaves the body through the kidney, which both **reabsorbs** and **secretes** it in the tubule. First Aid's gout diagram shows two drug effects (p497):"
+      - table:
+          columns: ["Tubular step", "Drugs that block it", "Effect on serum urate"]
+          rows:
+            - ["Reabsorption", "Probenecid, high-dose salicylates", "↓ (more urate excreted)"]
+            - ["**Secretion**", "Diuretics, **low-dose salicylates**", "**↑ (less urate excreted)**"]
+      - "So low-dose aspirin ↓ **tubular secretion of urate** and raises serum uric acid; First Aid warns to use salicylates with caution in gout, particularly at low doses (p497)."
+    objective: "Low-dose aspirin, like diuretics, decreases tubular secretion of urate and can raise serum uric acid."
     src: { page: 497, quote: "Use salicylates with caution (may decrease uric acid excretion, particularly at low doses)." }
     status: unverified
   - id: msk.L04.054
@@ -648,9 +698,13 @@ items:
     why:
       - "Right. Azathioprine and 6-MP are broken down by xanthine oxidase; allopurinol raises their levels → myelosuppression."
       - "The book lists no direct marrow toxicity for allopurinol; the timing with azathioprine points to the interaction, since blocking xanthine oxidase stops azathioprine and 6-MP from being broken down."
-      - "Allopurinol is not a CYP450 inducer in the book."
+      - "Allopurinol is not a CYP450 inducer, and induction would lower azathioprine levels, not cause marrow toxicity."
       - "Urate crystals deposit in joints and the kidneys (urate nephropathy, uric acid calculi), not in bone marrow, and allopurinol lowers urate anyway."
-      - "That is leflunomide."
+      - "Dihydroorotate dehydrogenase is the target of leflunomide, not allopurinol."
+    explanation:
+      - "**Allopurinol** competitively inhibits **xanthine oxidase**, so less hypoxanthine and xanthine become urate (p497). Xanthine oxidase is also the enzyme that breaks down **azathioprine and 6-MP**, so allopurinol ↑ their concentrations (p497)."
+      - "The excess thiopurine suppresses the bone marrow, which explains the severe leukopenia two weeks after allopurinol was added. The timing with the new drug, in a patient already on azathioprine, is the clue to an interaction rather than a direct toxicity."
+    objective: "Allopurinol inhibits xanthine oxidase, which breaks down azathioprine and 6-MP, so their levels rise and can cause myelosuppression."
     src: { page: 497, quote: "↑ concentrations of xanthine oxidase active metabolites, azathioprine, and 6-MP." }
     status: unverified
   - id: msk.L04.042
@@ -669,10 +723,14 @@ items:
     answer: 0
     why:
       - "Right. Colchicine stabilizes tubulin, blocks microtubules, and impairs neutrophil chemotaxis and degranulation."
-      - "That is allopurinol or febuxostat."
-      - "That is probenecid."
-      - "That is pegloticase."
-      - "That is NSAIDs."
+      - "Reducing urate production is allopurinol or febuxostat, preventive drugs that do not treat the acute attack."
+      - "Increasing renal uric acid excretion is probenecid, a preventive drug, not a tubulin binder."
+      - "Converting uric acid to allantoin is pegloticase, a recombinant uricase, not a tubulin binder."
+      - "Blocking prostaglandin synthesis is how NSAIDs work in gout; the drug here binds tubulin."
+    explanation:
+      - "**Colchicine** binds and stabilizes **tubulin**, so microtubules cannot polymerize. Neutrophils need microtubules to move and to release their granules, so colchicine **impairs neutrophil chemotaxis and degranulation** (p497), which damps the crystal-driven inflammation of gout."
+      - "It has acute and prophylactic value; adverse effects are GI and neuromyopathic, and it can cause myelosuppression and nephrotoxicity (p497)."
+    objective: "Colchicine binds tubulin, blocks microtubule polymerization and impairs neutrophil chemotaxis and degranulation in acute gout."
     src: { page: 497, quote: "Colchicine Binds and stabilizes tubulin to inhibit microtubule polymerization, impairing neutrophil chemotaxis and degranulation." }
     status: unverified
   # ---------- TNF-α inhibitors (p498) ----------
@@ -721,6 +779,10 @@ items:
       - "Ustekinumab targets IL-12/IL-23 for psoriasis."
       - "IL-2 drives T-cell proliferation; none of the drugs in this First Aid section blocks it, and TB reactivation is the book's warning for TNF-α blockade, since TNF holds granulomas together."
       - "IL-6 is not a target of any drug in this First Aid section; the book ties TB reactivation to blocking TNF-α, which keeps granulomas stable."
+    explanation:
+      - "Adalimumab and infliximab are **anti-TNF-α monoclonal antibodies** used for ankylosing spondylitis, rheumatoid arthritis, inflammatory bowel disease and psoriasis; etanercept reaches the same end as a decoy receptor (p498)."
+      - "**TNF is important in granuloma formation and stabilization**, so blocking it predisposes to infection, including **reactivation of latent TB** (p498). Fever, night sweats, weight loss and a cavitary upper-lobe lesion are that reactivation, which is why patients are screened for latent TB before starting."
+    objective: "TNF-α inhibitors can reactivate latent tuberculosis because TNF is needed to form and maintain granulomas."
     src: { page: 498, quote: "including reactivation of latent TB, since TNF is important in granuloma formation and stabilization." }
     status: unverified
   # ---------- Psoriasis biologics (p498) ----------
@@ -752,10 +814,21 @@ items:
     answer: 0
     why:
       - "Right. Brodalumab targets the IL-17 receptor."
-      - "Secukinumab targets IL-17 itself."
-      - "Ustekinumab targets IL-12/IL-23."
-      - "Guselkumab targets IL-23."
-      - "Etanercept is a TNF-α decoy receptor, not an antibody against a receptor."
+      - "Secukinumab binds IL-17 itself, the cytokine, not its receptor."
+      - "Ustekinumab binds the cytokines IL-12 and IL-23, not a receptor."
+      - "Guselkumab binds the cytokine IL-23, not a receptor."
+      - "Etanercept is a TNF-α decoy receptor fusion protein, not an antibody against a receptor."
+    explanation:
+      - "First Aid's psoriasis biologics are named by their target (p498):"
+      - table:
+          columns: ["Drug", "Target"]
+          rows:
+            - ["Ustekinumab", "IL-12/IL-23"]
+            - ["Ixekizumab, secukinumab", "IL-17"]
+            - ["**Brodalumab**", "**IL-17 receptor**"]
+            - ["Guselkumab, risankizumab, tildrakizumab", "IL-23"]
+      - "Only **brodalumab** binds a **receptor** rather than the cytokine itself, so it is the answer."
+    objective: "Brodalumab targets the IL-17 receptor, unlike the other psoriasis biologics, which bind the cytokines IL-17, IL-23 or IL-12/IL-23."
     src: { page: 498, quote: "Brodalumab IL-17 receptor" }
     status: unverified
   # ---------- Imiquimod (p498) ----------
@@ -795,9 +868,13 @@ items:
     answer: 0
     why:
       - "Right. Imiquimod binds TLR-7 and is used for actinic keratosis and anogenital warts."
-      - "TLR-4 binds LPS; not imiquimod's target."
-      - "That is brodalumab."
+      - "TLR-4 is the receptor for bacterial LPS; it is not imiquimod's target."
+      - "The IL-17 receptor is blocked by brodalumab for psoriasis; it does not activate macrophages."
       - "The TNF-α receptor is what etanercept mimics as a decoy; it is not imiquimod's target."
-      - "Retinoids are not this drug."
+      - "Retinoic acid receptors are the target of retinoids, not of this immune-activating cream."
+    explanation:
+      - "**Imiquimod** binds **toll-like receptor 7 (TLR-7)** on macrophages, monocytes and dendritic cells and **activates** them, giving a local antitumor and antiviral immune response (p498)."
+      - "It is used for **actinic keratosis** (rough, red, scaly papules on sun-exposed skin, as here) and anogenital warts; side effects are itching, burning and rash at the site (p498)."
+    objective: "Imiquimod activates macrophages and dendritic cells through TLR-7 and is used for actinic keratosis and anogenital warts."
     src: { page: 498, quote: "Binds toll-like receptor 7 (TLR-7) of macrophages, monocytes, and dendritic cells to activate them" }
     status: unverified

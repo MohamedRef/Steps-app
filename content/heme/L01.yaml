@@ -62,9 +62,19 @@ items:
     why:
       - "The yolk sac makes red cells only from 3 to 8 weeks, so by 9 weeks it has stopped."
       - "Right. The liver makes red cells from 6 weeks until birth (Young Liver Synthesizes Blood), and at 9 weeks it is the only active site."
-      - "The spleen starts only at 10 weeks (10-28 weeks)."
-      - "The bone marrow starts at 18 weeks and goes on into adult life."
+      - "The spleen joins only from 10 to 28 weeks, so at 9 weeks it has not started making red cells yet."
+      - "The bone marrow takes over from 18 weeks into adult life, far later than this 9-week fetus."
       - "The thymus is not one of the sites of fetal erythropoiesis the book lists."
+    explanation:
+      - "Fetal red cell production moves through four organs in a fixed order, and the timeline decides the answer: **yolk sac 3-8 weeks, liver 6 weeks to birth, spleen 10-28 weeks, bone marrow from 18 weeks into adult life** (p410). At **9 weeks** the yolk sac has just stopped and the spleen has not begun, so the **liver** is the only active site. The book's mnemonic: **Young Liver Synthesizes Blood** (yolk sac, liver, spleen, bone marrow)."
+      - table:
+          columns: ["Site", "Weeks of development"]
+          rows:
+            - ["Yolk sac", "3-8"]
+            - ["**Liver**", "**6 to birth**"]
+            - ["Spleen", "10-28"]
+            - ["Bone marrow", "18 to adult"]
+    objective: "Fetal erythropoiesis runs yolk sac (3-8 wk), liver (6 wk-birth), spleen (10-28 wk), marrow (18 wk on), so at 9 weeks only the liver makes red cells."
     src: { page: 410, quote: "Fetal erythropoiesis occurs in: Yolk sac (3-8 weeks) Liver (6 weeks-birth) Spleen (10-28 weeks) Bone marrow (18 weeks to adult)" }
     status: unverified
     tags: [high-yield]
@@ -119,11 +129,15 @@ items:
       - It is made of four identical γ chains
     answer: 1
     why:
-      - "HbF is α2γ2; it has no β chains."
+      - "HbF is α2γ2: the fetus swaps β for γ chains, so it has no β chains whose cooperation could explain the shift."
       - "Right. HbF binds 2,3-BPG less well, so less 2,3-BPG pulls O2 off it: higher O2 affinity, left-shifted curve, and O2 moves from maternal to fetal blood across the placenta."
       - "CO2 binding is not the reason the book gives for HbF's higher O2 affinity."
       - "Ferric (Fe3+) iron is methemoglobin, which cannot bind O2 at all."
-      - "Four γ chains is not HbF; HbF has two α and two γ chains."
+      - "HbF is two α and two γ chains (α2γ2); a tetramer of four γ chains is not the normal fetal hemoglobin."
+    explanation:
+      - "The fetus's main hemoglobin is **HbF (α2γ2)**. Normally 2,3-BPG in red cells binds hemoglobin and pushes O2 off, which shifts the curve to the right. **HbF binds 2,3-BPG with lower affinity**, so less O2 is pushed off: higher O2 affinity, a **left-shifted curve**, and at the same PO2 fetal blood is more saturated (p410)."
+      - "That gradient lets HbF **capture O2 from maternal hemoglobin** (HbA1 and HbA2) across the placenta (p410). Ferric iron would make methemoglobin, which carries no O2 at all, the opposite of the stem's finding."
+    objective: "HbF (α2γ2) binds 2,3-BPG weakly, so it has higher O2 affinity and pulls O2 from maternal blood across the placenta."
     src: { page: 410, quote: "HbF has higher affinity for O2 because it binds to 2,3-BPG with relatively lower affinity" }
     status: unverified
   # ---------- p411: blood groups ----------
@@ -180,11 +194,22 @@ items:
       - Group A, Rh⊖
     answer: 2
     why:
-      - "His plasma has IgM anti-A, which would lyse group A cells."
-      - "AB cells carry the A antigen, which his anti-A attacks."
+      - "Group A cells carry the A antigen, and his group B plasma holds IgM anti-A, so they would be lysed."
+      - "Rh⊖ is fine for him, but AB cells still carry the A antigen that his IgM anti-A attacks."
       - "Right. A group B patient can receive B or O cells, and an Rh⊕ patient can receive Rh⊕ or Rh⊖ cells; O Rh⊖ cells carry no A, B or D antigen."
-      - "AB cells carry the A antigen; his anti-A would attack them."
-      - "Group A cells are attacked by his anti-A, whatever their Rh type."
+      - "Rh⊕ is fine for an Rh⊕ man, but AB cells carry the A antigen, and his anti-A would lyse them."
+      - "Rh⊖ does not help: group A cells carry the A antigen, and his plasma anti-A attacks them."
+    explanation:
+      - "Think of what the **recipient's plasma** can attack. A group B person has the B antigen on his cells and **IgM anti-A** in his plasma, so any donor cell with the A antigen (group A or AB) is lysed. He can receive **B or O** cells (p411)."
+      - "For Rh, an **Rh⊕** recipient has no anti-D, so he can take **Rh⊕ or Rh⊖** cells (p411). **O Rh⊖** cells carry no A, B or D antigen, so they are safe for him."
+      - table:
+          columns: ["Recipient group", "Plasma antibodies", "Can receive RBCs of"]
+          rows:
+            - ["A", "Anti-B", "A, O"]
+            - ["**B**", "**Anti-A**", "**B, O**"]
+            - ["AB", "None", "AB, A, B, O"]
+            - ["O", "Anti-A and anti-B", "O"]
+    objective: "A group B recipient has anti-A in his plasma, so he can receive only B or O red cells; Rh⊕ recipients take Rh⊕ or Rh⊖."
     src: { page: 411, quote: "Compatible RBC types to receive A, O B, O AB, A, B, O O Rh⊕ , Rh⊖" }
     status: unverified
   # ---------- p411: hemolytic disease of the fetus and newborn ----------
@@ -255,8 +280,19 @@ items:
       - "IgM does not cross the placenta; the antibody in Rh disease is anti-D IgG."
       - "Right. Exposure to the first baby's Rh⊕ blood (often at delivery) made her form anti-D IgG; in this pregnancy it crosses the placenta, hemolyzes fetal RBCs and causes hydrops fetalis."
       - "Preexisting anti-A IgG is the ABO mechanism (type O mother), which gives mild neonatal jaundice, not hydrops."
-      - "The antibodies are the mother's, attacking the fetal RBCs."
+      - "The fetus does not attack the mother: in Rh disease the mother's anti-D IgG crosses and lyses the fetal RBCs."
       - "ABO antibodies are preexisting, not made during pregnancy, and ABO disease is usually mild."
+    explanation:
+      - "This is **Rh hemolytic disease**: an **Rh⊖ mother**, a previous **Rh⊕ baby**, and **no anti-D immune globulin** after that birth. At the first delivery fetal blood entered her circulation and she formed **anti-D IgG** (p411). The first baby is spared because the antibody is made after exposure."
+      - "In this pregnancy that **IgG crosses the placenta** (IgM cannot), attacks the Rh⊕ fetal RBCs, and severe hemolysis gives **hydrops fetalis**: ascites, effusions and skin edema (p411). Anti-D IgG to Rh⊖ mothers in the third trimester and early postpartum prevents it."
+      - table:
+          columns: ["Feature", "ABO hemolytic disease", "Rh hemolytic disease"]
+          rows:
+            - ["Mother", "Type O", "Rh⊖"]
+            - ["Antibody", "Preexisting anti-A/anti-B IgG", "**Anti-D IgG formed after first exposure**"]
+            - ["Firstborn affected", "Yes", "No"]
+            - ["Severity", "Mild jaundice within 24 h", "**Hydrops fetalis**, kernicterus"]
+    objective: "An Rh⊖ mother sensitized at a prior Rh⊕ delivery makes anti-D IgG that crosses the placenta and causes hydrops fetalis in the next Rh⊕ fetus."
     src: { page: 411, quote: "First pregnancy: patient exposed to fetal blood (often during delivery) → formation of maternal anti-D IgG." }
     status: unverified
   - id: heme.L01.022
@@ -276,9 +312,13 @@ items:
     why:
       - "Anti-D IgG prevents Rh disease in an Rh⊖ mother; this mother is Rh⊕ and the problem is ABO."
       - "Right. ABO hemolytic disease (type O mother, type A fetus) can hit a firstborn with mild jaundice within 24 hours; it is treated with phototherapy, or exchange transfusion if severe."
-      - "This is hemolysis from maternal antibodies, not iron deficiency."
-      - "Splenectomy has no role in neonatal ABO hemolytic disease."
+      - "Iron deficiency develops over months; this is immune hemolysis with a high reticulocyte count on day 1."
+      - "Splenectomy is for chronic hemolysis such as spherocytosis; neonatal ABO disease is transient and mild."
       - "The jaundiced baby needs treatment now; ABO disease does not wait for a second pregnancy."
+    explanation:
+      - "A **type O mother** and a **type A baby**, a **firstborn**, with **mild jaundice within 24 hours** and reticulocytosis: this is **ABO hemolytic disease**. Type O mothers have **preexisting anti-A/anti-B IgG** that crosses the placenta, so unlike Rh disease it can affect the first baby, and it is usually milder (p411)."
+      - "Treatment is **phototherapy**, or **exchange transfusion** if severe (p411). Anti-D immune globulin is prevention for Rh⊖ mothers and does nothing for ABO disease."
+    objective: "ABO hemolytic disease (type O mother, type A or B baby) can affect a firstborn with mild jaundice in 24 hours and is treated with phototherapy."
     src: { page: 411, quote: "Mild jaundice in the neonate within 24 hours of birth." }
     status: unverified
   # ---------- split-off facts (round 2026-11-05) ----------
