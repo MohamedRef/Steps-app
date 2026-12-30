@@ -60,7 +60,16 @@ items:
       - "Right. Targeted insertion through homologous recombination with the mouse gene gives conditional expression, so the human gene can be switched on where and when it is wanted."
       - "In the book, random insertion pairs with constitutive, not conditional, expression."
       - "siRNA lowers expression of an existing mRNA; it doesn't add the human gene."
-      - "A knock-out only removes the mouse gene; it inserts nothing."
+      - "A knock-out removes the mouse gene but inserts nothing, so the boy's mutant human gene would never be studied."
+    explanation:
+      - "First Aid sorts genetically engineered animals by how the gene is put in (p54):"
+      - table:
+          columns: ["Strategy", "How", "Expression"]
+          rows:
+            - ["Random insertion", "Gene inserted anywhere in the genome", "**Constitutive** (always, everywhere)"]
+            - ["**Targeted insertion**", "**Homologous recombination** with the mouse gene", "**Conditional** (can be switched on in chosen tissue/time)"]
+      - "The aim is to **replace** the mouse gene with the human mutant (a knock-in at that locus) and to switch it on only in the heart and only after a drug: that needs targeted insertion with conditional expression. Knock-out = removing a gene; knock-in = inserting one (p54)."
+    objective: "Targeted insertion by homologous recombination gives conditional (switchable) expression; random insertion gives constitutive expression."
     src: { page: 54, quote: "Random insertion—constitutive expression. Targeted insertion—conditional expression." }
     status: unverified
   - id: bio.L04.107
@@ -112,7 +121,16 @@ items:
       - "Right. siRNA needs complete pairing, targets one mRNA very specifically and cleaves it before translation."
       - "The drug is double-stranded RNA acting on mRNA in the cytoplasm, not DNA that blocks transcription."
       - "CRISPR edits DNA; the drug is RNA and the gene itself isn't touched."
-      - "Histone changes act on chromatin, not mRNA."
+      - "Histone deacetylation tightens chromatin and lowers transcription; the drug is RNA that pairs with mRNA, not a chromatin modifier."
+    explanation:
+      - "The patient has hereditary transthyretin amyloidosis (neuropathy, autonomic dysfunction, restrictive cardiomyopathy from a mutant liver protein). The drug is a synthetic double-stranded RNA that matches **one mRNA base for base**: a **small interfering RNA**."
+      - table:
+          columns: ["RNA interference", "Pairing", "Targets", "Effect"]
+          rows:
+            - ["MicroRNA", "Loose", "Broad, related mRNAs", "Blocks translation, sometimes degradation"]
+            - ["**Small interfering RNA**", "**Complete**", "**One mRNA, highly specific**", "**mRNA cleaved before translation**"]
+      - "First Aid: siRNA usually comes from exogenous double-stranded RNA (eg, a virus) and can be chemically synthesized for gene \"knockdown\" (p54). Cleaving the target mRNA in hepatocytes lowers production of the protein."
+    objective: "siRNA pairs completely with one target mRNA and cleaves it before translation; miRNA pairs loosely with many mRNAs and mainly blocks translation."
     src: { page: 54, quote: "Once inside a cell, siRNA requires complete nucleotide pairing, leading to highly specific mRNA targeting. Results in mRNA cleavage prior to translation." }
     status: unverified
   # ---------- p54-55: genetic terms ----------
@@ -231,8 +249,12 @@ items:
       - "Penetrance is about who shows a disease; it doesn't explain survival here."
       - "Right. McCune-Albright (activating GNAS mutation) is lethal if present before fertilization in all cells, but survivable as mosaicism."
       - "UPD gives disease through imprinting or isodisomy, not this picture."
-      - "The GNAS mutation is activating, not dominant negative."
-      - "Heteroplasmy applies to mitochondrial diseases."
+      - "A dominant negative mutant blocks the normal protein; the GNAS mutation here is activating and causes gain of function."
+      - "Heteroplasmy is a mix of normal and mutant mitochondrial DNA; this disease is a nuclear GNAS mutation."
+    explanation:
+      - "Precocious puberty, a unilateral café-au-lait patch with **ragged edges** (\"coast of Maine\") and polyostotic fibrous dysplasia make **McCune-Albright syndrome**, caused by an **activating mutation of GNAS** (the Gs-protein α subunit) (p55)."
+      - "The mutation arises **after fertilization**, so only some cell lines carry it: **somatic mosaicism**. First Aid notes it is **lethal if the mutation occurs before fertilization** (affecting all cells), but **survivable with mosaicism** (p55). The patchy, one-sided skin and bone lesions and the healthy family fit this."
+    objective: "McCune-Albright syndrome (activating GNAS mutation) is survivable only as postzygotic mosaicism; in every cell it would be lethal."
     src: { page: 55, quote: "Lethal if mutation occurs before fertilization (affecting all cells), but survivable in patients with mosaicism." }
     status: unverified
   - id: bio.L04.016
@@ -254,9 +276,21 @@ items:
     why:
       - "Variable expressivity is different severity among people who all have the disease (eg, NF1)."
       - "Right. Not everyone with the pathogenic variant shows the disease; BRCA1 is the book's example."
-      - "Pleiotropy is one gene giving many effects."
+      - "Pleiotropy is one gene causing many different effects (eg, cystic fibrosis); it doesn't explain a carrier without disease."
       - "Anticipation is earlier or worse disease in later generations."
       - "Locus heterogeneity is different genes giving the same disease."
+    explanation:
+      - "**Incomplete penetrance**: not all individuals with a pathogenic gene variant show the disease, and First Aid's example is exactly this, **BRCA1 mutations do not always result in breast or ovarian cancer** (p54). The mother carries the same variant at 70 with no cancer."
+      - table:
+          columns: ["Term", "Meaning", "Book example"]
+          rows:
+            - ["**Incomplete penetrance**", "Some carriers never show the disease", "**BRCA1**"]
+            - ["Variable expressivity", "Same genotype, different severity", "NF1"]
+            - ["Pleiotropy", "One gene, many effects", "Cystic fibrosis"]
+            - ["Anticipation", "Earlier or worse in later generations", "Trinucleotide repeat diseases"]
+            - ["Locus heterogeneity", "Different genes, same disease", "Albinism, retinitis pigmentosa"]
+      - "Risk of disease = % penetrance × probability of inheriting the genotype (p54)."
+    objective: "Incomplete penetrance means some carriers of a pathogenic variant never develop the disease, as with BRCA1."
     src: { page: 54, quote: "BRCA1 gene mutations do not always result in breast or ovarian cancer." }
     status: unverified
   # ---------- p55: population genetics ----------
@@ -296,11 +330,15 @@ items:
       - Anticipation
     answer: 1
     why:
-      - "The allele has no fitness benefit, so it wasn't selected."
+      - "Natural selection raises alleles that improve fitness; this allele gives no survival advantage, so selection didn't spread it."
       - "Right. The founder effect, a chance change in allele frequency from population separation, is a form of genetic drift."
       - "Hardy-Weinberg assumes a large population with no such chance shifts."
       - "Linkage disequilibrium describes alleles found together on a chromosome."
-      - "Anticipation is worsening disease across generations."
+      - "Anticipation is earlier or more severe disease in later generations (repeat diseases); it doesn't change allele frequency."
+    explanation:
+      - "**Genetic drift** is a dramatic shift in allele frequency that occurs **by chance, not by natural selection** (p55). A small group that separates and founds a new population carries only its own alleles; a rare allele one founder happened to carry can become common: the **founder effect**, a type of **bottleneck**. First Aid lists both as examples of genetic drift (p55)."
+      - "The isolated island settled by 30 families, an allele common there and rare elsewhere, and **no survival advantage** all point to the founder effect rather than selection."
+    objective: "The founder effect, a form of genetic drift, makes a rare allele common in an isolated population by chance, not by selection."
     src: { page: 55, quote: "Founder effect and bottleneck effect are both examples of genetic drift." }
     status: unverified
   # ---------- p56: Hardy-Weinberg ----------
@@ -358,11 +396,21 @@ items:
       - 1 in 25
     answer: 1
     why:
-      - "1/100 is q, the allele frequency, not the carrier frequency."
+      - "1/100 is q, the frequency of the disease allele; a carrier has one copy, with frequency 2pq."
       - "Right. q² = 1/10,000 → q = 1/100; p ≈ 1, so 2pq ≈ 2 × 1/100 = 1/50."
-      - "This halves q instead of doubling it."
-      - "That is the disease frequency, q²."
-      - "This overestimates 2pq."
+      - "1/200 comes from halving q instead of doubling it; the carrier frequency is 2pq, about 2q."
+      - "1/10,000 is the disease frequency (q²), the chance of being affected, not of being a carrier."
+      - "1/25 would need q = 1/50; with q = 1/100, the carrier frequency 2pq is about 1/50."
+    explanation:
+      - "**Hardy-Weinberg**: with allele frequencies p and q, p² + 2pq + q² = 1, where q² is the frequency of homozygous affected people and **2pq is the frequency of heterozygotes, the carrier frequency in an autosomal recessive disease** (p56). It applies to a large, randomly mating population, as here."
+      - table:
+          columns: ["Step", "Value"]
+          rows:
+            - ["Disease frequency q²", "1/10,000"]
+            - ["Allele frequency q", "√(1/10,000) = **1/100**"]
+            - ["p = 1 − q", "≈ 1 (rare allele)"]
+            - ["Carrier frequency 2pq", "≈ 2 × 1/100 = **1/50**"]
+    objective: "For a rare autosomal recessive disease, carrier frequency 2pq ≈ 2q = 2 × √(disease frequency)."
     src: { page: 56, quote: "2pq = frequency of heterozygosity (carrier frequency, if an autosomal recessive disease)" }
     status: unverified
   # ---------- p56: disorders of imprinting ----------
@@ -414,9 +462,18 @@ items:
     why:
       - "Maternal UBE3A loss causes Angelman; he has two maternal copies, so UBE3A is present."
       - "Right. Prader-Willi: maternal genes are silenced by imprinting, so the disease appears when no active paternal copy exists; 25% of cases are maternal uniparental disomy."
-      - "CGG repeats cause fragile X."
-      - "The defect is imprinting, not a protein-blocking mutation."
-      - "UPD is euploid; there is no extra chromosome."
+      - "CGG expansion in FMR1 is fragile X (long face, large testes); his study found two maternal copies of chromosome 15 instead."
+      - "Prader-Willi comes from missing paternal 15q expression through imprinting, not from a mutant UBE3A protein."
+      - "Uniparental disomy is euploid (46 chromosomes); trisomy 15 would add a chromosome, which he doesn't have."
+    explanation:
+      - "A floppy infant who fed poorly, then **hyperphagia and obesity**, small genitalia and mild intellectual disability is **Prader-Willi syndrome** (15q). At this locus the **maternally derived genes are silenced** by imprinting (except UBE3A), so only the paternal copy is active. The disease appears whenever there is **no active paternal copy** (POP: Prader-Willi, Obesity/overeating, Paternal allele deleted) (p56)."
+      - "Most cases are a deletion of the paternal 15q, but **25% are maternal uniparental disomy** (p56): two maternal copies, both silenced, none paternal, so the same genes are missing even though nothing is deleted."
+      - table:
+          columns: ["Syndrome", "Missing active copy", "UPD form"]
+          rows:
+            - ["**Prader-Willi**", "**Paternal**", "**Maternal UPD (25%)**"]
+            - ["Angelman", "Maternal UBE3A", "Paternal UPD (5%)"]
+    objective: "Prader-Willi results from no active paternal 15q; 25% of cases are maternal uniparental disomy, with both copies maternally silenced."
     src: { page: 56, quote: "25% of cases are due to maternal uniparental disomy" }
     status: unverified
   # ---------- p57: modes of inheritance ----------
@@ -477,11 +534,15 @@ items:
       - No children affected, all daughters carriers
     answer: 1
     why:
-      - "Sons get his Y chromosome, not his X."
+      - "All children can't be affected: a father passes his Y to sons, so none of his sons receives the X-linked allele."
       - "Right. Hypophosphatemic rickets is X-linked dominant: affected fathers pass it to 100% of daughters and 0% of sons."
       - "That fits a carrier mother with an X-linked recessive disease."
       - "That fits an autosomal dominant disease or an affected mother with an X-linked dominant one."
       - "Daughters being only carriers fits X-linked recessive disease in the father."
+    explanation:
+      - "Low serum phosphate with high urinary phosphate and rickets-like bones is **hypophosphatemic rickets** (X-linked hypophosphatemia), phosphate wasting at the proximal tubule. First Aid lists it among **X-linked dominant** diseases (p57)."
+      - "A father gives his only X to **every daughter** and his Y to **every son**. With an X-linked dominant trait, **100% of daughters and 0% of sons of an affected father are affected** (p57). An affected mother, by contrast, passes it to half of her children of either sex."
+    objective: "In X-linked dominant disease (eg, hypophosphatemic rickets), an affected father passes it to all daughters and no sons."
     src: { page: 57, quote: "100% of daughters and 0% of sons of affected fathers will be affected." }
     status: unverified
   # ---------- p58: autosomal dominant diseases ----------
@@ -524,10 +585,14 @@ items:
     answer: 0
     why:
       - "Right. Hereditary hemorrhagic telangiectasia (Osler-Weber-Rendu) is autosomal dominant: several generations, both sexes, father to daughter."
-      - "Recessive diseases usually appear in one generation."
+      - "Autosomal recessive disease usually shows in one generation (siblings); here three generations in a row are affected."
       - "X-linked recessive disease rarely affects women, and an affected father passes his X only to daughters, who are usually carriers, not affected."
-      - "HHT isn't X-linked; the book lists it as autosomal dominant."
+      - "This small pedigree could also fit X-linked dominant, but HHT is autosomal dominant in the book; X-linked dominant examples are hypophosphatemic rickets and fragile X."
       - "Mitochondrial disease passes only through mothers, but here a father passed it on."
+    explanation:
+      - "Recurrent nosebleeds, iron deficiency from blood loss and **blanching telangiectasias** on the lips, tongue and fingertips are **hereditary hemorrhagic telangiectasia** (Osler-Weber-Rendu syndrome), which First Aid lists among the **autosomal dominant** diseases (p58)."
+      - "The pedigree fits too: affected in **every generation** (his mother, him, his daughter), both sexes affected, and **father-to-child** transmission, which rules out mitochondrial inheritance."
+    objective: "Hereditary hemorrhagic telangiectasia (Osler-Weber-Rendu) is autosomal dominant: telangiectasias, recurrent epistaxis and disease in every generation."
     src: { page: 58, quote: "hereditary hemorrhagic telangiectasia (Osler-Weber-Rendu syndrome)" }
     status: unverified
   # ---------- p58: autosomal recessive diseases ----------
@@ -581,7 +646,11 @@ items:
       - "Right. A girl with corneal clouding has Hurler syndrome, which is autosomal recessive (only Hunter syndrome, without corneal clouding, is X-linked). With 2 carrier parents, each child has a 25% chance of being affected."
       - "50% is the risk for each child of one affected parent with an autosomal dominant disease, or for sons of a carrier mother in X-linked recessive disease."
       - "2/3 is the chance that an unaffected sibling of an affected child is a carrier."
-      - "100% would need both parents to be affected (homozygous)."
+      - "100% recurrence would need both parents to be affected homozygotes; these parents are healthy carriers."
+    explanation:
+      - "Developmental delay, coarse facies, **corneal clouding**, skeletal anomalies, hepatosplenomegaly and urinary **heparan and dermatan sulfate** in a girl is **Hurler syndrome**, a lysosomal storage disease. Hurler is **autosomal recessive**; only Hunter syndrome (no corneal clouding) is X-linked. Consanguineous, unaffected parents fit recessive inheritance."
+      - "With **2 carrier (heterozygous) parents**, each child has a **25% chance of being affected**, 50% of being a carrier and 25% of being neither (p57). Each pregnancy is independent, so the risk for the next child is 25% regardless of the first child."
+    objective: "When both parents are carriers of an autosomal recessive disease, each child has a 25% risk of being affected."
     src: { page: 57, quote: "With 2 carrier (heterozygous) parents, on average: each child has a 25% chance of being affected, 50% chance of being a carrier, and 25% chance of not being affected nor a carrier." }
     status: unverified
   # ---------- p58: cystic fibrosis ----------
@@ -689,9 +758,13 @@ items:
     why:
       - "A gating defect is what potentiators like ivacaftor fix; it isn't the ΔF508 problem."
       - "Right. ΔF508 (Phe508 deletion) misfolds CFTR, which is trafficked improperly and is absent from the membrane, so Cl− secretion falls."
-      - "Transcription is normal; the protein misfolds."
+      - "CFTR is transcribed normally with ΔF508; the problem is that the protein misfolds after it is made."
       - "ΔF508 is an in-frame deletion of one amino acid, not a nonsense mutation."
-      - "CFTR is a membrane channel; it isn't secreted."
+      - "CFTR is a membrane chloride channel; ΔF508 protein is kept inside the cell and degraded, not secreted."
+    explanation:
+      - "Meconium ileus, steatorrhea, recurrent pneumonia and sweat chloride above 60 mmol/L make **cystic fibrosis**, autosomal recessive, from a defect in the **CFTR** gene on chromosome 7. Its most common mutation is **ΔF508** (p58)."
+      - "**Phe508 deletion → misfolded protein → improper protein trafficking → protein absent from the cell membrane** (p58). The misfolded channel is held back and degraded instead of reaching the apical membrane, so chloride secretion fails and secretions become thick. Correctors help CFTR fold and reach the membrane; potentiators such as ivacaftor help a channel that is already at the membrane open (p58)."
+    objective: "ΔF508, the most common cystic fibrosis mutation, misfolds CFTR, so it is mistrafficked and absent from the cell membrane."
     src: { page: 58, quote: "Phe508 deletion → misfolded protein → improper protein trafficking → protein absent from cell membrane" }
     status: unverified
   # ---------- p59: X-linked recessive diseases ----------
@@ -752,9 +825,13 @@ items:
     why:
       - "UPD isn't how an XX carrier usually expresses an X-linked recessive disease."
       - "Right. In skewed lyonization, most cells inactivate the normal X, so an XX carrier expresses an X-linked recessive disease such as G6PD deficiency."
-      - "G6PD deficiency isn't a repeat disease."
-      - "Her father is healthy and would pass her his normal X."
+      - "Anticipation comes from expanding trinucleotide repeats; G6PD deficiency is an X-linked enzyme defect, not a repeat disease."
+      - "Germline mosaicism would need her father to pass a mutant X; he is healthy, and her brother's disease came from their mother."
       - "Her brother's and her pattern fit a carrier with skewed inactivation, not a dominant negative effect."
+    explanation:
+      - "Hemolysis with **bite cells** after an oxidant drug (nitrofurantoin), with a brother who reacts to fava beans, is **G6PD deficiency**, an **X-linked recessive** disease (p59). Her father is healthy, so her mutant X came from their carrier mother; she is a heterozygote with one normal X."
+      - "In every XX cell one X is randomly inactivated (**lyonization**). Usually half the cells use the normal X, enough to protect the carrier. If inactivation is **skewed** and most cells silence the normal X, an **XX individual may express an X-linked recessive disease, such as G6PD deficiency** (p59)."
+    objective: "Skewed X-inactivation (lyonization) can make a female carrier express an X-linked recessive disease such as G6PD deficiency."
     src: { page: 59, quote: "If skewed inactivation occurs, XX individuals may express X-linked recessive diseases (eg, G6PD)" }
     status: unverified
   # ---------- p59: muscular dystrophies ----------
@@ -893,8 +970,17 @@ items:
       - "A frameshift truncates or abolishes dystrophin (Duchenne), with onset before 5."
       - "Right. Becker: in-frame deletions leave partially functional dystrophin; onset in adolescence, milder (Becker is better)."
       - "CTG repeats in DMPK cause myotonic dystrophy, autosomal dominant, with myotonia and cataracts."
-      - "Nonsense mutations give absent dystrophin, as in Duchenne."
+      - "A nonsense mutation gives an early stop codon and absent dystrophin (Duchenne); his dystrophin is reduced but present."
       - "Mitochondrial myopathies show ragged red fibers, not low dystrophin."
+    explanation:
+      - "Onset of weakness in adolescence, still walking at 16, calf enlargement, raised CK and **reduced but present dystrophin** is **Becker muscular dystrophy**. It is X-linked recessive and usually due to **non-frameshift (in-frame) deletions** in the dystrophin gene, which leave a **partially functional** protein instead of a truncated one, so it is **less severe than Duchenne** (Becker is better) (p59)."
+      - table:
+          columns: ["Feature", "Duchenne", "**Becker**"]
+          rows:
+            - ["Mutation", "Frameshift deletion or nonsense", "**In-frame (non-frameshift) deletion**"]
+            - ["Dystrophin", "Absent (truncated)", "**Reduced, partly functional**"]
+            - ["Onset and course", "Before 5; severe", "**Adolescence or later; milder**"]
+    objective: "Becker muscular dystrophy comes from in-frame dystrophin deletions that leave a partly functional protein, so it is milder and later than Duchenne."
     src: { page: 59, quote: "X-linked recessive disorder typically due to non-frameshift deletions in dystrophin gene (partially functional instead of truncated). Less severe than Duchenne (Becker is better)." }
     status: unverified
     tags: [high-yield]
@@ -942,10 +1028,14 @@ items:
     answer: 0
     why:
       - "Right. Leber hereditary optic neuropathy: mtDNA mutations in complex I → subacute bilateral vision loss in young men, passed through the mother's line."
-      - "Dystrophin mutations cause muscular dystrophy."
+      - "Dystrophin (X-linked) mutations cause Duchenne or Becker muscular dystrophy, with weak muscles, not vision loss."
       - "FMR1 causes fragile X (intellectual disability, macroorchidism)."
       - "Fibrillin-1 is Marfan; lens dislocation, not optic neuropathy."
-      - "MECP2 causes Rett syndrome in girls."
+      - "MECP2 mutations cause Rett syndrome, mostly in girls, with regression and hand-wringing, not optic neuropathy."
+    explanation:
+      - "Subacute, painless **bilateral central vision loss**, one eye then the other, in a **young man**, with affected relatives only on the **mother's side** (his maternal uncle and his mother's sister's son) is **Leber hereditary optic neuropathy**: **mutations in complex I of the electron transport chain** → neuronal death in the retina and optic nerve (p60)."
+      - "Mitochondrial DNA is passed from the mother to all her children (p55), so the disease follows the maternal line; an affected father never transmits it. Expression varies from person to person because of **heteroplasmy**, and males are affected more than females (p60)."
+    objective: "Leber hereditary optic neuropathy is a mitochondrial complex I mutation, inherited through the mother, causing subacute bilateral vision loss in young men."
     src: { page: 60, quote: "Leber hereditary optic neuropathy—mutations in complex I of ETC → neuronal death in retina and optic nerve → subacute bilateral vision loss in teens/young adults (males > females)." }
     status: unverified
   # ---------- p60: Rett syndrome ----------
@@ -974,8 +1064,12 @@ items:
       - "FMR1 (fragile X) gives intellectual disability without this regression, mostly in boys."
       - "Right. Rett syndrome: de novo MECP2 mutation on the X; normal development for 6-18 months, then regression (retturn), ataxia, seizures and stereotypic hand-wringing."
       - "UBE3A (Angelman) gives hand-flapping and laughter without a period of normal development and loss of skills."
-      - "DMPK is myotonic dystrophy."
-      - "CFTR is cystic fibrosis."
+      - "DMPK carries the CTG expansion of myotonic dystrophy: myotonia, cataracts and balding in adults, not toddler regression."
+      - "CFTR mutations cause cystic fibrosis (lung and pancreatic disease), not loss of speech and hand use."
+    explanation:
+      - "A girl with **normal development until 6-18 months, then regression** of motor, verbal and cognitive skills (\"retturn\"), ataxia, seizures, slowed head growth and **stereotypic hand-wringing** has **Rett syndrome** (p60)."
+      - "It is a sporadic disorder from a **de novo MECP2 mutation on the X chromosome**, seen mostly in females because it is **embryonically lethal in males** (p60). The key that separates it from Angelman and fragile X is the period of normal development followed by loss of skills."
+    objective: "Rett syndrome (de novo MECP2 mutation on the X, mostly girls) causes regression after 6-18 months of normal development, with stereotypic hand-wringing."
     src: { page: 60, quote: "Individuals with Rett syndrome experience initial normal development (6-18 months) followed by regression (“retturn”) in motor, verbal, and cognitive abilities; ataxia; seizures; scoliosis; and stereotypic hand-wringing." }
     status: unverified
     tags: [high-yield]
@@ -1032,8 +1126,12 @@ items:
       - "The book places the (CGG)n expansion in oogenesis; here the premutation runs in the mother's line (her early menopause, her father's tremor-ataxia), not the father's."
       - "Right. The (CGG)n expansion occurs during oogenesis (Fragile EGG); his mother and grandfather carry premutations (ovarian insufficiency, tremor-ataxia)."
       - "This is a repeat expansion inherited through the mother, not a postzygotic event."
-      - "Nondisjunction changes chromosome number, not repeat length."
-      - "Fragile X is an X-linked gene, not mtDNA."
+      - "Nondisjunction changes chromosome number (eg, trisomy); it can't lengthen a CGG repeat within a gene."
+      - "Fragile X is a repeat in the X-linked FMR1 gene; mitochondrial DNA plays no part."
+    explanation:
+      - "The boy has the **full mutation** of **fragile X syndrome** (over 200 CGG repeats): intellectual disability, autism, long face, large ears and **postpubertal macroorchidism** (p60). His mother's early menopause (**1° ovarian insufficiency**) and his grandfather's late **tremor and ataxia** are the **premutation** (50-200 repeats) (p60)."
+      - "The **(CGG)n expansion occurs during oogenesis** (Fragile EGG: think CGG and oogenesis) (p60). The grandfather passed a premutation to his daughter, and it expanded to a full mutation in her egg that became the boy, an example of anticipation."
+    objective: "In fragile X, the CGG repeat expands from premutation to full mutation during oogenesis, so the full mutation is passed through the mother."
     src: { page: 60, quote: "Trinucleotide repeat expansion [(CGG)n] occurs during oogenesis. Fragile EGG (think CGG and oogenesis)." }
     status: unverified
     tags: [high-yield]
@@ -1074,11 +1172,21 @@ items:
       - Mitochondrial DNA mutation
     answer: 3
     why:
-      - "CAG is Huntington disease (AD), with chorea in adults."
-      - "CTG is myotonic dystrophy (AD), with myotonia and cataracts."
-      - "CGG is fragile X."
+      - "(CAG)n is Huntington disease, autosomal dominant with chorea in adults; healthy parents and a teenage onset argue against it."
+      - "(CTG)n is myotonic dystrophy, autosomal dominant with myotonia, cataracts and balding, not ataxia with cardiomyopathy."
+      - "(CGG)n is fragile X: intellectual disability, long face and large testes, not ataxia with absent reflexes."
       - "Right. Friedreich ataxia is an autosomal recessive (GAA)n expansion: Ataxic GAAit, with healthy carrier parents."
       - "Mitochondrial disease passes only through the mother and gives myopathy, lactic acidosis or optic neuropathy, not this picture of ataxia, areflexia and cardiomyopathy with healthy parents, which fits an autosomal recessive (GAA)n expansion."
+    explanation:
+      - "A teenager with progressive **gait ataxia**, absent ankle reflexes, lost vibration sense (dorsal columns), **pes cavus**, scoliosis and **hypertrophic cardiomyopathy**, with healthy parents, has **Friedreich ataxia**: an **autosomal recessive (GAA)n** trinucleotide repeat expansion (Ataxic GAAit) (p60)."
+      - table:
+          columns: ["Disease", "Repeat", "Inheritance", "Book mnemonic"]
+          rows:
+            - ["Huntington disease", "(CAG)n", "AD", "Caudate has ↓ ACh and GABA"]
+            - ["Myotonic dystrophy", "(CTG)n", "AD", "Cataracts, Toupee, Gonadal atrophy"]
+            - ["Fragile X syndrome", "(CGG)n", "XD", "Chin, Giant Gonads"]
+            - ["**Friedreich ataxia**", "**(GAA)n**", "**AR**", "**Ataxic GAAit**"]
+    objective: "Friedreich ataxia is an autosomal recessive (GAA)n repeat expansion: ataxia, areflexia, pes cavus, scoliosis and hypertrophic cardiomyopathy."
     src: { page: 60, quote: "Friedreich ataxia (GAA)n AR Ataxic GAAit" }
     status: unverified
     tags: [high-yield]
@@ -1275,11 +1383,20 @@ items:
       - Isolated neural tube defect
     answer: 1
     why:
-      - "Trisomy 21 shows ↑ hCG and ↑ inhibin (hi up)."
+      - "Trisomy 21 raises hCG and inhibin A (hi up); here hCG is low and inhibin A is not raised."
       - "Right. Edwards syndrome: every prenatal screening marker decreases; clenched fists with overlapping fingers and VSD."
       - "Trisomy 13 shows no consistent change on the quadruple screen, and features are midline defects."
-      - "Turner isn't on this screening table."
-      - "An isolated neural tube defect raises AFP."
+      - "The book's screening tables list only trisomies 21, 18 and 13; Turner syndrome would show cystic hygroma and edema on ultrasound."
+      - "An isolated neural tube defect raises AFP; here AFP is low, along with every other marker."
+    explanation:
+      - "The quadruple screen pattern is the clue: **every marker is low**. First Aid: **in Edwards syndrome, every prenatal screening marker decreases** (p61). The ultrasound matches: **clenched fists with overlapping fingers** and a **VSD** (PRINCE Edward)."
+      - table:
+          columns: ["Trisomy", "hCG", "Inhibin A", "Estriol", "AFP"]
+          rows:
+            - ["21", "↑", "↑", "↓", "↓"]
+            - ["**18**", "**↓**", "**— or ↓**", "**↓**", "**↓**"]
+            - ["13", "—", "—", "—", "—"]
+    objective: "On the quadruple screen, trisomy 18 lowers every marker (hCG, estriol, AFP, ± inhibin A), while trisomy 21 raises hCG and inhibin A."
     src: { page: 61, quote: "In Edwards syndrome, every prenatal screening marker decreases." }
     status: unverified
     tags: [high-yield]
@@ -1298,11 +1415,15 @@ items:
       - Development of the third and fourth pharyngeal pouches
     answer: 1
     why:
-      - "Neural crest failure gives conotruncal heart defects."
+      - "Neural crest migration defects give conotruncal heart anomalies (eg, tetralogy, truncus), not holoprosencephaly."
       - "Right. Patau syndrome (trisomy 13): defective fusion of prechordal mesoderm → midline defects such as holoprosencephaly and cleft lip/palate."
-      - "Neural tube defects give spina bifida or anencephaly."
-      - "Endocardial cushion defects give AVSD (Down syndrome)."
-      - "Pharyngeal pouch defects give DiGeorge syndrome."
+      - "Failed neural tube closure gives spina bifida or anencephaly; this baby's forebrain failed to divide in the midline."
+      - "Endocardial cushion defects give AVSD (Down syndrome); they don't explain a single forebrain or a cleft lip."
+      - "Third and fourth pouch defects give DiGeorge syndrome (no thymus or parathyroids), not midline brain and face defects."
+    explanation:
+      - "Cleft lip and palate, **polydactyly**, microphthalmia, **cutis aplasia** (absent skin at the scalp vertex) and **holoprosencephaly** are **Patau syndrome (trisomy 13)** (p61)."
+      - "First Aid explains the brain and face findings: a **defect in fusion of the prechordal mesoderm → midline defects** (p61). The prechordal mesoderm signals the forebrain to divide into two hemispheres and organizes the midface, so its failure gives a single undivided forebrain and a midline cleft."
+    objective: "Trisomy 13 (Patau) causes midline defects such as holoprosencephaly and cleft lip/palate through defective fusion of the prechordal mesoderm."
     src: { page: 61, quote: "Defect in fusion of prechordal mesoderm → midline defects." }
     status: unverified
   # ---------- p62: genetic disorders by chromosome ----------
@@ -1351,11 +1472,22 @@ items:
       - Chromosome 9
     answer: 1
     why:
-      - "Chromosome 4 carries PKD2, the other ADPKD gene, not PKD1."
+      - "Chromosome 4 carries PKD2, the other ADPKD gene, but this man's variant is in PKD1."
       - "Right. ADPKD (autosomal dominant) is caused by PKD1 on chromosome 16 or PKD2 on chromosome 4."
-      - "Chromosome 6 carries HFE (hemochromatosis)."
+      - "Chromosome 6 carries HFE (hemochromatosis), not a polycystic kidney gene."
       - "Chromosome 3 carries von Hippel-Lindau, which gives renal cell carcinoma."
-      - "Chromosome 9 carries TSC1 and Friedreich ataxia."
+      - "Chromosome 9 carries Friedreich ataxia and TSC1 (tuberous sclerosis), not PKD1."
+    explanation:
+      - "Hematuria, hypertension, bilateral flank masses with many renal and liver cysts and a father who died of a ruptured berry aneurysm are **autosomal dominant polycystic kidney disease**. First Aid's chromosome table places **PKD1 on chromosome 16** (with α-globin genes and TSC2) and **PKD2 on chromosome 4** (p62)."
+      - table:
+          columns: ["Chromosome", "Selected examples (p62)"]
+          rows:
+            - ["3", "von Hippel-Lindau disease, renal cell carcinoma"]
+            - ["4", "ADPKD (PKD2), achondroplasia, Huntington disease"]
+            - ["6", "Hemochromatosis (HFE)"]
+            - ["9", "Friedreich ataxia, tuberous sclerosis (TSC1)"]
+            - ["**16**", "**ADPKD (PKD1)**, α-globin genes, tuberous sclerosis (TSC2)"]
+    objective: "ADPKD is caused by PKD1 on chromosome 16 (most cases) or PKD2 on chromosome 4."
     src: { page: 62, quote: "16 ADPKD (PKD1), α-globin gene defects (eg, α-thalassemia), tuberous sclerosis (TSC2)" }
     status: unverified
   # ---------- p62: Robertsonian translocation ----------
@@ -1388,11 +1520,15 @@ items:
       - She has trisomy 21 with incomplete penetrance of the Down phenotype
     answer: 1
     why:
-      - "Her karyotype shows a translocation, not two cell lines."
+      - "Mosaicism means two cell lines in one person; her karyotype shows one fused chromosome in her cells, not a trisomic line."
       - "Right. In a Robertsonian translocation the short arms lost carry no significant genes, so a balanced carrier is normal but can make unbalanced gametes (miscarriage, Down syndrome)."
-      - "UPD is two copies from one parent, not a fused chromosome."
+      - "Uniparental disomy is two copies of a chromosome from one parent; it doesn't fuse 14 and 21 into one chromosome."
       - "Imprinting isn't the reason; the short arms carry little essential material."
       - "Penetrance doesn't apply; she has no extra chromosome 21 material."
+    explanation:
+      - "A **Robertsonian translocation** occurs when the **long arms of 2 acrocentric chromosomes** (most often among 13, 14, 15, 21 and 22) **fuse at the centromere and the 2 short arms are lost** (p62). Those short arms carry no significant genes, so her karyotype of 45 chromosomes is **balanced**: no gain or loss of significant genetic material, and a normal phenotype (p62)."
+      - "Her gametes, though, can be **unbalanced**, with missing or extra chromosome 21 or 14 material, giving **miscarriage** or a child with **Down syndrome** (p62). About 4% of Down syndrome is from an unbalanced Robertsonian translocation, most typically between 14 and 21 (p61)."
+    objective: "A balanced Robertsonian translocation carrier is healthy (the lost short arms hold no key genes) but can make unbalanced gametes, causing miscarriage or translocation Down syndrome."
     src: { page: 62, quote: "Unbalanced translocations (missing or extra genes) can result in miscarriage, stillbirth, and chromosomal imbalance (eg, Down syndrome, Patau syndrome)." }
     status: unverified
   # ---------- p62: cri-du-chat ----------
@@ -1420,9 +1556,13 @@ items:
     why:
       - "Trisomy 21 has flat facies, a single palmar crease and AVSD, not a cat-like cry."
       - "Right. Cri-du-chat: deletion of the short arm of chromosome 5 → microcephaly, high-pitched cry, epicanthal folds, VSD (I cry when I am Very SaD)."
-      - "Turner syndrome is 45,X."
-      - "Trisomy 18 shows clenched fists and rocker-bottom feet."
-      - "22q11 deletion is DiGeorge syndrome."
+      - "45,X is Turner syndrome: short stature, webbed neck and coarctation, not a cat-like cry."
+      - "Trisomy 18 shows clenched fists with overlapping fingers and rocker-bottom feet, not a mewing cry."
+      - "A 22q11 deletion is DiGeorge syndrome (absent thymus, hypocalcemia, conotruncal defects), not a high-pitched cry."
+    explanation:
+      - "A constant **high-pitched, mewing cry** with microcephaly, epicanthal folds and a **VSD** is **cri-du-chat syndrome** (\"cry of the cat\"): a congenital **deletion on the short arm of chromosome 5** (46,5p−) (p62)."
+      - "First Aid's mnemonic: **I cry when I am Very SaD**: VSD (p62). Moderate to severe intellectual disability follows."
+    objective: "Cri-du-chat syndrome (46,5p−) gives a high-pitched mewing cry, microcephaly, epicanthal folds and a VSD."
     src: { page: 62, quote: "Findings: microcephaly, moderate to severe intellectual disability, high-pitched crying, epicanthal folds, cardiac abnormalities (VSD). I cry when I am Very SaD." }
     status: unverified
     tags: [high-yield]

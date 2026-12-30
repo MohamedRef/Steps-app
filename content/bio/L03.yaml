@@ -145,6 +145,17 @@ items:
       - "CBS deficiency (homocystinuria) gives downward lens dislocation, thrombosis and ↓ intellect, recessive."
       - "Unopposed elastase damages lungs (COPD) in α1-antitrypsin deficiency."
       - "Lysyl oxidase is copper dependent and fails in Menkes disease."
+    explanation:
+      - "A very tall young athlete with long fingers, a sunken chest, **upward-displaced lenses**, sudden tearing chest pain to the back and a father who died suddenly has **Marfan syndrome** with an aortic dissection. It is autosomal dominant: an **FBN1 mutation on chromosome 15** gives defective **fibrillin-1**, a glycoprotein that forms a sheath around elastin and sequesters TGF-β (p50)."
+      - "Cystic medial necrosis weakens the aorta, and **aortic root aneurysm rupture or dissection is the most common cause of death** (p50)."
+      - table:
+          columns: ["Feature", "Marfan syndrome", "Homocystinuria"]
+          rows:
+            - ["Inheritance", "**Autosomal dominant**", "Autosomal recessive"]
+            - ["Intellect", "Normal", "Decreased"]
+            - ["Vascular", "**Aortic root dilatation**", "Thrombosis"]
+            - ["Lens dislocation", "**Upward/temporal** (Marfan fans out)", "Downward/nasal"]
+    objective: "Marfan syndrome (FBN1, fibrillin-1, chromosome 15) gives tall stature, upward lens dislocation and aortic root dissection, its most common cause of death."
     src: { page: 50, quote: "FBN1 gene mutation on chromosome 15 (fifteen) results in defective fibrillin-1, a glycoprotein that forms a sheath around elastin and sequesters TGF-β." }
     status: unverified
     tags: [high-yield]
@@ -167,8 +178,18 @@ items:
       - "FBN1 (Marfan) is dominant, with normal intellect, aortic dilatation and upward lens dislocation."
       - "Right. Homocystinuria (cystathionine-β-synthase deficiency, autosomal recessive): Marfan-like body, ↓ intellect, thrombosis, downward/nasal lens dislocation, fair complexion."
       - "α1-antitrypsin deficiency causes COPD from unopposed elastase."
-      - "Type III procollagen defects cause vascular Ehlers-Danlos."
-      - "VLCFA rise in peroxisomal disorders."
+      - "Absent type III procollagen is vascular Ehlers-Danlos: thin skin and ruptured vessels, without lens dislocation or Marfan habitus."
+      - "High VLCFA point to peroxisomal disease such as adrenoleukodystrophy, not a Marfan-like build with lens dislocation."
+    explanation:
+      - "A Marfan-like body (tall, long fingers, scoliosis) does not always mean Marfan. Here the clues point the other way: **learning difficulty**, **fair skin**, a **venous thrombosis** at 14, **downward/nasal lens dislocation** and consanguineous, unaffected parents (recessive). That is **homocystinuria**, most commonly from **cystathionine-β-synthase deficiency**, which leads to **homocysteine buildup** (p50)."
+      - table:
+          columns: ["Feature", "Marfan syndrome", "**Homocystinuria**"]
+          rows:
+            - ["Inheritance", "Autosomal dominant", "**Autosomal recessive**"]
+            - ["Intellect", "Normal", "**Decreased**"]
+            - ["Vascular", "Aortic root dilatation", "**Thrombosis**"]
+            - ["Lens dislocation", "Upward/temporal", "**Downward/nasal**"]
+    objective: "Homocystinuria (cystathionine-β-synthase deficiency, high homocysteine) mimics Marfan but is recessive, with ↓ intellect, thrombosis, fair skin and downward lens dislocation."
     src: { page: 50, quote: "LENS DISLOCATION Upward/temporal (Marfan fans out) Downward/nasal" }
     status: unverified
     tags: [high-yield]
@@ -211,11 +232,15 @@ items:
       - Karyotyping
     answer: 2
     why:
-      - "ELISA detects antibodies, which may be the mother's IgG."
-      - "Western blot also detects antibodies, with the same problem."
+      - "ELISA detects anti-HIV antibodies, but at 6 weeks they may be the mother's IgG, so a positive result proves nothing."
+      - "Western blot also detects antibodies, so it can't tell the infant's own antibodies from transferred maternal IgG."
       - "Right. PCR amplifies the virus's own nucleic acid; neonatal HIV is the book's example of PCR as a diagnostic tool."
       - "A CD4+ count follows HIV but doesn't diagnose infection in an infant."
-      - "Karyotyping finds chromosomal imbalances."
+      - "Karyotyping finds chromosomal imbalances such as trisomies; it can't detect a viral infection."
+    explanation:
+      - "Maternal IgG crosses the placenta and stays in the infant's blood for many months, so **any antibody test (ELISA, Western blot) is positive in every baby of an HIV-positive mother**, infected or not. The question is whether the **virus itself** is present."
+      - "**PCR** amplifies a chosen fragment of DNA (here, viral nucleic acid) and is useful as a diagnostic tool; **neonatal HIV** is First Aid's example, with herpes encephalitis (p50)."
+    objective: "Infants of HIV-positive mothers carry maternal anti-HIV IgG, so infection is diagnosed by PCR for viral nucleic acid, not antibody tests."
     src: { page: 50, quote: "Useful as a diagnostic tool (eg, neonatal HIV, herpes encephalitis)." }
     status: unverified
   # ---------- p51: CRISPR/Cas9 ----------
@@ -265,8 +290,17 @@ items:
       - "NHEJ joins the cut ends without a template and gives a frameshift knock-out."
       - "Right. A donor template with HDR gives an edited sequence (knock-in), replacing the disease allele."
       - "Mismatch repair fixes replication errors in the new strand, not Cas9 cuts."
-      - "NER removes bulky lesions like pyrimidine dimers."
-      - "BER removes single damaged bases."
+      - "Nucleotide excision repair removes bulky lesions such as UV pyrimidine dimers; it doesn't use a donor template to fix a Cas9 cut."
+      - "Base excision repair replaces a single damaged base; it doesn't repair a double-strand cut or copy in a donor sequence."
+    explanation:
+      - "**CRISPR/Cas9**: a **guide RNA** complementary to the target DNA brings the **Cas9 endonuclease**, which cuts at that site (p51). What happens next depends on how the cell repairs the cut:"
+      - table:
+          columns: ["Repair of the Cas9 cut", "Template", "Result"]
+          rows:
+            - ["Nonhomologous end joining", "None", "Frameshift/inactivation (**knock-out**)"]
+            - ["**Homology-directed repair**", "**Donor DNA**", "Edited sequence (**knock-in**)"]
+      - "To replace the sickle allele with the normal sequence, the cell must copy the **donor template through HDR**; First Aid lists replacing disease alleles such as in sickle cell disease among CRISPR's applications (p51)."
+    objective: "Cas9 cuts repaired by homology-directed repair from a donor template give a knock-in (corrected sequence); NHEJ gives a knock-out."
     src: { page: 51, quote: "Frameshift/inactivation (”knock-out”) Edited sequence (”knock-in”) NHEJ Donor DNA + HDR" }
     status: unverified
   # ---------- p51: blotting procedures ----------
@@ -325,11 +359,15 @@ items:
       - ELISA
     answer: 1
     why:
-      - "Northern blot runs RNA, not cut DNA."
+      - "A Northern blot separates RNA, not restriction-cut DNA, so it can't size the FMR1 repeat in the gene."
       - "Right. Southern blot (DNA) sizes specific sequences, such as the number of CGG repeats in FMR1 for fragile X."
-      - "Western blot detects proteins with antibodies."
+      - "A Western blot detects proteins with antibodies; the stem hybridized a DNA probe to cut DNA."
       - "Southwestern blot probes protein with dsDNA to find DNA-binding proteins."
-      - "ELISA detects antigens or antibodies."
+      - "ELISA detects an antigen or antibody with an enzyme-linked antibody; no DNA is cut or run on a gel."
+    explanation:
+      - "Cut DNA, run on a gel, transferred to a membrane and hybridized with a labeled DNA probe is a **Southern blot** (SNoW DRoP: Southern = DNA, Northern = RNA, Western = protein) (p51)."
+      - "It is **useful to identify the size of specific sequences**, and First Aid's example is the **number of CGG repeats in FMR1** to diagnose **fragile X syndrome** (p51): the expanded repeat makes the band much larger than normal. The boy's developmental delay, long face and large ears fit fragile X."
+    objective: "A Southern blot sizes DNA sequences with a labeled probe, eg, the CGG repeat length in FMR1 for fragile X."
     src: { page: 51, quote: "Useful to identify size of specific sequences (eg, determination of heterozygosity [as seen in image], # of CGG repeats in FMR1 to diagnose fragile X syndrome)." }
     status: unverified
   - id: bio.L03.022
@@ -351,9 +389,19 @@ items:
     why:
       - "A Southern blot sizes DNA, which wouldn't show a processing error."
       - "Right. Northern blot runs RNA and shows mRNA level and size; it detects splicing errors."
-      - "Western blot would show the protein, not the transcript."
-      - "Southwestern blot finds DNA-binding proteins."
-      - "Karyotyping shows whole chromosomes."
+      - "A Western blot would show low or short dystrophin protein, but the physician wants the size of the mRNA itself."
+      - "A Southwestern blot uses labeled DNA to find DNA-binding proteins such as transcription factors; it doesn't size mRNA."
+      - "Karyotyping shows whole chromosomes and large changes; it can't measure the length of one transcript."
+    explanation:
+      - "The physician wants to know whether the **mRNA** is shorter than normal, ie, to measure a transcript's **size**. A **Northern blot** runs RNA on a gel and probes it with labeled DNA; it is useful for studying **mRNA levels and size**, which reflect gene expression, and it **detects splicing errors** (p51)."
+      - table:
+          columns: ["Blot", "Sample", "Probe", "Answers"]
+          rows:
+            - ["Southern", "DNA", "DNA", "Size of a DNA sequence"]
+            - ["**Northern**", "**RNA**", "DNA", "**mRNA level and size; splicing errors**"]
+            - ["Western", "Protein", "Antibody", "Which protein is present"]
+            - ["Southwestern", "Protein", "DNA", "DNA-binding proteins"]
+    objective: "A Northern blot (RNA) shows mRNA level and size, so it detects splicing errors such as a skipped exon."
     src: { page: 51, quote: "Useful for studying mRNA levels and size, which are reflective of gene expression. Detects splicing errors." }
     status: unverified
   # ---------- p52: flow cytometry ----------
@@ -427,9 +475,13 @@ items:
     why:
       - "ELISA detects antigen or antibody in a sample (eg, HIV screening), not the number of a cell type."
       - "Right. Immune recovery in HIV is judged by the CD4+ cell count, which flow cytometry measures by reading antibody-tagged cells one at a time."
-      - "Western blot identifies a protein in a lysate."
-      - "Microarrays compare gene transcription between RNA samples."
+      - "A Western blot identifies a protein in a lysate by size and antibody; it can't count living CD4+ cells."
+      - "Microarrays compare gene transcription between two RNA samples; they don't count a cell population."
       - "PCR measures viral nucleic acid (viral load), not his immune cells."
+    explanation:
+      - "Recovery of the immune system in HIV is judged by the **CD4+ cell count**, which tells when Pneumocystis prophylaxis can stop. **Flow cytometry** tags cells with fluorescent antibodies against surface or intracellular proteins and reads them **one cell at a time** with a laser, measuring size, granularity and protein expression (p52)."
+      - "First Aid names it for hematologic disorders (leukemia, paroxysmal nocturnal hemoglobinuria, fetal RBCs in maternal blood) and immunodeficiencies, including the **CD4+ count in HIV** (p52)."
+    objective: "Flow cytometry counts cells by their surface proteins, eg, the CD4+ count that tracks immune recovery in HIV."
     src: { page: 52, quote: "Commonly used in workup of hematologic abnormalities (eg, leukemia, paroxysmal nocturnal hemoglobinuria, fetal RBCs in pregnant person’s blood) and immunodeficiencies (eg, CD4+ cell count in HIV)." }
     status: unverified
   # ---------- p52: microarrays ----------
@@ -475,11 +527,15 @@ items:
       - Flow cytometry
     answer: 1
     why:
-      - "A Northern blot looks at one transcript at a time."
+      - "A Northern blot measures one transcript at a time; it can't compare thousands of genes on one chip."
       - "Right. Microarrays compare relative transcription of genes in two RNA samples."
-      - "Spectral karyotyping paints whole chromosomes."
-      - "A Southern blot sizes DNA sequences."
-      - "Flow cytometry reads proteins on single cells."
+      - "Spectral karyotyping paints whole chromosomes to find aneuploidy and translocations, not which genes are transcribed."
+      - "A Southern blot sizes specific DNA sequences; it measures genes, not their transcription."
+      - "Flow cytometry reads surface proteins on single cells; it doesn't measure the transcription of thousands of genes."
+    explanation:
+      - "Two RNA samples (tumor and normal tissue), each labeled with a different dye and hybridized together to **one chip of thousands of known DNA probes**, is a **microarray**. It is used to **compare the relative transcription of genes in two RNA samples** (p52): spots brighter in one color show genes switched on in the tumor, the other color genes switched off."
+      - "When DNA is used instead, microarrays can detect single nucleotide polymorphisms and copy number variants (p52)."
+    objective: "Microarrays compare the relative transcription of thousands of genes between two RNA samples, such as a tumor and normal tissue."
     src: { page: 52, quote: "Used to compare the relative transcription of genes in two RNA samples." }
     status: unverified
   # ---------- p52: ELISA ----------
@@ -524,9 +580,13 @@ items:
     why:
       - "Direct ELISA detects antigen with a labeled primary antibody; here the wells already hold the antigen."
       - "Right. Indirect ELISA detects the patient's antibody with a labeled secondary antibody; it is often used to screen for HIV."
-      - "Nucleic acid is detected by PCR."
-      - "Cell counts come from flow cytometry."
-      - "Separating proteins by size is Western blot."
+      - "HIV RNA is detected by PCR (viral load), not by antibodies binding antigen-coated wells."
+      - "CD4+ counts come from flow cytometry of her cells; this test used her serum against HIV antigens."
+      - "Separating proteins by size before probing is a Western blot; here nothing is run on a gel."
+    explanation:
+      - "**ELISA** uses an antibody linked to an enzyme; added substrate gives a colored signal. In **direct ELISA** a labeled antibody detects an **antigen** in the sample; in **indirect ELISA** the **antigen is fixed to the well**, the patient's **antibody** binds it, and a labeled anti-human antibody detects it (p52)."
+      - "Her serum bound HIV antigens and was recognized by enzyme-linked anti-human IgG, so the color shows **anti-HIV antibodies**. ELISA is sensitive and specific, though less specific than Western blot, and is **often used to screen for HIV** (p52)."
+    objective: "Indirect ELISA puts antigen in the well to detect a patient's antibody (eg, HIV screening); direct ELISA detects antigen."
     src: { page: 52, quote: "Immunologic test used to detect the presence of either a specific antigen (in direct ELISA) or antibody (in indirect ELISA) in a patient’s blood sample." }
     status: unverified
   # ---------- p53: karyotyping, spectral karyotyping, FISH ----------
@@ -594,8 +654,12 @@ items:
       - "CDK inhibition stops cells at G1, before chromosomes condense."
       - "Right. Colchicine disrupts mitotic spindle assembly and arrests cells at metaphase, when chromosomes are condensed for Giemsa staining."
       - "Blocking ribonucleotide reductase is hydroxyurea and stops DNA synthesis, with uncondensed chromatin."
-      - "The book's method arrests at metaphase, before anaphase."
-      - "Cells in G0 don't show condensed chromosomes."
+      - "Cohesin cleavage starts anaphase; colchicine acts earlier, on spindle assembly, so cells halt at metaphase."
+      - "Cells in G0 have uncondensed chromatin, so they can't be counted; karyotyping needs cells caught in mitosis."
+    explanation:
+      - "For **karyotyping**, **colchicine** is added to cultured cells to **disrupt the assembly of mitotic spindles**, which **arrests cells at metaphase**. The chromosomes are then most condensed and are stained with **Giemsa**, ordered and numbered by size, arm-length ratio and banding (p53)."
+      - "It can be done on blood, bone marrow, amniotic fluid or placental tissue and diagnoses chromosomal imbalances such as autosomal trisomies (p53), the reason for testing a 39-year-old's pregnancy."
+    objective: "In karyotyping, colchicine disrupts spindle assembly and arrests cells at metaphase, when chromosomes are condensed for Giemsa staining."
     src: { page: 53, quote: "Colchicine is added to cultured cells to disrupt the assembly of mitotic spindles and arrest cells at metaphase of mitosis." }
     status: unverified
   # ---------- p53: molecular cloning ----------
@@ -620,10 +684,13 @@ items:
       - ELISA
     answer: 1
     why:
-      - "PCR amplifies DNA in a tube; it doesn't make protein."
+      - "PCR amplifies a DNA fragment in a tube; it makes copies of DNA, not a working human protein in bacteria."
       - "Right. Molecular cloning makes recombinant DNA in a bacterial or eukaryotic host to produce human proteins such as insulin and growth hormone."
-      - "Southwestern blot detects DNA-binding proteins."
-      - "Spectral karyotyping paints chromosomes."
-      - "ELISA detects antigens or antibodies."
+      - "A Southwestern blot finds DNA-binding proteins; it is a detection method, not a way to produce insulin."
+      - "Spectral karyotyping paints chromosomes to find aneuploidy and translocations; it produces nothing."
+      - "ELISA detects antigens or antibodies in a sample; it can't make a protein."
+    explanation:
+      - "**Molecular cloning** is the production of a **recombinant DNA** molecule in a bacterial or eukaryotic host cell. The human gene is placed in a vector such as a plasmid, the host copies it and makes the protein. First Aid's examples are the **production of human proteins by bacteria**, such as **insulin** and human growth hormone (p53)."
+    objective: "Molecular cloning puts a human gene into a host such as E coli to produce human proteins like insulin and growth hormone."
     src: { page: 53, quote: "Useful for production of human proteins by bacteria (eg, human growth hormone, insulin)." }
     status: unverified

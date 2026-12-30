@@ -20,7 +20,7 @@ Study reminders on the Mac come from UNUserNotificationCenter and only work from
 
 `scripts/android-check-apk.sh <apk>` fails if the Kotlin classes or their permissions are missing from an APK; CI runs it on every change to `android/`. When you add a Kotlin class that Rust looks up by name, add it to `CLASSES` in that script. `adb logcat` shows Kotlin errors on the device.
 
-The Mac build (clippy, tests and `dx bundle`) runs in `.github/workflows/mac.yml` nightly (with a second try in the afternoon, on `macos-26`, only when no Mac run passed that day) and by hand (Actions › Mac › Run workflow; pick `macos-26` when `macos-15` gets no runner), never on pull requests or merges: hosted Mac runners are slow and sometimes unavailable for most of an hour. No PR waits for it. Running `just check` plus `just bundle-mac` on the Mac checks the same things.
+The Mac build (clippy, tests and `dx bundle`) runs in `.github/workflows/mac.yml` by hand only (the nightly is off since 2026-12-30) (Actions › Mac › Run workflow; pick `macos-26` when `macos-15` gets no runner), never on pull requests or merges: hosted Mac runners are slow and sometimes unavailable for most of an hour. No PR waits for it. Running `just check` plus `just bundle-mac` on the Mac checks the same things.
 
 Release builds (`just apk`, `just install-android`, `just bundle-mac`), their one-time keys, the CI preview APK and updates over the air are described in [RELEASE.md](RELEASE.md). The permanent signing keys are made once on the Mac with `just release-keys` and backed up with `just release-keys-backup` (RELEASE.md §2).
 
@@ -52,7 +52,7 @@ My VQ question bank comes sealed in the content ([VQ.md](VQ.md)). To open it on 
 
 ## Counts
 - The content numbers in `README.md` ("What is inside") and `docs/HANDBOOK.md` §12 are generated: `just counts` (`steps-tools counts --write`) rewrites the text between `<!-- counts -->` and `<!-- /counts -->` from `content/`. Never edit them by hand. `steps-tools counts` prints them exactly.
-- They are rounded ("about"), so a content PR leaves them alone and stays inside its course folders. The Nightly checks run `steps-tools counts --check`, which fails and opens "Nightly: README and handbook counts out of date" once any number is more than 5% away; then run `just counts` in a small PR of its own.
+- They are rounded ("about"), so a content PR leaves them alone and stays inside its course folders. The Nightly checks (by hand) run `steps-tools counts --check`, which fails and opens "Nightly: README and handbook counts out of date" once any number is more than 5% away; then run `just counts` in a small PR of its own.
 
 ## UWorld QIDs and B&B videos per lecture
 Each lecture lists its Boards and Beyond videos with their UWorld question IDs to paste into a custom test. `scripts/qbank-sync.sh` refreshes them from the public doc in one command, and a weekly GitHub workflow opens a PR when they change (close and reopen it to run CI). Details in [QBANK.md](QBANK.md).

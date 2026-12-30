@@ -70,11 +70,22 @@ items:
       - Deletion of the γ-globin gene
     answer: 1
     why:
-      - "Glutamic acid → valine (neutral) is HbS, the other band."
+      - "Glutamic acid → valine makes HbS, the other band here; valine is neutral, so HbS runs faster than HbC."
       - "Right. HbC has glutamic acid replaced by lysine (positive), so it is the most positive and stays closest to the cathode; with HbS this is Hb SC disease."
-      - "This is the reverse of the HbS mutation."
+      - "Valine → glutamic acid is the reverse of the HbS mutation and would add negative charge, speeding migration."
       - "This reverses the HbC mutation and would make the chain more negative."
-      - "The γ chain belongs to HbF, which would run between HbA and HbS."
+      - "γ chains make HbF, which runs between HbA and HbS, not slower than HbS."
+    explanation:
+      - "In electrophoresis hemoglobin moves from the cathode (⊖) toward the **anode (⊕)**, so the more **negative** the molecule, the farther it goes. HbS and HbC replace a negative **glutamic acid** with **valine (neutral)** and **lysine (positive)**, respectively, so they carry more positive charge than HbA. HbA runs farthest, then HbF, then HbS, and **HbC stays closest to the cathode** (p416)."
+      - "Bands at HbS and HbC with no HbA is **Hb SC disease**. The book's mnemonic: **A Fat Santa Claus can't go far** (p416)."
+      - table:
+          columns: ["Hemoglobin", "β-chain change", "Migration toward anode"]
+          rows:
+            - ["HbA", "None", "Farthest"]
+            - ["HbF", "γ chains replace β", "Second"]
+            - ["HbS", "Glutamic acid → valine", "Third"]
+            - ["**HbC**", "**Glutamic acid → lysine**", "**Least (nearest cathode)**"]
+    objective: "HbC (glutamic acid → lysine) is the most positive hemoglobin and runs least toward the anode: A > F > S > C."
     src: { page: 416, quote: "replace glutamic acid with valine (neutral) and lysine , respectively" }
     status: unverified
   # ---------- p416: antiglobulin test ----------
@@ -114,9 +125,18 @@ items:
     why:
       - "The indirect test looks for free anti-RBC antibodies in serum, for pretransfusion testing."
       - "Right. The direct test adds Coombs reagent to the patient's own RBCs; agglutination means the cells are coated with anti-RBC Abs, which diagnoses AIHA."
-      - "Electrophoresis separates hemoglobin variants, not antibodies."
+      - "Electrophoresis separates hemoglobin variants by charge; it cannot show antibody on the red cell surface."
       - "Osmotic fragility is raised by spherocytes of any cause; it does not show antibody."
-      - "The ristocetin assay tests vWF-GpIb binding of platelets."
+      - "The ristocetin assay tests vWF-GpIb binding of platelets, not antibody on red cells."
+    explanation:
+      - "Hemolysis (high LDH, low haptoglobin, reticulocytosis) with **spherocytes** in a patient with **lupus** suggests **autoimmune hemolytic anemia (AIHA)**. To prove the red cells are antibody-coated, add Coombs reagent to the **patient's own RBCs**: the **direct antiglobulin test**. Agglutination means the cells are **directly coated with anti-RBC antibodies**, and it is used for AIHA diagnosis (p416)."
+      - table:
+          columns: ["Test", "What is mixed", "Use"]
+          rows:
+            - ["**Direct**", "**Patient's RBCs** + Coombs reagent", "**AIHA diagnosis**"]
+            - ["Indirect", "Normal RBCs + **patient's serum**, then Coombs reagent", "Pretransfusion testing"]
+      - "Osmotic fragility is raised by spherocytes of any cause, so it cannot separate AIHA from hereditary spherocytosis."
+    objective: "The direct antiglobulin (Coombs) test detects antibody already coating the patient's red cells and diagnoses AIHA."
     src: { page: 416, quote: "RBCs agglutinate if RBCs are (directly) coated with anti-RBC Abs. Used for AIHA diagnosis." }
     status: unverified
   - id: heme.L03.009
@@ -134,11 +154,15 @@ items:
       - She lacks complement C1-inhibitor
     answer: 1
     why:
-      - "That is what a positive direct test shows; here her serum, not her cells, was tested."
+      - "Antibody on her own red cells is what a positive direct test shows; here her serum, not her cells, was tested."
       - "Right. This is the indirect antiglobulin test: normal RBCs added to the patient's serum agglutinate with Coombs reagent if the serum has anti-RBC Abs (eg, from sensitization in pregnancy). It is used for pretransfusion testing."
-      - "Spherocytosis is not detected by antibody testing."
-      - "Platelet adhesion is tested with ristocetin."
-      - "C1-inhibitor deficiency causes hereditary angioedema and is unrelated."
+      - "Hereditary spherocytosis is a membrane defect found by smear and osmotic fragility, not by mixing serum with reagent cells."
+      - "Platelet adhesion defects are tested with ristocetin aggregation, not with red cells and Coombs reagent."
+      - "C1-inhibitor deficiency causes hereditary angioedema; it is not detected by an antiglobulin test."
+    explanation:
+      - "Mixing **normal (reagent) RBCs with the patient's serum**, then adding Coombs reagent, is the **indirect antiglobulin test**. Agglutination means her **serum has anti-RBC antibodies**, and the test is used for **pretransfusion testing** (p416)."
+      - "Her three pregnancies are the likely source: exposure to fetal red cells can sensitize a mother against red cell antigens she lacks (p411)."
+    objective: "The indirect antiglobulin test mixes the patient's serum with normal RBCs to find free anti-RBC antibodies before transfusion."
     src: { page: 416, quote: "Indirect (not direct) antiglobulin test—normal RBCs added to patient’s serum. If serum has anti- RBC Abs, RBCs agglutinate when Coombs reagent is added. Used for pretransfusion testing." }
     status: unverified
   # ---------- p417: platelet plug formation ----------
@@ -219,6 +243,15 @@ items:
       - "P2Y12 is the target of clopidogrel; the ristocetin assay tests vWF-GpIb binding."
       - "A GpIIb/IIIa deficiency is Glanzmann thrombasthenia, in which ristocetin agglutination is normal."
       - "Cyclooxygenase is inhibited by aspirin; it doesn't explain a failed ristocetin assay."
+    explanation:
+      - "**Ristocetin activates vWF to bind GpIb**, so failure of aggregation with ristocetin means the vWF-GpIb link is broken. That happens in **von Willebrand disease and Bernard-Soulier syndrome** (p417). With **normal vWF levels and activity**, the defect must be on the platelet side: **GpIb deficiency (Bernard-Soulier)**, which blocks platelet **adhesion** to vWF at the injury site (p417). Large platelets fit Bernard-Soulier."
+      - table:
+          columns: ["Defect", "Missing", "Ristocetin aggregation"]
+          rows:
+            - ["von Willebrand disease", "vWF", "Fails"]
+            - ["**Bernard-Soulier syndrome**", "**GpIb**", "**Fails**"]
+            - ["Glanzmann thrombasthenia", "GpIIb/IIIa", "Normal"]
+    objective: "Failed ristocetin aggregation with normal vWF means GpIb deficiency (Bernard-Soulier): platelets cannot adhere to vWF."
     src: { page: 417, quote: "Failure of aggregation with ristocetin assay occurs in von Willebrand disease and Bernard-Soulier syndrome." }
     status: unverified
   - id: heme.L03.050
@@ -291,6 +324,10 @@ items:
       - "Right. Without GpIIb/IIIa (Glanzmann thrombasthenia) fibrinogen cannot link platelets, so no agonist causes aggregation, while vWF-GpIb binding with ristocetin is intact."
       - "Cyclooxygenase loss (as with aspirin) would not block aggregation to every agonist."
       - "Factor VIII deficiency is hemophilia A, a coagulation (secondary hemostasis) defect with joint bleeds."
+    explanation:
+      - "ADP, collagen and thrombin all activate platelets, but the **final common step** of aggregation is **fibrinogen binding GpIIb/IIIa** to link platelets (p417). Without GpIIb/IIIa no agonist can cause aggregation: **Glanzmann thrombasthenia** (p417)."
+      - "Ristocetin tests a different step, vWF binding **GpIb** (adhesion), which is intact, so ristocetin agglutination is normal. Normal platelet count and size also argue against Bernard-Soulier (failed ristocetin, large platelets)."
+    objective: "Glanzmann thrombasthenia (GpIIb/IIIa deficiency): no aggregation with any agonist, but normal ristocetin agglutination."
     src: { page: 417, quote: "Deficiency: Glanzmann thrombasthenia" }
     status: unverified
   # ---------- p418: coagulation and kinin pathways ----------
@@ -456,6 +493,16 @@ items:
       - "Hemophilia C (factor XI) is autosomal recessive and would not follow a maternal-uncle pattern."
       - "Factor XIII deficiency does not prolong the PT or PTT (the PTT reflects all factors except VII and XIII)."
       - "von Willebrand disease causes mucosal bleeding and an abnormal platelet function test, not mainly joint bleeds."
+    explanation:
+      - "A boy with **joint bleeding (hemarthrosis)** and an affected **maternal uncle** fits an **X-linked recessive** factor deficiency. A **prolonged PTT with a normal PT** places it in the **intrinsic pathway** (PTT reflects all factors except VII and XIII) (p418). Correction with normal plasma confirms a deficiency rather than an inhibitor."
+      - table:
+          columns: ["Hemophilia", "Factor", "Inheritance"]
+          rows:
+            - ["**A**", "**VIII**", "**XR**"]
+            - ["B", "IX", "XR"]
+            - ["C", "XI", "AR"]
+      - "Factor IX activity is normal, so hemophilia B is excluded, leaving **factor VIII deficiency (hemophilia A)** (p418)."
+    objective: "Hemarthrosis, a maternal-uncle pattern and an isolated prolonged PTT with normal factor IX mean hemophilia A (factor VIII, XR)."
     src: { page: 418, quote: "Hemophilia A: deficiency of factor VIII (XR)" }
     status: unverified
   - id: heme.L03.030
@@ -475,9 +522,13 @@ items:
     why:
       - "Histamine angioedema comes with urticaria and itching and is not caused by ACE inhibitors."
       - "Right. ACE inactivates bradykinin; blocking ACE lets bradykinin build up, causing vasodilation and ↑ permeability (angioedema)."
-      - "TXA2 is a platelet pro-aggregation factor."
-      - "LTB4 is a neutrophil chemotactic agent."
+      - "TXA2 is a platelet pro-aggregation factor that narrows vessels; it does not cause angioedema with ACE inhibitors."
+      - "LTB4 is a neutrophil chemotactic agent; ACE inhibitors do not make it accumulate."
       - "Plasmin breaks down fibrin; it is not the mediator of ACE inhibitor angioedema."
+    explanation:
+      - "In the kinin cascade, **kallikrein** cleaves HMWK to make **bradykinin**, which causes **↑ vasodilation, ↑ permeability and ↑ pain**, and **ACE inactivates bradykinin** (p418). An ACE inhibitor such as lisinopril blocks that breakdown, bradykinin accumulates, and fluid leaks into the lips and tongue: **angioedema without urticaria or itching**, since histamine is not involved."
+      - "The same bradykinin pathway explains hereditary angioedema in C1-inhibitor deficiency (p418)."
+    objective: "ACE inactivates bradykinin, so ACE inhibitors let bradykinin accumulate and cause angioedema without urticaria."
     src: { page: 418, quote: "Note: Kallikrein activates bradykinin ACE inactivates bradykinin" }
     status: unverified
   - id: heme.L03.067
@@ -594,9 +645,19 @@ items:
     why:
       - "Vitamin K reverses warfarin, but the effect is delayed because the liver must make new factors."
       - "Right. FFP or PCC replaces the missing factors and reverses warfarin immediately; vitamin K is given with it in severe bleeding so the effect lasts."
-      - "Protamine reverses heparin, not warfarin."
+      - "Protamine is a positive peptide that binds negative heparin; it does nothing to warfarin's missing factors."
       - "Tranexamic acid is an antifibrinolytic; it does not replace the vitamin K-dependent factors."
       - "Desmopressin releases vWF and factor VIII, which warfarin does not lower."
+    explanation:
+      - "Warfarin **inhibits vitamin K epoxide reductase**, so the liver makes uncarboxylated factors II, VII, IX and X (p419). **Vitamin K** restarts production, but the effect is **delayed** because new factors must be made. **FFP or PCC** supplies the factors directly and **reverses warfarin immediately**, and vitamin K is given with it in **severe bleeding** (p419)."
+      - table:
+          columns: ["Agent", "Reverses", "Speed"]
+          rows:
+            - ["Vitamin K", "Warfarin", "Slow (new synthesis)"]
+            - ["**FFP or PCC**", "**Warfarin**", "**Immediate**"]
+            - ["Protamine sulfate", "Heparin", "Rapid"]
+      - "An intracranial hemorrhage with an INR of 6.2 needs the immediate option, with IV vitamin K so the correction lasts after the infused factors are used up."
+    objective: "For life-threatening warfarin bleeding, give PCC or FFP for immediate reversal plus vitamin K for a lasting effect."
     src: { page: 419, quote: "FFP or PCC administration reverses action of warfarin immediately and can be given with vitamin K in cases of severe bleeding." }
     status: unverified
   - id: heme.L03.040
@@ -615,11 +676,15 @@ items:
       - Deficiency of antithrombin
     answer: 1
     why:
-      - "Hemophilia A prolongs only the PTT."
+      - "Hemophilia A prolongs only the PTT, but this baby has both PT and PTT prolonged."
       - "Right. Neonates lack the gut bacteria that make vitamin K, so factors II, VII, IX and X are not carboxylated; early vitamin K prevents this, and he received none."
-      - "Factor V Leiden causes clotting, not bleeding."
+      - "Factor V Leiden resists activated protein C and causes thrombosis, not neonatal bleeding."
       - "Antiplatelet antibodies would lower the platelet count and not prolong the PT and PTT."
-      - "Antithrombin deficiency causes thrombosis."
+      - "Antithrombin deficiency removes a brake on clotting and causes thrombosis, not bleeding with a long PT."
+    explanation:
+      - "**Neonates lack enteric bacteria, which produce vitamin K**, and early vitamin K administration prevents the resulting coagulopathy (p419). A baby born at home who got **no injection** and is **exclusively breastfed** (breast milk is low in vitamin K) is at risk."
+      - "Without vitamin K, factors **II, VII, IX and X** (and proteins C and S) are not carboxylated (p419). Factor VII is in the PT and IX is in the PTT, so **both PT and PTT are prolonged**, while platelets stay normal."
+    objective: "Newborns lack vitamin K-producing gut bacteria; without a vitamin K dose they bleed with prolonged PT and PTT."
     src: { page: 419, quote: "Neonates lack enteric baKteria, which produce vitamin K. Early administration of vitamin K overcomes neonatal deficiency/coagulopathy." }
     status: unverified
   - id: heme.L03.041
@@ -640,8 +705,12 @@ items:
       - "Right. Factor V Leiden makes a factor V resistant to activated protein C, so Va keeps driving thrombin formation."
       - "Low vitamin K-dependent factors would cause bleeding, not clotting."
       - "Antithrombin deficiency is a thrombophilia, but it doesn't make factor Va resistant to inactivation."
-      - "The assay points at factor V inactivation, not fibrinolysis."
-      - "vWF release relates to platelet adhesion, not factor Va inactivation."
+      - "Fibrinolysis defects affect clot breakdown; her assay shows factor Va escaping inactivation, an earlier step."
+      - "vWF from Weibel-Palade bodies mediates platelet adhesion; it does not affect inactivation of factor Va."
+    explanation:
+      - "Normally **activated protein C** (with protein S) cleaves and inactivates **factor Va**, a brake on thrombin generation (p419). In **factor V Leiden**, the mutant **factor V is resistant to inhibition by activated protein C** (p419), so Va keeps driving thrombin formation and venous clots form."
+      - "A young woman with DVT soon after starting combined oral contraceptives (estrogen adds to clot risk) and a mother with PE at 40 fits this inherited thrombophilia."
+    objective: "Factor V Leiden makes factor Va resistant to activated protein C, causing an inherited tendency to venous thrombosis."
     src: { page: 419, quote: "Factor V Leiden mutation produces a factor V resistant to inhibition by activated protein C." }
     status: unverified
   # ---------- coverage pass 2026-11-05: figures ----------

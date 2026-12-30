@@ -180,11 +180,15 @@ items:
       - Blockade of L-type Ca2+ channels, reducing Ca2+ entry in the plateau
     answer: 1
     why:
-      - "That is how catecholamines (dobutamine) work, through PKA, not through an ATPase."
+      - "β1 agonists such as dobutamine raise cAMP and activate protein kinase A; this drug works by binding an ATPase, not a receptor."
       - "Right. Digoxin blocks the Na+/K+ pump → ↑ intracellular Na+ → ↓ Na+/Ca2+ exchanger activity → ↑ intracellular Ca2+ → ↑ contractility."
       - "Phospholamban phosphorylation follows β1 stimulation and protein kinase A, not pump inhibition."
       - "HCN channels carry the funny current that sets the SA node rate; they don't change contractile force."
       - "L-type Ca2+ channel blockade (nondihydropyridines) ↓ contractility."
+    explanation:
+      - "A drug that binds the extracellular side of the **Na+/K+ pump** in a patient with AF and HFrEF is **digoxin**. Blocking the pump lets Na+ build up inside the myocyte, which removes the gradient the **Na+/Ca2+ exchanger** needs to push Ca2+ out. Less Ca2+ leaves, intracellular Ca2+ rises, and the SR stores and releases more of it with each beat: **↑ contractility** (p288, p326)."
+      - "The β1 route (cAMP, protein kinase A, phospholamban) also raises contractility, but it starts at a receptor, not at the pump (p288)."
+    objective: "Digoxin blocks the Na+/K+ pump, so less Ca2+ leaves through the Na+/Ca2+ exchanger and the higher intracellular Ca2+ raises contractility."
     src: { page: 288, quote: "Digoxin (blocks Na+ /K+ pump → ↑ intracellular Na+ → ↓ Na+ /Ca2+ exchanger activity → ↑ intracellular Ca2+ )" }
     status: unverified
   - id: cvs.L03.014
@@ -205,8 +209,12 @@ items:
       - "Hypertrophy doesn't raise preload; it makes the ventricle stiffer and fill less well."
       - "Right. Afterload is approximated by MAP; per Laplace, wall stress = pressure × radius / (2 × wall thickness), so a thicker wall lowers the stress."
       - "Concentric hypertrophy doesn't enlarge the radius; a larger radius would raise wall stress."
-      - "Wall thickness doesn't set heart rate."
-      - "A thick wall is less compliant, not more."
+      - "Wall thickness does not set the heart rate, and a thicker wall uses more O2, not less."
+      - "A thickened wall is stiffer, so compliance falls; that is why these patients develop an S4 and diastolic dysfunction."
+    explanation:
+      - "Chronic hypertension raises **afterload**, which First Aid approximates by MAP. By Laplace's law, **wall stress = pressure × radius / (2 × wall thickness)**: a higher pressure raises the stress on each fiber (p288)."
+      - "The LV answers by **thickening its wall** (concentric hypertrophy) **to bring wall stress back down**; the cavity stays normal because the radius does not grow (p288). The cost is a stiffer, less compliant ventricle."
+    objective: "The LV hypertrophies in chronic hypertension to lower wall stress against a raised afterload (Laplace: stress = P × r / 2 × wall thickness)."
     src: { page: 288, quote: "LV compensates for ↑ afterload by thickening (hypertrophy) in order to ↓ wall stress." }
     status: unverified
   # ---------- p289: cardiac output equations ----------
@@ -305,9 +313,18 @@ items:
     why:
       - "Aortic stiffening widens pulse pressure in older adults, not in a 34-year-old with thyrotoxicosis."
       - "Right. Hyperthyroidism is a high-output state; pulse pressure is directly proportional to SV, so PP widens (150 − 50 = 100 mm Hg)."
-      - "A lower SV narrows pulse pressure."
-      - "High TPR would raise diastolic pressure; hers is low."
-      - "Tamponade narrows pulse pressure."
+      - "A lower stroke volume narrows the pulse pressure (as in aortic stenosis or advanced HF), but hers is 100 mm Hg."
+      - "A high TPR would hold the diastolic pressure up; her diastolic pressure of 50 mm Hg points to a fall in TPR instead."
+      - "Pericardial fluid restricts filling and narrows the pulse pressure (tamponade); her neck and heart findings fit the thyroid."
+    explanation:
+      - "**Pulse pressure = SBP − DBP**, and First Aid says it is **directly proportional to stroke volume** and inversely proportional to arterial compliance (p289). Here it is 150 − 50 = 100 mm Hg: wide."
+      - "Weight loss, tremor, heat intolerance and a diffuse goiter mean **hyperthyroidism**, which First Aid lists among the **high-output states** that widen pulse pressure, with anemia, aortic regurgitation and exercise (p289)."
+      - table:
+          columns: ["Pulse pressure", "Causes (p289)"]
+          rows:
+            - ["**Wide**", "Aortic regurgitation, aortic stiffening in older adults, high-output state (**anemia, hyperthyroidism**), exercise"]
+            - ["Narrow", "Aortic stenosis, cardiogenic shock, cardiac tamponade, advanced HF"]
+    objective: "Pulse pressure rises with stroke volume, so high-output states such as hyperthyroidism give a wide pulse pressure."
     src: { page: 289, quote: "high-output state (eg, anemia, hyperthyroidism), exercise (transient)" }
     status: unverified
   # ---------- p289: Starling curves ----------
@@ -356,7 +373,11 @@ items:
       - "Moving left along the curve is a fall in preload (eg, nitrates, diuretics)."
       - "Right. Milrinone is a positive inotrope; ↑ contractility shifts the Starling curve up (more SV at the same EDV)."
       - "A downward shift is ↓ contractility: the MI itself, β-blockers, nondihydropyridine CCBs."
-      - "An inotrope changes contractility, so the curve moves."
+      - "Milrinone is a positive inotrope, so the curve does move; no change would fit a drug with no effect on contractility."
+    explanation:
+      - "On a Starling plot, **moving along the curve** is a change in preload (EDV), while **shifting the whole curve** is a change in contractility. First Aid lists **milrinone** (a PDE-3 inhibitor) with dobutamine and digoxin as positive inotropes that **raise** contractility (p289)."
+      - "So milrinone shifts the curve **up**: more stroke volume at the same EDV. The MI itself had shifted it down by removing functional myocardium (p289)."
+    objective: "A positive inotrope such as milrinone shifts the Starling curve up (more SV at the same EDV); preload changes move along the curve."
     src: { page: 289, quote: "↑ contractility with catecholamines, positive inotropes (eg, dobutamine, milrinone, digoxin)." }
     status: unverified
   # ---------- p290: resistance, pressure, flow ----------
@@ -409,11 +430,15 @@ items:
       - It halves
     answer: 3
     why:
-      - "That would be true if resistance varied with 1/r."
-      - "That would be true if resistance varied with 1/r²."
-      - "That would be true if resistance varied with 1/r³ (2³ = 8)."
+      - "Doubling would mean resistance varies with 1/r, but Poiseuille's law has radius to the fourth power."
+      - "A 4-fold rise would mean resistance varies with 1/r², but the radius is raised to the fourth power."
+      - "An 8-fold rise would mean resistance varies with 1/r³ (2³ = 8); the true exponent is 4."
       - "Right. R = 8ηl/πr4, so R ∝ 1/r4: halving r raises R by 2^4 = 16."
-      - "A narrower vessel has more resistance, not less."
+      - "Resistance halves only if the vessel widens; a narrower radius raises resistance steeply."
+    explanation:
+      - "First Aid gives **R = 8η × length / πr⁴**, so with viscosity and length fixed, **R ∝ 1/r⁴** (p290). Halving the radius multiplies resistance by 2⁴ = **16**."
+      - "This fourth-power law is why a modest narrowing of an artery cuts flow so much, and why arterioles, which change their radius, set most of the TPR (p290)."
+    objective: "Resistance is inversely proportional to the radius to the fourth power, so halving the radius raises resistance 16-fold."
     src: { page: 290, quote: "∝ r4 R ∝ 1/r4" }
     status: unverified
   # ---------- p290: cardiac and vascular function curves ----------
@@ -483,11 +508,22 @@ items:
       - The vascular function curve shifts right (↑ blood volume)
     answer: 1
     why:
-      - "Spinal anesthesia doesn't primarily depress contractility."
+      - "A downward shift of the cardiac function curve is ↓ inotropy (HF, narcotic overdose); spinal anesthesia mainly pools venous blood."
       - "Right. Spinal anesthesia (like acute hemorrhage) ↓ venous return: the vascular function curve shifts left, lowering RAP, SV and CO."
       - "Spinal anesthesia causes sympathetic block and vasodilation, not ↑ TPR."
-      - "↑ inotropy follows catecholamines or exercise."
+      - "An upward shift is ↑ inotropy from catecholamines, digoxin or exercise, and it would raise, not lower, her pressure."
       - "A right shift follows fluid infusion or sympathetic activity."
+    explanation:
+      - "The **vascular function curve** describes venous return against RAP; it moves with circulating volume and venous tone. Spinal anesthesia blocks sympathetic outflow below the level of the block, so the veins dilate and hold more blood: **venous return falls**. First Aid lists **spinal anesthesia with acute hemorrhage** as the causes that shift the curve left (p290)."
+      - "The new operating point (where the two curves cross) has a lower RAP, so SV and cardiac output fall and the pressure drops."
+      - table:
+          columns: ["Change", "Curve movement (p290)", "Examples"]
+          rows:
+            - ["↓ Venous return", "Vascular curve shifts **left**", "**Acute hemorrhage, spinal anesthesia**"]
+            - ["↑ Venous return", "Vascular curve shifts right", "Fluid infusion, sympathetic activity"]
+            - ["↑ TPR", "Vascular curve rotates", "Vasopressors"]
+            - ["↓ Inotropy", "Cardiac curve shifts down", "HF with reduced EF, narcotic overdose"]
+    objective: "Spinal anesthesia, like acute hemorrhage, lowers venous return and shifts the vascular function curve left, lowering RAP and cardiac output."
     src: { page: 290, quote: "Acute hemorrhage, spinal anesthesia ⊝" }
     status: unverified
   # ---------- p291: pressure-volume loops and cardiac cycle ----------
@@ -577,11 +613,20 @@ items:
       - Abrupt halt of fused mitral leaflets as they open after S2
     answer: 1
     why:
-      - "That is S3, in early diastole, with dilated ventricles and ↑ filling pressures."
+      - "Rapid filling of a dilated ventricle is an S3 in early diastole; her LV is thick with a normal EF, not dilated."
       - "Right. S4 is in late diastole (atrial kick): blood entering a stiffened LV, associated with ventricular noncompliance such as hypertrophy."
-      - "That is S1 itself."
+      - "Closure of the mitral and tricuspid valves is S1 itself, not an extra sound before it."
       - "Chordae tensing is the midsystolic click of mitral valve prolapse."
-      - "That is the opening snap of mitral stenosis, after S2."
+      - "An opening snap follows S2 in mitral stenosis; this sound comes just before S1, in late diastole."
+    explanation:
+      - "A low-pitched sound **just before S1** is in **late diastole**: the **S4**. It is made by the atrial kick pushing blood into a **stiffened LV**, is best heard at the apex in the left lateral decubitus position, and is associated with **ventricular noncompliance such as hypertrophy** (p291)."
+      - "Long-standing hypertension with concentric LVH and a normal EF is exactly that stiff ventricle."
+      - table:
+          columns: ["Sound", "Timing", "Cause (p291)"]
+          rows:
+            - ["S3", "Early diastole", "Rapid filling; ↑ filling pressures, dilated ventricles"]
+            - ["**S4**", "**Late diastole**", "**Atrial kick into a stiff LV** (hypertrophy)"]
+    objective: "An S4 is the late-diastolic atrial kick into a stiff, hypertrophied ventricle, heard just before S1."
     src: { page: 291, quote: "Associated with ventricular noncompliance (eg, hypertrophy). Considered abnormal if palpable. Common in older adults." }
     status: unverified
   - id: cvs.L03.045
@@ -602,8 +647,12 @@ items:
       - "RV contraction bulging the closed tricuspid valve gives the c wave."
       - "Right. In AV dissociation (third-degree block) the atrium sometimes contracts while the tricuspid valve is closed: cannon a waves."
       - "Tricuspid regurgitation gives large cv waves and loss of the x descent."
-      - "RA emptying is the y descent."
-      - "Atrial fibrillation abolishes a waves."
+      - "Rapid RA emptying into the RV is the y descent, a falling wave, not a large positive a wave."
+      - "Atrial fibrillation abolishes a waves altogether, and his rhythm is regular with independent P waves."
+    explanation:
+      - "P waves and QRS complexes marching independently at 40/min is **complete (third-degree) heart block**, a form of **AV dissociation**. Now and then the atrium contracts while the ventricle is already contracting and the **tricuspid valve is closed**, so the blood is thrown back up the jugular vein."
+      - "First Aid calls this the **cannon a wave**, prominent in AV dissociation (p291). It comes intermittently because the timing of atria and ventricles only coincides on some beats."
+    objective: "Cannon a waves come from atrial contraction against a closed tricuspid valve in AV dissociation, such as third-degree heart block."
     src: { page: 291, quote: "Prominent in AV dissociation (cannon a wave)" }
     status: unverified
   # ---------- p292: JVP tracings ----------
@@ -636,10 +685,19 @@ items:
     answer: 0
     why:
       - "Right. ↑ Afterload: the ventricle must reach a higher aortic pressure before the aortic valve opens, so it ejects less, ESV rises and SV falls."
-      - "That is ↑ contractility (↑ SV, ↑ EF, ↓ ESV)."
-      - "That is ↑ preload; venous return did not change."
+      - "A smaller ESV with a higher EF is the loop of ↑ contractility; the stem says contractility did not change."
+      - "A larger EDV with a bigger SV is ↑ preload, but venous return did not change."
       - "Lower filling would shrink EDV and SV, but nothing here lowers preload."
-      - "Afterload moves ESV; it cannot raise SV."
+      - "Raising afterload makes ESV rise, not stay the same, and the stroke volume falls rather than rises."
+    explanation:
+      - "A pure arteriolar vasoconstrictor raises aortic pressure: **↑ afterload**. The LV must now build a higher pressure before the aortic valve opens, and it stops ejecting at a higher volume, so **ESV rises and SV falls** while EDV (preload) is unchanged (p291)."
+      - table:
+          columns: ["Change", "Effect on the loop (p291)"]
+          rows:
+            - ["**↑ Afterload**", "↑ Aortic pressure, **↑ ESV, ↓ SV**"]
+            - ["↑ Contractility", "↓ ESV, ↑ SV, ↑ EF"]
+            - ["↑ Preload", "↑ EDV, ↑ SV"]
+    objective: "Raising afterload with heart rate, preload and contractility fixed raises end-systolic volume and lowers stroke volume on the pressure-volume loop."
     src: { page: 291, quote: "Afterload Aortic pressure SV ESV" }
     status: unverified
   - id: cvs.L03.046
@@ -677,11 +735,23 @@ items:
       - Absent x descent with large v waves
     answer: 3
     why:
-      - "Cannon a waves come with AV dissociation."
-      - "Absent a waves come with atrial fibrillation."
-      - "A prominent y descent is constrictive pericarditis."
+      - "Cannon a waves come with AV dissociation, such as complete heart block; this is penetrating trauma with tamponade."
+      - "Absent a waves mean atrial fibrillation, where the atria do not contract; nothing here suggests that rhythm."
+      - "A prominent y descent is constrictive pericarditis, where early filling is fast and then stops; tamponade blocks it."
       - "Right. In cardiac tamponade the fluid stops the RA emptying into the RV in diastole, so the y descent is absent."
-      - "That pattern is tricuspid regurgitation."
+      - "Loss of the x descent with large v waves is tricuspid regurgitation, not fluid around the heart."
+    explanation:
+      - "Hypotension, **distended neck veins and muffled heart sounds** after a stab wound are **Beck's triad of cardiac tamponade**. The fluid squeezes the heart throughout the cycle, so the right atrium **cannot empty into the RV in diastole**."
+      - "The y descent is RA emptying into the RV, so in tamponade it is **absent**; in constrictive pericarditis it is prominent instead (p291)."
+      - table:
+          columns: ["JVP finding", "Condition (p291)"]
+          rows:
+            - ["Cannon a waves", "AV dissociation"]
+            - ["Absent a waves", "Atrial fibrillation"]
+            - ["Absent x descent, large cv wave", "Tricuspid regurgitation"]
+            - ["Prominent y descent", "Constrictive pericarditis"]
+            - ["**Absent y descent**", "**Cardiac tamponade**"]
+    objective: "In cardiac tamponade the right atrium cannot empty into the ventricle, so the jugular y descent is absent (prominent in constrictive pericarditis)."
     src: { page: 291, quote: "y descent—RA emptying into RV. Prominent in constrictive pericarditis, absent in cardiac tamponade." }
     status: unverified
     tags: [high-yield]
@@ -725,7 +795,11 @@ items:
       - "Right. Aortic regurgitation: ↑ EDV, ↑ SV, no true isovolumetric phase, loss of the dicrotic notch; aortic root dilation in Marfan is a cause."
       - "Mitral stenosis gives ↓ EDV and ↓ SV: a small loop shifted left."
       - "HCM doesn't remove the isovolumetric phases or the dicrotic notch."
-      - "Restrictive disease lowers EDV."
+      - "Restrictive cardiomyopathy limits filling and lowers EDV, so the loop would be narrow, not shifted to the right."
+    explanation:
+      - "In **aortic regurgitation** blood leaks back from the aorta into the LV throughout diastole, so the LV fills from two sides: **↑ EDV and ↑ SV**, a loop shifted right and wider. Because the aortic valve never seals, the ventricle never has a true closed-valve phase (**no true isovolumetric phase**), and the arterial trace **loses its dicrotic notch** (p292)."
+      - "**Aortic root dilation**, which Marfan syndrome causes, is one of First Aid's BEAR causes of AR (p295)."
+    objective: "Aortic regurgitation gives a large, right-shifted pressure-volume loop (↑ EDV, ↑ SV) with no true isovolumetric phase and loss of the dicrotic notch."
     src: { page: 292, quote: "No true isovolumetric phase ↑ EDV ↑ SV Loss of dicrotic notch" }
     status: unverified
   # ---------- p293: splitting of S2 ----------
@@ -798,9 +872,19 @@ items:
     why:
       - "Delayed aortic closure gives paradoxical splitting, heard on expiration."
       - "Right. ASD → left-to-right shunt → ↑ RA and RV volumes → ↑ flow through the pulmonic valve → delayed closure independent of respiration: fixed splitting. The ejection murmur is the pulmonic flow murmur."
-      - "That is physiologic splitting, which varies with respiration."
+      - "A larger RV stroke volume on inspiration is normal physiologic splitting, which widens and narrows with breathing."
       - "LV outflow obstruction (aortic stenosis) gives paradoxical splitting."
-      - "Early P2 closure would narrow, not fix, the split."
+      - "Early pulmonic closure would narrow the split; a split that never changes with breathing needs constant extra pulmonic flow."
+    explanation:
+      - "A split S2 that **does not change with respiration** is **fixed splitting**, heard in ASD. The left-to-right shunt keeps RA and RV volumes high in both phases of breathing, so the pulmonic valve always closes late, **independent of respiration** (p293). The extra flow across the pulmonic valve gives the soft ejection murmur at the left upper sternal border."
+      - table:
+          columns: ["Splitting", "Mechanism", "Example (p293)"]
+          rows:
+            - ["Physiologic", "Inspiration ↑ RV filling, P2 later", "Normal"]
+            - ["Wide", "Delayed RV emptying", "Pulmonic stenosis, RBBB"]
+            - ["**Fixed**", "**↑ Pulmonic flow, unchanged by breathing**", "**ASD**"]
+            - ["Paradoxical", "Delayed aortic closure, P2 before A2", "Aortic stenosis, LBBB"]
+    objective: "Fixed splitting of S2 is the sign of an ASD: the left-to-right shunt keeps pulmonic flow high, so P2 is late whatever the phase of breathing."
     src: { page: 293, quote: "Fixed splitting Heard in ASD. ASD → left-to-right shunt → ↑ RA and RV volumes → ↑ flow through pulmonic valve → delayed pulmonic valve closure (independent of respiration)." }
     status: unverified
   # ---------- p294: auscultation of the heart ----------
@@ -858,8 +942,18 @@ items:
       - "↑ afterload (hand grip, squatting) ↑ LV volume and softens the HCM murmur."
       - "Right. Standing ↓ preload → ↓ LV volume, which worsens the outflow obstruction in HCM and makes the murmur louder."
       - "Inspiration ↑ venous return to the right heart and makes right-sided murmurs louder."
-      - "↑ LV volume softens the HCM murmur."
-      - "Standing ↓ flow, so an aortic stenosis murmur would soften."
+      - "↑ LV volume (squatting, leg raise, hand grip) pushes the septum away from the outflow and softens the HCM murmur."
+      - "Standing lowers flow across any valve, so an aortic stenosis murmur would soften, not grow louder."
+    explanation:
+      - "A young athlete with syncope, a family sudden death and a systolic murmur at the left sternal border is **hypertrophic cardiomyopathy**. Its obstruction is dynamic: the smaller the LV cavity, the closer the septum and mitral leaflet come, and the louder the murmur."
+      - "**Standing** (and Valsalva) **↓ preload and LV volume**, so the HCM murmur gets **louder**; squatting, passive leg raise and hand grip ↑ LV volume and soften it (p294). Most other murmurs do the opposite, which is what makes the maneuvers diagnostic."
+      - table:
+          columns: ["Maneuver", "LV volume", "HCM murmur (p294)"]
+          rows:
+            - ["**Standing, Valsalva**", "**↓**", "**Louder**"]
+            - ["Squatting, passive leg raise", "↑", "Softer"]
+            - ["Hand grip", "↑ (↑↑ afterload)", "Softer"]
+    objective: "The HCM murmur grows louder with maneuvers that lower preload and LV volume (standing, Valsalva) and softer with those that raise it (squatting, hand grip)."
     src: { page: 294, quote: "Standing, Valsalva (strain phase) ↓ preload (↓ LV volume) MVP (↓ LV volume) with earlier midsystolic click HCM (↓ LV volume)" }
     status: unverified
   # ---------- p295: heart murmurs ----------
@@ -1049,9 +1143,13 @@ items:
     why:
       - "Rheumatic disease classically gives mitral stenosis; it is not the typical cause of isolated AS at 72."
       - "Right. Aortic stenosis (crescendo-decrescendo, radiates to carotids, pulsus parvus et tardus, SAD symptoms) in a patient >60 is from age-related calcification."
-      - "Myxomatous degeneration causes mitral valve prolapse."
+      - "Myxomatous degeneration causes mitral valve prolapse, a late systolic murmur with a click at the apex."
       - "Endocarditis destroys valves and causes regurgitation (MR, TR, AR)."
-      - "Aortic root dilation causes aortic regurgitation."
+      - "Aortic root dilation causes aortic regurgitation, an early diastolic murmur, not an ejection murmur to the carotids."
+    explanation:
+      - "A crescendo-decrescendo ejection murmur at the base that **radiates to the carotids**, a soft S2 and **pulsus parvus et tardus** are **aortic stenosis**, here with its triad of **Syncope, Angina, Dyspnea on exertion** (SAD) (p295)."
+      - "First Aid gives its cause by age: **age-related calcification over 60**, and early calcification of a bicuspid aortic valve at about 50-60 (p295). At 72, calcification is the answer."
+    objective: "Aortic stenosis after age 60 is usually from age-related calcification (bicuspid valve: earlier, about 50-60) and causes syncope, angina and exertional dyspnea."
     src: { page: 295, quote: "Age-related calcification (>60 years old)" }
     status: unverified
   - id: cvs.L03.072
@@ -1068,11 +1166,15 @@ items:
       - Systolic ejection murmur with fixed splitting of S2
     answer: 1
     why:
-      - "That is a VSD."
+      - "A harsh holosystolic murmur at the tricuspid area is a VSD; rubella and prematurity point to the ductus."
       - "Right. A PDA gives a continuous machinelike murmur at the left infraclavicular area, loudest at S2; it is often due to prematurity or congenital rubella."
-      - "That is aortic regurgitation."
-      - "That is mitral valve prolapse."
-      - "That is an ASD."
+      - "An early diastolic decrescendo murmur is aortic regurgitation, an acquired lesion, not a premature newborn's."
+      - "A late systolic murmur with a midsystolic click is mitral valve prolapse, not a lesion of prematurity."
+      - "A systolic ejection murmur with fixed S2 splitting is an ASD, which gives no bounding pulses."
+    explanation:
+      - "A premature baby, a mother with a **rash and fever early in pregnancy** (congenital rubella) and bounding pulses all point to a **patent ductus arteriosus**. First Aid lists **prematurity and congenital rubella** as its usual causes (p295)."
+      - "Aortic pressure is above pulmonary pressure in both systole and diastole, so blood flows through the ductus all the time: a **continuous machinelike murmur** at the **left infraclavicular area**, loudest at S2 (\"You need a patent for that machine\", p295). The diastolic run-off into the lungs gives the bounding pulses."
+    objective: "A PDA (prematurity, congenital rubella) gives a continuous machinelike murmur at the left infraclavicular area, loudest at S2."
     src: { page: 295, quote: "Often due to congenital rubella or prematurity" }
     status: unverified
   # ---------- p296: myocardial action potential ----------
@@ -1139,11 +1241,22 @@ items:
       - Transient outward K+ channels
     answer: 1
     why:
-      - "Na+ channels make the phase 0 upstroke, which is preserved."
+      - "Fast Na+ channels make the phase 0 upstroke, which the stem says is preserved; a Na+ blocker would slow it."
       - "Right. Phase 2 (plateau) is Ca2+ influx through voltage-gated Ca2+ channels balancing K+ efflux; that Ca2+ triggers SR Ca2+ release and contraction, so blocking it (eg, verapamil) weakens the heart."
       - "Blocking delayed-rectifier K+ channels would prolong repolarization, not shorten the plateau."
       - "HCN channels give the funny current of pacemaker cells, not ventricular myocytes."
-      - "Transient outward K+ channels shape phase 1."
+      - "Transient outward K+ channels shape phase 1, the brief notch; blocking them would not weaken contraction."
+    explanation:
+      - "In ventricular myocytes **phase 2 (the plateau)** is Ca2+ entering through **voltage-gated L-type Ca2+ channels**, balanced by K+ leaving. That entering Ca2+ triggers Ca2+ release from the SR, so it couples excitation to contraction (p296)."
+      - "A drug that **shortens the plateau but spares the upstroke** therefore blocks the L-type Ca2+ channel. An overdose of a nondihydropyridine such as verapamil causes exactly this: bradycardia (nodal phase 0 also uses Ca2+), weak contraction and hypotension (p323)."
+      - table:
+          columns: ["Phase", "Main current (p296)"]
+          rows:
+            - ["0 (upstroke)", "Fast Na+ in"]
+            - ["1", "Na+ channels inactivate; transient outward K+"]
+            - ["**2 (plateau)**", "**L-type Ca2+ in**, balanced by K+ out"]
+            - ["3", "Delayed-rectifier K+ out"]
+    objective: "The ventricular plateau (phase 2) is Ca2+ entry through L-type channels that triggers contraction, so a Ca2+ channel blocker overdose weakens the heart."
     src: { page: 296, quote: "Ca2+ influx triggers Ca2+ release from SR and myocyte contraction (excitation- contraction coupling)." }
     status: unverified
   # ---------- p296: pacemaker action potential ----------
@@ -1205,9 +1318,13 @@ items:
     why:
       - "Nodal phase 0 is carried by Ca2+; fast Na+ channels are inactivated in these cells."
       - "Right. Adenosine (like ACh) ↓ the rate of diastolic depolarization (phase 4 slope), which sets HR."
-      - "Nodal cells have no phase 2."
-      - "↑ HCN opening is the sympathetic effect that ↑ HR."
+      - "Nodal cells have no phase 1 or 2 plateau at all, so a longer plateau cannot explain the slowing."
+      - "More HCN opening speeds phase 4; that is the sympathetic effect that raises heart rate, not slows it."
       - "A more negative threshold is reached sooner in phase 4, so it would ↑ HR, the opposite of the slowing seen here (standard physiology, not in First Aid)."
+    explanation:
+      - "A bolus that briefly slows the heart and ends a PSVT is **adenosine**. In pacemaker cells **phase 4** is a slow diastolic depolarization carried by the funny current, and **the slope of phase 4 in the SA node sets the heart rate** (p296)."
+      - "First Aid: **ACh and adenosine ↓ the rate of diastolic depolarization and ↓ HR**, while catecholamines steepen it (p296). A flatter phase 4 takes longer to reach threshold, so each beat comes later and AV nodal conduction slows."
+    objective: "Adenosine, like acetylcholine, flattens the phase 4 slope of nodal cells, slowing the heart and AV conduction."
     src: { page: 296, quote: "ACh/adenosine ↓ the rate of diastolic depolarization and ↓ HR" }
     status: unverified
   # ---------- p297: electrocardiogram ----------
@@ -1285,11 +1402,15 @@ items:
       - Hypermagnesemia
     answer: 1
     why:
-      - "Hyperkalemia gives peaked T waves, not U waves."
+      - "Hyperkalemia gives peaked T waves and widened QRS; thiazides lower K+ rather than raise it."
       - "Right. A prominent U wave is seen in hypokalemia (hyp\"U\"kalemia); thiazides waste K+."
-      - "Hypercalcemia shortens the QT interval."
-      - "Hyponatremia has no characteristic U wave."
-      - "Hypermagnesemia doesn't produce prominent U waves."
+      - "Hypercalcemia shortens the QT interval; it does not add a prominent wave after the T."
+      - "Hyponatremia causes confusion and seizures but has no typical U wave on the ECG."
+      - "Hypermagnesemia causes weakness and areflexia, not flattened T waves with prominent U waves."
+    explanation:
+      - "The prominent positive deflection after each T wave is a **U wave**. First Aid: the U wave is **prominent in hypokalemia** (think **hyp\"U\"kalemia**) and bradycardia (p297)."
+      - "**Hydrochlorothiazide** delivers more Na+ to the collecting duct, where it is swapped for K+, so it wastes potassium; the muscle weakness and cramps are the hypokalemia itself."
+    objective: "A prominent U wave with flat T waves points to hypokalemia (hyp-U-kalemia), a common effect of thiazide diuretics."
     src: { page: 297, quote: "U wave—prominent in hypokalemia (think hyp“U”kalemia), bradycardia." }
     status: unverified
   # ---------- p297: natriuretic peptides ----------
@@ -1344,10 +1465,14 @@ items:
     answer: 0
     why:
       - "Right. BNP, released from ventricular myocytes under ↑ tension, has a very good negative predictive value for HF: a low level argues strongly against it."
-      - "HF of either type raises BNP."
-      - "High atrial pressure would raise ANP and usually BNP."
+      - "Both HF with preserved and with reduced EF stretch the ventricle and raise BNP, so a very low BNP argues against either."
+      - "High atrial pressure would raise ANP from the atria and usually BNP; a very low BNP points the other way."
       - "Natriuretic peptides contribute to aldosterone escape; a low BNP doesn't diagnose hyperaldosteronism."
-      - "BNP isn't the marker for MI."
+      - "BNP is not the test for myocardial infarction (troponin is), so a low BNP says nothing for MI."
+    explanation:
+      - "BNP is **released from ventricular myocytes in response to ↑ tension**; a ventricle stretched by heart failure makes a lot of it. First Aid: the BNP blood test is used for diagnosing HF and has a **very good negative predictive value** (p297)."
+      - "So a **very low BNP makes heart failure very unlikely** as the cause of her dyspnea, and the search should turn to other causes."
+    objective: "BNP comes from stretched ventricles and has a very good negative predictive value: a low BNP argues strongly against heart failure."
     src: { page: 297, quote: "BNP blood test used for diagnosing HF (very good negative predictive value)." }
     status: unverified
   # ---------- p298: baroreceptors and chemoreceptors ----------
@@ -1470,8 +1595,17 @@ items:
       - "Aortic arch baroreceptors travel in CN X, but shaving presses on the carotid sinus."
       - "Right. Carotid sinus hypersensitivity: ↑ carotid sinus pressure → ↑ afferent firing via CN IX to the nucleus tractus solitarius → ↑ AV node refractory period, ↓ HR, vasodilation → presyncope."
       - "The phrenic nerve innervates the pericardium; it isn't a baroreceptor afferent."
-      - "Sympathetic fibers are efferent in this reflex."
-      - "The hypoglossal nerve is motor to the tongue."
+      - "Sympathetic fibers are the efferent limb (and are inhibited) in this reflex; the afferent signal comes from the carotid sinus."
+      - "The hypoglossal nerve is motor to the tongue; carotid sinus afferents travel in the glossopharyngeal nerve."
+    explanation:
+      - "Near-fainting **while shaving the neck** is **carotid sinus hypersensitivity**. Pressure on the carotid sinus raises its firing, which travels in the **glossopharyngeal nerve (CN IX)** to the nucleus tractus solitarius; the medulla then ↑ the AV node refractory period, slows the heart and dilates vessels, so CO and BP fall (p298)."
+      - "First Aid notes it is exaggerated in **atherosclerosis**, prior neck surgery and older age, all of which fit him (p298)."
+      - table:
+          columns: ["Baroreceptor", "Afferent nerve (p298)"]
+          rows:
+            - ["**Carotid sinus**", "**Glossopharyngeal (CN IX)**"]
+            - ["Aortic arch", "Vagus (CN X)"]
+    objective: "Carotid sinus baroreceptors signal through the glossopharyngeal nerve (CN IX); carotid sinus hypersensitivity (shaving, tight collar) causes reflex bradycardia and presyncope."
     src: { page: 298, quote: "Baroreceptors—via aortic arch (CN X) and carotid sinus (CN IX) → nucleus tractus solitarius of medulla" }
     status: unverified
   # ---------- p298: normal resting cardiac pressures ----------
@@ -1527,11 +1661,15 @@ items:
       - Constrictive pericarditis
     answer: 1
     why:
-      - "Aortic regurgitation raises LVEDP."
+      - "Aortic regurgitation fills the LV from the aorta and raises LVEDP, so PCWP and LVEDP stay close together."
       - "Right. PCWP estimates LA pressure and LVEDP, except in mitral stenosis, where the narrowed valve separates them: PCWP > LVEDP."
       - "LV hypertrophy raises LVEDP, so PCWP and LVEDP rise together."
-      - "Systolic HF raises LVEDP along with PCWP."
+      - "Systolic HF raises LVEDP, and PCWP rises with it; there is no gap between them."
       - "Constriction raises filling pressures in all chambers equally."
+    explanation:
+      - "The **pulmonary capillary wedge pressure** estimates left atrial pressure and, through an open mitral valve, the LVEDP. First Aid gives the one exception: **in mitral stenosis PCWP > LVEDP** (p298)."
+      - "The narrowed valve (here after rheumatic fever) holds pressure back in the LA and lungs, so the wedge reading is high while the LV itself fills at a normal pressure."
+    objective: "PCWP estimates LA pressure and LVEDP, except in mitral stenosis, where the narrowed valve makes PCWP higher than LVEDP."
     src: { page: 298, quote: "except in mitral stenosis, where PCWP > LVEDP" }
     status: unverified
   # ---------- p299: autoregulation ----------
@@ -1596,9 +1734,21 @@ items:
     why:
       - "Metabolite vasodilation is how the heart and skeletal muscle autoregulate."
       - "Right. In the lungs, alveolar hypoxia causes vasoconstriction (to match perfusion to ventilation); widespread hypoxia constricts the whole bed."
-      - "Myogenic control is renal."
+      - "Myogenic constriction of the afferent arteriole is how the kidney autoregulates, not the lung."
       - "Sympathetic vasoconstriction for temperature control is the skin."
-      - "Tubuloglomerular feedback is renal."
+      - "Tubuloglomerular feedback is the kidney's second autoregulation mechanism; the lungs have no tubules."
+    explanation:
+      - "**The pulmonary vasculature is unique**: alveolar hypoxia causes **vasoconstriction**, so blood is sent only to well-ventilated areas. In other organs hypoxia dilates vessels (p299)."
+      - "In severe COPD on room air, hypoxia is widespread, so the whole pulmonary bed constricts, pulmonary vascular resistance rises, and pulmonary hypertension follows."
+      - table:
+          columns: ["Organ", "Autoregulation (p299)"]
+          rows:
+            - ["**Lungs**", "**Hypoxia → vasoconstriction**"]
+            - ["Heart", "Local metabolites: NO, CO2, ↓ O2"]
+            - ["Kidneys", "Myogenic and tubuloglomerular feedback"]
+            - ["Skeletal muscle", "Exercise metabolites (CHALK)"]
+            - ["Skin", "Sympathetic vasoconstriction for temperature"]
+    objective: "Alveolar hypoxia constricts pulmonary vessels (unlike other organs), so chronic widespread hypoxia, as in COPD, raises pulmonary vascular resistance."
     src: { page: 299, quote: "alveolar hypoxia causes vasoconstriction so that only well-ventilated areas are perfused" }
     status: unverified
   # ---------- p299: capillary fluid exchange ----------
@@ -1655,10 +1805,20 @@ items:
       - ↑ interstitial hydrostatic pressure
     answer: 3
     why:
-      - "↑ Pc is the mechanism in HF."
-      - "↑ Kf is the mechanism in toxins, infections and burns."
-      - "↑ πi is the mechanism in lymphatic blockage."
+      - "↑ capillary hydrostatic pressure is the edema of heart failure; this child's albumin is very low."
+      - "↑ capillary permeability (↑ Kf) is the edema of toxins, infections and burns, not of protein loss in urine."
+      - "↑ interstitial oncotic pressure is the edema of lymphatic blockage, which gives no heavy proteinuria."
       - "Right. Nephrotic syndrome loses protein in urine → ↓ plasma proteins → ↓ πc, so less fluid is pulled back into the capillary."
-      - "↑ Pi pushes fluid into the capillary; it opposes edema."
+      - "A higher interstitial hydrostatic pressure pushes fluid back into the capillary, so it opposes edema."
+    explanation:
+      - "Heavy proteinuria with no blood, an albumin of 1.8 g/dL and puffy eyes in a child is **nephrotic syndrome**. Losing albumin in the urine lowers **plasma oncotic pressure (πc)**, the force that pulls fluid back into the capillary, so fluid stays in the interstitium (p299)."
+      - table:
+          columns: ["Cause of edema", "Example (p299)"]
+          rows:
+            - ["↑ Pc (capillary hydrostatic)", "HF"]
+            - ["↑ Kf (permeability)", "Toxins, infections, burns"]
+            - ["↑ πi (interstitial oncotic)", "Lymphatic blockage"]
+            - ["**↓ πc (plasma oncotic)**", "**Nephrotic syndrome**, liver failure, protein malnutrition"]
+    objective: "Nephrotic syndrome causes edema by lowering plasma oncotic pressure (↓ πc), so less fluid is drawn back into the capillaries."
     src: { page: 299, quote: "↓ plasma proteins (↓ πc; eg, nephrotic syndrome, liver failure, protein malnutrition)" }
     status: unverified

@@ -115,9 +115,20 @@ items:
     why:
       - "Right. Obstructive jaundice with a palpable, nontender gallbladder (Courvoisier sign), migratory thrombophlebitis (Trousseau syndrome) and back pain point to pancreatic head adenocarcinoma, whose marker is CA 19-9."
       - "α-fetoprotein is the marker of hepatocellular carcinoma, which does not obstruct the bile duct like this or cause a palpable gallbladder."
-      - "CA 125 is the marker of epithelial ovarian cancer."
+      - "CA 125 is the marker of epithelial ovarian cancer, which fits neither this man nor obstructive jaundice."
       - "Chromogranin A marks neuroendocrine (carcinoid) tumors, which cause flushing and diarrhea rather than this picture."
       - "Anti-mitochondrial antibodies point to primary biliary cholangitis in a middle-aged woman with pruritus, not a smoker with a palpable gallbladder."
+    explanation:
+      - "Every clue points to **pancreatic adenocarcinoma**: **smoking** (its strongest risk factor), age over 50, **epigastric pain radiating to the back**, weight loss, **obstructive jaundice with a palpable nontender gallbladder** (Courvoisier sign, a tumor in the head) and **migratory thrombophlebitis** (Trousseau syndrome) (p405)."
+      - "First Aid ties it to the tumor marker **CA 19-9** (CEA is also raised but less specific) (p405)."
+      - table:
+          columns: ["Marker", "Tumor"]
+          rows:
+            - ["**CA 19-9**", "**Pancreatic adenocarcinoma**"]
+            - ["α-fetoprotein", "Hepatocellular carcinoma"]
+            - ["CA 125", "Epithelial ovarian cancer"]
+            - ["Chromogranin A", "Neuroendocrine tumors"]
+    objective: "Pancreatic adenocarcinoma (smoker, back pain, Courvoisier sign, Trousseau syndrome) is associated with CA 19-9."
     src: { page: 405, quote: "Associated with CA 19-9 tumor marker (also CEA, less specific)." }
     status: unverified
   - id: gi.L05.010
@@ -141,6 +152,10 @@ items:
       - "Chronic gallstone disease leaves a shrunken, fibrotic gallbladder that cannot distend; that is why a palpable gallbladder points away from stones."
       - "The gallbladder is distended by backed-up bile, not by tumor deposits."
       - "Portal hypertension causes splenomegaly and varices, not a distended gallbladder."
+    explanation:
+      - "A **slowly growing tumor in the pancreatic head** gradually blocks the distal common bile duct. Bile backs up and distends a **gallbladder that was healthy and compliant**, so it becomes palpable and **nontender**: obstructive jaundice with a palpable, nontender gallbladder is the **Courvoisier sign** (p405, p375)."
+      - "Stones behave differently: years of gallstone disease scar the gallbladder so it cannot distend, and an impacted cystic duct stone makes it acutely tender. A painless, distended gallbladder with jaundice therefore points to malignancy, not stones."
+    objective: "Courvoisier sign: slow malignant obstruction of the distal bile duct (pancreatic head) distends a healthy, nontender gallbladder."
     src: { page: 405, quote: "Obstructive jaundice with palpable, nontender gallbladder (Courvoisier sign)" }
     status: unverified
 
@@ -206,9 +221,19 @@ items:
     why:
       - "Right. Gastrin (CCKB), histamine (H2) and ACh (M3) signals all converge on the H+/K+-ATPase; PPIs block it irreversibly and are used in Zollinger-Ellison syndrome."
       - "H2-blockers block only the histamine signal, so gastrin and ACh still drive secretion."
-      - "Blocking M3 (eg, atropine) stops only the vagal ACh signal."
-      - "The CCKB receptor carries only the gastrin signal."
+      - "Blocking M3 (eg, atropine) stops only the vagal ACh signal; gastrin and histamine would still drive acid secretion."
+      - "The CCKB receptor carries only the gastrin signal; histamine and ACh would still activate the parietal cell."
       - "Prostaglandins (misoprostol) reduce acid through the Gi pathway; they do not block the final common step."
+    explanation:
+      - "The parietal cell has three stimulating receptors: **CCKB** for gastrin, **H2** for histamine and **M3** for ACh. Whatever the signal, it ends at one place: the **H+/K+-ATPase** (proton pump) that pushes acid into the lumen (p405)."
+      - "**PPIs irreversibly inhibit the H+/K+-ATPase**, so they suppress acid no matter which signal drives it, and First Aid lists **Zollinger-Ellison syndrome** among their uses (p406). In a gastrinoma, where gastrin is massively high, blocking any single receptor upstream is not enough."
+      - table:
+          columns: ["Drug", "Target", "Signals blocked"]
+          rows:
+            - ["H2 blocker", "H2 receptor", "Histamine only"]
+            - ["Atropine", "M3 receptor", "ACh only"]
+            - ["**PPI**", "**H+/K+-ATPase**", "**All (final common step)**"]
+    objective: "PPIs irreversibly block the parietal H+/K+-ATPase, the final common step of acid secretion, so they are used in Zollinger-Ellison syndrome."
     src: { page: 406, quote: "Peptic ulcer, gastritis, esophageal reflux, Zollinger-Ellison syndrome, component of therapy for H pylori, stress ulcer prophylaxis." }
     status: unverified
   # ---------- H2-blockers (p406) ----------
@@ -280,6 +305,10 @@ items:
       - "Cimetidine does not block vitamin K absorption; the book names P-450 inhibition."
       - "Induction (eg, rifampin) would speed warfarin clearance and lower the INR."
       - "Cyclooxygenase inhibition (aspirin, NSAIDs) causes bleeding without changing the INR."
+    explanation:
+      - "An over-the-counter heartburn drug that both **raises the INR** and causes **gynecomastia** is **cimetidine**. First Aid describes it as a **potent inhibitor of cytochrome P-450**, with many drug interactions, and as **antiandrogenic** (prolactin release, gynecomastia, impotence, ↓ libido) (p406)."
+      - "Warfarin is cleared by hepatic P-450 enzymes, so when cimetidine inhibits them warfarin accumulates, its anticoagulant effect grows and the INR climbs (gum bleeding at 6.2). The other H2 blockers are relatively free of these effects (p406)."
+    objective: "Cimetidine inhibits cytochrome P-450 (raising warfarin levels and the INR) and is antiandrogenic (gynecomastia)."
     src: { page: 406, quote: "Cimetidine is a potent inhibitor of cytochrome P-450 (multiple drug interactions); it also has antiandrogenic effects (prolactin release, gynecomastia, impotence, ↓ libido in males)" }
     status: unverified
 
@@ -351,8 +380,12 @@ items:
       - "Right. PPIs ↓ serum Mg2+ and ↓ Ca2+ absorption (the fracture link) and ↑ the risk of C difficile infection, which fits her diarrhea after antibiotics."
       - "PPIs reduce calcium absorption; they do not raise serum calcium."
       - "Gynecomastia is cimetidine's antiandrogenic effect, not a PPI effect."
-      - "Hyperkalemia is not a PPI effect in the book."
+      - "Hyperkalemia is not a PPI effect; the electrolyte the book links to long PPI use is magnesium, which falls."
       - "The PPI-related vitamin problem is B12 malabsorption, not folate excess."
+    explanation:
+      - "First Aid's list of **PPI adverse effects**: ↑ risk of ***C difficile* infection**, pneumonia and acute interstitial nephritis; **vitamin B12 malabsorption**; and **↓ serum Mg2+ and ↓ Ca2+ absorption**, which may increase fracture risk in older adults (p406)."
+      - "This woman shows two of them already: a **hip fracture** after years on omeprazole, and **C difficile** diarrhea (fever, leukocytosis, watery stools) after antibiotics. The finding the question asks for is the third: **hypomagnesemia**."
+    objective: "Long-term PPIs raise the risk of C difficile, pneumonia and interstitial nephritis, and cause B12 malabsorption, low magnesium and reduced calcium absorption (fractures)."
     src: { page: 406, quote: "↑ risk of C difficile infection, pneumonia, acute interstitial nephritis. Vitamin B12 malabsorption; ↓ serum Mg2+ /Ca2+ absorption" }
     status: unverified
 
@@ -432,6 +465,16 @@ items:
       - "Calcium carbonate causes hypercalcemia (milk-alkali syndrome) and rebound acid, not hypophosphatemic bone disease."
       - "Sodium bicarbonate causes metabolic alkalosis and sodium load; it is not in the book's list of these effects."
       - "Bismuth coats ulcers and can blacken the stool; it does not cause this pattern."
+    explanation:
+      - "**Aluminum hydroxide** binds phosphate in the gut, and in chronic kidney disease aluminum also accumulates; large doses give its adverse effects, First Aid's **CHOPS**: **C**onstipation, **H**ypophosphatemia, **O**steodystrophy, **P**roximal muscle weakness, **S**eizures; \"aluminimum amount of feces\" (p406)."
+      - table:
+          columns: ["Antacid", "Adverse effects"]
+          rows:
+            - ["**Aluminum hydroxide**", "**Constipation, hypophosphatemia, osteodystrophy, proximal weakness, seizures**"]
+            - ["Calcium carbonate", "Hypercalcemia (milk-alkali syndrome), rebound acid, chelates other drugs"]
+            - ["Magnesium hydroxide", "Diarrhea, hyporeflexia, hypotension, cardiac arrest"]
+      - "All antacids can cause hypokalemia and change the absorption of other drugs (p406)."
+    objective: "Aluminum hydroxide causes CHOPS: constipation, hypophosphatemia, osteodystrophy, proximal muscle weakness and seizures."
     src: { page: 406, quote: "Aluminum hydroxide Constipation, Hypophosphatemia, Osteodystrophy, Proximal muscle weakness, Seizures" }
     status: unverified
     tags: [high-yield]
@@ -456,6 +499,10 @@ items:
       - "Diarrhea and hyporeflexia are adverse effects of magnesium hydroxide."
       - "Potent P-450 inhibition is a cimetidine effect, not an antacid one."
       - "Irreversible H+/K+-ATPase inhibition is how PPIs work; antacids neutralize acid already secreted."
+    explanation:
+      - "Large amounts of **calcium carbonate** with milk give **milk-alkali syndrome**: hypercalcemia (confusion, polyuria, constipation), metabolic alkalosis (bicarbonate 34) and kidney injury (p406)."
+      - "First Aid adds two more effects of calcium carbonate: **rebound acid ↑**, and it **can chelate other drugs and ↓ their effectiveness**, with **tetracycline** as the example (p406). Calcium forms an insoluble complex with tetracycline in the gut, so her acne treatment would be poorly absorbed: the doses must be separated."
+    objective: "Calcium carbonate causes hypercalcemia (milk-alkali syndrome) and rebound acid, and chelates drugs such as tetracycline, reducing their absorption."
     src: { page: 406, quote: "Calcium carbonate Hypercalcemia (milk-alkali syndrome), rebound acid ↑ Can chelate and ↓ effectiveness of other drugs (eg, tetracycline)" }
     status: unverified
   # ---------- Bismuth, sucralfate (p406) ----------
@@ -501,6 +548,10 @@ items:
       - "Chelation of other drugs (eg, tetracycline) is a calcium carbonate effect."
       - "Sucralfate works locally by binding the ulcer base, not after absorption."
       - "Sucralfate binds the ulcer base and ↑ healing of peptic ulcers, including duodenal ones."
+    explanation:
+      - "**Sucralfate** (like bismuth) **binds the ulcer base**, giving a physical barrier that lets bicarbonate secretion rebuild the pH gradient in the mucus layer, and so ↑ ulcer healing (p406)."
+      - "To polymerize and stick to the ulcer, sucralfate **requires an acidic environment**, so First Aid says it is **not given with PPIs or H2 blockers** (p406). High-dose omeprazole raised his gastric pH, the sucralfate could not bind, and the ulcer barely healed."
+    objective: "Sucralfate needs acid to bind the ulcer base, so it is not given with PPIs or H2 blockers."
     src: { page: 406, quote: "Sucralfate requires acidic environment, not given with PPIs/H2 blockers." }
     status: unverified
   # ---------- Misoprostol (p406) ----------
@@ -541,9 +592,13 @@ items:
     why:
       - "Right. Misoprostol is a PGE1 analog that prevents NSAID-induced ulcers (NSAIDs block PGE1 production); its adverse effect is diarrhea."
       - "Constipation is an effect of aluminum hydroxide or opioid antidiarrheals."
-      - "Gynecomastia is cimetidine's antiandrogenic effect."
+      - "Gynecomastia is cimetidine's antiandrogenic effect; a prostaglandin analog has no antiandrogenic action."
       - "Extrapyramidal symptoms come from D2 antagonists such as metoclopramide."
       - "A black tongue and stool come from bismuth, not from a prostaglandin analog."
+    explanation:
+      - "NSAIDs block prostaglandin production, and prostaglandins keep up the gastric mucus barrier and restrain acid. **Misoprostol**, a **PGE1 analog**, replaces them: it ↑ mucus production and secretion and ↓ acid, and is used to **prevent NSAID-induced peptic ulcers** (p406)."
+      - "Its main adverse effect is **diarrhea** (prostaglandins stimulate intestinal secretion and motility). It is also an **abortifacient**, so it is contraindicated in patients of childbearing potential (p406)."
+    objective: "Misoprostol (PGE1 analog) prevents NSAID ulcers by restoring the mucus barrier; its adverse effect is diarrhea, and it is an abortifacient."
     src: { page: 406, quote: "Prevention of NSAID-induced peptic ulcers (NSAIDs block PGE1 production)." }
     status: unverified
 
@@ -591,9 +646,13 @@ items:
     why:
       - "Right. Octreotide, the somatostatin analog, is used for acute variceal bleeds; it inhibits CCK, so the gallbladder empties poorly and stones form."
       - "Hyperprolactinemia comes from D2 antagonists such as metoclopramide."
-      - "Hypomagnesemia is a PPI effect."
+      - "Hypomagnesemia is an effect of long-term PPIs, not of the drug infused here to reduce splanchnic blood flow."
       - "QT interval prolongation is the book's named effect of ondansetron; octreotide's named risk is cholelithiasis."
-      - "Reversible oligospermia is an effect of sulfasalazine."
+      - "Reversible oligospermia is an effect of sulfasalazine, an IBD drug, not of a drug used for variceal bleeding."
+    explanation:
+      - "A drug infused for an **acute variceal bleed** that **reduces splanchnic blood flow** is **octreotide**, a long-acting **somatostatin analog** that inhibits splanchnic vasodilatory hormones (p407)."
+      - "Somatostatin also suppresses **CCK**, the hormone that makes the gallbladder contract. On long-term octreotide the gallbladder empties poorly, bile stagnates and **cholelithiasis** risk rises. Its other adverse effects are nausea, cramps and steatorrhea (less pancreatic secretion) (p407)."
+    objective: "Octreotide (somatostatin analog) treats variceal bleeding and raises the risk of gallstones by inhibiting CCK."
     src: { page: 407, quote: "Nausea, cramps, steatorrhea. ↑ risk of cholelithiasis due to CCK inhibition." }
     status: unverified
   # ---------- Sulfasalazine (p407) ----------
@@ -634,10 +693,14 @@ items:
     answer: 0
     why:
       - "Right. Sulfasalazine (sulfapyridine + 5-ASA, activated by colonic bacteria) causes reversible oligospermia."
-      - "Ulcerative colitis does not damage the testes."
+      - "Ulcerative colitis does not damage the testes; the drug he takes is the known cause of a reversible low sperm count."
       - "Cimetidine is antiandrogenic, but he is not taking it, and it is not activated by colonic bacteria."
       - "Metoclopramide can raise prolactin, but it is not an IBD maintenance drug."
       - "UC involves the colon, not the terminal ileum, so B12 absorption is intact."
+    explanation:
+      - "**Sulfasalazine** joins **sulfapyridine** (antibacterial) to **5-aminosalicylic acid** (anti-inflammatory); **colonic bacteria split the bond**, which releases 5-aminosalicylic acid right where ulcerative colitis acts (p407)."
+      - "Its adverse effects are malaise, nausea, sulfonamide toxicity and **reversible oligospermia**, caused by the sulfapyridine part (p407). Stopping or switching the drug restores the sperm count."
+    objective: "Sulfasalazine (sulfapyridine + 5-aminosalicylic acid, activated by colonic bacteria) causes reversible oligospermia."
     src: { page: 407, quote: "Malaise, nausea, sulfonamide toxicity, reversible oligospermia." }
     status: unverified
 
@@ -678,10 +741,14 @@ items:
     answer: 0
     why:
       - "Right. Loperamide and diphenoxylate are μ-opioid agonists that ↓ gut motility; poor CNS penetration gives them low addictive potential. Adverse effects are constipation and nausea."
-      - "5-HT3 antagonism is ondansetron, an antiemetic."
+      - "5-HT3 antagonism is ondansetron, an antiemetic; it does not act on μ-opioid receptors or treat diarrhea."
       - "NK1 antagonism is aprepitant, used for chemotherapy-induced nausea."
       - "D2 antagonism is metoclopramide or prochlorperazine, antiemetics."
       - "Guanylate cyclase-C agonists (linaclotide) ↑ intestinal secretion and treat constipation."
+    explanation:
+      - "**Loperamide** (and diphenoxylate) are **μ-opioid agonists**, like morphine, and slow gut motility, so they treat diarrhea (p407)."
+      - "They have **poor CNS penetration**, so they act on the gut's opioid receptors without reaching the brain's: hence the **low addictive potential** that allows over-the-counter sale. Their adverse effects are constipation and nausea (p407)."
+    objective: "Loperamide and diphenoxylate are μ-opioid agonists that slow the gut; poor CNS penetration gives low addictive potential."
     src: { page: 407, quote: "Agonists at μ-opioid receptors → ↓ gut motility. Poor CNS penetration (low addictive potential)." }
     status: unverified
   # ---------- Antiemetics (p407) ----------
@@ -743,8 +810,18 @@ items:
       - "Right. Metoclopramide, a D2 antagonist, ↑ gastric emptying for diabetic gastroparesis; D2 blockade also causes hyperprolactinemia and extrapyramidal symptoms."
       - "A motilin agonist (erythromycin) speeds emptying but does not raise prolactin or cause extrapyramidal symptoms."
       - "5-HT3 blockers (ondansetron) cause headache, constipation and QT prolongation."
-      - "NK1 blockers (aprepitant) cause fatigue and GI distress."
+      - "NK1 blockers (aprepitant) cause fatigue and GI distress and are used for chemotherapy nausea; they do not raise prolactin."
       - "μ-opioid agonists (loperamide) slow the gut and would worsen gastroparesis."
+    explanation:
+      - "Long-standing diabetes with early satiety and vomiting of food eaten hours earlier is **diabetic gastroparesis**. **Metoclopramide**, a **D2-receptor antagonist**, ↑ gastric emptying and ↑ LES tone, and is used for gastroparesis (p407)."
+      - "D2 blockade explains both new problems: dopamine normally inhibits prolactin, so blocking it gives **hyperprolactinemia** (galactorrhea), and blocking D2 in the basal ganglia gives **extrapyramidal symptoms** (here, lip smacking and restlessness of tardive dyskinesia and akathisia) (p407)."
+      - table:
+          columns: ["Antiemetic", "Mechanism", "Adverse effects"]
+          rows:
+            - ["**Metoclopramide, prochlorperazine**", "**D2 antagonist**", "**Extrapyramidal symptoms, hyperprolactinemia**"]
+            - ["Ondansetron", "5-HT3 antagonist", "Headache, constipation, QT prolongation"]
+            - ["Aprepitant", "NK1 antagonist", "Fatigue, GI distress"]
+    objective: "Metoclopramide (D2 antagonist) speeds gastric emptying in gastroparesis and causes hyperprolactinemia and extrapyramidal symptoms."
     src: { page: 407, quote: "Extrapyramidal symptoms, hyperprolactinemia, anxiety, drowsiness, restlessness, depression, GI distress" }
     status: unverified
   - id: gi.L05.055
@@ -767,7 +844,11 @@ items:
       - "Diarrhea is not an ondansetron effect; it is typical of misoprostol or magnesium."
       - "Galactorrhea from hyperprolactinemia comes from D2 antagonists."
       - "Acute dystonia is an extrapyramidal effect of D2 antagonists."
-      - "Steatorrhea is an effect of orlistat or octreotide."
+      - "Steatorrhea is an effect of orlistat or octreotide, which act on fat digestion; ondansetron does not."
+    explanation:
+      - "An antiemetic before cisplatin that blocks a **serotonin receptor** both centrally (area postrema) and on **vagal afferents** is a **5-HT3 antagonist** such as **ondansetron** (p407)."
+      - "First Aid lists its adverse effects as **headache, constipation**, QT interval prolongation and serotonin syndrome (p407). His QTc and sertraline make the last two the dangers to watch, but the effect he is most likely to notice is **constipation**: blocking 5-HT3 on gut nerves slows transit."
+    objective: "Ondansetron (5-HT3 antagonist) causes headache and constipation, and can prolong the QT interval and contribute to serotonin syndrome."
     src: { page: 407, quote: "Headache, constipation, QT interval prolongation, serotonin syndrome" }
     status: unverified
 
@@ -810,8 +891,12 @@ items:
       - "Right. Orlistat inhibits lipases, so fat stays in the stool (steatorrhea) and fat-soluble vitamins such as vitamin K are poorly absorbed, prolonging the PT."
       - "GLP-1 agonists cause weight loss with nausea, not steatorrhea and fat-soluble vitamin loss."
       - "Tenapanor inhibits the Na+/H+ exchanger to treat constipation; it is not a weight-loss drug."
-      - "μ-opioid agonists (loperamide) cause constipation."
+      - "μ-opioid agonists (loperamide) slow the gut and cause constipation, the opposite of her oily urgent stools."
       - "Bile acid sequestrants lower LDL; they are not taken for weight loss."
+    explanation:
+      - "**Orlistat** **inhibits gastric and pancreatic lipase**, so dietary fat is not broken down or absorbed; that is why it is **taken with fat-containing meals** (p407)."
+      - "The unabsorbed fat explains the adverse effects: steatorrhea, flatulence and bowel urgency, and **↓ absorption of fat-soluble vitamins** (p407). Low **vitamin K** lowers the vitamin K-dependent clotting factors, which prolongs the PT and causes easy bruising."
+    objective: "Orlistat inhibits gastric and pancreatic lipase, causing steatorrhea and fat-soluble vitamin (eg, vitamin K) malabsorption."
     src: { page: 407, quote: "Inhibits gastric and pancreatic lipase → ↓ breakdown and absorption of dietary fats. Taken with fat-containing meals." }
     status: unverified
 
@@ -903,10 +988,14 @@ items:
     answer: 0
     why:
       - "Right. Lactulose is degraded by gut microbiota into lactic and acetic acid, which trap nitrogen as NH4+ in the colon so it is excreted; it is also an osmotic laxative for the constipation that triggered this."
-      - "Killing bacteria is how rifaximin works, not lactulose."
+      - "Killing ammonia-producing gut bacteria is how rifaximin works; lactulose is fermented by those bacteria instead."
       - "Lactulose acts in the gut lumen; it does not improve the failing liver's urea cycle."
-      - "Lactulose has no direct action on brain receptors."
+      - "Lactulose stays in the gut lumen and has no direct action on brain receptors; it works by lowering ammonia."
       - "Splanchnic vasoconstriction is how octreotide helps variceal bleeding."
+    explanation:
+      - "Confusion and asterixis in cirrhosis after constipation is **hepatic encephalopathy**: ammonia from the gut is poorly cleared by the liver and reaches the brain."
+      - "**Lactulose** is an unabsorbed sugar. **Colonic bacteria degrade it into lactic and acetic acid**, which acidify the colon; ammonia (NH3) picks up H+ to become **NH4+**, which **cannot be absorbed and is trapped and excreted** in the stool. As an **osmotic laxative** it also clears the constipation that triggered this episode (p408)."
+    objective: "Lactulose is fermented to lactic and acetic acid, which trap ammonia as NH4+ in the colon for excretion, treating hepatic encephalopathy."
     src: { page: 408, quote: "gut microbiota degrades lactulose into metabolites (lactic acid, acetic acid) that promote nitrogen excretion as NH + 4 by trapping it in colon" }
     status: unverified
   - id: gi.L05.067
@@ -928,7 +1017,18 @@ items:
       - "Lubiprostone activates chloride channels directly, without the cGMP step."
       - "Prucalopride is a 5-HT4 agonist that stimulates enteric nerves."
       - "Tenapanor inhibits the Na+/H+ exchanger, so less sodium (and water) is absorbed."
-      - "Docusate is a surfactant that softens stool."
+      - "Docusate is a surfactant that lowers stool surface tension so water enters; it does not act on an enterocyte receptor or cGMP."
+    explanation:
+      - "**Linaclotide** (and plecanatide) are **guanylate cyclase-C agonists**: they bind the receptor on the luminal enterocyte surface, raise **intracellular cGMP**, and ↑ **fluid and electrolyte secretion** into the lumen, softening stool for constipation-predominant irritable bowel syndrome (p408)."
+      - table:
+          columns: ["Drug", "Mechanism"]
+          rows:
+            - ["**Linaclotide, plecanatide**", "**Guanylate cyclase-C agonist, ↑ cGMP**"]
+            - ["Lubiprostone", "Chloride channel activator"]
+            - ["Prucalopride", "5-HT4 agonist, enteric nerve stimulation"]
+            - ["Tenapanor", "NHE3 (Na+/H+ exchanger) inhibitor"]
+            - ["Docusate", "Surfactant (emollient)"]
+    objective: "Linaclotide and plecanatide are guanylate cyclase-C agonists that raise cGMP and increase intestinal fluid secretion."
     src: { page: 408, quote: "Linaclotide, plecanatide Activate intracellular cGMP signaling → ↑ fluid and electrolyte secretion in the intestinal lumen" }
     status: unverified
   # ---------- round-2 critic splits (#432) ----------

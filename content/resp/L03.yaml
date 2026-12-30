@@ -71,10 +71,20 @@ items:
     answer: 0
     why:
       - "Right. FRC = RV + ERV, and RV and any capacity that includes RV cannot be measured by spirometry."
-      - "FRC does not include IRV; that is the inspiratory capacity and vital capacity."
-      - "FRC is RV + ERV, not VT."
-      - "Surfactant affects compliance; it is not why spirometry fails."
-      - "FRC is the resting volume after a normal expiration."
+      - "The inspiratory reserve volume sits above the tidal volume, so it belongs to the inspiratory capacity, vital capacity and TLC, not to FRC. FRC is measured at the end of a quiet expiration, below the tidal breath."
+      - "The tidal volume (about 500 mL) is the air moved in a quiet breath; FRC is the larger volume left in the lungs after that breath goes out, RV + ERV."
+      - "Surfactant raises compliance and helps set where FRC sits, but it has nothing to do with whether a spirometer can record a volume; the problem is the residual volume that never leaves the lung."
+      - "FRC is the resting volume at the end of every normal expiration, at rest or not; nothing about it is tied to exercise."
+    explanation:
+      - "A spirometer only records air that moves in or out of the mouth. The **residual volume** is the air that stays in the lung even after a maximal expiration, so it never passes the spirometer; for that reason **RV and any capacity that includes RV** (FRC = RV + ERV, and TLC) cannot be measured by spirometry (p682). Vital capacity, which she exhaled after a maximal inspiration, is fully exhalable and so spirometry gives it."
+      - table:
+          columns: ["Volume or capacity", "Made of", "Spirometry?"]
+          rows:
+            - ["Vital capacity", "IRV + VT + ERV", "Yes"]
+            - ["Inspiratory capacity", "IRV + VT", "Yes"]
+            - ["Functional residual capacity", "**RV** + ERV", "No"]
+            - ["Total lung capacity", "VC + **RV**", "No"]
+    objective: "Spirometry cannot measure the residual volume or any capacity that contains it, such as FRC and TLC."
     src: { page: 682, quote: "RV and any lung capacity that includes RV cannot be measured by spirometry" }
     status: unverified
   # ---------- p682: work of breathing ----------
@@ -119,9 +129,13 @@ items:
     why:
       - "Slow, deep breathing (↓ RR, ↑ VT) is the obstructive strategy against airway resistance."
       - "Right. In restrictive disease the extra work is against elastic recoil, so patients use ↑ RR and ↓ VT."
-      - "Large tidal volumes increase elastic work in stiff lungs."
-      - "Slow rate fits obstructive disease."
-      - "Holding at TLC maximizes elastic work."
+      - "A large tidal volume stretches the stiff lung further up its flat pressure-volume curve, so each breath costs more elastic work; that pattern helps only against airway resistance."
+      - "Pursed lips and a slow rate with long expiration keep narrowed airways open and cut flow-resistive work, the strategy of obstructive disease such as COPD, not of stiff fibrotic lungs."
+      - "Holding the breath at TLC keeps the lung at its most stretched volume, where elastic recoil and so elastic work are highest; it would fit no strategy for saving work."
+    explanation:
+      - "Work of breathing has two parts: **elastic work** against recoil of the lung and chest wall, and **flow-resistive work** against airway resistance (p682). In pulmonary fibrosis the lung is **stiff (↓ compliance)**, so the cost lies in stretching it: every extra millilitre of tidal volume needs a larger pressure. The cheapest way to get the same minute ventilation is many **small breaths: ↑ RR and ↓ VT** (p682, p683)."
+      - "Obstructive disease is the mirror image: the cost is airflow through narrow airways, which rises with flow rate, so those patients breathe **slowly and deeply (↓ RR, ↑ VT)** (p682)."
+    objective: "In restrictive disease (stiff lungs) the extra work is elastic, so patients breathe rapidly and shallowly (↑ RR, ↓ VT); obstructive patients breathe slowly and deeply."
     src: { page: 682, quote: "↑ in restrictive diseases (↑ work to overcome elastic recoil resistance achieved with ↑ RR and ↓ VT)" }
     status: unverified
   - id: resp.L03.077
@@ -176,6 +190,10 @@ items:
       - "That would need (PaCO2 − PECO2)/PaCO2 of 0.4, ie, a mixed expired PCO2 of 24 mm Hg."
       - "Right. VD = VT × (PaCO2 − PECO2)/PaCO2 = 500 × (40 − 20)/40 = 250 mL, well above the normal 150 mL because V/Q mismatch in lung disease adds alveolar dead space."
       - "That divides by PECO2 (20) instead of PaCO2 (40), which turns the whole tidal volume into dead space."
+    explanation:
+      - "Physiologic dead space comes from the **Bohr equation**: VD = VT × (PaCO2 − PECO2)/PaCO2 (p682). Only gas from perfused alveoli carries CO2, so the more the expired gas is diluted by air that took no part in exchange, the lower PECO2 falls below PaCO2. Here 500 × (40 − 20)/40 = **250 mL**."
+      - "In normal lungs physiologic dead space is about the anatomic dead space (about 150 mL, p683), but it **may be greater in lung disease with V/Q mismatch** (p682): in COPD, ventilated alveoli with poor perfusion add alveolar dead space, so half of each breath is wasted here."
+    objective: "Physiologic dead space = VT × (PaCO2 − PECO2)/PaCO2, and V/Q mismatch (as in COPD) makes it larger than the normal anatomic 150 mL."
     src: { page: 682, quote: "Physiologic dead space—approximately equivalent to anatomic dead space in normal lungs. May be greater than anatomic dead space in lung diseases with ventilation/ perfusion mismatch." }
     status: unverified
   # ---------- p683: ventilation ----------
@@ -211,11 +229,20 @@ items:
       - 0.6 L/min
     answer: 3
     why:
-      - "That is minute ventilation, which includes dead space."
+      - "6 L/min is his minute ventilation (VT × RR = 200 × 30), the same as at rest; it counts the air that only fills the dead space, so it overstates the ventilation reaching the alveoli."
       - "4.2 L/min was his alveolar ventilation at rest: (500 − 150) × 12."
-      - "That would need VT − VD of 100 mL."
+      - "3.0 L/min would need 100 mL of each breath to reach the alveoli (100 × 30), ie, a dead space of 100 mL; with 150 mL of dead space only 50 mL of each 200 mL breath gets there."
       - "Right. VA = (VT − VD) × RR = (200 − 150) × 30 = 1.5 L/min; rapid shallow breathing wastes ventilation on dead space."
       - "0.6 L/min would need VT − VD of only 20 mL ((200 − 180) × 30), ie, a dead space of 180 mL; his is 150 mL."
+    explanation:
+      - "Minute ventilation counts all air moved (VE = VT × RR), but **alveolar ventilation** counts only the part that reaches the alveoli: **VA = (VT − VD) × RR** (p683). The dead space is a fixed cost paid on **every breath**, so the smaller the breath, the bigger its share."
+      - table:
+          columns: ["Pattern", "VE", "VA"]
+          rows:
+            - ["At rest: 12 × 500 mL", "6 L/min", "(500 − 150) × 12 = 4.2 L/min"]
+            - ["Rib fractures: 30 × 200 mL", "6 L/min", "(200 − 150) × 30 = **1.5 L/min**"]
+      - "The same minute ventilation thus brings far less fresh air to the alveoli: rapid shallow breathing (splinting from pain) wastes ventilation on the dead space and can raise PaCO2."
+    objective: "Alveolar ventilation = (VT − VD) × RR, so rapid shallow breathing wastes most of each breath on dead space even at a normal minute ventilation."
     src: { page: 683, quote: "VA = (VT − VD) × RR" }
     status: unverified
   # ---------- p683: lung and chest wall properties ----------
@@ -296,11 +323,14 @@ items:
       - Lung volume equals residual volume
     answer: 2
     why:
-      - "Intrapleural pressure stays negative at FRC, which prevents atelectasis."
-      - "At FRC alveolar pressure is atmospheric (zero)."
+      - "At FRC intrapleural pressure is negative (about −5 cm H2O), not zero; that negative pressure holds the lung open and prevents atelectasis. It would be zero or positive only with air in the pleural space."
+      - "Alveolar pressure is negative only during inspiration, when air flows in. At the end of expiration no air moves, so alveolar pressure equals atmospheric pressure (zero)."
       - "Right. At FRC the inward pull of the lung balances the outward pull of the chest wall; system pressure is atmospheric."
-      - "PVR is at a minimum at FRC."
-      - "End of normal expiration is FRC (RV + ERV), not RV."
+      - "Pulmonary vascular resistance is at its minimum at FRC; it rises at high lung volumes (alveolar vessels stretched) and at low volumes (extra-alveolar vessels narrowed)."
+      - "The end of a normal expiration is FRC (RV + ERV); residual volume is reached only after a maximal forced expiration."
+    explanation:
+      - "The end of a quiet expiration is **FRC**, the resting point of the lung-chest wall system. The lung's elastic recoil pulls inward and the chest wall springs outward, and at FRC **these two pulls balance** (p682, p683). With no airflow, airway and alveolar pressures equal **atmospheric (zero)**, while **intrapleural pressure stays negative**, preventing atelectasis; **PVR is at a minimum** (p683)."
+    objective: "At FRC the inward recoil of the lung balances the outward recoil of the chest wall: alveolar pressure is atmospheric, intrapleural pressure is negative and PVR is at its minimum."
     src: { page: 683, quote: "The inward pull of the lung is balanced by the outward pull of the chest wall. System pressure is atmospheric. Pulmonary vascular resistance (PVR) is at a minimum." }
     status: unverified
   # ---------- p684: pulmonary circulation ----------
@@ -365,9 +395,13 @@ items:
     why:
       - "O2 is perfusion limited in health but becomes diffusion limited in fibrosis."
       - "Right. Fibrosis thickens the wall (↑ Δx); O2 diffuses slowly while CO2 diffuses rapidly, so hypoxia comes before hypercapnia."
-      - "Fibrosis increases wall thickness; emphysema decreases area."
-      - "The pulmonary response to hypoxia is vasoconstriction."
-      - "First Aid gives diffusion speed as the reason, not hemoglobin affinity."
+      - "Fibrosis does the opposite of widening the exchange surface: it thickens the alveolar wall (↑ Δx). A loss of surface area is the problem in emphysema, and both slow diffusion rather than explain why CO2 is spared."
+      - "The lung answers low alveolar O2 with hypoxic vasoconstriction, shifting blood to better-ventilated regions; hypoxic vasodilation is the systemic response, so it cannot be the mechanism here."
+      - "First Aid explains the pattern by diffusion speed: CO2 crosses the membrane very rapidly and O2 slowly. CO2 is carried mainly as bicarbonate, and its binding to globin is not a reason for sparing it in fibrosis."
+    explanation:
+      - "Diffusion across the alveolar wall follows J = A × Dk × (P1 − P2)/Δx; in **pulmonary fibrosis the wall thickness Δx rises** (p684). O2 is normally perfusion limited, but in fibrosis it becomes **diffusion limited**: it does not equilibrate by the end of the capillary."
+      - "**O2 diffuses slowly, while CO2 diffuses very rapidly** across the alveolar membrane, so diffusion disease causes **hypoxia before hypercapnia** (p684). That is her picture: saturation 88% with a normal PaCO2 (and a raised A-a gradient)."
+    objective: "Diffusion limitation (eg, pulmonary fibrosis) causes hypoxemia before hypercapnia because CO2 diffuses much faster than O2."
     src: { page: 684, quote: "O2 diffuses slowly, while CO2 diffuses very rapidly across the alveolar membrane." }
     status: unverified
   - id: resp.L03.078
@@ -406,11 +440,15 @@ items:
       - 15 mm Hg·min/L
     answer: 1
     why:
-      - "That would need a pressure gradient of 10 mm Hg."
+      - "2 mm Hg·min/L would need a gradient of 10 mm Hg across the lung (10/5), ie, a mean pulmonary artery pressure of 20 mm Hg with this wedge pressure."
       - "Right. PVR = (Ppulm artery − PL atrium)/Q̇ = (25 − 10)/5 = 3; the wedge pressure stands in for left atrial pressure."
-      - "That divides the PA pressure alone by output."
-      - "That adds the pressures instead of subtracting them."
-      - "15 mm Hg is the gradient; it still needs dividing by Q̇."
+      - "5 divides the pulmonary artery pressure alone by the output (25/5); the driving pressure is the gradient from the pulmonary artery to the left atrium, so the wedge pressure must be subtracted first."
+      - "7 adds the pressures (25 + 10 = 35, then 35/5); resistance depends on the difference in pressure across the circuit, not the sum."
+      - "15 mm Hg is the pressure gradient across the lung; dividing it by the cardiac output of 5 L/min gives the resistance."
+    explanation:
+      - "Resistance is pressure drop over flow (ΔP = Q̇ × R, so R = ΔP/Q̇). For the lung, **PVR = (Ppulm artery − PL atrium)/Q̇**, and the left atrial pressure is estimated by the **pulmonary capillary wedge pressure** (p684): (25 − 10)/5 = **3 mm Hg·min/L**."
+      - "Taking the left atrium from the wedge pressure is what keeps the gradient across the pulmonary vessels: a high value with a normal wedge points to disease of the pulmonary vessels themselves rather than to left heart failure."
+    objective: "PVR = (mean pulmonary artery pressure − left atrial pressure, taken as the wedge pressure) divided by cardiac output."
     src: { page: 684, quote: "PL atrium ≈ pulmonary artery occlusion pressure (also called pulmonary capillary wedge pressure)" }
     status: unverified
   # ---------- p685: V/Q mismatch ----------
@@ -485,9 +523,18 @@ items:
     why:
       - "Right. Airway obstruction gives V/Q = 0 (shunt); blood passes unventilated alveoli, so 100% O2 does not improve PaO2."
       - "Infinite V/Q is blood flow obstruction (eg, pulmonary embolus), where 100% O2 does help."
-      - "A blocked bronchus cannot have matched ventilation."
-      - "V/Q of 3 is the normal apex (wasted ventilation)."
-      - "0.6 is the normal base, not complete obstruction."
+      - "A ratio of 1 means ventilation matches perfusion; a bronchus fully blocked by a peanut gives that lung no ventilation at all while blood still flows through it."
+      - "A V/Q of 3 is the healthy apex, where ventilation exceeds perfusion (wasted ventilation); an obstructed bronchus moves the ratio the other way, to zero."
+      - "0.6 is the healthy base, where perfusion slightly exceeds ventilation; complete obstruction leaves ventilation at zero, not just low."
+    explanation:
+      - "A completely blocked airway stops ventilation but not blood flow, so **V/Q = 0: a shunt** (p685). Blood crossing the obstructed lung meets no fresh gas and returns deoxygenated to the left heart."
+      - "That is why **100% O2 does not improve PaO2 in a shunt**: the extra O2 never reaches the unventilated alveoli, and blood from normal alveoli is already nearly saturated and cannot carry more to make up for it (p685). By contrast, a dead-space defect (V/Q = ∞, eg, pulmonary embolus) still improves with 100% O2."
+      - table:
+          columns: ["V/Q", "Cause", "Response to 100% O2"]
+          rows:
+            - ["0 (shunt)", "Airway obstruction, eg, foreign body", "**No improvement** in PaO2"]
+            - ["∞ (dead space)", "Blood flow obstruction, eg, pulmonary embolus", "Improves"]
+    objective: "A completely obstructed airway (foreign body) gives V/Q = 0, a shunt, so hypoxemia does not improve with 100% O2."
     src: { page: 685, quote: "= 0 = “oirway” obstruction (shunt). In shunt, 100% O2 does not improve PaO2 (eg, foreign body aspiration)." }
     status: unverified
   # ---------- p685: alveolar gas equation ----------
@@ -518,11 +565,15 @@ items:
       - 100 mm Hg, normal
     answer: 1
     why:
-      - "That would need PaO2 90 mm Hg."
+      - "A gradient of 10 mm Hg would need a PaO2 of 90 mm Hg; with her PaO2 of 70 the gap from the alveolar 100 is larger and abnormal."
       - "Right. PAO2 = 150 − 40/0.8 = 100; A-a = 100 − 70 = 30, above the normal (32/4) + 4 = 12."
-      - "That miscalculates PAO2 as 120."
+      - "50 mm Hg would need an alveolar PO2 of 120 mm Hg; the correct PAO2 is 150 − 40/0.8 = 100, which leaves a gradient of 30 with her PaO2 of 70."
       - "That uses PIO2 (150) in place of PAO2: 150 − 70 = 80. PAO2 must first subtract PaCO2/RQ."
-      - "100 mm Hg is the PAO2, not the gradient."
+      - "100 mm Hg is her alveolar PO2 (PAO2), the first step of the calculation; the gradient is that minus the arterial PO2."
+    explanation:
+      - "First find the alveolar PO2 with the **alveolar gas equation**: PAO2 = PIO2 − PaCO2/RQ = 150 − 40/0.8 = **100 mm Hg** (p685). The **A-a gradient = PAO2 − PaO2** = 100 − 70 = **30 mm Hg** (p685)."
+      - "The normal gradient is estimated as **(age/4) + 4**, which for a 32-year-old is 12 mm Hg (under 14 for anyone under 40) (p685). Her 30 is raised, so the hypoxemia comes from a problem in the lung itself (V/Q mismatch, shunt or diffusion limitation), not from hypoventilation or low inspired O2 (p686)."
+    objective: "PAO2 = PIO2 − PaCO2/RQ; the A-a gradient is PAO2 − PaO2 and is normal up to about (age/4) + 4."
     src: { page: 685, quote: "A-a gradient = PAO2 – PaO2 ." }
     status: unverified
   # ---------- p686: CO2 transport ----------
@@ -559,11 +610,21 @@ items:
       - Bound to the heme iron
     answer: 2
     why:
-      - "Only about 5% is dissolved."
-      - "Carbamino compounds (with plasma proteins and globin) carry about 5%."
+      - "Only about 5% of CO2 travels dissolved in plasma; it would be the main form only if there were no carbonic anhydrase to turn CO2 into bicarbonate."
+      - "Carbamino compounds, with plasma proteins and the N-terminus of globin (HbCO2), carry only about 5% of the CO2 load."
       - "Right. About 90% is converted to HCO3− in RBCs by carbonic anhydrase and carried in the plasma."
-      - "Carboxyhemoglobin is CO bound to Hb, not CO2."
-      - "CO2 binds the N-terminus of globin, not the heme iron."
+      - "Carboxyhemoglobin is carbon monoxide (CO) bound to hemoglobin, the marker of CO poisoning; CO2 bound to globin is carbaminohemoglobin."
+      - "CO2 binds the N-terminal amino groups of globin to form carbaminohemoglobin, not the heme iron, which is where O2 and CO bind."
+    explanation:
+      - "About **90% of CO2 is converted to HCO3− inside RBCs** by **carbonic anhydrase** (CO2 + H2O → carbonic acid → H+ + HCO3−), and the bicarbonate leaves the cell in exchange for Cl− and is **carried in the plasma** to the lungs, where the reaction runs backward to release CO2 (p686)."
+      - table:
+          columns: ["Form", "Share of CO2"]
+          rows:
+            - ["Bicarbonate in plasma", "**~90%**"]
+            - ["Carbamino compounds (plasma proteins, globin as HbCO2)", "~5%"]
+            - ["Dissolved in plasma", "~5%"]
+      - "In the lung, oxygenation of Hb releases H+, which pushes the reaction toward CO2 so it leaves the RBC (Haldane effect) (p686)."
+    objective: "Most CO2 (about 90%) travels as bicarbonate in plasma, made in RBCs by carbonic anhydrase; carbamino compounds and dissolved CO2 carry about 5% each."
     src: { page: 686, quote: "carried in the plasma to the lungs (and released via the carbonic anhydrase reaction)." }
     status: unverified
   # ---------- p686: hypoxia and hypoxemia ----------
@@ -623,10 +684,21 @@ items:
     answer: 0
     why:
       - "Right. Opiate CNS depression causes hypoventilation; PAO2 = 150 − 70/0.8 ≈ 62, so A-a ≈ 7, normal."
-      - "Diffusion limitation (fibrosis) raises the A-a gradient and spares CO2."
-      - "A shunt raises the A-a gradient and is not explained by a slow rate."
-      - "PE causes a high-V/Q mismatch with an increased gradient."
-      - "He is not at altitude."
+      - "Diffusion limitation (eg, fibrosis) raises the A-a gradient and causes hypoxemia before hypercapnia, so PaCO2 is normal or low; his PaCO2 of 70 and normal gradient point to hypoventilation."
+      - "A right-to-left shunt raises the A-a gradient and barely changes PaCO2; a slow respiratory rate after heroin with a high PaCO2 is hypoventilation, which keeps the gradient normal."
+      - "Pulmonary embolism raises the A-a gradient and usually lowers PaCO2 through rapid breathing; it would fit sudden dyspnea and tachypnea, not a rate of 5/min after an overdose."
+      - "Low inspired O2 (eg, high altitude) also gives a normal A-a gradient, but it drives faster breathing and a low PaCO2; he breathes room air with a high PaCO2."
+    explanation:
+      - "Opiates depress the brainstem respiratory centre (**CNS depression from opiate overdose**), so alveolar ventilation falls and CO2 builds up. By the alveolar gas equation, PAO2 = PIO2 − PaCO2/RQ = 150 − 70/0.8 ≈ 62 mm Hg; with PaO2 55 the **A-a gradient ≈ 7, normal** (p685, p686)."
+      - table:
+          columns: ["Cause of hypoxemia", "A-a gradient", "PaCO2"]
+          rows:
+            - ["Low PIO2 (altitude)", "Normal", "↓ (hyperventilation)"]
+            - ["**Hypoventilation** (opiates, obesity, neuromuscular weakness)", "**Normal**", "**↑**"]
+            - ["Diffusion limitation (fibrosis)", "↑", "Normal early"]
+            - ["V/Q mismatch, right-to-left shunt", "↑", "Normal or ↓"]
+      - "The lung itself is normal: the alveoli are simply refilled too slowly, and the O2 falls only because CO2 takes its place in the alveolar gas."
+    objective: "Hypoventilation (eg, opiate overdose) causes hypoxemia with a high PaCO2 and a normal A-a gradient."
     src: { page: 686, quote: "CNS depression from opiate overdose, obesity hypoventilation syndrome, neuromuscular weakness" }
     status: unverified
   # ---------- p687: hemoglobin ----------
@@ -686,10 +758,14 @@ items:
     answer: 0
     why:
       - "Right. Myoglobin is a single polypeptide chain with one heme, so it shows no positive cooperativity (no sigmoid) and has a higher O2 affinity than Hb; it is essential for full oxygenation of aerobically active muscle."
-      - "The sigmoidal curve belongs to hemoglobin, whose four subunits bind O2 cooperatively."
+      - "A sigmoidal curve with lower affinity describes hemoglobin, whose four subunits bind O2 cooperatively; the protein in his urine after muscle injury is myoglobin."
       - "A sigmoidal curve needs cooperativity between subunits; monomeric myoglobin has none."
       - "Myoglobin's affinity for O2 is higher than Hb's, not lower."
-      - "2,3-BPG shifts hemoglobin's curve; myoglobin's curve is hyperbolic."
+      - "2,3-BPG binds deoxygenated hemoglobin and shifts its curve right; myoglobin's single chain has no such effect and its curve is hyperbolic and left of hemoglobin's."
+    explanation:
+      - "The dark urine after extreme exercise is **myoglobinuria** from muscle breakdown. **Myoglobin is a single polypeptide chain with one heme**, so it binds one O2 and has **no positive cooperativity**: its curve is **hyperbolic**, not sigmoidal (p687)."
+      - "It has a **higher affinity for O2 than Hb** (its curve lies to the left), so it takes O2 from hemoglobin in muscle capillaries and holds it as a store, which is essential for full oxygenation of aerobically active muscle (p687). Hemoglobin, a tetramer (2α, 2β), shows positive cooperativity and the sigmoidal curve."
+    objective: "Myoglobin (monomer, one heme) has a hyperbolic O2 curve with higher affinity than hemoglobin, whose tetramer gives the sigmoidal curve."
     src: { page: 687, quote: "Higher affinity for oxygen than Hb." }
     status: unverified
   - id: resp.L03.079
@@ -754,11 +830,21 @@ items:
       - "SaO2 normal, PaO2 normal, O2 content normal"
     answer: 1
     why:
-      - "Low PaO2 would point to a lung problem, not anemia."
+      - "A low PaO2 with low saturation points to a lung problem (hypoventilation, V/Q mismatch, shunt); blood loss lowers the hemoglobin but leaves the gas exchange in her lungs normal."
       - "Right. With ↓ Hb, O2 content falls but saturation and PaO2 stay normal."
-      - "Low saturation with normal PaO2 is CO poisoning or methemoglobinemia."
-      - "Anemia does not lower PaO2 and does lower content."
-      - "That is the cyanide pattern."
+      - "Low saturation with a normal PaO2 is the pattern of CO poisoning or methemoglobinemia, where hemoglobin cannot bind O2; anemia keeps what Hb she has fully saturated."
+      - "Anemia does not lower PaO2, which reflects the lung, and it always lowers O2 content because content depends mainly on the amount of Hb."
+      - "Normal saturation, PaO2 and content is the cyanide pattern, where O2 reaches the tissues but cannot be used; her low Hb must lower the O2 content."
+    explanation:
+      - "O2 content = (1.34 × Hb × SaO2) + (0.003 × PaO2) (p687). **PaO2 is set by the lungs** and **SaO2 by how fully each Hb molecule is loaded**, and both are normal in blood loss. Only the **Hb term falls**, so **O2 content falls** (p687)."
+      - table:
+          columns: ["Condition", "SaO2", "PaO2", "O2 content"]
+          rows:
+            - ["**Anemia**", "**Normal**", "**Normal**", "**↓**"]
+            - ["CO poisoning", "↓", "Normal", "↓"]
+            - ["Methemoglobinemia", "↓", "Normal", "↓"]
+            - ["Cyanide toxicity", "Normal", "Normal", "Normal"]
+    objective: "Anemia lowers arterial O2 content but leaves SaO2 and PaO2 normal."
     src: { page: 687, quote: "With ↓ Hb there is ↓ O2 content of arterial blood, but no change in O2 saturation and Pao2 ." }
     status: unverified
   # ---------- p687: oxyhemoglobin dissociation curve ----------
@@ -830,11 +916,21 @@ items:
       - Right shift with ↑ Hb affinity for O2
     answer: 1
     why:
-      - "A left shift occurs with ↓ O2 needs, ↑ pH or cold."
+      - "A left shift (lower P50) happens with lower O2 needs: cold, a high pH or fetal Hb; her working muscle is hot, acidic and full of CO2, all of which push the curve right."
       - "Right. Exercise, ↓ pH, ↑ temperature and ↑ CO2 (Bohr effect) shift the curve right: ↓ affinity, ↑ unloading at the tissue."
-      - "The curve shifts with tissue conditions even when PaO2 is normal."
-      - "2,3-BPG is not decreased in exercise."
-      - "A right shift means ↓ affinity, not ↑."
+      - "The curve shifts with local tissue conditions (H+, CO2, temperature, 2,3-BPG), not with arterial PO2; even with a normal PaO2 the hot, acidic muscle unloads more O2."
+      - "2,3-BPG does not fall with exercise; a left shift from low 2,3-BPG is a rare genetic finding, and every clue in her muscle points the other way."
+      - "A right shift means hemoglobin holds O2 less tightly (↓ affinity, ↑ P50); higher affinity would be a left shift and less unloading in the muscle."
+    explanation:
+      - "Shifts of the **oxyhemoglobin dissociation curve** match O2 delivery to local need (p687). Working muscle produces **H+ (lactate), CO2 and heat**; ↑ H+ and ↑ CO2 lower Hb's affinity (**Bohr effect**) and so does the higher temperature. The curve shifts **right (↑ P50)**: at the same capillary PO2, Hb releases more O2 into the muscle (p687, p688)."
+      - table:
+          columns: ["Right shift (↓ affinity, ↑ unloading)", "Left shift (↑ affinity, ↓ unloading)"]
+          rows:
+            - ["Exercise, ↑ O2 needs", "↓ O2 needs, ↓ temperature"]
+            - ["↓ pH, ↑ H+ and ↑ CO2 (Bohr effect)", "↑ pH"]
+            - ["↑ temperature, fever", "Fetal Hb"]
+            - ["Hypoxia (↑ 2,3-BPG)", "↑ CO, ↑ MetHb, ↓ 2,3-BPG"]
+    objective: "Exercise (↑ CO2, ↑ H+, ↑ temperature) shifts the oxyhemoglobin dissociation curve right, lowering Hb affinity and raising O2 unloading in muscle."
     src: { page: 687, quote: "Right shift in ODC reflects ↓ Hb affinity for O2 → ↑ O2 unloading at tissue." }
     status: unverified
   # ---------- p688: high altitude ----------
@@ -881,11 +977,22 @@ items:
       - Decreased number of mitochondria
     answer: 1
     why:
-      - "2,3-BPG rises at altitude and shifts the curve right."
+      - "At altitude 2,3-BPG rises (more glycolysis and BPG mutase), which shifts the curve right and releases more O2; a fall with a left shift is the opposite."
       - "Right. The kidneys excrete more HCO3− to compensate for the chronic respiratory alkalosis (acetazolamide can augment this)."
-      - "Chronic hypoxemia raises EPO, Hct and Hb."
-      - "Chronic hypoxic vasoconstriction raises PVR."
-      - "Mitochondria increase."
+      - "Chronic hypoxemia stimulates the kidneys to make more erythropoietin, raising Hct and Hb; a fall would fit return to sea level, not months at 4500 m."
+      - "Chronic hypoxic vasoconstriction raises pulmonary vascular resistance and can lead to pulmonary hypertension and RVH; it does not fall."
+      - "Cells adapt to chronic hypoxia by making more mitochondria, not fewer."
+    explanation:
+      - "At altitude the FIO2 is unchanged but the barometric pressure falls, so PIO2 and PaO2 fall; the low PaO2 drives **↑ ventilation**, which lowers PaCO2 and causes **respiratory alkalosis** (p688). Over the following days to months the body adapts:"
+      - table:
+          columns: ["Adaptation", "Effect"]
+          rows:
+            - ["**↑ renal HCO3− excretion**", "Compensates the respiratory alkalosis (acetazolamide augments it)"]
+            - ["↑ erythropoietin", "↑ Hct and Hb"]
+            - ["↑ 2,3-BPG", "Right shift, ↑ O2 release"]
+            - ["↑ mitochondria", "Better O2 use in cells"]
+            - ["Hypoxic pulmonary vasoconstriction", "↑ PVR → pulmonary hypertension, RVH"]
+    objective: "At high altitude the kidneys excrete more bicarbonate to compensate for the respiratory alkalosis of hyperventilation, while EPO, 2,3-BPG, mitochondria and PVR all rise."
     src: { page: 688, quote: "to compensate for respiratory alkalosis (can augment with acetazolamide)." }
     status: unverified
   # ---------- p688: exercise ----------
@@ -924,11 +1031,15 @@ items:
       - Arteriovenous O2 difference
     answer: 2
     why:
-      - "Venous PO2 falls because of ↑ O2 consumption."
-      - "Venous PCO2 rises because of ↑ CO2 production."
+      - "Working muscle extracts more O2, so the venous PO2 falls; it would stay the same only if O2 consumption did not rise."
+      - "Working muscle produces more CO2, so venous PCO2 rises; the lungs clear the extra CO2 so that the arterial value stays normal."
       - "Right. PaO2 and PaCO2 are maintained by homeostatic mechanisms during exercise."
-      - "HR and SV rise, so Q̇ rises."
-      - "The arteriovenous O2 difference widens with ↑ O2 consumption."
+      - "Heart rate and stroke volume both rise in exercise, so cardiac output rises severalfold; it is far from unchanged."
+      - "The arteriovenous O2 difference widens because tissues take more O2 out of each litre of blood (↑ O2 consumption with a right-shifted curve)."
+    explanation:
+      - "In exercise the tissues use more O2 and make more CO2, and the body answers with **↑ HR and SV (↑ cardiac output)** and **↑ RR** to clear the extra CO2 (p688). Ventilation rises in step with metabolism, so **arterial PaO2 and PaCO2 are maintained** by homeostatic mechanisms (p688)."
+      - "The changes are seen on the venous side: **venous PO2 falls** (↑ O2 consumption) and **venous PCO2 rises** (↑ CO2 production), so the arteriovenous O2 difference widens (p688)."
+    objective: "During exercise arterial PaO2 and PaCO2 stay normal, while venous PO2 falls, venous PCO2 rises and cardiac output and the arteriovenous O2 difference increase."
     src: { page: 688, quote: "PaO2 and PaCO2 are maintained by homeostatic mechanisms." }
     status: unverified
   # ---------- p688: methemoglobin ----------
@@ -1010,11 +1121,15 @@ items:
       - Naloxone
     answer: 2
     why:
-      - "Hydroxocobalamin is for cyanide poisoning."
-      - "Hyperbaric O2 is for severe CO poisoning; extra O2 does not fix Fe3+."
+      - "Hydroxocobalamin binds cyanide to form cyanocobalamin; it would fit a fire victim or nitroprusside toxicity with lactic acidosis and normal saturation, not chocolate-brown blood after benzocaine."
+      - "Hyperbaric O2 speeds clearance of CO from hemoglobin in severe CO poisoning; extra O2 cannot reduce ferric (Fe3+) iron back to ferrous, so his saturation would stay low."
       - "Right. Benzocaine oxidizes Fe2+ to Fe3+ (methemoglobin); treat with methylene blue (and vitamin C)."
-      - "Nitrites create methemoglobin and would worsen this."
-      - "Naloxone reverses opioids."
+      - "Sodium nitrite is a cyanide antidote that works by deliberately making methemoglobin; given here it would deepen his methemoglobinemia."
+      - "Naloxone reverses opioid overdose (slow breathing, pinpoint pupils, high PaCO2); his PaO2 of 210 mm Hg shows ventilation is fine."
+    explanation:
+      - "Local anesthetics such as **benzocaine**, dapsone and nitrites **oxidize Fe2+ to Fe3+**, forming **methemoglobin** (p688). Ferric iron cannot carry O2 and makes the remaining ferrous iron hold O2 tightly (left shift), so the tissues become hypoxic."
+      - "The clues are classic: **cyanosis that does not improve with supplemental O2**, **chocolate-colored blood**, and a high PaO2 (the lungs work; dissolved O2 is plentiful) with a low saturation (p687, p688). Treatment is **methylene blue and vitamin C**, which reduce Fe3+ back to Fe2+ (p688)."
+    objective: "Benzocaine-induced methemoglobinemia (chocolate blood, cyanosis unresponsive to O2, normal PaO2) is treated with methylene blue and vitamin C."
     src: { page: 688, quote: "Methemoglobinemia can be treated with methylene blue and vitamin C." }
     status: unverified
     tags: [high-yield]
@@ -1100,10 +1215,14 @@ items:
     answer: 0
     why:
       - "Right. CO poisoning (multiple victims, heater) is classically associated with bilateral globus pallidus lesions; pulse oximetry cannot detect CO-Hb."
-      - "Mammillary body atrophy suggests Wernicke-Korsakoff."
-      - "Caudate atrophy suggests Huntington disease."
-      - "Periventricular plaques suggest multiple sclerosis."
-      - "Temporal hemorrhages suggest HSV encephalitis."
+      - "Mammillary body atrophy is the lesion of Wernicke-Korsakoff syndrome from thiamine deficiency in alcohol use disorder; it would not strike a whole family at once from a heater."
+      - "Caudate atrophy is the imaging sign of Huntington disease, an inherited chorea of adult onset, not an acute poisoning shared by a mother and her children."
+      - "Periventricular white matter plaques are the lesions of multiple sclerosis, a relapsing disease of young adults, not an acute illness from a closed room."
+      - "Temporal lobe hemorrhagic lesions point to HSV encephalitis, with fever, seizures and behaviour change in one person; it does not cluster in a family around a heater."
+    explanation:
+      - "**Multiple victims** in a closed room with a **charcoal heater** and headache, vomiting and confusion is **carbon monoxide poisoning** (p689). CO binds Hb with >200× the affinity of O2 to form carboxyhemoglobin, shifts the curve left and inhibits complex IV."
+      - "**Pulse oximetry cannot tell carboxyhemoglobin from oxyhemoglobin**, so it reads falsely normal (98%); co-oximetry is needed (p689). CO is **classically associated with bilateral globus pallidus lesions on MRI** (p689)."
+    objective: "CO poisoning (multiple victims, heater, falsely normal pulse oximetry) is classically associated with bilateral globus pallidus lesions on MRI."
     src: { page: 689, quote: "Classically associated with bilateral globus pallidus lesions on MRI A (although, rarely, these lesions can be seen with cyanide toxicity)." }
     status: unverified
     tags: [high-yield]
@@ -1122,11 +1241,15 @@ items:
       - Right shift of the ODC from ↑ 2,3-BPG
     answer: 1
     why:
-      - "That is CO poisoning; nitroprusside releases cyanide."
+      - "CO binds hemoglobin with over 200× the affinity of O2; it comes from heaters, fires and exhaust, not from nitroprusside, which releases cyanide."
       - "Right. Nitroprusside can cause cyanide toxicity; cyanide binds cytochrome a3 in complex IV, so O2 cannot be used → ↑ lactate and anion gap acidosis."
-      - "That is methemoglobinemia, which gives chocolate blood and low saturation."
-      - "PaO2 is normal and the acidosis is metabolic."
-      - "Cyanide leaves the curve normal."
+      - "Oxidation of Fe2+ to Fe3+ is methemoglobinemia, with chocolate-colored blood and low saturation that does not improve on O2; it follows benzocaine, dapsone or nitrites, not nitroprusside."
+      - "Hypoventilation causes a respiratory acidosis with a high PaCO2 and often low PaO2; his PaO2 is normal and the acidosis is metabolic with high lactate."
+      - "Cyanide leaves the oxyhemoglobin dissociation curve normal; the problem is inside the mitochondria, not in Hb's affinity for O2."
+    explanation:
+      - "Prolonged **nitroprusside** in a hypertensive emergency carries a **risk of cyanide toxicity** (p689). Cyanide **binds cytochrome a3 in complex IV** of the electron transport chain (cytochrome c oxidase), so O2 is ample but cannot be used for oxidative phosphorylation (p689)."
+      - "Cells switch to anaerobic glycolysis, so **lactate rises → anion gap metabolic acidosis**, while **PaO2 and the curve stay normal**; venous blood stays bright red, which explains the **flushed skin** (p689). Treatment is hydroxocobalamin or sodium thiosulfate (p689)."
+    objective: "Prolonged nitroprusside can cause cyanide toxicity, which blocks complex IV (cytochrome c oxidase) and gives lactic anion gap acidosis with a normal PaO2."
     src: { page: 689, quote: "Risk of cyanide toxicity with use of nitroprusside in hypertensive emergencies." }
     status: unverified
   - id: resp.L03.084

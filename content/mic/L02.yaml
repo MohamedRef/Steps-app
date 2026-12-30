@@ -125,9 +125,19 @@ items:
     why:
       - "Right. β-hemolytic strep are split by bacitracin and PYR: group A (S pyogenes) is bacitracin sensitive and PYR ⊕."
       - "Optochin and bile solubility split the α-hemolytic strep (S pneumoniae vs viridans)."
-      - "Growth in 6.5% NaCl identifies Enterococcus among γ-hemolytic strep."
-      - "Novobiocin splits the coagulase ⊝ staphylococci."
+      - "Growth in 6.5% NaCl (with PYR) picks out Enterococcus among the nonhemolytic strep; this isolate gave a clear, β-hemolytic zone."
+      - "Novobiocin splits the coagulase ⊝ staphylococci (S epidermidis vs S saprophyticus); a catalase ⊝ coccus in chains is not a staph."
       - "Coagulase is a staphylococcal test; this organism is catalase ⊝, so it is a streptococcus."
+    explanation:
+      - "First Aid's gram ⊕ algorithm works in steps: shape, then **catalase** (⊕ staph, ⊝ strep), then for strep the **type of hemolysis**, and only then one pair of tests per hemolysis group (p132). A clear zone means **β-hemolysis**, and the β group is split by **bacitracin and PYR**: group A (S pyogenes) is bacitracin sensitive and PYR ⊕, group B (S agalactiae) is bacitracin resistant and PYR ⊝ (p134, p135)."
+      - table:
+          columns: ["Branch", "Deciding tests", "Result"]
+          rows:
+            - ["α-hemolytic strep (green)", "Optochin, bile solubility", "S pneumoniae sensitive and soluble; viridans resistant and insoluble"]
+            - ["β-hemolytic strep (clear)", "**Bacitracin, PYR**", "Group A sensitive and PYR ⊕; group B resistant and PYR ⊝"]
+            - ["γ / nonhemolytic strep", "6.5% NaCl, PYR", "Enterococcus grows and is PYR ⊕; S gallolyticus does not grow"]
+            - ["Coagulase ⊝ staph", "Novobiocin", "S epidermidis sensitive; S saprophyticus resistant"]
+    objective: "β-hemolytic, catalase ⊝ cocci in chains are split by bacitracin and PYR: group A strep is bacitracin sensitive and PYR ⊕."
     src: { page: 132, quote: "Bacitracin sensitiVity and PYR status" }
     status: unverified
   # ---------- p133: hemolytic bacteria ----------
@@ -158,10 +168,14 @@ items:
     answer: 0
     why:
       - "Right. Listeria is β-hemolytic, like S aureus, S pyogenes and S agalactiae (group B)."
-      - "S pneumoniae is α-hemolytic (green, no clearing)."
-      - "Viridans strep are α-hemolytic."
-      - "Enterococci are typically nonhemolytic (γ), sometimes α."
-      - "S epidermidis is not in the book's β-hemolytic list."
+      - "S pneumoniae is α-hemolytic: partial oxidation of hemoglobin gives a green zone without clearing, unlike this narrow clear zone."
+      - "Viridans strep are α-hemolytic (green, no clearing), and they are cocci of the mouth flora, not a rod from cheese."
+      - "Enterococci are typically nonhemolytic (γ), sometimes α; they do not give the clear zone of complete RBC lysis."
+      - "S epidermidis is a coagulase ⊝ skin staph that First Aid does not list among the β-hemolytic bacteria."
+    explanation:
+      - "Unpasteurized cheese, a neonate and a gram ⊕ rod in CSF make this **Listeria monocytogenes**. A clear zone around the colony is **β-hemolysis**: complete lysis of RBCs. First Aid lists four β-hemolytic bacteria: **S aureus, S pyogenes, S agalactiae and Listeria** (p133)."
+      - "α-hemolysis is only partial oxidation of hemoglobin, a green or brown zone with no clearing (S pneumoniae, viridans strep). Group B strep is the other common neonatal pathogen, and it shares Listeria's β-hemolysis."
+    objective: "The β-hemolytic (clear-zone) bacteria are S aureus, S pyogenes, S agalactiae and Listeria monocytogenes."
     src: { page: 133, quote: "Include Staphylococcus aureus, Streptococcus pyogenes (group A strep), Streptococcus agalactiae (group B strep), Listeria monocytogenes." }
     status: unverified
   # ---------- p133: S aureus ----------
@@ -272,9 +286,13 @@ items:
     why:
       - "Right. S aureus enterotoxin is preformed in the food and heat stable, so cooking doesn't destroy it; onset is 2-6 hr."
       - "Spores germinating in the gut is infant botulism. C perfringens spores germinate in food left standing, and its illness starts late (10-12 hr)."
-      - "Lipid A endotoxin belongs to gram ⊝ bacteria; S aureus is gram ⊕."
-      - "There is no invasion; the illness is toxin-mediated and nonbloody."
+      - "Lipid A endotoxin is part of the gram ⊝ outer membrane; S aureus is gram ⊕, and an endotoxin would not explain a 3-hour onset."
+      - "An invasive organism needs time to multiply and gives fever and bloody stools; this illness is nonbloody and starts in 3 hours."
       - "Heat stability, not superantigen action, explains why reheating failed."
+    explanation:
+      - "Vomiting and cramps **3 hours** after mayonnaise salad left warm, with no fever or blood, is **S aureus food poisoning**. The staph multiply in the food and release enterotoxin there, so the patient swallows **preformed toxin**: the incubation is short (2-6 hr) and the illness is emesis and nonbloody diarrhea (p133)."
+      - "The enterotoxin is **heat stable**, so reheating kills the bacteria but leaves the toxin intact (p133). Compare C perfringens: its spores germinate in food left standing, the bacteria make toxin in the gut, and the illness starts late, at 10-12 hours (p136)."
+    objective: "S aureus food poisoning comes from a preformed, heat-stable enterotoxin, so it starts within 2-6 hours and survives cooking."
     src: { page: 133, quote: "Enterotoxin is heat stable → not destroyed by cooking." }
     status: unverified
   - id: mic.L02.015
@@ -295,8 +313,12 @@ items:
       - "Right. MRSA has altered penicillin-binding proteins conferred by mecA."
       - "S aureus is gram ⊕ and has no periplasm; plain β-lactamase doesn't resist oxacillin."
       - "Efflux is the resistance route for tetracyclines and others, not methicillin."
-      - "vanA gives vancomycin resistance."
-      - "Porins are in the gram ⊝ outer membrane."
+      - "vanA changes the peptidoglycan precursor (D-Ala-D-Ala) so vancomycin cannot bind; it gives vancomycin, not oxacillin, resistance."
+      - "Porins sit in the gram ⊝ outer membrane; S aureus is gram ⊕ and has no outer membrane to lose them from."
+    explanation:
+      - "A large abscess often mistaken for a \"spider bite\" with coagulase ⊕ cocci in clusters is S aureus, and oxacillin resistance makes it **MRSA**. Its resistance is an **altered penicillin-binding protein encoded by mecA** (p133): β-lactams such as oxacillin and methicillin cannot bind the new PBP, so cell-wall cross-linking goes on."
+      - "Oxacillin is built to resist β-lactamase, so a β-lactamase cannot explain it; MRSA changes the target, not the drug. Some strains also make Panton-Valentine leukocidin, which kills leukocytes and causes tissue necrosis (p133)."
+    objective: "MRSA resists methicillin and oxacillin through an altered penicillin-binding protein encoded by the mecA gene."
     src: { page: 133, quote: "Resistance due to altered penicillin- binding proteins (conferred by mecA gene)." }
     status: unverified
   - id: mic.L02.192
@@ -355,10 +377,14 @@ items:
     answer: 0
     why:
       - "Right. S epidermidis infects prosthetic devices by producing adherent biofilms."
-      - "TSST-1 is an S aureus superantigen."
-      - "Protein A belongs to S aureus."
+      - "TSST-1 is the S aureus superantigen of toxic shock syndrome (fever, rash, shock); this isolate is coagulase ⊝, so not S aureus."
+      - "Protein A, which binds the Fc of IgG, is an S aureus virulence factor; this isolate is coagulase ⊝ and novobiocin sensitive."
       - "Dextrans binding fibrin-platelet aggregates are S sanguinis on damaged native valves."
-      - "This organism is coagulase ⊝."
+      - "Coagulase forms the fibrin clot around S aureus abscesses; this isolate tested coagulase ⊝."
+    explanation:
+      - "Catalase ⊕, coagulase ⊝ and **novobiocin sensitive** identify **S epidermidis** (p133). It is normal skin flora that infects **prosthetic devices** (heart valves, hip implants) and IV catheters by producing **adherent biofilms**, so late prosthetic valve endocarditis is its classic setting (p133)."
+      - "Several positive blood cultures matter here: one bottle of S epidermidis may be a skin contaminant, but repeated growth with a new murmur on a prosthetic valve is true infection. Native damaged valves after dental work point instead to viridans strep and their dextrans (p134)."
+    objective: "S epidermidis (coagulase ⊝, novobiocin sensitive) infects prosthetic valves and catheters by forming adherent biofilms."
     src: { page: 133, quote: "Infects prosthetic devices (eg, hip implant, heart valve) and IV catheters by producing adherent biofilms." }
     status: unverified
   - id: mic.L02.019
@@ -377,10 +403,14 @@ items:
     answer: 0
     why:
       - "Right. Novobiocin resistant, coagulase ⊝ staph: S saprophyticus, the second most common cause of uncomplicated UTI in young females."
-      - "S epidermidis is novobiocin sensitive."
-      - "S aureus is coagulase ⊕."
-      - "Enterococci are catalase ⊝ and grow in chains."
-      - "E coli is the most common cause, but it is a gram ⊝ rod."
+      - "S epidermidis is also coagulase ⊝ but is novobiocin sensitive, and it infects prosthetic devices rather than causing UTI in young women."
+      - "S aureus is coagulase ⊕ (it forms a fibrin clot); this isolate is coagulase ⊝."
+      - "Enterococci are catalase ⊝ cocci in chains; this isolate is catalase ⊕ and grows in clusters."
+      - "E coli is the most common cause of UTI in young women, but it is a gram ⊝ rod, not a gram ⊕ coccus in clusters."
+    explanation:
+      - "Gram ⊕ cocci in clusters that are catalase ⊕ are staphylococci; coagulase ⊝ narrows it to S epidermidis or S saprophyticus, and **novobiocin resistance** (growth right up to the disk) picks **S saprophyticus** (p132, p133)."
+      - "S saprophyticus is normal flora of the female genital tract and perineum and is the **second most common cause of uncomplicated UTI in young females**, after E coli (p133)."
+    objective: "A novobiocin-resistant, coagulase ⊝ staph in the urine of a young woman is S saprophyticus, the second most common cause of her uncomplicated UTI."
     src: { page: 133, quote: "Gram ⊕, catalase ⊕, coagulase ⊝, urease ⊕ cocci in clusters. Novobiocin resistant. Normal microbiota of female genital tract and perineum." }
     status: unverified
   # ---------- p134: S pneumoniae ----------
@@ -434,10 +464,14 @@ items:
     answer: 0
     why:
       - "Right. S pneumoniae has no virulence without its capsule; functional asplenia in sickle cell disease impairs clearance of encapsulated bacteria."
-      - "EF-2 inactivation is diphtheria toxin and Pseudomonas exotoxin A."
-      - "S pneumoniae is an extracellular pathogen."
-      - "Lacking a cell wall describes Mycoplasma."
-      - "Urease is not a pneumococcal virulence factor."
+      - "ADP-ribosylation of EF-2 is how diphtheria toxin and Pseudomonas exotoxin A kill cells; pneumococcus has no such exotoxin."
+      - "S pneumoniae is an extracellular pathogen; intracellular survival in macrophages fits TB or Legionella, which the spleen does not clear."
+      - "Lacking a cell wall describes Mycoplasma (walking pneumonia, not seen on Gram stain); pneumococcus is a gram ⊕ diplococcus."
+      - "Urease, which makes ammonia to raise local pH, is the H pylori and Proteus trick, not a pneumococcal virulence factor."
+    explanation:
+      - "Rusty sputum with **lancet-shaped gram ⊕ diplococci** is pneumococcal pneumonia (p134). Its main virulence factor is the **polysaccharide capsule**: First Aid says there is **no virulence without capsule** (p134). An encapsulated organism resists phagocytosis until it is coated with antibody and complement (opsonized), and the **spleen** is the main site where opsonized and poorly opsonized bacteria are removed from blood."
+      - "Sickle cell disease causes repeated splenic infarction and **functional asplenia**, and First Aid notes that patients with anatomic or functional hyposplenia or asplenia are predisposed to pneumococcal infection (p134). That is why they receive pneumococcal vaccines, which target the capsule."
+    objective: "Pneumococcus depends on its polysaccharide capsule, so functional asplenia in sickle cell disease leaves patients unable to clear it."
     src: { page: 134, quote: "Patients with anatomic or functional hyposplenia or asplenia are predisposed to infection. No virulence without capsule." }
     status: unverified
   # ---------- p134: viridans ----------
@@ -487,10 +521,14 @@ items:
     answer: 0
     why:
       - "Right. S sanguinis (viridans strep) makes dextrans that bind fibrin-platelet aggregates on damaged valves."
-      - "Biofilm on prosthetic devices is S epidermidis."
-      - "M protein mimicry is group A strep and rheumatic fever."
-      - "Actin rocket tails are Listeria."
-      - "Coagulase is S aureus."
+      - "A biofilm on prosthetic devices is how S epidermidis infects a valve; this is a native valve and an α-hemolytic coccus in chains."
+      - "M protein mimicking cardiac myosin is group A strep in rheumatic fever, an autoimmune carditis rather than a valve infection."
+      - "Actin rocket tails let Listeria, a gram ⊕ rod, spread from cell to cell; they play no part in endocarditis."
+      - "Coagulase forming a fibrin clot is S aureus, which is β-hemolytic and grows in clusters, not chains."
+    explanation:
+      - "α-hemolytic, **optochin resistant** cocci in chains are **viridans streptococci**, normal flora of the mouth (p134). A dental extraction lets them into the blood, and a subacute course on an already damaged valve (here mitral valve prolapse with regurgitation) is their pattern."
+      - "**S sanguinis makes dextrans that bind to fibrin-platelet aggregates on damaged heart valves**, causing infective endocarditis (p134). Damaged endothelium carries small sterile fibrin-platelet deposits, and the dextrans let the bacteria stick to them and grow into a vegetation."
+    objective: "Viridans strep (S sanguinis) cause subacute endocarditis on damaged valves by making dextrans that bind fibrin-platelet aggregates."
     src: { page: 134, quote: "S sanguinis makes dextrans that bind to fibrin- platelet aggregates on damaged heart valves, causing infective endocarditis." }
     status: unverified
   # ---------- p134: S pyogenes ----------
@@ -560,8 +598,12 @@ items:
       - "Right. Scarlet fever occurs with group A strep pharyngitis when the strain is erythrogenic toxin ⊕."
       - "Streptolysin O lyses RBCs; ASO antibodies help diagnose rheumatic fever."
       - "Streptokinase is a virulence factor but doesn't cause the scarlet fever rash."
-      - "Exfoliative toxin is S aureus scalded skin syndrome."
-      - "M protein inhibits phagocytosis and mimics myosin."
+      - "Exfoliative toxin causes S aureus scalded skin syndrome, with sheets of peeling skin, not a sandpaper rash after strep pharyngitis."
+      - "M protein inhibits phagocytosis and mimics myosin (rheumatic carditis); it does not produce the scarlet fever rash."
+    explanation:
+      - "A fine, blanching, **sandpaperlike rash** that spares the palms and soles, a **strawberry tongue** and **circumoral pallor** after a sore throat is **scarlet fever** (p134). It occurs with group A strep pharyngitis when the strain is **erythrogenic toxin ⊕** (p134)."
+      - "The other listed products are true group A strep virulence factors but have other jobs: streptolysin O lyses RBCs (ASO titer shows recent infection), streptokinase, DNase, and M protein with the hyaluronic acid capsule resist phagocytosis (p134)."
+    objective: "The scarlet fever rash after group A strep pharyngitis is caused by erythrogenic exotoxin."
     src: { page: 134, quote: "in the setting of group A streptococcal pharyngitis (erythrogenic toxin ⊕)." }
     status: unverified
   - id: mic.L02.194
@@ -636,10 +678,14 @@ items:
     answer: 0
     why:
       - "Right. Group B strep colonizes the vagina; screening at 35-37 weeks and intrapartum penicillin/ampicillin prevents neonatal sepsis."
-      - "Erythromycin ointment prevents gonococcal neonatal conjunctivitis."
-      - "Unpasteurized dairy is the risk for Listeria."
+      - "Erythromycin eye ointment prevents gonococcal neonatal conjunctivitis; it does nothing for group B strep sepsis."
+      - "Avoiding unpasteurized dairy and deli meats prevents Listeria, a gram ⊕ rod; this isolate is a coccus in chains."
       - "A 2-month vaccine cannot protect a 2-day-old; there is no such routine GBS vaccine in the book."
       - "Rifampin prophylaxis is for close contacts of meningococcus or H influenzae."
+    explanation:
+      - "β-hemolytic cocci in chains that are **bacitracin resistant and hippurate ⊕** are **group B strep** (S agalactiae), which colonizes the vagina and causes pneumonia, meningitis and sepsis mainly in babies (\"Group B for Babies\", p135). Prolonged rupture of membranes gives it time to ascend."
+      - "Prevention is **screening at 35-37 weeks with rectal and vaginal swabs**, then **intrapartum penicillin or ampicillin** for those with a ⊕ culture (p135). Treating during labor lowers the bacterial load the baby meets at birth."
+    objective: "Neonatal group B strep sepsis is prevented by rectovaginal screening at 35-37 weeks and intrapartum penicillin or ampicillin if positive."
     src: { page: 135, quote: "Screen pregnant patients at 35-37 weeks of gestation with rectal and vaginal swabs. Patients with ⊕ culture receive intrapartum penicillin/ampicillin prophylaxis." }
     status: unverified
   # ---------- p135: S gallolyticus ----------
@@ -666,10 +712,14 @@ items:
     answer: 0
     why:
       - "Right. S gallolyticus endocarditis carries ↑ incidence of colon cancer: bovis in the blood = cancer in the colon."
-      - "Upper endoscopy looks for gastric disease, not the colon."
-      - "Dental disease is linked to viridans strep."
-      - "Liver abscess is linked to Klebsiella."
-      - "Hemoglobinopathies relate to encapsulated organisms, not this one."
+      - "Upper endoscopy looks for gastric or duodenal disease; S gallolyticus endocarditis points to the colon."
+      - "Dental disease is the source for viridans strep, which are α-hemolytic and bile insoluble; this isolate grows in bile."
+      - "Liver abscess is linked to Klebsiella (a gram ⊝ rod), not to a nonhemolytic gram ⊕ coccus in the blood."
+      - "Hemoglobinopathies predispose to encapsulated organisms such as pneumococcus; they are not the link for S gallolyticus."
+    explanation:
+      - "Nonhemolytic cocci in chains that **grow in bile but not in 6.5% NaCl** are the nonenterococcal group D strep, **S gallolyticus** (formerly S bovis), on First Aid's algorithm (p132). It colonizes the gut and causes bacteremia and endocarditis (p135)."
+      - "Patients with S gallolyticus endocarditis have an **↑ incidence of colon cancer**: \"**Bovis in the blood = cancer in the colon**\" (p135). So the next step is to look at the colon, by colonoscopy."
+    objective: "S gallolyticus (S bovis) bacteremia or endocarditis calls for colonoscopy, because it is associated with colon cancer."
     src: { page: 135, quote: "Patients with S gallolyticus endocarditis have ↑ incidence of colon cancer." }
     status: unverified
   # ---------- p135: enterococci ----------
@@ -703,10 +753,14 @@ items:
     answer: 0
     why:
       - "Right. Enterococci are colonic microbiota, intrinsically resistant to penicillin G, and cause endocarditis after GI/GU procedures."
-      - "Bacitracin sensitivity identifies group A strep."
-      - "Optochin sensitivity identifies S pneumoniae."
-      - "Coagulase is S aureus; enterococci are catalase ⊝ cocci."
+      - "Bacitracin sensitivity identifies group A strep, which is β-hemolytic and does not grow in 6.5% NaCl."
+      - "Optochin sensitivity identifies S pneumoniae, which is α-hemolytic, bile soluble and does not grow in salt."
+      - "Coagulase is the S aureus test; enterococci are catalase ⊝ cocci, so they are never tested as staph."
       - "The oropharynx is home to viridans strep; enterococci live in the colon."
+    explanation:
+      - "Catalase ⊝, **PYR ⊕** cocci that **grow in 6.5% NaCl and bile** are **enterococci** (E faecalis, E faecium) (p132, p135). They are normal colonic flora, so GI and GU procedures (here a transurethral resection of the prostate) send them into the blood, causing UTI, biliary infection and **endocarditis after GI/GU procedures** (p135)."
+      - "They are hardier than streptococci and **intrinsically resistant to penicillin G** (p135), and vancomycin-resistant strains (VRE) are an important healthcare-associated cause of infection."
+    objective: "Enterococci (PYR ⊕, grow in 6.5% NaCl and bile) are colonic flora that cause endocarditis after GI/GU procedures and are intrinsically resistant to penicillin G."
     src: { page: 135, quote: "intrinsically resistant to penicillin G and cause UTI, biliary tract infections, and infective endocarditis (following GI/GU procedures)." }
     status: unverified
   - id: mic.L02.196
@@ -760,9 +814,13 @@ items:
     why:
       - "Right. Pulmonary anthrax (woolsorter's disease); exposed people receive ciprofloxacin or doxycycline prophylaxis."
       - "Penicillin G benzathine is for syphilis, not anthrax prophylaxis in the book."
-      - "Rifampin is prophylaxis for meningococcus and H influenzae contacts."
-      - "Oral vancomycin treats C difficile colitis."
+      - "Rifampin is prophylaxis for close contacts of meningococcus and H influenzae, not for people exposed to anthrax spores."
+      - "Oral vancomycin treats C difficile colitis; it stays in the gut and would not reach inhaled anthrax spores."
       - "Antitoxin and toxoid boosters are the approach to tetanus and diphtheria."
+    explanation:
+      - "Goat hair imports, a flulike illness turning into severe dyspnea, a **widened mediastinum**, and large gram ⊕ rods with a **\"medusa head\" halo of projections** are **pulmonary anthrax** (woolsorter's disease), from inhaled B anthracis spores (p135)."
+      - "Its toxin has three parts: protective antigen, lethal factor (macrophage apoptosis) and edema factor (an adenylyl cyclase that raises cAMP), and the polypeptide capsule is poly D-glutamate (p135). People **exposed** to the spores receive **ciprofloxacin or doxycycline prophylaxis** (p135)."
+    objective: "Pulmonary anthrax (woolsorter's disease) gives a widened mediastinum, and exposed people receive ciprofloxacin or doxycycline prophylaxis."
     src: { page: 135, quote: "Prophylaxis with ciprofloxacin or doxycycline when exposed." }
     status: unverified
   - id: mic.L02.214
@@ -814,10 +872,14 @@ items:
     answer: 0
     why:
       - "Right. B cereus spores survive cooking, germinate in warm rice and make cereulide; antibiotics are ineffective against toxins, so care is supportive."
-      - "B cereus is gram ⊕ and has no lipid A."
-      - "M cell invasion describes Salmonella and Shigella."
+      - "B cereus is gram ⊕ and has no lipid A, and antibiotics such as ceftriaxone do not act on a preformed toxin."
+      - "M cell invasion of Peyer patches is how Salmonella and Shigella cause fever and bloody stools, not vomiting at 2 hours."
       - "Blocking acetylcholine release is botulism, with descending paralysis."
-      - "Gs activation is cholera; oral vancomycin treats C difficile."
+      - "Gs activation is the cholera toxin (rice-water diarrhea), and oral vancomycin treats C difficile; neither fits vomiting after rice."
+    explanation:
+      - "Vomiting **1-5 hours** after fried rice kept warm all day is the **emetic type of B cereus** food poisoning, the \"reheated rice syndrome\" (p136). Its **spores survive cooking**; keeping the rice warm lets them germinate and make toxin in the food. The emetic toxin, **cereulide**, is **preformed**, so the illness starts fast."
+      - "**Management is supportive**: antibiotics are ineffective against toxins (p136). The diarrheal type comes later, at 8-18 hours, with watery, nonbloody diarrhea (p136)."
+    objective: "B cereus spores survive cooking rice and make the preformed emetic toxin cereulide; the vomiting is treated supportively, not with antibiotics."
     src: { page: 136, quote: "Spores survive cooking rice (reheated rice syndrome). Keeping rice warm results in germination of spores and enterotoxin formation." }
     status: unverified
   # ---------- p136: C difficile ----------
@@ -880,10 +942,14 @@ items:
     answer: 0
     why:
       - "Right. C difficile colitis is treated with oral vancomycin or fidaxomicin."
-      - "IV vancomycin doesn't reach the colonic lumen."
+      - "IV vancomycin is not secreted into the colon, so it never reaches the C difficile in the lumen; the drug must be given by mouth."
       - "The book's options are oral vancomycin or fidaxomicin; antimotility agents are not part of them."
       - "Fluoroquinolones are among the antibiotics that predispose to C difficile."
       - "Stopping the culprit drug helps, but toxin-mediated colitis with fever needs specific treatment."
+    explanation:
+      - "Watery diarrhea after **clindamycin**, with a PPI, a ⊕ stool toxin PCR and **yellow plaques (pseudomembranes)** is **C difficile colitis** (p136). Clindamycin, ampicillin, cephalosporins and fluoroquinolones disrupt the normal colon flora, and toxins A and B damage enterocytes (p136)."
+      - "First Aid's **treatment is oral vancomycin or fidaxomicin** (p136). Oral vancomycin is barely absorbed, so it stays in the colon where the organism lives; IV vancomycin does not reach the lumen. Recurrent cases can repeat the prior regimen or receive fecal microbiota transplant (p136)."
+    objective: "C difficile colitis is treated with oral vancomycin or fidaxomicin, which act inside the colonic lumen."
     src: { page: 136, quote: "Treatment: oral vancomycin or fidaxomicin." }
     status: unverified
   # ---------- p136: clostridia ----------
@@ -956,10 +1022,19 @@ items:
     answer: 0
     why:
       - "Right. Tetanospasmin travels retrograde to the spinal cord and blocks inhibitory GABA and glycine from Renshaw cells → spastic paralysis."
-      - "Blocked ACh release is botulism, which gives flaccid paralysis."
-      - "EF-2 inactivation is diphtheria toxin."
-      - "Antibodies against ACh receptors cause myasthenia gravis."
-      - "A phospholipase (α-toxin) is C perfringens gas gangrene."
+      - "Blocked acetylcholine release at the neuromuscular junction is botulism, which gives descending flaccid, not spastic, paralysis."
+      - "EF-2 inactivation is how diphtheria toxin stops protein synthesis (myocarditis, neuropathy), not how tetanus causes spasms."
+      - "Antibodies against acetylcholine receptors cause myasthenia gravis: fatigable weakness, not lockjaw and spasms."
+      - "A phospholipase (α-toxin, lecithinase) is C perfringens, which destroys muscle in gas gangrene rather than causing spasms."
+    explanation:
+      - "Lockjaw (trismus), a fixed grin (**risus sardonicus**) and back spasms after a deep puncture wound in someone without a recent booster is **tetanus** (p136). C tetani stays in the wound; its toxin, **tetanospasmin**, travels by **retrograde axonal transport** to the spinal cord."
+      - "There it **blocks the release of GABA and glycine from Renshaw cells**, the inhibitory interneurons that brake the motor neurons (p136). Without that brake the motor neurons fire unopposed, giving **spastic paralysis**. Both tetanus and botulinum toxins are proteases that cleave SNARE proteins; they differ in which neuron they act on (p136)."
+      - table:
+          columns: ["Toxin", "Neuron blocked", "Paralysis"]
+          rows:
+            - ["Tetanospasmin", "Renshaw cell: no GABA or glycine release", "**Spastic** (lockjaw, opisthotonos)"]
+            - ["Botulinum toxin", "Motor neuron: no acetylcholine release", "**Flaccid**, descending"]
+    objective: "Tetanus toxin blocks GABA and glycine release from inhibitory Renshaw cells in the spinal cord, causing spastic paralysis."
     src: { page: 136, quote: "blocks release of GABA and glycine from Renshaw cells in spinal cord." }
     status: unverified
   - id: mic.L02.060
@@ -978,10 +1053,14 @@ items:
     answer: 0
     why:
       - "Right. Foodborne botulism (preformed toxin, 5 D's, descending flaccid paralysis, no sensory loss) is treated with botulinum immunoglobulin/antitoxin."
-      - "Diazepam and debridement are part of tetanus treatment."
+      - "Diazepam and wound debridement are part of tetanus care (spastic paralysis after a wound); this is flaccid paralysis after canned food."
       - "The disease is from preformed toxin, so antibiotics alone don't help."
-      - "Pyridostigmine is the drug of myasthenia gravis."
+      - "Pyridostigmine treats myasthenia gravis by raising acetylcholine at the synapse; it is not the treatment for botulism."
       - "Plasmapheresis is for antibody-mediated disease such as Guillain-Barré, which ascends."
+    explanation:
+      - "Diplopia, dysarthria and dysphagia followed by **descending flaccid weakness**, with a clear mind and **no sensory loss**, after **home-canned food** is **foodborne botulism** (the 5 D's) (p136). In adults the disease comes from **preformed toxin** in the food; the toxin cleaves SNARE proteins so acetylcholine is not released at the neuromuscular junction (p136)."
+      - "First Aid's **treatment is human botulinum immunoglobulin** (p136), which neutralizes toxin still circulating before it enters nerve endings. Antibiotics do nothing against toxin already formed."
+    objective: "Foodborne botulism (preformed toxin, descending flaccid paralysis, no sensory loss) is treated with human botulinum immunoglobulin."
     src: { page: 136, quote: "Treatment: human botulinum immunoglobulin." }
     status: unverified
   - id: mic.L02.061
@@ -1001,9 +1080,13 @@ items:
     why:
       - "Right. Spontaneous gas gangrene without a wound is most often C septicum by hematogenous seeding, associated with colonic malignancy."
       - "Echocardiography looks for endocarditis, not the source of C septicum."
-      - "Bone marrow biopsy isn't the linked investigation."
-      - "Chest CT doesn't look for the associated colon cancer."
-      - "HIV is not the association the book gives."
+      - "A bone marrow biopsy looks for a blood cancer, but the malignancy linked to spontaneous gas gangrene is in the colon."
+      - "Chest CT does not look at the colon, where the cancer linked to C septicum is found."
+      - "HIV testing is not the association First Aid gives for spontaneous gas gangrene; colonic malignancy is."
+    explanation:
+      - "Sudden pain, swelling and **crepitus** with large gram ⊕ rods is **gas gangrene** (clostridial myonecrosis). After a wound the usual cause is C perfringens and its α-toxin (p136), but **with no wound** it is **spontaneous gas gangrene**."
+      - "Spontaneous gas gangrene arises by **hematogenous seeding**, is most commonly caused by **Clostridium septicum**, and is **associated with colonic malignancy** (p136): the organism enters the blood through a breach in the bowel wall made by the tumor. So once he is stable, he needs a **colonoscopy**."
+    objective: "Spontaneous (nontraumatic) gas gangrene is most often C septicum seeded from the blood and calls for colonoscopy to look for colon cancer."
     src: { page: 136, quote: "Spontaneous gas gangrene (via hematogenous seeding; associated with colonic malignancy) is most commonly caused by Clostridium septicum." }
     status: unverified
   - id: mic.L02.197
@@ -1116,9 +1199,13 @@ items:
     why:
       - "Right. Diphtheria: gram ⊕ rods with metachromatic granules and a ⊕ Elek test for toxin; the toxin causes myocarditis and arrhythmias."
       - "Bacitracin-sensitive cocci in chains are group A strep. Its pharyngitis has no gray pseudomembrane or bull's neck, and its carditis (acute rheumatic fever) is autoimmune, not caused by a circulating exotoxin."
-      - "Maltose-fermenting diplococci are meningococci."
-      - "Heterophile antibodies point to EBV mononucleosis."
-      - "Tumbling motility is Listeria."
+      - "Maltose-fermenting gram ⊝ diplococci are meningococci (meningitis, petechial rash), not a throat membrane with myocarditis."
+      - "A ⊕ heterophile test points to EBV mononucleosis: exudative pharyngitis, but no gray membrane, no toxin and no myocarditis."
+      - "Tumbling motility in broth marks Listeria (neonatal and elderly meningitis), not a pharyngeal pseudomembrane."
+    explanation:
+      - "An unvaccinated child with a **grayish-white pseudomembrane** over the tonsils and massive neck swelling (**\"bull's neck\"** lymphadenopathy) has **diphtheria** (p137). The exotoxin, encoded by a β-prophage, ADP-ribosylates **EF-2** and stops protein synthesis; once it disseminates it causes **myocarditis and arrhythmias**, which is why her rhythm became irregular days later (p137)."
+      - "**Lab diagnosis** rests on gram ⊕ rods with **metachromatic (blue and red) granules** and a **⊕ Elek test**, which shows that the strain makes toxin (p137). First Aid's ABCDEFG mnemonic ties it together: ADP-ribosylation, β-prophage, Corynebacterium, Diphtheriae, Elongation Factor 2, Granules."
+    objective: "Diphtheria (pseudomembrane, bull's neck, toxin myocarditis) is confirmed by gram ⊕ rods with metachromatic granules and a ⊕ Elek toxin test."
     src: { page: 137, quote: "Lab diagnosis based on gram ⊕ rods with metachromatic (blue and red) granules and ⊕ Elek test for toxin." }
     status: unverified
   - id: mic.L02.200
@@ -1228,10 +1315,14 @@ items:
     answer: 0
     why:
       - "Right. Listeria meningitis in older or immunocompromised adults is treated with ampicillin."
-      - "Cephalosporins don't cover Listeria."
+      - "Ceftriaxone covers pneumococcus and meningococcus, but Listeria is not covered by cephalosporins, so ampicillin must be added."
       - "Aztreonam covers only gram ⊝ rods; Listeria is gram ⊕."
-      - "Metronidazole covers anaerobes and protozoa."
-      - "Doxycycline treats rickettsial disease, Lyme and others."
+      - "Metronidazole covers anaerobes and protozoa; Listeria is a facultative intracellular gram ⊕ rod and is not treated with it."
+      - "Doxycycline treats rickettsial disease, Lyme disease and others; it is not the book's drug for Listeria meningitis."
+    explanation:
+      - "Meningitis in an older adult on **prednisone** who eats **cold deli meats**, with short gram ⊕ rods and **tumbling motility in broth**, is **Listeria monocytogenes** (p137). It grows well at refrigerator temperatures (\"cold enrichment\") and causes meningitis in immunocompromised patients, neonates and older adults (p137)."
+      - "First Aid's **treatment is ampicillin** (p137). Listeria is not covered by cephalosporins, so ceftriaxone alone misses it; that is why ampicillin is added to empiric meningitis therapy in these age groups."
+    objective: "Listeria meningitis (older or immunocompromised adult, deli meats, tumbling motility) is treated with ampicillin, since cephalosporins miss it."
     src: { page: 137, quote: "Treatment: ampicillin." }
     status: unverified
   # ---------- p137: Nocardia vs Actinomyces ----------
@@ -1282,8 +1373,19 @@ items:
       - "Right. Nocardia (aerobic, weakly acid fast, branching) mimics TB with a ⊝ PPD, can spread to the CNS, and is treated with sulfonamides (TMP-SMX)."
       - "Penicillin treats Actinomyces, which is not acid fast and is anaerobic."
       - "Four-drug therapy is for TB; this organism is a branching filament with ⊝ PPD."
-      - "Amphotericin is antifungal; Nocardia is a bacterium."
-      - "Metronidazole covers anaerobes; Nocardia is aerobic."
+      - "Amphotericin B treats fungi; Nocardia looks fungal (branching filaments) but is a bacterium, so it needs an antibacterial drug."
+      - "Metronidazole covers anaerobes; Nocardia is an aerobe, so it is not the right drug."
+    explanation:
+      - "Branching gram ⊕ filaments that are **weakly acid fast** are **Nocardia**; Actinomyces also branches but is not acid fast (p137). Nocardia lives in soil, is an **aerobe** and causes **pulmonary infection in the immunocompromised** (a transplant recipient on immunosuppression) that can **mimic TB but with a ⊝ PPD**, and it can **spread to the CNS** as a cerebral abscess (p137)."
+      - table:
+          columns: ["Feature", "Nocardia", "Actinomyces"]
+          rows:
+            - ["Oxygen, catalase", "Aerobe, catalase ⊕", "Anaerobe, catalase ⊝"]
+            - ["Acid-fast stain", "**Weakly acid fast**", "Not acid fast"]
+            - ["Typical disease", "Lung (immunocompromised), skin, brain abscess", "Oral/facial abscess draining through sinus tracts, sulfur granules"]
+            - ["Treatment", "**Sulfonamides (TMP-SMX)**", "Penicillin"]
+      - "The book's mnemonic: **SNAP**, Sulfonamides for Nocardia, Actinomyces gets Penicillin (p137)."
+    objective: "Nocardia (aerobic, weakly acid-fast branching filaments; TB-like lung disease with ⊝ PPD, brain abscess) is treated with TMP-SMX."
     src: { page: 137, quote: "Causes pulmonary infections in immunocompromised (can mimic TB but with ⊝ PPD); cutaneous infections after trauma in immunocompetent; can spread to CNS → cerebral abscess" }
     status: unverified
   # ---------- p138: mycobacteria ----------
@@ -1329,10 +1431,19 @@ items:
     answer: 0
     why:
       - "Right. M marinum causes skin infection in aquarium handlers."
-      - "M scrofulaceum causes cervical lymphadenitis in children."
-      - "M avium–intracellulare causes disseminated disease in AIDS."
+      - "M scrofulaceum causes cervical lymphadenitis in children, not hand nodules in someone who handles fish tanks."
+      - "M avium–intracellulare causes disseminated, non-TB disease in AIDS, not a localized skin infection in a healthy adult."
       - "M leprae infects skin and superficial nerves with loss of sensation; it isn't linked to aquariums."
       - "Nocardia is weakly acid fast and branching; skin infection follows trauma but not this exposure."
+    explanation:
+      - "A slowly growing nodule on the hand of someone who keeps **tropical fish**, with new nodules climbing the forearm along the lymphatics, granulomas and acid-fast rods is **Mycobacterium marinum**, the cause of **skin infection in aquarium handlers** (p138)."
+      - table:
+          columns: ["Atypical mycobacterium", "First Aid's setting"]
+          rows:
+            - ["M marinum", "**Skin infection in aquarium handlers**"]
+            - ["M scrofulaceum", "Cervical lymphadenitis in children"]
+            - ["M avium–intracellulare", "Disseminated non-TB disease in AIDS"]
+    objective: "Mycobacterium marinum causes granulomatous skin infection in aquarium handlers."
     src: { page: 138, quote: "M marinum (skin infection in aquarium handlers)." }
     status: unverified
   # ---------- p138: tuberculosis ----------
@@ -1403,10 +1514,14 @@ items:
     answer: 0
     why:
       - "Right. IGRA has fewer false positives from BCG vaccination; TNF-α inhibitors raise reactivation risk, so latent TB must be found."
-      - "Repeating the PPD doesn't remove the BCG effect."
-      - "A smear looks for active, not latent, TB."
-      - "Imaging doesn't separate BCG from latent infection."
+      - "Repeating the PPD measures the same response again, so a BCG-boosted reaction stays positive and the question stays open."
+      - "An acid-fast sputum smear looks for active pulmonary TB; latent infection has no organisms in sputum to find."
+      - "Chest imaging can show old scars or active disease but cannot tell a BCG reaction from latent infection."
       - "CD4+ counts explain false-negative PPDs in HIV, not false positives."
+    explanation:
+      - "A **PPD is ⊕ with current or past infection or with BCG vaccination** (p138), so a 12-mm reaction in a BCG-vaccinated person may be a false positive. The **interferon-γ release assay (IGRA)** measures T-cell interferon-γ against TB antigens and has **fewer false positives from BCG vaccination** (p138), so it is the better test here."
+      - "The answer matters because **TNF-α inhibitor use** (infliximab) is one of the settings with the highest **TB reactivation** risk (p138): latent TB must be found and treated before the drug starts."
+    objective: "In a BCG-vaccinated person, an interferon-γ release assay separates latent TB from a BCG-related positive PPD, which matters before TNF-α inhibitors."
     src: { page: 138, quote: "Interferon-γ release assay (IGRA) has fewer false positives from BCG vaccination." }
     status: unverified
   - id: mic.L02.203
@@ -1495,9 +1610,18 @@ items:
     why:
       - "Right. Lepromatous leprosy (leonine facies, high bacterial load) reflects low cell-mediated immunity with a largely Th2 response."
       - "High CMI with Th1 is tuberculoid leprosy, with a few plaques and few bacilli."
-      - "The book describes the forms by cell-mediated immunity, not absent humoral immunity."
-      - "Type I hypersensitivity is IgE-mediated and not the basis of leprosy forms."
-      - "Neutrophil defects are not the issue in leprosy."
+      - "Leprosy forms are set by cell-mediated immunity, not by absent antibodies; a humoral defect gives recurrent encapsulated infections instead."
+      - "A type I (IgE-mediated) response gives allergy and anaphylaxis; it is not what separates the lepromatous and tuberculoid forms."
+      - "Neutrophil defects give recurrent pyogenic infections; leprosy is controlled by macrophages and T cells, not neutrophils."
+    explanation:
+      - "Thickened facial skin with **leonine facies**, lost eyebrows, glove-and-stocking numbness and **sheets of macrophages full of acid-fast bacilli** is **lepromatous leprosy** (p139). Its huge bacterial load means the macrophages are not being activated to kill."
+      - table:
+          columns: ["Form", "Immunity", "Skin and bacteria"]
+          rows:
+            - ["Lepromatous", "**Low cell-mediated immunity, largely Th2**", "Diffuse skin, leonine facies, high bacterial load, communicable"]
+            - ["Tuberculoid", "High cell-mediated immunity, largely Th1", "A few hypoesthetic, hairless plaques, low bacterial load"]
+      - "A Th1 response (interferon-γ) activates macrophages to contain the bacilli, giving the limited tuberculoid form; a Th2-skewed response cannot, so the bacilli spread through the skin (p139)."
+    objective: "Lepromatous leprosy (leonine facies, high bacterial load) reflects low cell-mediated immunity with a largely Th2 response."
     src: { page: 139, quote: "Lepromatous—presents diffusely over the skin, with leonine (lionlike) facies A , and is communicable (high bacterial load); characterized by low cell-mediated immunity with a largely Th2 response." }
     status: unverified
     tags: [high-yield]
@@ -1572,10 +1696,14 @@ items:
     answer: 0
     why:
       - "Right. Campylobacter jejuni grows at 42°C (\"Campylobacter likes the hot campfire\")."
-      - "Alkaline media are for Vibrio cholerae."
-      - "Urease production identifies H pylori."
+      - "Alkaline media grow Vibrio cholerae, the other comma-shaped, oxidase ⊕ rod, but it gives rice-water rather than bloody diarrhea."
+      - "Urea and urease production identify H pylori, a curved rod of the stomach that causes ulcers, not bloody diarrhea after chicken."
       - "Charcoal yeast extract with iron and cysteine is the medium for Legionella, not Campylobacter."
-      - "Thayer-Martin is for Neisseria."
+      - "Thayer-Martin agar isolates pathogenic Neisseria, which are gram ⊝ diplococci, not comma-shaped rods."
+    explanation:
+      - "On First Aid's gram ⊝ algorithm, **curved, oxidase ⊕ rods** split into three by one test each: **Campylobacter grows at 42°C**, H pylori produces urease, V cholerae grows in alkaline media (p139)."
+      - "Bloody diarrhea after **undercooked chicken** fits **Campylobacter jejuni**, a comma or S-shaped rod that **grows at 42°C** (\"Campylobacter likes the hot campfire\", p143)."
+    objective: "Campylobacter jejuni, the curved oxidase ⊕ rod of bloody diarrhea after poultry, is isolated by growth at 42°C."
     src: { page: 139, quote: "Grows in 42°C Produces urease Grows in alkaline media Campylobacter jejuni" }
     status: unverified
   # ---------- p140: Neisseria ----------
@@ -1635,9 +1763,13 @@ items:
     why:
       - "Right. Close contacts of meningococcal disease get rifampin, ciprofloxacin or ceftriaxone prophylaxis."
       - "Waiting risks spread in close quarters; prophylaxis is indicated."
-      - "Erythromycin ointment prevents neonatal gonococcal conjunctivitis."
-      - "Oral vancomycin treats C difficile."
+      - "Erythromycin eye ointment prevents neonatal gonococcal conjunctivitis; it is not prophylaxis for a meningococcal contact."
+      - "Oral vancomycin treats C difficile colitis and is not absorbed, so it cannot protect against meningococcus."
       - "A pneumococcal vaccine doesn't protect against meningococcus."
+    explanation:
+      - "Fever, neck stiffness and a **petechial rash** with **gram ⊝ diplococci** in the CSF of an army recruit is **meningococcal meningitis**. Meningococci spread by respiratory and oral secretions and are more common in **close quarters** such as army barracks and college dorms (p140)."
+      - "**Close contacts receive rifampin, ciprofloxacin or ceftriaxone prophylaxis** (p140): any one of them clears nasopharyngeal carriage before the contact becomes ill."
+    objective: "Close contacts of meningococcal disease receive rifampin, ciprofloxacin or ceftriaxone prophylaxis."
     src: { page: 140, quote: "Rifampin, ciprofloxacin, or ceftriaxone prophylaxis in close contacts" }
     status: unverified
   - id: mic.L02.094
@@ -1657,10 +1789,21 @@ items:
     answer: 0
     why:
       - "Right. Gonococcal pilus proteins vary antigenically, which also explains why there is no vaccine."
-      - "Gonococci have no polysaccharide capsule."
-      - "Neisseria have a cell wall."
+      - "Gonococci have no polysaccharide capsule; the capsule belongs to meningococci, and a capsule would not explain repeat infection."
+      - "Neisseria do have a gram ⊝ cell wall; the organism with no wall is Mycoplasma."
       - "Neisseria do have lipooligosaccharide (LOS) endotoxin; it is not why reinfection occurs."
-      - "Superantigens are S aureus and S pyogenes toxins."
+      - "Superantigens are S aureus and S pyogenes toxins (toxic shock); gonococci do not make them, and they do not explain reinfection."
+    explanation:
+      - "Fever, a septic knee and a few wrist pustules in a sexually active woman with a ⊕ NAAT is **disseminated gonococcal infection** (septic arthritis, p140)."
+      - "Gonococci keep changing their **pilus proteins (antigenic variation)**, so antibodies made in an earlier infection no longer recognize the new pili. That is also why there is **no gonococcal vaccine**, unlike meningococci (p140)."
+      - table:
+          columns: ["Feature", "Gonococci", "Meningococci"]
+          rows:
+            - ["Polysaccharide capsule", "No", "Yes"]
+            - ["Maltose acid detection", "No", "Yes"]
+            - ["Vaccine", "**None (pilus antigenic variation)**", "Yes"]
+            - ["Spread", "Sexual or perinatal", "Respiratory and oral secretions"]
+    objective: "Gonococci vary their pilus proteins antigenically, so infection gives no lasting immunity and there is no vaccine."
     src: { page: 140, quote: "No vaccine due to antigenic variation of pilus proteins" }
     status: unverified
   - id: mic.L02.206
@@ -1750,10 +1893,14 @@ items:
     answer: 0
     why:
       - "Right. Hib epiglottitis; the vaccine is type b capsular polysaccharide (PRP) conjugated to diphtheria toxoid or another protein."
-      - "Pertussis toxoid is part of DTaP, not Hib protection."
-      - "The Hib vaccine is not live."
+      - "Pertussis toxoid is the pertussis part of DTaP; it protects against whooping cough, not H influenzae type b epiglottitis."
+      - "The Hib vaccine is a conjugated capsular polysaccharide, not a live oral vaccine (the live oral one is the typhoid vaccine)."
       - "Polysaccharide alone works poorly in young children because it can't be presented to T cells."
-      - "LOS is the Neisseria endotoxin."
+      - "LOS is the endotoxin of Neisseria; it is not what the Hib vaccine contains."
+    explanation:
+      - "Sudden fever, **drooling, stridor**, sitting forward and a **thumb sign** on lateral neck x-ray in an unvaccinated child is **epiglottitis** from **H influenzae type b** (p140)."
+      - "The vaccine contains the **type b capsular polysaccharide (polyribosylribitol phosphate, PRP) conjugated to diphtheria toxoid or another protein**, given between 2 and 18 months (p140). A plain polysaccharide is a T-cell-independent antigen that young children answer poorly; linking it to a protein recruits helper T cells, so infants make lasting, class-switched antibody."
+    objective: "The Hib vaccine is the type b capsular polysaccharide (PRP) conjugated to a protein, which makes it work in infants and prevents epiglottitis."
     src: { page: 140, quote: "Vaccine contains type b capsular polysaccharide (polyribosylribitol phosphate) conjugated to diphtheria toxoid or other protein." }
     status: unverified
   - id: mic.L02.205
@@ -1808,8 +1955,12 @@ items:
       - "Right. Burkholderia cepacia complex infection is a relative contraindication to lung transplant because of its association with poor outcomes."
       - "The organism is a lung problem: it is a relative contraindication to lung transplant because of poor outcomes, and adding a heart doesn't change that."
       - "Catalase ⊕ organisms do trouble CGD patients, but the finding doesn't prove CGD here."
-      - "In cystic fibrosis it causes real pneumonia."
-      - "Isoniazid is for TB."
+      - "In cystic fibrosis B cepacia complex causes real pneumonia and is often multidrug resistant, so it is never dismissed as a contaminant."
+      - "A 6-month isoniazid course treats latent TB; nothing here suggests TB, and isoniazid has no effect on Burkholderia."
+    explanation:
+      - "**Burkholderia cepacia complex** is an aerobic, catalase ⊕ gram ⊝ rod that causes pneumonia in people with underlying lung disease such as **cystic fibrosis**, and it is **often multidrug resistant** (p140)."
+      - "First Aid states that infection is a **relative contraindication to lung transplant** because of its **association with poor outcomes** (p140): a resistant organism in the airways can infect the new lungs under heavy immunosuppression."
+    objective: "Burkholderia cepacia complex in cystic fibrosis is multidrug resistant and a relative contraindication to lung transplant."
     src: { page: 140, quote: "Infection is a relative contraindication to undergoing lung transplant due to its association with poor outcomes." }
     status: unverified
   # ---------- p141: B pertussis ----------
@@ -1869,10 +2020,14 @@ items:
     answer: 0
     why:
       - "Right. Pertussis (catarrhal then paroxysmal stage, lymphocytosis) is treated with macrolides; TMP-SMX if allergic."
-      - "Amoxicillin is not the book's pertussis treatment."
-      - "Ceftriaxone is not the book's pertussis treatment."
-      - "Doxycycline is avoided in infants and isn't the listed drug."
+      - "Amoxicillin treats otitis and H influenzae mucosal infection, but First Aid gives macrolides, not penicillins, for pertussis."
+      - "Ceftriaxone treats meningitis and gonorrhea; it is not the book's treatment for whooping cough, which is a macrolide."
+      - "Doxycycline is avoided in young children and is not the book's pertussis drug; a macrolide is."
       - "Palivizumab prevents RSV in high-risk infants; this is pertussis, treated with macrolides."
+    explanation:
+      - "A week of runny nose (**catarrhal stage**) followed by coughing fits that end in an **inspiratory whoop** and **posttussive vomiting** (**paroxysmal stage**), with marked **lymphocytosis**, is **pertussis** (p141). The lymphocytosis is unusual for a bacterial infection; pertussis toxin, which disables Gi, keeps lymphocytes from leaving the blood."
+      - "First Aid's **treatment is a macrolide**, with **TMP-SMX if allergic** (p141). Azithromycin is the macrolide used in young infants."
+    objective: "Pertussis (catarrhal then paroxysmal whooping cough, lymphocytosis) is treated with a macrolide such as azithromycin, or TMP-SMX if allergic."
     src: { page: 141, quote: "Treatment: macrolides; if allergic use TMP-SMX." }
     status: unverified
   # ---------- p141: Brucella ----------
@@ -1936,10 +2091,14 @@ items:
     answer: 0
     why:
       - "Right. Brucellosis (undulant fever from unpasteurized milk) is treated with doxycycline + rifampin or streptomycin."
-      - "Ampicillin is the Listeria drug; Listeria is a gram ⊕ rod."
-      - "Ceftriaxone isn't the book's regimen for brucellosis."
-      - "Four-drug therapy treats TB; this is a gram ⊝ coccobacillus."
-      - "Metronidazole covers anaerobes and protozoa, not Brucella."
+      - "Ampicillin is the drug for Listeria, a gram ⊕ rod; this is a gram ⊝ coccobacillus from raw milk."
+      - "Ceftriaxone is not the book's regimen; Brucella lives inside macrophages, and First Aid pairs doxycycline with rifampin or streptomycin."
+      - "Four-drug therapy treats TB; Brucella can form granulomas, but this is a gram ⊝ coccobacillus that grew in blood culture."
+      - "Metronidazole covers anaerobes and protozoa; Brucella is an aerobic coccobacillus, so it is not covered."
+    explanation:
+      - "Fevers that come and go over weeks (**undulant fever**), **night sweats** and **arthralgia** in someone who drinks **unpasteurized goat milk**, with a slow-growing gram ⊝ coccobacillus, is **brucellosis** (p141). Brucella survives inside macrophages of the reticuloendothelial system and can form noncaseating granulomas (p141)."
+      - "Its **treatment is doxycycline plus rifampin or streptomycin** (p141); a two-drug regimen is used because the organism hides inside cells."
+    objective: "Brucellosis (undulant fever after unpasteurized milk) is treated with doxycycline plus rifampin or streptomycin."
     src: { page: 141, quote: "Treatment: doxycycline + rifampin or streptomycin." }
     status: unverified
   # ---------- p141: Legionella ----------
@@ -2000,10 +2159,14 @@ items:
     answer: 0
     why:
       - "Right. Legionella is detected by antigen in urine; hyponatremia and ↑ transaminases fit."
-      - "India ink is for Cryptococcus."
-      - "Cold agglutinins point to Mycoplasma."
-      - "Legionella needs charcoal yeast extract, not MacConkey."
-      - "Acid-fast stains are for Mycobacteria and Nocardia."
+      - "India ink shows the capsule of Cryptococcus, a fungus of meningitis in the immunocompromised, not a bacterial pneumonia after a cruise."
+      - "A cold agglutinin titer points to Mycoplasma, a mild walking pneumonia in young people, not lobar pneumonia with hyponatremia."
+      - "Legionella does not grow on MacConkey agar; it needs charcoal yeast extract with iron and cysteine, which takes days."
+      - "Acid-fast stains find Mycobacteria and Nocardia; Legionella is a gram ⊝ rod that stains poorly and is not acid fast."
+    explanation:
+      - "Lobar pneumonia with **diarrhea and confusion** in an older smoker after a **cruise**, with **hyponatremia** and **raised transaminases**, is **Legionnaires' disease** (p141). Legionella spreads by aerosols from water sources such as air conditioning and hot water tanks, and outbreaks are linked to cruise ships and nursing homes (p141)."
+      - "It **stains poorly** on Gram stain (neutrophils but few organisms) and grows only on **charcoal yeast extract with iron and cysteine**, so culture is slow. The quickest confirmation is **antigen in the urine** (p141)."
+    objective: "Legionella pneumonia (cruise, GI and CNS symptoms, hyponatremia) is confirmed quickest by the urinary antigen test."
     src: { page: 141, quote: "Detected by presence of antigen in urine. Labs may show hyponatremia and elevated transaminases." }
     status: unverified
   # ---------- p141: Pseudomonas ----------
@@ -2094,10 +2257,14 @@ items:
     answer: 0
     why:
       - "Right. Pseudomonas exotoxin A inactivates EF-2 by ADP-ribosylation, like diphtheria toxin."
-      - "Phospholipase C degrades cell membranes."
-      - "Pyocyanin is the blue-green pigment."
+      - "Phospholipase C degrades host cell membranes (the first P of PEEP); it does not ADP-ribosylate EF-2."
+      - "Pyocyanin is the blue-green pigment (the last P of PEEP); it makes free radicals but does not inhibit protein synthesis."
       - "Lipid A is endotoxin and induces cytokines; it doesn't inhibit EF-2."
-      - "Shiga toxin inactivates the 60S ribosome."
+      - "Shiga toxin also stops protein synthesis, but by inactivating the 60S ribosome; it belongs to Shigella and EHEC, not Pseudomonas."
+    explanation:
+      - "Ear pain, discharge and skull-base erosion in a patient with diabetes is **malignant otitis externa** from **Pseudomonas aeruginosa**, an oxidase ⊕, non-lactose-fermenting gram ⊝ rod with a **grapelike odor** (p141)."
+      - "First Aid's mnemonic **PEEP** lists its products: **P**hospholipase C (degrades cell membranes), **E**ndotoxin (fever, shock), **E**xotoxin A (**inactivates EF-2**) and the green **P**igment (p141). Exotoxin A ADP-ribosylates **EF-2**, exactly as diphtheria toxin does, so the cell stops making protein (p137, p141)."
+    objective: "Pseudomonas exotoxin A inactivates EF-2 by ADP-ribosylation, the same mechanism as diphtheria toxin."
     src: { page: 141, quote: "Exotoxin A (inactivates EF-2)" }
     status: unverified
     tags: [high-yield]
@@ -2195,9 +2362,20 @@ items:
     why:
       - "Right. Shigella is acid stable and needs only a very small inoculum, so it spreads by fingers, flies, food and feces."
       - "Acid lability with a high ID50 describes Salmonella and V cholerae."
-      - "Shigella has only a human reservoir."
+      - "Shigella has only a human reservoir; an animal reservoir (poultry, eggs, turtles) fits nontyphoidal Salmonella."
       - "Shigella spreads cell to cell, with no hematogenous spread."
-      - "Shigella has no flagella."
+      - "Shigella has no flagella and is nonmotile (as in this culture); flagella belong to Salmonella (\"salmon swim\")."
+    explanation:
+      - "A non-lactose-fermenting, oxidase ⊝, **nonmotile** gram ⊝ rod that **does not make H2S**, causing **bloody, mucoid stools** with cramps, is **Shigella** (p142). Salmonella, by contrast, is motile and makes H2S."
+      - table:
+          columns: ["Feature", "Shigella", "Salmonella (nontyphoidal)"]
+          rows:
+            - ["Infectious dose", "**Low; acid stable**", "High; acid-labile"]
+            - ["Reservoir", "Humans only", "Humans and animals"]
+            - ["Flagella, H2S", "No, no", "Yes, yes"]
+            - ["Spread in body", "Cell to cell", "Hematogenous spread rare"]
+      - "Because Shigella **resists gastric acid**, a **very small inoculum** is enough to cause disease, so it spreads easily by the **4 F's: fingers, flies, food, feces** (p142), as in a daycare outbreak."
+    objective: "Shigella is acid stable and needs a very small inoculum, so it spreads easily person to person (fingers, flies, food, feces)."
     src: { page: 142, quote: "Low—very small inoculum required; acid stable (resistant to gastric acids)" }
     status: unverified
   - id: mic.L02.126
@@ -2216,10 +2394,14 @@ items:
     answer: 0
     why:
       - "Right. Typhoid fever (pulse-temperature dissociation, rose spots); S typhi can establish a carrier state in the gallbladder."
-      - "HUS follows Shiga toxin from EHEC or Shigella."
-      - "Guillain-Barré follows Campylobacter."
+      - "Hemolytic-uremic syndrome follows Shiga toxin from EHEC or Shigella after bloody diarrhea, not typhoid fever with constipation."
+      - "Guillain-Barré syndrome follows Campylobacter diarrhea, through molecular mimicry; it is not the typhoid complication."
       - "Struvite stones come from urease ⊕ organisms such as Proteus."
-      - "Toxins A and B are C difficile."
+      - "Toxins A and B are C difficile toxins after antibiotics; S typhi has endotoxin and a Vi capsule instead."
+    explanation:
+      - "Rising fever with abdominal pain and **constipation**, a **pulse too slow for the fever** (pulse-temperature dissociation) and **salmon-colored truncal macules** (rose spots) after travel is **typhoid fever** from **Salmonella typhi** (p142)."
+      - "S typhi spreads hematogenously and can settle in the **gallbladder**, giving a **carrier state with gallbladder colonization** (p142): the person sheds the organism in stool long after recovery. Typhoid itself is treated with ceftriaxone or a fluoroquinolone (p142)."
+    objective: "Typhoid fever (S typhi: pulse-temperature dissociation, rose spots) can leave a chronic carrier state with gallbladder colonization."
     src: { page: 142, quote: "treat with ceftriaxone or fluoroquinolone Carrier state with gallbladder colonization" }
     status: unverified
   # ---------- p142: Yersinia ----------
@@ -2275,10 +2457,14 @@ items:
     answer: 0
     why:
       - "Right. Y enterocolitica (pork, pet feces, milk) causes pseudoappendicitis from mesenteric adenitis and terminal ileitis."
-      - "Campylobacter is comma shaped and grows at 42°C."
+      - "Campylobacter causes bloody diarrhea after poultry, but it is a comma-shaped rod that grows at 42°C, not a bipolar-staining coccobacillus."
       - "Shigella causes dysentery and is a rod without bipolar staining."
-      - "S typhi causes typhoid fever with rose spots."
-      - "C difficile is a gram ⊕ rod after antibiotics."
+      - "S typhi causes typhoid fever with rose spots and constipation, and it is a rod without bipolar staining."
+      - "C difficile is a gram ⊕ rod causing colitis after antibiotics, not a gram ⊝ coccobacillus after pork."
+    explanation:
+      - "Right lower quadrant pain with a **normal appendix**, **enlarged mesenteric nodes** and an **inflamed terminal ileum** is **pseudoappendicitis**, and a gram ⊝ pleomorphic rod or coccobacillus with **bipolar staining** after **pork** is **Yersinia enterocolitica** (p142)."
+      - "It is spread by pet feces, contaminated milk or pork, and it can also cause acute bloody diarrhea and, in adults, reactive arthritis (p142)."
+    objective: "Yersinia enterocolitica (pork, bipolar-staining coccobacillus) causes pseudoappendicitis from mesenteric adenitis and terminal ileitis."
     src: { page: 142, quote: "pseudoappendicitis (right lower abdominal pain due to mesenteric adenitis and/or terminal ileitis)" }
     status: unverified
   # ---------- p142: lactose-fermenting enterics ----------
@@ -2312,10 +2498,14 @@ items:
     answer: 0
     why:
       - "Right. Serratia is a lactose fermenter (pink on MacConkey, CEEKS) and makes a red pigment."
-      - "Proteus is a non-lactose fermenter."
+      - "Proteus does not ferment lactose (pale colonies on MacConkey), and its clue is swarming motility, not a red pigment."
       - "Pseudomonas doesn't ferment lactose and its pigment is blue-green."
-      - "Shigella doesn't ferment lactose."
-      - "Salmonella doesn't ferment lactose."
+      - "Shigella does not ferment lactose, so it grows pale on MacConkey, and it makes no pigment."
+      - "Salmonella does not ferment lactose (pale colonies) and makes H2S; it has no red pigment."
+    explanation:
+      - "**Pink colonies on MacConkey agar** mean **lactose fermentation**; First Aid's lactose fermenters are **Citrobacter, E coli, Enterobacter, Klebsiella and Serratia** (\"McCowkey CEEKS milk\", p142)."
+      - "Of these, **Serratia marcescens** is the one that makes a **red pigment** (\"red Sriracha hot sauce\", p126). Pseudomonas makes a blue-green pigment but does not ferment lactose (p141)."
+    objective: "A lactose-fermenting (pink on MacConkey) gram ⊝ rod with a red pigment is Serratia marcescens."
     src: { page: 142, quote: "Fermentation of lactose → pink colonies on MacConkey agar. Examples include Citrobacter, E coli, Enterobacter, Klebsiella, Serratia." }
     status: unverified
     tags: [high-yield]
@@ -2377,10 +2567,14 @@ items:
     answer: 0
     why:
       - "Right. EHEC O157:H7 (hemorrhage, hamburgers, HUS) does not ferment sorbitol, unlike other E coli."
-      - "E coli, including EHEC, ferments lactose."
-      - "H2S is made by Salmonella and Proteus."
-      - "Growth at 42°C identifies Campylobacter."
-      - "E coli is oxidase ⊝."
+      - "E coli, EHEC included, ferments lactose; lack of lactose fermentation points to Shigella or Salmonella instead."
+      - "H2S production marks Salmonella and Proteus; E coli does not make H2S."
+      - "Growth at 42°C picks out Campylobacter, a curved oxidase ⊕ rod, not E coli."
+      - "E coli is oxidase ⊝ like all Enterobacteriaceae; oxidase ⊕ rods include Pseudomonas, Vibrio and Campylobacter."
+    explanation:
+      - "Bloody diarrhea after an **undercooked hamburger**, then **anemia with schistocytes, low platelets and acute kidney injury**, is **hemolytic-uremic syndrome** from **enterohemorrhagic E coli O157:H7** (p143). Its Shiga toxin damages endothelium, microthrombi form, and RBCs are sheared, platelets consumed and renal blood flow cut (p143)."
+      - "To pick EHEC out of normal stool E coli, the lab uses the fact that it **does not ferment sorbitol**, unlike other E coli (p143). First Aid's memory line: EHEC goes with hemorrhage, hamburgers and hemolytic-uremic syndrome."
+    objective: "EHEC O157:H7, the cause of hemolytic-uremic syndrome after undercooked beef, is told from other E coli because it does not ferment sorbitol."
     src: { page: 143, quote: "Does not ferment sorbitol (vs other E coli). EHEC associated with hemorrhage, hamburgers, hemolytic-uremic syndrome." }
     status: unverified
     tags: [high-yield]
@@ -2473,10 +2667,14 @@ items:
     answer: 0
     why:
       - "Right. Klebsiella has abundant polysaccharide capsules that make its colonies very mucoid."
-      - "The book describes Pseudomonas, not Klebsiella, with a mucoid capsule in cystic fibrosis."
-      - "LOS is Neisseria."
-      - "A poly D-glutamate capsule is B anthracis."
-      - "Mycolic acid is in the acid-fast wall."
+      - "A mucoid alginate-type biofilm is the Pseudomonas pattern in cystic fibrosis; Klebsiella's mucoid colonies come from its own polysaccharide capsule."
+      - "Lipooligosaccharide (LOS) is the endotoxin of Neisseria, not the source of mucoid colonies in a gram ⊝ rod."
+      - "A polypeptide capsule of poly D-glutamate belongs to B anthracis, a gram ⊕ rod, not to Klebsiella."
+      - "Mycolic acid is the waxy lipid of acid-fast walls (Mycobacteria, Nocardia); it does not make gram ⊝ colonies mucoid."
+    explanation:
+      - "Lobar pneumonia with **dark red, gelatinous \"currant jelly\" sputum** in a patient with **alcohol use disorder**, often in an upper lobe with a bulging fissure, is **Klebsiella** pneumonia (p143). First Aid's ABCDE's: Aspiration pneumonia, aBscess in lungs and liver, Currant jelly sputum, Diabetes, EtOH overuse."
+      - "Its **very mucoid colonies** are caused by **abundant polysaccharide capsules** (p143), the same capsule that resists phagocytosis and makes the sputum thick."
+    objective: "Klebsiella's very mucoid colonies come from its abundant polysaccharide capsule."
     src: { page: 143, quote: "Very mucoid colonies A caused by abundant polysaccharide capsules." }
     status: unverified
   # ---------- p143: Campylobacter ----------
@@ -2531,10 +2729,14 @@ items:
     answer: 0
     why:
       - "Right. Campylobacter (undercooked poultry, bloody diarrhea) is a common antecedent of Guillain-Barré syndrome."
-      - "Botulism is a descending paralysis without preceding bloody diarrhea."
-      - "Cholera gives rice-water diarrhea."
-      - "B cereus causes vomiting or watery diarrhea."
-      - "ETEC gives watery traveler's diarrhea."
+      - "Botulism gives a descending flaccid paralysis with cranial nerve signs first, not ascending weakness after bloody diarrhea."
+      - "Vibrio cholerae gives profuse rice-water diarrhea without blood, and it is not the classic antecedent of Guillain-Barré."
+      - "B cereus causes vomiting or watery diarrhea within hours, not bloody diarrhea after chicken."
+      - "ETEC causes watery traveler's diarrhea without invasion or blood."
+    explanation:
+      - "Tingling and weakness that **climb from the feet** over days, with **absent reflexes**, is **Guillain-Barré syndrome**. Bloody diarrhea after a **chicken barbecue** three weeks before points to **Campylobacter jejuni**, which is spread by undercooked poultry and is a **common antecedent to Guillain-Barré syndrome** and reactive arthritis (p143)."
+      - "The usual explanation is molecular mimicry: antibodies made against Campylobacter surface sugars cross-react with gangliosides of peripheral nerve myelin, so the immune response turns on the nerves."
+    objective: "Campylobacter jejuni (bloody diarrhea after poultry) is a common antecedent of Guillain-Barré syndrome."
     src: { page: 143, quote: "Common antecedent to Guillain-Barré syndrome and reactive arthritis." }
     status: unverified
   # ---------- p143: Proteus ----------
@@ -2589,10 +2791,14 @@ items:
     answer: 0
     why:
       - "Right. Proteus (swarming motility) urease raises pH → struvite (magnesium ammonium phosphate) staghorn calculi."
-      - "Calcium oxalate stones aren't caused by urease."
-      - "Uric acid stones form in acidic, not alkaline, urine."
-      - "Cystine stones are a genetic defect, not infection."
+      - "Calcium oxalate stones are the most common stones overall, but they form without urease and do not raise urine pH to 8.5."
+      - "Uric acid stones form in acidic urine (gout, high cell turnover), the opposite of this alkaline pH."
+      - "Cystine stones come from an inherited amino acid transport defect, not from infection with a urease ⊕ organism."
       - "Hyperparathyroidism isn't suggested here; the urease explains the stone."
+    explanation:
+      - "A thin film **swarming** in waves across the plate is **Proteus mirabilis**, a common cause of UTI in catheterized patients (p143). Its **urease** splits urea into carbon dioxide and ammonia, raising urine pH (here 8.5)."
+      - "In alkaline urine magnesium, ammonium and phosphate precipitate as **struvite (magnesium ammonium phosphate)** stones, and when they fill the calyces they form branched **staghorn calculi** (p143)."
+    objective: "Proteus urease alkalinizes urine and causes struvite (magnesium ammonium phosphate) staghorn calculi."
     src: { page: 143, quote: "promotes formation of struvite stones. Significant blockage of renal calyces results in branched stones called staghorn calculi." }
     status: unverified
   # ---------- p144: Vibrio ----------
@@ -2689,10 +2895,14 @@ items:
     answer: 0
     why:
       - "Right. V vulnificus from sea water causes cellulitis progressing to necrotizing fasciitis, especially with high serum iron (hemochromatosis, cirrhosis)."
-      - "V cholerae causes rice-water diarrhea, not wound infection."
-      - "C perfringens causes gas gangrene, without the sea water and iron link."
-      - "Pseudomonas wound infections are linked to burns and hot tubs."
-      - "Pasteurella follows animal bites."
+      - "V cholerae lives in the same waters but causes rice-water diarrhea after swallowing it, not wound infection with bullae."
+      - "C perfringens causes gas gangrene with crepitus after deep or dirty wounds; the sea water cut and iron overload point elsewhere."
+      - "Pseudomonas wound infections are linked to burns and hot tubs, and high serum iron is not its risk factor."
+      - "Pasteurella multocida causes cellulitis after cat or dog bites, not after a cut in sea water."
+    explanation:
+      - "A cut from an oyster shell in **warm sea water**, followed within a day by a swollen, purple leg with **hemorrhagic bullae** and shock, is **Vibrio vulnificus** wound infection (p144). It causes severe wound infection or septicemia after exposure to contaminated sea water, and cellulitis can progress to **necrotizing fasciitis** (p144)."
+      - "First Aid singles out patients with **high serum iron**, such as **hemochromatosis** or cirrhosis, as high risk (p144): iron is a growth factor for the organism. A serious wound infection needs surgical debridement (p144)."
+    objective: "Vibrio vulnificus from sea water causes severe wound infection and necrotizing fasciitis, especially in patients with iron overload such as hemochromatosis."
     src: { page: 144, quote: "Causes severe wound infections or septicemia due to exposure to contaminated sea water." }
     status: unverified
   # ---------- p144: H pylori ----------
@@ -2735,10 +2945,14 @@ items:
     answer: 0
     why:
       - "Right. H pylori urease makes ammonia, creating an alkaline environment in the acidic mucosa."
-      - "Catalase breaks down H2O2, not acid."
+      - "H pylori is catalase ⊕, but catalase breaks down hydrogen peroxide; it does nothing to gastric acid."
       - "The book gives urease, not a capsule, as its acid defense."
-      - "H pylori doesn't form spores."
+      - "H pylori does not form spores; spore formers include Bacillus and Clostridium."
       - "It colonizes the mucosal surface of the antrum, not parietal cells."
+    explanation:
+      - "Curved, flagellated gram ⊝ rods on the antral mucosa with a **duodenal ulcer** are **Helicobacter pylori**, which is triple ⊕: catalase, oxidase and **urease** (p144)."
+      - "**Urease produces ammonia**, which creates an **alkaline environment** around the organism and lets it survive in the acidic mucosa (p144). The same enzyme is used for diagnosis: the urea breath test detects labeled carbon dioxide released when urease splits swallowed urea."
+    objective: "H pylori survives gastric acid because its urease makes ammonia, which alkalinizes its surroundings."
     src: { page: 144, quote: "Urease produces ammonia, creating an alkaline environment, which helps H pylori survive in acidic mucosa." }
     status: unverified
   # ---------- p144: spirochetes ----------
@@ -2773,9 +2987,13 @@ items:
     why:
       - "Right. The Jarisch-Herxheimer reaction follows antibiotics for spirochetal infections as bacterial antigens are released suddenly."
       - "IgE allergy gives urticaria, wheeze or anaphylaxis, not this flulike picture."
-      - "Treponemes don't make superantigens."
-      - "Immune complex disease takes days to weeks."
+      - "Superantigens are S aureus and S pyogenes toxins causing toxic shock; Treponema pallidum does not make them."
+      - "Immune complex disease (serum sickness) takes days to weeks to appear, not 4 hours after the first dose."
       - "Secondary syphilis develops over weeks, not hours after treatment."
+    explanation:
+      - "Fever, chills, headache and myalgias a few hours after **penicillin for syphilis**, with **no rash, wheeze or hypotension**, is the **Jarisch-Herxheimer reaction** (p144)."
+      - "Killing many spirochetes at once releases a burst of **bacterial antigens**, and the **host response** to them causes the flulike symptoms (p144). It usually occurs during treatment of spirochetal infections (syphilis, Lyme disease, leptospirosis) and is self-limited; it is not a drug allergy, so penicillin is continued."
+    objective: "The Jarisch-Herxheimer reaction is a flulike host response to the sudden release of antigens when spirochetes are killed, not a penicillin allergy."
     src: { page: 144, quote: "Jarisch-Herxheimer reaction—flulike symptoms (fever, chills, headache, myalgia) after antibiotics are started due to host response to sudden release of bacterial antigens." }
     status: unverified
   # ---------- p144: Lyme ----------
@@ -2857,9 +3075,13 @@ items:
     why:
       - "Right. Early localized Lyme (erythema migrans); per First Aid, amoxicillin replaces doxycycline in children under 8."
       - "Doxycycline is first line, but per First Aid not for children under 8 (newer guidelines differ; see the update note)."
-      - "Ceftriaxone is for cases that need IV therapy."
-      - "Azithromycin isn't the book's Lyme treatment."
-      - "TMP-SMX isn't used for Lyme."
+      - "Ceftriaxone is First Aid's choice when Lyme disease needs IV therapy; early erythema migrans in a well child is treated by mouth."
+      - "Azithromycin is not among First Aid's Lyme drugs (doxycycline, amoxicillin, ceftriaxone)."
+      - "TMP-SMX is not among First Aid's Lyme drugs; it is the drug for Nocardia or a pertussis patient with macrolide allergy."
+    explanation:
+      - "A large red patch with **central clearing** (erythema migrans, a bull's-eye) with flulike symptoms after camping in the northeastern United States is **early localized Lyme disease** (p144)."
+      - "First Aid's treatment is **doxycycline first line**, with **amoxicillin for pregnant patients and children under 8**, and ceftriaxone if IV therapy is needed (p144). This boy is 6, so the book's answer is amoxicillin. The update note explains that newer guidelines also accept a short doxycycline course at any age; answer the exam from the book."
+    objective: "Early Lyme disease is treated with doxycycline, but First Aid gives amoxicillin to children under 8 and in pregnancy."
     src: { page: 144, quote: "Treatment: doxycycline (1st line); amoxicillin (pregnant patients, children <8 years old)" }
     status: unverified
     update: { text: "The 2020 IDSA, American Academy of Neurology and ACR Lyme guideline and the 2021 American Academy of Pediatrics Red Book accept a short doxycycline course for erythema migrans at any age, including children under 8. First Aid keeps amoxicillin for children under 8 and in pregnancy; use the book's answer in the exam.", ref: "IDSA, American Academy of Neurology and ACR Lyme disease guideline, 2020; American Academy of Pediatrics Red Book, 2021" }
@@ -2895,10 +3117,14 @@ items:
     answer: 0
     why:
       - "Right. Leptospirosis comes from water contaminated with animal urine; Weil disease adds jaundice, azotemia and hemorrhage."
-      - "Ticks transmit Lyme, Rocky Mountain spotted fever, ehrlichiosis and others."
-      - "Pork is linked to Yersinia enterocolitica."
-      - "Cat scratches transmit Bartonella."
-      - "Sheep amniotic fluid aerosols transmit Coxiella (Q fever)."
+      - "A tick bite transmits Lyme disease, Rocky Mountain spotted fever, ehrlichiosis and others, not leptospirosis."
+      - "Undercooked pork is linked to Yersinia enterocolitica (pseudoappendicitis), not to fever with calf pain and jaundice."
+      - "A cat scratch transmits Bartonella (cat scratch disease with tender lymph nodes), not a spirochete in water."
+      - "Aerosols from cattle or sheep amniotic fluid transmit Coxiella (Q fever), which gives pneumonia and hepatitis rather than calf pain and red eyes."
+    explanation:
+      - "Fever, **severe calf myalgias** and **red eyes without discharge** (conjunctival suffusion) in a **surfer back from Hawaii** is **leptospirosis** (p145). Leptospira is a spirochete with hook-shaped ends **found in water contaminated with animal urine**, so surfers and people in the tropics are at risk (p145)."
+      - "The jaundice, rising creatinine and bleeding five days later mark **Weil disease**, the severe icterohemorrhagic form, with liver and kidney dysfunction, hemorrhage and anemia (p145)."
+    objective: "Leptospirosis (calf pain, conjunctival suffusion; Weil disease with jaundice and azotemia) comes from water contaminated with animal urine."
     src: { page: 145, quote: "Spirochete with hook-shaped ends found in water contaminated with animal urine." }
     status: unverified
   # ---------- p145: syphilis ----------
@@ -2974,10 +3200,20 @@ items:
     answer: 0
     why:
       - "Right. Tabes dorsalis and Argyll Robertson pupils are tertiary syphilis, which also causes aortitis (vasa vasorum destruction) and gummas."
-      - "Condylomata lata are secondary syphilis."
-      - "Erythema migrans is Lyme disease."
-      - "A chancre is primary syphilis."
-      - "Conjunctival suffusion is leptospirosis."
+      - "Condylomata lata are the smooth, wartlike genital lesions of secondary syphilis, years before tabes dorsalis."
+      - "Erythema migrans is the bull's-eye rash of early Lyme disease, not a finding of tertiary syphilis."
+      - "A painless chancre marks primary syphilis at the site of entry; it has long healed by the tertiary stage."
+      - "Conjunctival suffusion with calf myalgias is leptospirosis, a different spirochete with an acute illness."
+    explanation:
+      - "Shooting pains, falls in the dark, a **wide-based gait** and a **⊕ Romberg** sign are **tabes dorsalis** (dorsal column damage), and pupils that constrict with accommodation but not to light are **Argyll Robertson pupils**; both are **tertiary syphilis** (p145)."
+      - table:
+          columns: ["Stage", "First Aid's findings"]
+          rows:
+            - ["Primary", "Painless chancre"]
+            - ["Secondary", "Maculopapular rash incl. palms and soles, condylomata lata, lymphadenopathy, patchy hair loss"]
+            - ["Tertiary", "Gummas, **aortitis (vasa vasorum destruction)**, tabes dorsalis, general paresis, Argyll Robertson pupil"]
+      - "Tertiary syphilis destroys the small vessels that feed the aortic wall (vasa vasorum), which weakens the ascending aorta: **aortitis** is the finding that goes with his neurosyphilis (p145)."
+    objective: "Tertiary syphilis combines neurosyphilis (tabes dorsalis, Argyll Robertson pupils) with gummas and aortitis from vasa vasorum destruction."
     src: { page: 145, quote: "Gummas E (chronic granulomas), aortitis (vasa vasorum destruction), neurosyphilis (tabes dorsalis, “general paresis”), Argyll Robertson pupil" }
     status: unverified
   - id: mic.L02.213
@@ -3026,10 +3262,14 @@ items:
     answer: 0
     why:
       - "Right. VDRL/RPR detect antibody to beef cardiolipin; lupus anticardiolipin antibodies give a false positive, and the specific FTA-ABS is negative."
-      - "Latent syphilis would have a positive treponemal test."
-      - "Treated syphilis leaves the treponemal test positive."
+      - "Latent syphilis is ⊕ serology without symptoms, and its specific treponemal test would be positive, not negative."
+      - "After treatment the nontreponemal test turns negative while the treponemal test stays positive, the opposite of this pattern."
       - "Early infection would not give a positive RPR with a negative treponemal test in this setting."
-      - "RPR is sensitive but not specific."
+      - "RPR is sensitive but not specific, so a reactive RPR with a negative FTA-ABS is an expected false positive, not lab error."
+    explanation:
+      - "VDRL and RPR detect a **nonspecific antibody that reacts with beef cardiolipin**: they are sensitive but **not specific** (p146). A treponemal test such as **FTA-ABS** detects antibody to the organism itself; it stays positive after treatment (p146)."
+      - "A reactive RPR with a **negative FTA-ABS** is therefore a **false positive**. First Aid lists the causes: pregnancy, viral infection (EBV, hepatitis), drugs (chlorpromazine, procainamide), rheumatic fever, and **lupus (anticardiolipin antibody)** and leprosy (p146). Her lupus antibodies react with the cardiolipin antigen in the test."
+    objective: "A reactive RPR with a negative FTA-ABS in lupus is a false positive caused by anticardiolipin antibodies."
     src: { page: 146, quote: "Lupus (anticardiolipin antibody) and Leprosy" }
     status: unverified
     tags: [high-yield]
@@ -3119,10 +3359,14 @@ items:
     answer: 0
     why:
       - "Right. Chlamydia is treated with doxycycline, but azithromycin is used in pregnant patients."
-      - "Doxycycline is the usual drug but not in pregnancy."
+      - "Doxycycline is the usual drug for chlamydia, but First Aid gives azithromycin in pregnancy."
       - "Ceftriaxone is added only if gonorrhea is positive; β-lactams don't kill Chlamydia."
       - "β-lactams are ineffective because the wall lacks classic peptidoglycan."
-      - "Metronidazole treats Gardnerella and Trichomonas."
+      - "Metronidazole treats bacterial vaginosis (Gardnerella) and Trichomonas; it does not cover Chlamydia."
+    explanation:
+      - "Mucopurulent cervicitis with a ⊕ NAAT for **Chlamydia trachomatis** is treated with **doxycycline**, but **azithromycin is used for pregnant patients** (p146). Ceftriaxone is added only if gonorrhea testing is positive (p146)."
+      - "β-lactams such as penicillin do not work: the chlamydial cell wall **lacks classic peptidoglycan** (reduced muramic acid), so their target is missing (p146)."
+    objective: "Chlamydia is treated with doxycycline, but in pregnancy First Aid gives azithromycin; β-lactams fail because the wall lacks classic peptidoglycan."
     src: { page: 146, quote: "Treatment: doxycycline, azithromycin (for pregnant patients)." }
     status: unverified
   # ---------- p146: serotypes ----------
@@ -3161,11 +3405,21 @@ items:
       - D–K
     answer: 4
     why:
-      - "A, B, C cause chronic trachoma and blindness."
-      - "L1–L3 cause lymphogranuloma venereum."
-      - "Type b is the H influenzae capsule."
-      - "O157:H7 is EHEC."
+      - "Serotypes A, B and C cause chronic follicular conjunctivitis and blindness (trachoma) in resource-limited areas, not infant pneumonia."
+      - "Serotypes L1–L3 cause lymphogranuloma venereum: a small genital ulcer, then painful inguinal buboes in adults."
+      - "Type b is the capsule of H influenzae (epiglottitis, meningitis), not a Chlamydia serotype."
+      - "O157:H7 is the serotype of enterohemorrhagic E coli (bloody diarrhea, hemolytic-uremic syndrome), not Chlamydia."
       - "Right. C trachomatis D–K causes neonatal conjunctivitis at 1-2 weeks and neonatal pneumonia with staccato cough and eosinophilia."
+    explanation:
+      - "An afebrile infant with a **staccato cough**, tachypnea and **eosinophilia**, who had a **sticky eye discharge at 2 weeks**, has **neonatal Chlamydia trachomatis** infection: conjunctivitis 1-2 weeks after birth and then pneumonia, acquired during vaginal birth (p146)."
+      - table:
+          columns: ["Serotypes", "Disease (First Aid)"]
+          rows:
+            - ["A, B, C", "Chronic follicular conjunctivitis and blindness (\"Africa, Blindness, Chronic\")"]
+            - ["**D–K**", "**Urethritis/PID, neonatal conjunctivitis, neonatal pneumonia with eosinophilia** (\"everything else\")"]
+            - ["L1, L2, L3", "Lymphogranuloma venereum"]
+      - "The timing also separates it from gonococcal conjunctivitis, which appears earlier, 2-5 days after birth (p140)."
+    objective: "C trachomatis serotypes D–K cause neonatal conjunctivitis at 1-2 weeks and afebrile neonatal pneumonia with staccato cough and eosinophilia."
     src: { page: 146, quote: "Types D–K Urethritis/PID, neonatal pneumonia (staccato cough) with eosinophilia, neonatal conjunctivitis (1-2 weeks after birth)." }
     status: unverified
   # ---------- p147: Gardnerella ----------
@@ -3232,9 +3486,13 @@ items:
     why:
       - "Right. Bacterial vaginosis (clue cells, pH >4.5, fishy odor) is treated with metronidazole or clindamycin."
       - "Fluconazole treats Candida vaginitis, which itches and has normal pH."
-      - "Ceftriaxone + doxycycline treat gonorrhea and chlamydia."
-      - "Penicillin G is for syphilis."
+      - "Ceftriaxone plus doxycycline treats gonorrhea with chlamydia (cervicitis, purulent discharge); this discharge is thin, gray and fishy."
+      - "Penicillin G treats syphilis, which gives a painless chancre, not a fishy vaginal discharge with clue cells."
       - "Acyclovir treats genital herpes, which gives painful vesicles, not a fishy discharge."
+    explanation:
+      - "A thin **gray discharge with a fishy odor**, no itching or pain, **vaginal pH above 4.5** and epithelial cells with **stippled borders (clue cells)** is **bacterial vaginosis**, involving **Gardnerella vaginalis** (p147). Loss of lactobacilli lets Gardnerella and anaerobes overgrow; amines from the anaerobes cause the smell, which KOH makes stronger (whiff test) (p147)."
+      - "First Aid's **treatment is metronidazole or clindamycin** (p147), both of which cover the anaerobic overgrowth."
+    objective: "Bacterial vaginosis (Gardnerella: fishy gray discharge, clue cells, pH >4.5) is treated with metronidazole or clindamycin."
     src: { page: 147, quote: "Treatment: metronidazole or clindamycin." }
     status: unverified
   - id: mic.L02.220
@@ -3303,9 +3561,13 @@ items:
     why:
       - "Right. Pasteurella multocida causes cellulitis and osteomyelitis after animal bites (cats, dogs)."
       - "Bartonella follows a cat scratch and causes cat scratch disease with lymphadenopathy, not rapid cellulitis."
-      - "Francisella comes from ticks, rabbits and deer flies."
-      - "Y pestis is spread by fleas."
-      - "Brucella comes from unpasteurized dairy and animal tissues."
+      - "Francisella tularensis comes from ticks, rabbits and deer flies (tularemia), not from a cat bite."
+      - "Yersinia pestis is spread by fleas from rats and prairie dogs and causes plague, not local cellulitis after a bite."
+      - "Brucella comes from unpasteurized dairy or contact with infected animal tissue and causes undulant fever, not bite cellulitis."
+    explanation:
+      - "Rapid redness, swelling and pus within a day of a **cat or dog bite** is **Pasteurella multocida**, which First Aid lists as causing **cellulitis and osteomyelitis** after **animal bites** (p147)."
+      - "Cats can also transmit Bartonella, but by a **scratch**, causing cat scratch disease with regional lymphadenopathy over weeks rather than purulent cellulitis within hours (p147)."
+    objective: "Cellulitis within a day of a cat or dog bite is caused by Pasteurella multocida."
     src: { page: 147, quote: "Pasteurella multocida Cellulitis, osteomyelitis Animal bite, cats, dogs" }
     status: unverified
   # ---------- p148: rickettsial diseases ----------
@@ -3411,9 +3673,13 @@ items:
     why:
       - "Right. Rocky Mountain spotted fever is treated with doxycycline, as are the other rickettsial and vector-borne illnesses."
       - "Amoxicillin replaces doxycycline in young children for Lyme, not for rickettsial disease."
-      - "Penicillin is the syphilis drug."
-      - "Azithromycin isn't the book's treatment."
-      - "Fluoroquinolones aren't the book's treatment for rickettsial disease."
+      - "Penicillin G is the drug for syphilis; Rickettsia are intracellular and are not treated with penicillin."
+      - "Azithromycin is not First Aid's drug for rickettsial disease; doxycycline is."
+      - "Fluoroquinolones are not First Aid's treatment for rickettsial or other vector-borne illness; doxycycline is."
+    explanation:
+      - "Fever and headache after camping in **North Carolina**, then a rash that **starts on the wrists and ankles** and spreads to the **trunk, palms and soles**, is **Rocky Mountain spotted fever** (Rickettsia rickettsii, tick-borne), most common in the South Atlantic states (p148)."
+      - "First Aid gives **doxycycline** for the **rickettsial diseases and vector-borne illnesses** (p148). Unlike Lyme disease, the book gives no amoxicillin alternative for children here; the update note adds that current guidance uses doxycycline at all ages."
+    objective: "Rocky Mountain spotted fever, like the other rickettsial and vector-borne illnesses, is treated with doxycycline."
     src: { page: 148, quote: "Rickettsial diseases and vector-borne illnesses Treatment: doxycycline." }
     status: unverified
     update: { text: "Current CDC guidance recommends doxycycline for suspected rickettsial disease in patients of all ages, including children under 8.", ref: "CDC, Rocky Mountain spotted fever clinical guidance, 2024" }
@@ -3433,10 +3699,14 @@ items:
     answer: 0
     why:
       - "Right. Morulae in monocytes = Ehrlichiosis (MEGA)."
-      - "Anaplasmosis has morulae in granulocytes."
-      - "Babesia is a protozoan inside RBCs."
-      - "RMSF usually has a wrist-and-ankle rash."
-      - "Q fever has no vector."
+      - "Anaplasmosis is also tick-borne with a rare rash, but its morulae sit in granulocytes, not monocytes."
+      - "Babesia is a protozoan seen inside RBCs on the smear, not inclusions in the cytoplasm of monocytes."
+      - "Rocky Mountain spotted fever usually has a rash starting on the wrists and ankles, and it shows no morulae."
+      - "Q fever comes from inhaled aerosols of cattle or sheep amniotic fluid, with no arthropod vector, rather than a tick bite."
+    explanation:
+      - "Fever and myalgias after a tick bite, **without a rash**, with **leukopenia, thrombocytopenia** and raised transaminases is one of the rash-rare tick-borne illnesses. **Mulberrylike inclusions (morulae) in monocytes** identify **ehrlichiosis** (p148)."
+      - "First Aid's mnemonic **MEGA**: **M**onocytes = **E**hrlichiosis, **G**ranulocytes = **A**naplasmosis (p148). Ehrlichia is carried by the Amblyomma (Lone Star) tick (p147)."
+    objective: "Morulae in monocytes after a tick bite mean ehrlichiosis; morulae in granulocytes mean anaplasmosis (MEGA)."
     src: { page: 148, quote: "Ehrlichia, vector is tick. Monocytes with morulae B (mulberrylike inclusions) in cytoplasm." }
     status: unverified
     tags: [high-yield]
@@ -3529,10 +3799,14 @@ items:
     answer: 0
     why:
       - "Right. Mycoplasma pneumonia raises cold agglutinins (IgM) that agglutinate RBCs."
-      - "Warm IgG autoantibodies act at body temperature."
-      - "Cryoglobulins are linked to hepatitis C, not this pneumonia."
-      - "Mycoplasma has no cell wall and no lipid A."
-      - "Superantigens act on T cells, not RBCs."
+      - "Warm IgG autoantibodies bind RBCs at body temperature, so blood would not clump only when cooled."
+      - "Cryoglobulins also precipitate in the cold, but they go with hepatitis C, not with a walking pneumonia in a young adult."
+      - "Mycoplasma has no cell wall and no lipid A, so endotoxin cannot explain the clumping."
+      - "Superantigens cross-link MHC II and T-cell receptors; they do not bind or clump RBCs."
+    explanation:
+      - "A young adult with headache, low fever and a dry cough who keeps going to class, with **patchy interstitial infiltrates that look worse than the patient**, has **atypical \"walking pneumonia\" from Mycoplasma pneumoniae** (p148)."
+      - "Mycoplasma infection raises **high titers of cold agglutinins (IgM)**, which bind and **agglutinate RBCs** in the cold (p148). That is why the tube clumped in the refrigerator. The organism has **no cell wall**, so it is not seen on Gram stain and penicillin is ineffective; macrolides, doxycycline or a fluoroquinolone treat it (p148)."
+    objective: "Mycoplasma pneumonia raises IgM cold agglutinins, which clump RBCs when blood is cooled."
     src: { page: 148, quote: "High titer of cold agglutinins (IgM), which can agglutinate RBCs." }
     status: unverified
     tags: [high-yield]
