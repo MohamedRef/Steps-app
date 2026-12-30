@@ -122,10 +122,13 @@ await Promise.all([a.open, b.open]);
 a.send({ type: "hello", protocol: 1, last_seq: 0 });
 b.send({ type: "hello", protocol: 1, last_seq: 0 });
 await Promise.all([a.next("caught_up"), b.next("caught_up")]);
+const wallMs = Date.now();
+// The payload is the row as the device's store keeps it, stamped with the op's clock.
 const op = {
   id: "steps-e2e-1", table: "settings", row_id: "e2e",
-  kind: "upsert", hlc: { wall_ms: Date.now(), counter: 0, device: "s24u" },
-  payload: { value: "true", deleted: 0 }, relay: false,
+  kind: "upsert", hlc: { wall_ms: wallMs, counter: 0, device: "s24u" },
+  payload: { key: "e2e", value: "true", deleted: 0, hlc_wall: wallMs, hlc_counter: 0, device_id: "s24u" },
+  relay: false,
 };
 a.send({ type: "push", batch: 1, ops: [op] });
 const ack = await a.next("ack");

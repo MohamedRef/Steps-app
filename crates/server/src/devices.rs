@@ -49,6 +49,10 @@ pub fn migrate(db: &impl Sql) -> Result<(), SqlError> {
     )
 }
 
+/// How stale `last_seen_ms` may get before a message that moved no ops
+/// writes it again.
+pub const TOUCH_EVERY_MS: u64 = 5 * 60 * 1000;
+
 #[derive(Debug, PartialEq, Eq, thiserror::Error)]
 pub enum RefreshError {
     #[error("unknown device or token")]
@@ -269,7 +273,13 @@ impl<'a, S: Sql> Devices<'a, S> {
                 &[now_ms.into(), now_ms.into(), id],
             )?;
         } else {
-            self.db.exec("UPDATE devices SET last_seen_ms = ? WHERE device_id = ?", &[now_ms.into(), id])?;
+            // An idle socket's pings come every 30 to 90 seconds; writing each
+            // would spend the free plan's daily row writes on a time nothing
+            // shows to the minute.
+            self.db.exec(
+                "UPDATE devices SET last_seen_ms = ? WHERE device_id = ? AND last_seen_ms + ? <= ?",
+                &[now_ms.into(), id, TOUCH_EVERY_MS.into(), now_ms.into()],
+            )?;
         }
         Ok(())
     }
@@ -428,5 +438,25 @@ mod tests {
         let name = |dev: &str| list.iter().find(|s| s.device_id == dev).unwrap().name.clone();
         assert_eq!(name("x"), "Tab");
         assert_eq!(name("y"), "y");
+    }
+
+    fn last_seen(d: &Devices<'_, MemSql>, dev: &str) -> (u64, Option<u64>) {
+        let s = d.list(dev).unwrap().into_iter().find(|s| s.device_id == dev).unwrap();
+        (s.last_seen_ms, s.last_sync_ms)
+    }
+
+    #[test]
+    fn idle_pings_write_last_seen_only_now_and_then() {
+        let db = MemSql::new();
+        let d = Devices::new(&db).unwrap();
+        d.register(&info("web", "Web", Platform::Web), "me@example.com", "h", NOW).unwrap();
+        // A ping every 30 s writes nothing until last_seen is a while old.
+        d.touch("web", NOW + 30_000, false).unwrap();
+        assert_eq!(last_seen(&d, "web"), (NOW, None));
+        d.touch("web", NOW + TOUCH_EVERY_MS, false).unwrap();
+        assert_eq!(last_seen(&d, "web"), (NOW + TOUCH_EVERY_MS, None));
+        // A sync is always noted.
+        d.touch("web", NOW + TOUCH_EVERY_MS + 1, true).unwrap();
+        assert_eq!(last_seen(&d, "web"), (NOW + TOUCH_EVERY_MS + 1, Some(NOW + TOUCH_EVERY_MS + 1)));
     }
 }
