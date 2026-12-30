@@ -270,6 +270,8 @@ pub fn start(
     // Lives as long as the app (the sync thread never ends).
     let store: &'static crate::store::Store =
         Box::leak(Box::new(crate::store::Store::open(&db_path).map_err(|e| e.to_string())?));
+    // Off the UI thread: this side may wait longer for the UI's lock.
+    store.set_busy_timeout(crate::store::SYNC_BUSY).map_err(|e| e.to_string())?;
     let (cmd_tx, cmd_rx) = unbounded_channel();
     let (ev_tx, ev_rx) = unbounded_channel();
     std::thread::Builder::new()

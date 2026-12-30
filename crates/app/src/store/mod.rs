@@ -8,6 +8,7 @@
 // adapted from batna-app main: crates/app/src/store.rs
 
 mod backend;
+mod contention;
 pub mod export;
 pub mod import;
 mod install;
@@ -34,6 +35,7 @@ use steps_core::zone::Zone;
 #[cfg(test)]
 pub use backend::use_private_review;
 pub use backend::{LectureProgress, NoteError, Overview, Review, use_provide_review, use_review};
+pub use contention::SYNC_BUSY;
 
 #[derive(Debug)]
 pub enum StoreError {
@@ -261,8 +263,14 @@ impl Store {
         self.conn.lock().unwrap_or_else(std::sync::PoisonError::into_inner).total_changes()
     }
 
-    fn init(conn: Connection, path: Option<PathBuf>, marker: Option<&Path>) -> Result<Self> {
+    fn init(mut conn: Connection, path: Option<PathBuf>, marker: Option<&Path>) -> Result<Self> {
         conn.pragma_update(None, "foreign_keys", "ON")?;
+        // The sync engine's connection may hold the write lock (contention.rs):
+        // the UI waits its own short budget, not SQLite's default 5 s.
+        conn.busy_timeout(contention::UI_BUSY)?;
+        // Every transaction takes the write lock up front: a read that turns
+        // into a write mid-transaction fails at once instead of waiting.
+        conn.set_transaction_behavior(rusqlite::TransactionBehavior::Immediate);
         let version: u32 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
         if version as usize > MIGRATIONS.len() {
             return Err(StoreError::TooNew(version));
