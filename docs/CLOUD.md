@@ -110,7 +110,7 @@ All JSON. Authenticated routes take `Authorization: Bearer <access_token>`. Erro
 | `DELETE /v1/devices/{id}` | remote sign-out |
 | `GET /v1/sync` | WebSocket; messages in `crates/protocol/src/sync.rs` |
 
-Sync in one paragraph: the device sends `hello { last_seq }`, gets the missing ops in pages and `caught_up`, then pushes its outbox as `push { batch, ops ≤ 50 }` and gets an `ack` listing what can leave the outbox. Other devices' ops arrive as `ops` the moment they're stored. Merging is idempotent, so reading the log again never doubles a review.
+Sync in one paragraph: the device sends `hello { last_seq }`, gets the missing ops in pages and `caught_up`, then pushes its outbox as `push { batch, ops ≤ 50 }` and gets an `ack` listing what can leave the outbox. Other devices' ops arrive as `ops` the moment they're stored. Merging is idempotent, so reading the log again never doubles a review. A remote op this build can never store (its row breaks a NOT NULL, CHECK or STRICT type rule) is set aside in `meta` (`sync.skipped.<op id>`, at most 100 kept) and reported, and the page goes on; before, it kept `last_seq` put, so every connection fetched the same page and nothing after it ever arrived. Any other failure (busy, full, I/O) still keeps the page for the next connection (`store/sync.rs`, 2026-12-30).
 
 ### 4.1 Username and password
 
