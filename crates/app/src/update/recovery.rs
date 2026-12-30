@@ -51,9 +51,7 @@ pub(super) fn save_settled(dir: &Path, app: &BuildInfo) -> Result<(), String> {
     let previous = good_meta(dir);
     let intact = fs::read(&file).is_ok_and(|old| sha256_hex(&old).eq_ignore_ascii_case(&meta.sha256));
     if !intact {
-        let tmp = dir.join(format!("content.good.{}.part", meta.sha256.to_ascii_lowercase()));
-        fs::write(&tmp, bytes).map_err(|e| e.to_string())?;
-        fs::rename(&tmp, &file).map_err(|e| e.to_string())?;
+        write_whole(&file, &bytes).map_err(|e| e.to_string())?;
     }
     // Commit the pointer only after the content-addressed file is ready.
     // If killed mid-copy, the old pointer and file remain usable.
@@ -97,9 +95,7 @@ pub(super) fn restore_last_good(dir: &Path, app: &BuildInfo) -> Option<Pack> {
         pack.look.clear();
     }
 
-    let tmp = dir.join(format!("{PACK_FILE}.part"));
-    let installed = fs::write(&tmp, &bytes)
-        .and_then(|()| fs::rename(&tmp, dir.join(PACK_FILE)))
+    let installed = write_whole(&dir.join(PACK_FILE), &bytes)
         .map_err(|e| e.to_string())
         .and_then(|()| write_json(dir, PACK_INFO, &meta));
     if let Err(error) = installed {
