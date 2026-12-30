@@ -89,11 +89,21 @@ items:
       - Release of perforin and granzymes
     answer: 1
     why:
-      - "V(D)J recombination makes T- and B-cell receptors; Toll-like receptors are germline encoded."
+      - "V(D)J recombination builds the varied T- and B-cell receptors; Toll-like receptors are germline encoded and need no rearrangement."
       - "Right. LPS is a PAMP that binds a Toll-like receptor → NF-κB activation → pro-inflammatory cytokines."
       - "MHC II presentation to CD4+ T cells is adaptive immunity and takes days, not the first minutes of sepsis."
       - "Class switching is a B-cell event that needs T-cell help; it is not how macrophages release cytokines."
-      - "Perforin and granzymes are how NK and CD8+ T cells kill infected cells."
+      - "Perforin and granzymes are how NK and CD8+ T cells kill infected cells; they do not trigger cytokine release from macrophages."
+    explanation:
+      - "Innate immunity recognizes microbes through **germline-encoded pattern recognition receptors**. **Toll-like receptors** bind **PAMPs** (and DAMPs from damaged cells) and signal to **NF-κB**, which switches on the genes for **pro-inflammatory cytokines** (p97). LPS from the outer membrane of gram-negative bacteria such as E coli is First Aid's first example of a PAMP; flagellin and viral nucleic acids are the others."
+      - table:
+          columns: ["Feature", "Innate", "Adaptive"]
+          rows:
+            - ["Receptors", "**Germline encoded** (TLRs)", "V(D)J recombination"]
+            - ["Speed", "Minutes to hours", "Days; memory is faster"]
+            - ["Specificity", "Nonspecific patterns", "Highly specific"]
+      - "So within hours of bacteremia, the fever and hypotension come from macrophage cytokines driven by the TLR → NF-κB pathway, long before any adaptive response (p97)."
+    objective: "LPS (a PAMP) binds Toll-like receptors on innate cells, which activates NF-κB and the release of pro-inflammatory cytokines."
     src: { page: 97, quote: "Toll-like receptors (TLRs): pattern recognition receptors that recognize pathogen- and damage-associated molecular patterns (PAMPs and DAMPs) → activation of NF-κB → release of pro-inflammatory cytokines. Examples of PAMPs: LPS (gram ⊝ bacteria)" }
     status: unverified
   # ---------- p97: immune privilege ----------
@@ -122,9 +132,13 @@ items:
     why:
       - "Nucleated cells express MHC I; the cornea is protected by local mechanisms, not by lacking MHC."
       - "Right. The eye is immune privileged: chemical and physical mechanisms limit immune responses there, so allograft rejection is less likely."
-      - "Negative selection removes T cells reactive to self antigens, not to a donor's antigens met in adulthood."
+      - "Negative selection in the thymus deletes T cells that react strongly with self antigens; it does not cover a donor's antigens met in adulthood."
       - "Topical steroids reduce local inflammation; they do not erase memory B cells."
-      - "Primary lymphoid organs are the bone marrow and thymus."
+      - "Primary lymphoid organs are the bone marrow and thymus, where lymphocytes mature; the cornea is not lymphoid tissue."
+    explanation:
+      - "**Immune privilege**: in some organs and tissues (First Aid names the **eye, brain, placenta and testes**), chemical and physical mechanisms limit the immune response to foreign antigens, because inflammation there would do more harm than good. **Allograft rejection at these sites is less likely** (p97)."
+      - "That is why a corneal graft can be placed without HLA matching and survive on topical steroids alone. The donor cells still carry foreign MHC; the immune response to them is held back locally."
+    objective: "The eye is an immune-privileged site, so corneal allografts are rarely rejected even without HLA matching."
     src: { page: 97, quote: "Organs (eg, eye, brain, placenta, testes) and tissues where chemical or physical mechanisms limit immune responses to foreign antigens to avoid damage that would occur from inflammatory sequelae. Allograft rejection at these sites is less likely." }
     status: unverified
   # ---------- p98: MHC I and II ----------
@@ -187,9 +201,19 @@ items:
     why:
       - "The invariant chain belongs to MHC II, which presents exogenous antigen and is released in the lysosome."
       - "Right. Cytosolic (endogenous) viral peptides go through TAP into the RER onto MHC I, whose associated protein is β2-microglobulin."
-      - "CD4 is on helper T cells and binds MHC II, not part of the presenting molecule."
-      - "B7 is a costimulatory molecule on APCs (signal 2), not part of MHC I."
-      - "CD40L is on activated T helper cells; it binds CD40 on B cells and macrophages."
+      - "CD4 is a coreceptor on helper T cells that binds MHC II; it is on the T cell, not part of the presenting molecule."
+      - "B7 (CD80/86) is the costimulatory molecule on APCs that gives signal 2; it is not part of MHC I."
+      - "CD40 ligand is on activated T helper cells and binds CD40 on B cells and macrophages; it is not part of MHC I."
+    explanation:
+      - "Viral proteins made in the cytosol are **endogenous antigens**. Their peptides are carried by **TAP** into the **RER**, loaded onto **MHC I** and shown to **CD8+ cytotoxic T cells** (p98). MHC I has one long chain (α1-α3) and one short chain, and its **associated protein is β2-microglobulin** (p98)."
+      - table:
+          columns: ["", "MHC I", "MHC II"]
+          rows:
+            - ["Antigen", "**Endogenous** (viral, cytosolic)", "Exogenous (bacterial proteins)"]
+            - ["Loading", "RER, via **TAP**", "Lysosome, after invariant chain release"]
+            - ["Associated protein", "**β2-microglobulin**", "Invariant chain"]
+            - ["Presents to", "CD8+ T cells", "CD4+ T cells"]
+    objective: "Endogenous (viral) peptides are loaded via TAP onto MHC I in the RER, and MHC I is associated with β2-microglobulin; MHC II pairs with the invariant chain."
     src: { page: 98, quote: "Present endogenous antigens (eg, viral or cytosolic proteins) to CD8+ cytotoxic T cells" }
     status: unverified
   # ---------- p98: bare lymphocyte syndrome ----------
@@ -227,11 +251,20 @@ items:
       - AIRE, which drives thymic self-antigen expression
     answer: 1
     why:
-      - "A TAP defect lowers MHC I and CD8+ cells (type I bare lymphocyte syndrome) with normal Ig."
+      - "A TAP defect is type I bare lymphocyte syndrome: ↓ MHC I and CD8+ cells with normal immunoglobulins, unlike this girl."
       - "Right. Type II bare lymphocyte syndrome: transcription factor mutations → ↓ MHC II (no HLA-DR) → ↓ CD4+ T cells and APC/B-cell dysfunction → SCID-like infections with ↓ Ig."
-      - "β2-microglobulin is part of MHC I, so its loss would lower MHC I and CD8+ cells."
-      - "FOXP3 deficiency is IPEX: autoimmune enteropathy and endocrinopathy in a boy."
-      - "AIRE deficiency causes autoimmune polyendocrine syndrome, not low CD4+ counts."
+      - "β2-microglobulin is part of MHC I, so its loss would lower MHC I and CD8+ cells; here CD8+ cells are normal and HLA-DR is absent."
+      - "FOXP3 deficiency is IPEX: autoimmune enteropathy, diabetes and dermatitis in a male infant, not low CD4+ cells and absent HLA-DR."
+      - "AIRE deficiency causes autoimmune polyendocrine syndrome with candidiasis in later childhood, not absent HLA-DR and low CD4+ cells."
+    explanation:
+      - "**Bare lymphocyte syndrome** is autosomal recessive (consanguineous parents): ↓ MHC expression → T-cell dysfunction (p98). The type is read from which MHC class is missing."
+      - table:
+          columns: ["Type", "Defect", "Result"]
+          rows:
+            - ["I", "TAP mutation → ↓ MHC I", "↓ CD8+ T cells; chronic respiratory infections, skin granulomas, vasculitis; **normal Ig**"]
+            - ["**II**", "**Transcription factor mutations** → ↓ MHC II", "**↓ CD4+ T cells**, APC and B-cell dysfunction, **SCID-like infections, ↓ Ig**"]
+      - "HLA-DR is an MHC II molecule, and its absence on B cells and monocytes, with few CD4+ cells (which need MHC II to be selected) and low immunoglobulins, is type II. The MHC II genes themselves are normal; the **transcription factors** that switch them on are not (p98)."
+    objective: "Type II bare lymphocyte syndrome: mutated transcription factors → no MHC II (HLA-DR) → ↓ CD4+ T cells, low Ig and SCID-like infections."
     src: { page: 98, quote: "Type II: transcription factor mutations → ↓ MHC II → ↓ CD4+ T cells + antigen-presenting cell/B-cell dysfunction → SCID-like infections; ↓ Ig." }
     status: unverified
   # ---------- p99: HLA subtypes ----------
@@ -297,11 +330,21 @@ items:
       - Pernicious anemia
     answer: 2
     why:
-      - "Celiac disease goes with HLA-DQ2/DQ8."
-      - "Rheumatoid arthritis goes with HLA-DR4."
+      - "Celiac disease goes with HLA-DQ2/DQ8, not with HLA-B27 like the sacroiliitis in this man."
+      - "Rheumatoid arthritis goes with HLA-DR4 and spares the sacroiliac joints; it is not a B27 disease."
       - "Right. Ankylosing spondylitis is HLA-B27, which also goes with psoriatic, IBD-associated and reactive arthritis (PAIR)."
-      - "Narcolepsy goes with HLA-DQB1*0602."
-      - "Pernicious anemia goes with HLA-DR5."
+      - "Narcolepsy goes with HLA-DQB1*0602, an MHC II allele unrelated to the B27 spondyloarthropathies."
+      - "Pernicious anemia goes with HLA-DR5 (with Hashimoto thyroiditis), not with HLA-B27."
+    explanation:
+      - "Inflammatory back pain (worse in the morning, better with exercise) and **bilateral sacroiliitis** in a young man is **ankylosing spondylitis**, the classic **HLA-B27** disease. First Aid's mnemonic for the B27 group is **PAIR**: **P**soriatic arthritis, **A**nkylosing spondylitis, **I**BD-associated arthritis, **R**eactive arthritis (p99)."
+      - table:
+          columns: ["HLA subtype", "Diseases (p99)"]
+          rows:
+            - ["**B27**", "**PAIR**: psoriatic, ankylosing spondylitis, IBD-associated, **reactive** arthritis"]
+            - ["DQ2/DQ8", "Celiac disease, type 1 diabetes"]
+            - ["DR4", "Rheumatoid arthritis, type 1 diabetes, Addison disease"]
+            - ["DR5", "Pernicious anemia, Hashimoto thyroiditis"]
+    objective: "HLA-B27 links the seronegative spondyloarthropathies: psoriatic arthritis, ankylosing spondylitis, IBD-associated arthritis and reactive arthritis (PAIR)."
     src: { page: 99, quote: "B27 Psoriatic arthritis, Ankylosing spondylitis, IBD-associated arthritis, Reactive arthritis PAIR" }
     status: unverified
     tags: [high-yield]
@@ -354,8 +397,12 @@ items:
       - "CD8+ T cells recognize viral peptide only on MHC I; cells that have lost MHC I escape them (and tacrolimus blunts T-cell activation as well)."
       - "Right. NK cells are innate lymphocytes that are induced to kill when an inhibitory signal such as MHC I is missing from the target; they then use perforin and granzymes to trigger apoptosis."
       - "CD4+ T cells recognize antigen on MHC II and help other cells; they do not kill infected epithelial cells directly."
-      - "Plasma cells secrete antibody; they do not kill cells."
-      - "Eosinophils defend against helminths; they are not the main killers of virus-infected cells."
+      - "Plasma cells secrete antibody against free virus; they cannot recognize or kill an infected cell themselves."
+      - "Eosinophils defend against helminths and drive allergic reactions; they are not the main killers of virus-infected cells."
+    explanation:
+      - "Viruses such as CMV escape CD8+ T cells by **removing MHC I** from the cells they infect, since CD8+ cells can only see viral peptide on MHC I (p100). That escape is exactly what **natural killer cells** watch for."
+      - "NK cells are innate lymphocytes that are **induced to kill** when a target shows a nonspecific activation signal and/or **lacks an inhibitory signal such as MHC I** (\"missing self\"). They then kill with **perforin and granzymes**, inducing apoptosis of virus-infected and tumor cells (p99). Unlike T cells they need no prior activation, so tacrolimus does not stop them."
+    objective: "NK cells kill cells that lack MHC I (the inhibitory signal), so they catch virus-infected or tumor cells that hide from CD8+ T cells by losing MHC I."
     src: { page: 99, quote: "Induced to kill when exposed to a nonspecific activation signal on target cell and/or to an absence of an inhibitory signal such as MHC I on target cell surface." }
     status: unverified
   # ---------- p99: B and T cells ----------
@@ -398,11 +445,15 @@ items:
       - Eosinophils
     answer: 1
     why:
-      - "IgE from plasma cells mediates type I (immediate) hypersensitivity, within minutes."
+      - "IgE from plasma cells mediates type I (immediate) hypersensitivity within minutes, not induration that peaks at 48 hours."
       - "Right. A delayed (48-72 hours) induration is a type IV hypersensitivity reaction, a T-cell (cell-mediated) function."
-      - "Complement-activated neutrophils are the effectors of type III immune complex injury."
-      - "Memory B cells speed antibody responses; induration at 48 hours is T-cell mediated."
-      - "Eosinophils are recruited in type I and parasitic responses."
+      - "Complement-activated neutrophils are the effectors of type III immune complex injury, not a delayed skin test reaction."
+      - "Memory B cells speed antibody responses; a 48-hour induration is cell-mediated, not antibody-mediated."
+      - "Eosinophils are recruited in type I allergic and helminth responses, not in a delayed tuberculin reaction."
+    explanation:
+      - "Induration that appears **48-72 hours** after intradermal antigen is a **delayed-type (type IV) hypersensitivity** reaction, which is a **T-cell function** (p99). Memory **CD4+ T cells** that have met mycobacterial antigen before recognize it, release cytokines and recruit and activate macrophages, and the cell infiltrate is the induration."
+      - "First Aid lists type IV hypersensitivity and cellular organ rejection under T-cell immunity; antibody-mediated reactions (types I-III) come from B cells and plasma cells and act faster (p99)."
+    objective: "A positive tuberculin skin test is type IV (delayed) hypersensitivity, initiated by sensitized CD4+ T cells, not by antibodies."
     src: { page: 99, quote: "T cells Cell-mediated immunity. CD4+ T cells help B cells make antibodies and produce cytokines to recruit phagocytes and activate other leukocytes." }
     status: unverified
   # ---------- p100: differentiation of T cells ----------
@@ -446,11 +497,21 @@ items:
       - Induced by IFN-γ; suppressed by IL-10
     answer: 1
     why:
-      - "IL-12 induces Th1, which IL-4 suppresses; Th1 activates macrophages, not eosinophils."
+      - "IL-12 induces Th1 and IL-4 suppresses it; Th1 makes IFN-γ to activate macrophages, not eosinophils and IgE."
       - "Right. Eosinophils and IgE are Th2 functions; Th2 is induced by IL-4 (and IL-2) and inhibited by IFN-γ."
-      - "TGF-β plus IL-6 (and IL-1) induce Th17, which recruits neutrophils."
-      - "TGF-β plus IL-2 induce Tregs, which IL-6 inhibits."
-      - "IFN-γ induces Th1, which IL-10 (and IL-4) inhibit."
+      - "TGF-β plus IL-6 (and IL-1) induce Th17, which IFN-γ and IL-4 inhibit; Th17 recruits neutrophils, not eosinophils."
+      - "TGF-β plus IL-2 induce regulatory T cells, which IL-6 inhibits; Tregs maintain tolerance and do not drive allergy."
+      - "IFN-γ induces Th1, which IL-10 (and IL-4) inhibit; Th1 activates macrophages rather than eosinophils."
+    explanation:
+      - "Allergic asthma with **high IgE and eosinophilia** is a **Th2** disease: Th2 cells secrete IL-4, IL-5, IL-6, IL-10 and IL-13, which activate eosinophils and drive IgE class switching (p100). Each helper subset is induced by certain cytokines and held back by the cytokines of a rival subset."
+      - table:
+          columns: ["Subset", "Induced by", "Inhibited by", "Function"]
+          rows:
+            - ["Th1", "IFN-γ, IL-12", "IL-4, IL-10", "Activate macrophages and CD8+ cells"]
+            - ["**Th2**", "**IL-2, IL-4**", "**IFN-γ**", "Activate eosinophils, IgE"]
+            - ["Th17", "TGF-β, IL-1, IL-6", "IFN-γ, IL-4", "Neutrophilic infiltration"]
+            - ["Treg", "TGF-β, IL-2", "IL-6", "Maintain tolerance"]
+    objective: "Th2 cells (eosinophils, IgE) are induced by IL-4 (and IL-2) and inhibited by IFN-γ, the Th1 cytokine (p100 figure)."
     src: { page: 100, quote: "IL-4, IL-5, IL-6, IL-10, IL-13 IL-17, IL-21, IL-22 Induce neutrophilic infiltration TGF-β, IL-10, IL-35 Prevent autoimmunity (maintain tolerance)" }
     status: unverified
   # ---------- p100: positive and negative selection ----------
@@ -480,9 +541,18 @@ items:
     why:
       - "Right. No HLA-DR means no MHC II (bare lymphocyte syndrome type II). Positive selection in the thymic cortex keeps double-positive thymocytes whose TCRs recognize self-peptide on MHC; with no MHC II to recognize, none survive as CD4+ cells."
       - "The medulla is where negative selection removes T cells that bind self-peptides too strongly; it is not where the survival signal is given."
-      - "T-cell precursors come from the bone marrow, but selection happens in the thymus."
-      - "The paracortex of lymph nodes houses mature T cells after they leave the thymus."
-      - "Germinal centers are B-cell sites (somatic hypermutation, class switching)."
+      - "T-cell precursors come from the bone marrow, but the CD4 or CD8 fate is decided by selection in the thymus."
+      - "The paracortex of lymph nodes houses mature T cells after they leave the thymus; it does not select them."
+      - "Germinal centers are B-cell sites of somatic hypermutation and class switching, not of T-cell development."
+    explanation:
+      - "No HLA-DR on B cells and monocytes means **no MHC II**: type II bare lymphocyte syndrome (p98). The question is why that removes CD4+ cells."
+      - "In the **thymic cortex**, double-positive (CD4+ CD8+) thymocytes undergo **positive selection**: those whose TCRs recognize **self-peptide-MHC complexes** receive a **survival signal** (p100). A thymocyte that binds MHC II keeps CD4; one that binds MHC I keeps CD8. With no MHC II, no CD4-committed cell gets the signal, so CD4+ cells are missing while CD8+ cells develop normally."
+      - table:
+          columns: ["Thymic step", "Site", "What it does"]
+          rows:
+            - ["**Positive selection**", "**Cortex**", "Keeps T cells that recognize self-MHC"]
+            - ["Negative selection", "Medulla", "Removes T cells that bind self-peptide too strongly (AIRE)"]
+    objective: "Positive selection in the thymic cortex keeps thymocytes that recognize self-MHC; without MHC II, CD4+ T cells fail to develop there."
     src: { page: 100, quote: "Positive selection Thymic cortex. Keeps T cells that recognize self-peptides to allow for cooperation in immune responses. Double positive thymocytes expressing TCRs that recognize self-peptide MHC complexes receive a survival signal." }
     status: unverified
   - id: imm.L02.037
@@ -523,11 +593,15 @@ items:
       - Third pharyngeal pouch development
     answer: 1
     why:
-      - "Positive selection keeps T cells that see self-MHC; its failure would leave few T cells, not autoimmunity."
+      - "Positive selection keeps T cells that recognize self-MHC; its failure would leave too few T cells, not multi-organ autoimmunity."
       - "Right. AIRE deficiency impairs negative selection in the medulla → autoimmune polyendocrine syndrome (CHAR: candidiasis, hypoparathyroidism, adrenal insufficiency)."
-      - "TAP defects lower MHC I (type I bare lymphocyte syndrome)."
-      - "FOXP3 deficiency is IPEX, with enteropathy and diabetes in male infants."
-      - "Third pouch failure (DiGeorge) gives hypocalcemia and T-cell deficiency, but not adrenal insufficiency, and it presents in infancy."
+      - "TAP defects lower MHC I and CD8+ cells (type I bare lymphocyte syndrome), with infections rather than endocrine autoimmunity."
+      - "FOXP3 deficiency is IPEX: enteropathy, diabetes and dermatitis in male infants, without the candidiasis-endocrine triad."
+      - "Third pouch failure (DiGeorge) gives hypocalcemia and T-cell deficiency in infancy, but not adrenal insufficiency years later."
+    explanation:
+      - "Chronic mucocutaneous **candidiasis**, then **hypoparathyroidism** (low calcium with low PTH), then **adrenal insufficiency** (fatigue, hyperpigmentation, hyponatremia): this is **autoimmune polyendocrine syndrome**, First Aid's **CHAR** (\"Without AIRE, your body will CHAR\") (p100)."
+      - "In the **thymic medulla**, the **AIRE** protein makes thymic cells express self antigens from other organs, such as the parathyroid and adrenal. T cells that bind these self-peptides too strongly die or become regulatory T cells: this is **negative selection** (p100). Without AIRE, T cells against the parathyroids and adrenals escape into the blood and destroy those glands."
+    objective: "AIRE drives negative selection in the thymic medulla; its deficiency causes autoimmune polyendocrine syndrome (chronic candidiasis, hypoparathyroidism, adrenal insufficiency: CHAR)."
     src: { page: 100, quote: "The autoimmune regulator (AIRE) protein drives negative selection, and deficiency leads to autoimmune polyendocrine syndrome" }
     status: unverified
     tags: [high-yield]
@@ -560,8 +634,12 @@ items:
       - "IL-4 is a Th2 cytokine that drives IgE and class switching; it inhibits, not enhances, macrophage killing."
       - "Right. Disseminated BCG with normal lymphocyte counts and a normal oxidative burst points to a defect in the IL-12/IFN-γ (Th1) axis. Th1 cells secrete IFN-γ, which enhances the ability of macrophages to kill the microbes they ingest."
       - "IL-17 from Th17 cells recruits neutrophils; it does not arm macrophages against intracellular mycobacteria."
-      - "TGF-β is an anti-inflammatory cytokine of regulatory T cells."
-      - "IL-5 activates eosinophils (Th2)."
+      - "TGF-β is an anti-inflammatory cytokine of regulatory T cells; it dampens, not arms, macrophage killing."
+      - "IL-5 is a Th2 cytokine that activates eosinophils, which are not the cells that kill ingested mycobacteria."
+    explanation:
+      - "Disseminated BCG with mycobacteria **inside macrophages** that are ingested but **not killed**, while lymphocyte counts, immunoglobulins and the neutrophil oxidative burst are normal, points to the **Th1-macrophage axis**."
+      - "First Aid: **Th1 cells secrete IFN-γ**, which **enhances the ability of monocytes and macrophages to kill the microbes they ingest**; T-cell CD40L binding CD40 on the macrophage adds to it (p100). Macrophages make IL-12 to drive Th1 cells, and Th1 cells return IFN-γ. A break in this IL-12/IFN-γ loop leaves intracellular organisms such as mycobacteria alive inside macrophages."
+    objective: "IFN-γ from Th1 cells activates macrophages to kill ingested microbes, so a defect in the IL-12/IFN-γ axis lets intracellular mycobacteria (such as BCG) disseminate."
     src: { page: 100, quote: "Th1 cells secrete IFN-γ, which enhances the ability of monocytes and macrophages to kill microbes they ingest." }
     status: unverified
   # ---------- p100: cytotoxic T cells ----------
@@ -588,11 +666,15 @@ items:
       - Fc receptor for IgG
     answer: 1
     why:
-      - "MHC II is on APCs; it presents to CD4+ cells, not the CD8+ killers of tubular cells."
+      - "MHC II is on APCs and presents to CD4+ helper cells, not to the CD8+ cells that kill tubular epithelium."
       - "Right. Cytotoxic T cells kill donor graft cells by apoptosis; their CD8 binds MHC I, which every nucleated cell expresses."
-      - "CD40 on B cells and macrophages binds CD40L on helper T cells."
-      - "B7 is a costimulatory molecule on APCs, not on tubular cells."
-      - "Fc receptors (CD16) are how NK cells do ADCC; negative C4d argues against antibody-mediated rejection."
+      - "CD40 on B cells and macrophages binds CD40L on helper T cells; it is not what a cytotoxic T cell recognizes."
+      - "B7 (CD80/86) is a costimulatory molecule on dendritic cells, not on tubular cells, and it is not the antigen-presenting molecule."
+      - "Fc receptors (CD16) are how NK cells do ADCC; negative C4d argues against antibody-mediated rejection here."
+    explanation:
+      - "Lymphocytes in the tubular epithelium with tubular cell **apoptosis** weeks after transplant, and **negative C4d** (no antibody-mediated rejection), is **acute cellular rejection**. Its effector is the **cytotoxic T cell**, which kills virus-infected, neoplastic and **donor graft cells by inducing apoptosis** with perforin and granzyme B (p100)."
+      - "A cytotoxic T cell carries **CD8**, which **binds MHC I** (\"CD8 × MHC 1 = 8\"), and MHC I is expressed on **all nucleated cells** (p98, p100). Tubular cells express MHC I but not MHC II, which is why CD8+ cells can attack them directly."
+    objective: "Cytotoxic CD8+ T cells kill donor graft cells by apoptosis after recognizing donor antigen on MHC I, which all nucleated cells express."
     src: { page: 100, quote: "Kill virus-infected, neoplastic, and donor graft cells by inducing apoptosis." }
     status: unverified
   # ---------- p100: regulatory T cells ----------
@@ -649,11 +731,15 @@ items:
       - CD40 ligand on activated T cells
     answer: 1
     why:
-      - "Absent B cells is X-linked agammaglobulinemia, with bacterial infections, not autoimmune enteropathy and diabetes."
+      - "Absent CD19+ B cells is X-linked agammaglobulinemia, with bacterial infections after 6 months, not enteropathy and diabetes."
       - "Right. This is IPEX: X-linked FOXP3 deficiency → no functional Tregs → enteropathy, dermatitis and diabetes in male infants."
-      - "CD16 mediates NK cell ADCC."
-      - "Absent HLA-DR is type II bare lymphocyte syndrome, with SCID-like infections."
-      - "Absent CD40L impairs class switching (hyper-IgM), with infections rather than this autoimmunity."
+      - "CD16 on NK cells mediates antibody-dependent cytotoxicity; its loss would not cause autoimmune enteropathy and diabetes."
+      - "Absent HLA-DR is type II bare lymphocyte syndrome, with SCID-like infections rather than autoimmunity."
+      - "Absent CD40L causes hyper-IgM syndrome, with infections rather than this autoimmune enteropathy and diabetes."
+    explanation:
+      - "Severe diarrhea (**enteropathy**), eczematous **dermatitis** and insulin-requiring **diabetes** in a boy, with an affected maternal uncle (X-linked), is **IPEX** (immune dysregulation, polyendocrinopathy, enteropathy, X-linked) (p100)."
+      - "**Regulatory T cells** keep tolerance by suppressing CD4+ and CD8+ effector cells; they are identified by **CD3, CD4, CD25 and FOXP3** and release IL-10 and TGF-β (p100). In IPEX the **FOXP3** transcription factor is missing, so Tregs do not work and autoimmunity hits the gut, skin and endocrine glands; First Aid associates it with **diabetes in male infants** (p100)."
+    objective: "IPEX is X-linked FOXP3 deficiency (no functional CD4+ CD25+ regulatory T cells): enteropathy, dermatitis and diabetes in male infants."
     src: { page: 100, quote: "genetic deficiency of FOXP3 → autoimmunity. Characterized by enteropathy, endocrinopathy, nail dystrophy, dermatitis, and/or other autoimmune dermatologic conditions. Associated with diabetes in male infants." }
     status: unverified
   # ---------- p101: T- and B-cell activation ----------
@@ -724,9 +810,14 @@ items:
     why:
       - "B7-CD28 is signal 2 for naïve T-cell activation; it would not selectively stop class switching."
       - "Right. B cells make IgM first; class switching needs a second signal, CD40 on the B cell binding CD40L on the Th cell. Without CD40L, IgM stays high and other classes are low."
-      - "MHC I-CD8 is how cytotoxic T cells recognize targets."
-      - "CD16-Fc binding is NK cell ADCC."
+      - "MHC I-CD8 binding is how cytotoxic T cells recognize targets; it plays no part in B-cell class switching."
+      - "CD16 binding the Fc of IgG is NK cell ADCC; it does not control which immunoglobulin class B cells make."
       - "TCR-MHC II is signal 1, and it is intact if T cells are activated."
+    explanation:
+      - "Very **high IgM** with **low IgG, IgA and IgE**, normal B-cell numbers, and recurrent infections including **Pneumocystis** in a boy: **hyper-IgM syndrome**, with no CD40L on activated T cells."
+      - "B-cell activation and class switching need **two signals**. Signal 1: the B cell presents antigen on MHC II to the TCR of a Th cell. Signal 2: **CD40 on the B cell binds CD40L on the Th cell**, and Th cytokines then choose the class. B cells make **IgM first** and only then switch class (p101). Without CD40L, the B cells stay stuck on IgM."
+      - "CD40L also helps macrophages kill (p100), which is why these children get opportunistic infections such as Pneumocystis."
+    objective: "Class switching needs CD40 on the B cell to bind CD40L on the Th cell; without CD40L, B cells make only IgM (hyper-IgM syndrome)."
     src: { page: 101, quote: "CD40 receptor on B cell binds CD40 ligand (CD40L) on Th cell. Th cells secrete cytokines that determine Ig class switching of B cells. B cells are activated and produce IgM. They undergo class switching and affinity maturation." }
     status: unverified
   # ---------- p101: peripheral tolerance and anergy ----------
@@ -766,9 +857,13 @@ items:
     why:
       - "AIRE deficiency gives polyendocrine autoimmunity with candidiasis, not lymphoproliferation."
       - "Right. Fas-FasL apoptosis is a peripheral tolerance mechanism; when it fails, activated self-reactive lymphocytes survive and accumulate, with autoimmunity."
-      - "FOXP3 deficiency is IPEX (enteropathy, diabetes, dermatitis)."
-      - "Failed positive selection leaves too few T cells."
-      - "Lack of B7 costimulation causes anergy, which protects against autoimmunity."
+      - "FOXP3 deficiency is IPEX, with enteropathy, diabetes and dermatitis in infancy rather than massive lymphadenopathy."
+      - "Failed positive selection leaves too few T cells; this boy has too many lymphocytes that fail to die."
+      - "Lack of B7 costimulation causes anergy, which protects against autoimmunity rather than causing lymphoproliferation."
+    explanation:
+      - "Peripheral tolerance keeps self-reactive T and B cells outside the thymus and bone marrow in check by three mechanisms: **anergy**, **regulatory T-cell suppression** and **apoptosis through the Fas-FasL pathway**; its loss leads to autoimmunity (p101)."
+      - "Activated lymphocytes that **fail to die on restimulation** have lost **Fas-FasL** apoptosis. They pile up as massive lymphadenopathy and splenomegaly, the double-negative T cells accumulate, and self-reactive clones survive to cause autoimmune cytopenias (the picture of autoimmune lymphoproliferative syndrome)."
+    objective: "Fas-FasL apoptosis is a peripheral tolerance mechanism; when it fails, activated self-reactive lymphocytes accumulate, giving lymphoproliferation and autoimmunity."
     src: { page: 101, quote: "Mechanisms: anergy, regulatory T-cell suppression, apoptosis (Fas–FasL pathway)." }
     status: unverified
   - id: imm.L02.057
@@ -797,10 +892,14 @@ items:
     answer: 0
     why:
       - "Right. Signal 1 without the costimulatory signal 2 (B7-CD28) makes T cells anergic: they then can't be activated by their antigen."
-      - "Negative selection happens in the thymic medulla during development."
-      - "Immunosenescence is the decline of adaptive responses with age."
-      - "Clonal expansion needs both signals."
-      - "Class switching is a B-cell process."
+      - "Negative selection deletes self-reactive T cells in the thymic medulla during development, not mature donor-reactive cells in a transplant patient."
+      - "Immunosenescence is the decline of adaptive responses with age, not a block caused by a drug in a 45-year-old."
+      - "Clonal expansion needs both signals 1 and 2; the drug removed signal 2, so the cells cannot proliferate."
+      - "Class switching is a B-cell process driven by CD40-CD40L; the question concerns T cells that do not respond."
+    explanation:
+      - "T-cell activation needs **two signals**: signal 1 is the TCR seeing peptide on MHC, and signal 2 is **costimulation by B7 (CD80/86) on the APC binding CD28** on the naïve T cell (p101). The fusion protein here blocks B7, so donor-reactive T cells get signal 1 alone."
+      - "First Aid: T and B cells become **anergic** when they meet their antigen **without the costimulatory signal**, and anergy is a state in which the cell **cannot be activated** by its antigen afterward (p101). That is why the graft survives and the cells do not proliferate even when antigen returns."
+    objective: "Antigen without costimulation (signal 1 without B7-CD28 signal 2) makes T cells anergic, a peripheral tolerance state that transplant drugs exploit."
     src: { page: 101, quote: "T and B cells become anergic when exposed to their antigen without costimulatory signal (signal 2)." }
     status: unverified
   # ---------- coverage pass: MHC structure figure (p98) ----------
