@@ -96,6 +96,15 @@ fn each_count_takes_the_right_form() {
     assert_eq!(onboard::studied_sub(103), "103 محاضرات");
     assert_eq!(recap::exam_in(0), "الامتحان النهارده. بالتوفيق.");
     assert_eq!(recap::exam_in(30), "فاضل على الامتحان 30 يوم.");
+    assert_eq!(recap::exam_in(1), "الامتحان بكرة.");
+    assert_eq!(today::tomorrow(9), "بكرة: 9 مراجعات");
+    assert_eq!(today::tomorrow(1), "بكرة: مراجعة واحدة");
+    assert_eq!(today::tomorrow(0), "بكرة: مفيش مراجعات مستحقة");
+    assert_eq!(final_review::weak_head(1), "أضعف موضوع عندك");
+    assert_eq!(final_review::weak_head(2), "أضعف موضوعين عندك");
+    assert_eq!(final_review::weak_head(3), "أضعف 3 مواضيع عندك");
+    assert_eq!(stats::weak_title(2), "أضعف موضوعين دلوقتي");
+    assert_eq!(stats::weak_title(3), stats::WEAK_TITLE);
     assert_eq!(learn::misses(1), "وصّلتهم كلهم، بغلطة واحدة في السكة.");
     assert_eq!(learn::score_line(5, 5), "ولا غلطة. الدرس ده بقى بتاعك.");
     assert_eq!(learn::score_line(3, 5), "كويس جدًا. اللي غلطت فيه هيرجعلك في المراجعة.");
@@ -108,8 +117,9 @@ fn numbers_and_names_land_where_the_sentence_wants_them() {
     assert_eq!(bank::all_of("قلب"), "كل محاضرات قلب");
     assert_eq!(bank::checked(true, 'C'), "إجابتك صح.");
     assert_eq!(bank::checked(false, 'C'), "إجابتك غلط. الإجابة الصح C.");
-    assert_eq!(stats::better(true, 12), "أحسن من الأسبوع اللي فات بـ 12%");
-    assert_eq!(stats::better(false, 3), "أحسن من الشهر اللي فات بـ 3%");
+    assert_eq!(stats::better(true, 12), "أحسن من السبع أيام اللي قبلهم بـ 12%");
+    assert_eq!(stats::same(false), "زي التلاتين يوم اللي قبلهم تقريبًا");
+    assert_eq!(stats::better(false, 3), "أحسن من التلاتين يوم اللي قبلهم بـ 3%");
     assert!(today::tight_cap(150).starts_with("لو علّيت حد المراجعات اليومي لـ 150، الخطة تلحق كلها."));
     assert_eq!(plan::tight_cap(150), "لو علّيت حد المراجعات اليومي لـ 150 هتلحق كلها.");
     assert!(order::in_place(3, 5).starts_with("3 من 5 في مكانها."));
@@ -119,6 +129,17 @@ fn numbers_and_names_land_where_the_sentence_wants_them() {
     assert_eq!(learn::should_be(1), "مكانها رقم 1");
     assert_eq!(learn::sort_left(4, 9), "فاضل 4 من 9");
     assert_eq!(learn::in_place(5, 7), "5 من 7 في مكانهم.");
-    assert!(learn::no_match("VSD").starts_with("مفيش درس فيه «VSD»."));
+    assert!(learn::no_match("VSD").starts_with("مفيش درس فيه «\u{2068}VSD\u{2069}»."));
     assert_eq!(learn::resume_at(3, 8), "هتكمّل من خطوة 3 من 8");
+}
+
+/// Counts past 100 follow the same 3–10 rule on the last two digits.
+#[test]
+fn hundreds_agree() {
+    assert_eq!(learn::lessons_n(103), "103 دروس");
+    assert_eq!(learn::lessons_n(111), "111 درس");
+    assert_eq!(study::due_elsewhere(105), "فيه 105 كروت مستحقة في مواد تانية.");
+    assert_eq!(study::due_elsewhere(12), "فيه 12 كارت مستحق في مواد تانية.");
+    assert_eq!(update::builds_count(104), "104 نسخ جديدة");
+    assert_eq!(update::content_updates_count(203), "203 تحديثات محتوى");
 }

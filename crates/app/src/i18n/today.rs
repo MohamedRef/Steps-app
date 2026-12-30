@@ -11,6 +11,15 @@ pub fn due_cases(n: usize) -> String {
 pub const ALL_DONE: &str = "خلّصت المستحق النهارده. شغل حلو.";
 pub const NEW_CAP_REACHED: &str = "وخلّصت الجديد اللي محدّده لليوم";
 pub const TOMORROW: &str = "بكرة:";
+/// "بكرة: 12 مراجعة": tomorrow's reviews, never a bare number.
+pub fn tomorrow(n: u32) -> String {
+    match n {
+        0 => format!("{TOMORROW} مفيش مراجعات مستحقة"),
+        n => format!("{TOMORROW} {}", super::count::count(n, &super::count::REVIEW)),
+    }
+}
+/// Today without an exam day: the way to set one and get a lesson plan.
+pub const SET_PLAN: &str = "ظبّط موعد الامتحان وخطة الدروس";
 pub const NOTHING_WRITTEN: &str = "المحتوى لسه بيتكتب. أول ما محاضرة تجهز هتلاقيها هنا.";
 pub const STORE_FAILED: &str = "مش قادر أفتح قاعدة البيانات، فالمراجعات مش هتتحفظ بعد ما تقفل التطبيق:";
 pub const WRITE_FAILED: &str = "في اختيار ما اتحفظش على الجهاز، جرّبه تاني:";
@@ -75,7 +84,8 @@ pub fn tight_days(days: u32) -> String {
 pub fn tight_cap(cap: u32) -> String {
     format!("لو علّيت حد المراجعات اليومي لـ {cap}، الخطة تلحق كلها. تقدر تعدّله من تقدّمي ← خطة الامتحان.")
 }
-pub const TIGHT_HIGH_YIELD: &str = "الوقت مش مكفّي كل الجديد قبل الفترة المركّزة. ركّز على high-yield الأول.";
+pub const TIGHT_HIGH_YIELD: &str =
+    "الوقت مش مكفّي كل الجديد قبل الفترة المركّزة. ركّز على \u{2066}high-\u{2060}yield\u{2069} الأول.";
 
 // The 2026-10-29 redesign: a greeting, the session length, one start.
 pub const EYEBROW: &str = "جلسة صغيرة، وفهم ثابت";

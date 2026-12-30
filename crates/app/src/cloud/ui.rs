@@ -569,6 +569,8 @@ fn DevicesCard() -> Element {
                                     div { class: "row-end",
                                         button {
                                             class: "btn btn-danger device-out",
+                                            // Read aloud with the device it signs out.
+                                            aria_label: "{tx::SIGN_OUT_DEVICE}: {d.name}",
                                             onclick: {
                                                 let id = d.device_id.clone();
                                                 move |_| cloud.send(Command::RevokeDevice(id.clone()))

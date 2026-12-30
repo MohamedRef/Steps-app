@@ -8,3 +8,17 @@
 .xn-lecture select { max-inline-size: 100%; min-inline-size: 0; flex: 1 1 14rem; }
 .xn-print { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2, .5rem); }
 .xn-print p { margin: 0; }
+/* Course chips, part toggles and the lecture picker are full 48dp touch
+   targets: the shared .tap-chip is 28px high. */
+.xn-row .tap-chip { display: inline-flex; align-items: center; min-block-size: var(--target, 48px); }
+.xn-lecture select {
+  min-block-size: var(--target, 48px);
+  padding: var(--sp-2) var(--sp-3);
+  padding-inline-end: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.xn-lecture select:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }

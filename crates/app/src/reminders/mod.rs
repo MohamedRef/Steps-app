@@ -224,6 +224,8 @@ pub fn RemindSection() -> Element {
                             if prefs.times.len() > 1 {
                                 button {
                                     class: "btn btn-secondary",
+                                    // Each time's own Remove, read aloud with its time.
+                                    aria_label: "{tx::REMOVE} {hhmm(t)}",
                                     onclick: {
                                         let prefs = prefs.clone();
                                         move |_| {

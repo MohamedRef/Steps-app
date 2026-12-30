@@ -30,7 +30,14 @@
 .player { display: flex; flex-direction: column; gap: var(--sp-3); }
 .player-meta { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; }
 .case-grid { display: grid; gap: var(--sp-3); align-items: start; }
+/* Side by side once each column gets ~22rem: from 1100px beside the
+   13.5rem sidebar, from 840px beside the slim rail (under that the
+   English case text wrapped every few words). */
 @media (min-width: 840px) {
+  :root[data-nav-style="slim"] .case-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  :root[data-nav-style="slim"] .case-data { position: sticky; inset-block-start: var(--sp-4); }
+}
+@media (min-width: 1100px) {
   .case-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .case-data { position: sticky; inset-block-start: var(--sp-4); }
 }

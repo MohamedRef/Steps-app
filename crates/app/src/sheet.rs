@@ -40,6 +40,8 @@ pub fn Sheet(label_id: String, on_close: EventHandler, head: Element, children: 
             role: "dialog",
             aria_modal: "false",
             aria_labelledby: "{label_id}",
+            // Focusable, so opening it can move the focus here (sheet.js).
+            tabindex: "-1",
             div {
                 class: "bsheet-grip",
                 role: "button",

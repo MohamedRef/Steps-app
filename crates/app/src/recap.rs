@@ -117,12 +117,22 @@ pub fn TodayRecap(due_left: usize, due_tomorrow: u32, #[props(default)] new_left
                 onclick: move |_| crate::stats::open(ui, crate::stats::Tab::Progress),
                 h2 { {tx::WEEK_TITLE} span { class: "chev", aria_hidden: "true" } }
                 ul {
-                    li { {tx::week_learned(week.learned_total(), week.study_days())} }
+                    // A week with answers and nothing new says nothing about «0 new in 0 days».
+                    if week.learned_total() > 0 {
+                        li { {tx::week_learned(week.learned_total(), week.study_days())} }
+                    }
                     if let Some(p) = week.retention.percent() {
                         li { "{tx::WEEK_RETENTION} {p}%" }
                     }
                     if !week.weak.is_empty() {
-                        li { "{tx::WEEK_WEAK} " bdi { {week.weak.join(tx::COMMA)} } }
+                        // Each English title in its own run, so the Arabic commas fall between them.
+                        li {
+                            "{tx::WEEK_WEAK} "
+                            for (i , title) in week.weak.iter().enumerate() {
+                                if i > 0 { {tx::COMMA} }
+                                bdi { "{title}" }
+                            }
+                        }
                     }
                     if let Some(d) = week.days_to_exam {
                         li { {tx::exam_in(d)} }

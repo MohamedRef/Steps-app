@@ -142,7 +142,56 @@ async function keyboardFocusChecks(browser) {
     assert.equal(afterScroll.top, beforeScroll, 'foreground must retain the in-item scroll offset');
     assert.equal(afterScroll.cardKind, 'card', 'foreground must preserve the active Study item');
     assert.equal(afterScroll.count, 1, 'foreground must not remount/duplicate the card');
-    console.log('Keyboard focus continuity: reveal, grade, card, mouse, modal, lesson, and typing passed.');
+    // The info sheet (src/sheet.rs) takes the focus when it opens and gives
+    // it back to the chip that opened it when Esc closes it.
+    await page.setViewportSize({ width: 384, height: 720 });
+    await page.setContent('<!doctype html><html><body><main class="content">' +
+      '<button id="chip" aria-haspopup="dialog">p 12</button></main></body></html>');
+    const sheetJs = await fs.readFile(path.join(__dirname, '../assets/sheet.js'), 'utf8');
+    await page.addScriptTag({ content: '{\nconst STOPS = [0.32, 0.56, 0.9];\nconst MAX = 0.94;\n' +
+      'function sheetStop(f) { return f; }\n' + sheetJs + '\n}' });
+    await page.evaluate(() => {
+      document.querySelector('#chip').addEventListener('click', () => {
+        const s = document.createElement('div');
+        s.className = 'bsheet';
+        s.setAttribute('role', 'dialog');
+        s.tabIndex = -1;
+        s.innerHTML = '<button data-sheet-close="true">x</button>';
+        s.querySelector('button').addEventListener('click', () => s.remove());
+        document.body.append(s);
+      });
+    });
+    await page.locator('#chip').focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.activeElement?.classList.contains('bsheet'));
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('.bsheet'));
+    await page.waitForFunction(() => document.activeElement?.id === 'chip');
+    // A modal sheet (the note sheet) that focuses its own field gives the
+    // focus back to its opener too.
+    await page.evaluate(() => {
+      const b = document.createElement('button');
+      b.id = 'note';
+      b.addEventListener('click', () => {
+        const d = document.createElement('div');
+        d.setAttribute('role', 'dialog');
+        d.setAttribute('aria-modal', 'true');
+        d.innerHTML = '<textarea id="note-text"></textarea><button id="note-close">x</button>';
+        d.querySelector('#note-close').addEventListener('click', () => d.remove());
+        document.body.append(d);
+        d.querySelector('textarea').focus();
+      });
+      document.querySelector('main').append(b);
+    });
+    await page.locator('#note').click();
+    await page.waitForFunction(() => document.activeElement?.id === 'note-text');
+    await page.locator('#note-close').click();
+    await page.waitForFunction(() => document.activeElement?.id === 'note');
+    // Other page changes never move the focus.
+    await page.evaluate(() => { document.activeElement.blur(); document.querySelector('#note').remove(); });
+    await page.evaluate(() => new Promise(r => setTimeout(r, 50)));
+    assert.equal(await page.evaluate(() => document.activeElement === document.body), true);
+    console.log('Keyboard focus continuity: reveal, grade, card, mouse, modal, lesson, typing, and info sheet passed.');
   } finally {
     await page.close();
   }

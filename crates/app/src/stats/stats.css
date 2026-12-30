@@ -12,7 +12,7 @@
 }
 .tab {
   flex: 1;
-  min-height: var(--tap);
+  min-height: max(var(--target, 48px), var(--tap));
   border: 0;
   border-radius: var(--radius-pill);
   background: none;
@@ -78,13 +78,14 @@
 .topic-table { margin-block-start: var(--sp-3); display: grid; gap: 2px; font-size: var(--fs-sm); }
 .topic-row {
   display: grid;
-  grid-template-columns: 1fr 4rem 4rem 4rem;
+  grid-template-columns: minmax(0, 1fr) repeat(3, 3.75rem);
   gap: var(--sp-2);
   padding-block: var(--sp-1);
   border-block-end: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
 }
 .topic-row > span:not(:first-child) { text-align: end; }
+.topic-row > span:first-child { min-inline-size: 0; overflow-wrap: anywhere; }
 .topic-row.head { color: var(--muted); font-weight: 600; }
 
 /* ---------- mistakes ---------- */
@@ -109,7 +110,7 @@
 }
 .weekday-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .weekday {
-  min-height: var(--tap);
+  min-height: max(var(--target, 48px), var(--tap));
   min-inline-size: 4.5rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line);
@@ -230,7 +231,7 @@ button.st-hero { flex-direction: row; align-items: center; gap: var(--sp-4); }
 }
 .st-hero-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
 .st-hero-text strong { font-size: var(--fs-lg); }
-.st-hero .chip { inline-size: fit-content; }
+.st-hero .chip { inline-size: fit-content; white-space: normal; }
 
 button.st-activity { gap: var(--sp-2); }
 .st-activity-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); }
@@ -279,3 +280,10 @@ button.st-activity { gap: var(--sp-2); }
 .score-fields > .score-narrow { flex: 0 1 7rem; }
 .score-field :is(input, select) { inline-size: 100%; }
 .score-form .score-actions > .btn { flex: 1 1 7rem; }
+/* Five tabs don't fit a phone without breaking «خطة الامتحان» over two
+   lines: on compact each tab keeps a one-line label and the row wraps
+   (every tab stays on screen, none scrolls away). */
+@media (max-width: 599.98px) {
+  .tabs { flex-wrap: wrap; border-radius: var(--radius-card, 1rem); }
+  .tab { flex: 1 1 auto; white-space: nowrap; overflow-wrap: normal; padding-inline: var(--sp-3); }
+}

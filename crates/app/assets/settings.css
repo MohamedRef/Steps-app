@@ -137,8 +137,9 @@
    form when signed in. Fields are Latin, so they read left to right. */
 .pw-form { display: flex; flex-direction: column; gap: var(--sp-3); }
 .pw-form input:is([type="text"], [type="password"]) { font-family: var(--font-latin, inherit); text-align: start; }
-.pw-theirs { display: flex; align-items: flex-start; gap: var(--sp-2); cursor: pointer; }
-.pw-theirs input { margin-block-start: 0.15rem; flex: none; }
+/* The whole label is the checkbox's 48dp target; the box itself is drawn larger. */
+.pw-theirs { display: flex; align-items: flex-start; gap: var(--sp-2); cursor: pointer; min-block-size: var(--target, 48px); padding-block: var(--sp-1); }
+.pw-theirs input { margin-block-start: 0.15rem; flex: none; inline-size: 20px; block-size: 20px; }
 .pw-theirs > span { display: flex; flex-direction: column; gap: 2px; }
 .pw-temporary { background: var(--accent-soft); border-radius: var(--radius); padding: var(--sp-2) var(--sp-3); margin: 0; }
 .sync-devices .section-head { margin: 0; }
@@ -152,5 +153,5 @@
 .device-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
 .device-name { font-weight: 600; font-family: var(--font-latin, inherit); overflow-wrap: anywhere; }
 .device-row.revoked { opacity: 0.6; }
-.device-row .btn.device-out { min-block-size: 2.25rem; padding-inline: var(--sp-3); font-size: var(--fs-sm); background: transparent; }
+.device-row .btn.device-out { min-block-size: var(--target, 48px); padding-inline: var(--sp-3); font-size: var(--fs-sm); background: transparent; }
 @media (hover: hover) { .device-row .btn.device-out:hover { background: var(--bad-soft); } }

@@ -273,7 +273,7 @@ fn WeakCard(weak: Vec<WeakTopic>, ids: Vec<String>, data: std::rc::Rc<StudyData>
     rsx! {
         crate::ui::Card {
             h2 { {tx::NEXT_STEP} }
-            p { class: "muted small", {tx::WEAK_TITLE} }
+            p { class: "muted small", {tx::weak_title(weak.len())} }
             if weak.is_empty() {
                 p { class: "muted", {tx::WEAK_EMPTY} }
             } else {

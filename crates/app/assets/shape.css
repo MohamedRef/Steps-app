@@ -67,8 +67,9 @@ button.chip { border-color: var(--line-soft); }
 }
 .topbar .icon-button {
   flex: none;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
+  /* A real 48dp visible target, not only a 48dp hit area. */
+  inline-size: var(--target, 48px);
+  block-size: var(--target, 48px);
   min-width: 0;
   min-height: 0;
   padding: 0;

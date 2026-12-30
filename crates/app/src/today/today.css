@@ -59,6 +59,12 @@
   font-size: var(--fs-sm);
   font-weight: 600;
 }
+/* The countdown pill stays small to the eye, but its tap area is a full
+   48dp target: the pill alone was about 26px high. */
+.td-pill { cursor: pointer; }
+.td-chip, .td-pill { position: relative; }
+.td-chip::after, .td-pill::after { content: ""; position: absolute; inset-inline: 0; inset-block: min(0px, calc((100% - var(--target, 48px)) / 2)); }
+.td-set-plan { align-self: start; }
 .td-hero .td-go { margin-block-start: var(--sp-2); inline-size: 100%; justify-content: center; gap: var(--sp-2); }
 /* Never wider than the hero: in the narrow plan column at 840px+ an 18rem
    minimum pushed the button's edge out of the card (UX #291). */

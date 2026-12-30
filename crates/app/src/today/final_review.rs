@@ -73,7 +73,7 @@ pub fn FinalReviewCard(courses: Vec<Course>, data: Rc<StudyData>) -> Element {
             if ids.is_empty() {
                 p { class: "muted", {if counts.done_today > 0 { tx::DONE_TODAY } else { tx::EMPTY }} }
             } else {
-                p { class: "small td-final-mix", bdi { {mix} } }
+                p { class: "small td-final-mix", {mix} }
                 button {
                     class: "btn btn-primary td-final-go",
                     title: tx::HINT,
@@ -102,7 +102,9 @@ pub fn WeakTopicsCard(data: Rc<StudyData>) -> Element {
     let lib = Library::get();
     rsx! {
         crate::ui::Card { class: "td-weak",
-            h2 { title: tx::WEAK_HINT, {tx::WEAK_HEAD} }
+            h2 { {tx::weak_head(weak.len())} }
+            // Said, not only a tooltip: touch has no hover.
+            p { class: "muted small", {tx::WEAK_HINT} }
             ol { class: "tap-list td-weak-list",
                 for w in weak.iter() {
                     li { key: "{w.lecture}-{w.title}",
