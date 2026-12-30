@@ -59,6 +59,9 @@ pub struct ImportPlan {
     pub tables: Vec<TablePlan>,
     /// Tables in the file that stay local or that this build doesn't know.
     pub skipped: Vec<String>,
+    /// Of those, the tables this build doesn't have at all: a backup from a
+    /// newer Steps. Their rows stay behind until the app is updated.
+    pub unknown: Vec<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -153,6 +156,16 @@ impl Store {
         Ok(Some(Target { key: keys[0].clone(), columns: names }))
     }
 
+    /// Whether this build's database has a table called `name`.
+    fn has_table(&self, name: &str) -> StoreResult<bool> {
+        let conn = self.conn.lock().unwrap();
+        Ok(conn.query_row(
+            "SELECT EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?1)",
+            [name],
+            |r| r.get(0),
+        )?)
+    }
+
     /// The HLC of this device's copy of a row, if it has one.
     fn local_hlc(&self, table: &str, key: &str, id: &Sql) -> StoreResult<Option<Hlc>> {
         use rusqlite::OptionalExtension;
@@ -177,6 +190,9 @@ impl Store {
         let tables = doc["tables"].as_object().ok_or(ImportError::NotSteps)?;
         for (name, table) in tables {
             let Some(target) = self.target(name)? else {
+                if !self.has_table(name)? {
+                    plan.unknown.push(name.clone());
+                }
                 plan.skipped.push(name.clone());
                 continue;
             };

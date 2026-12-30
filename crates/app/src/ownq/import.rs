@@ -130,12 +130,24 @@ pub fn OwnQuestionsCard() -> Element {
             });
         }
     });
-    let mut load_path = move |name: String, path: PathBuf| match std::fs::read(&path) {
-        Ok(bytes) => {
-            let _ = std::fs::remove_file(&path);
-            load(name, bytes);
+    // The Android picker copies up to a big backup's size (1 GB): a file of
+    // questions with its figures is a few MB, so a bigger pick is the wrong
+    // file and is never read into memory.
+    const MAX_QUESTIONS_BYTES: u64 = 50 * 1024 * 1024;
+    let mut load_path = move |name: String, path: PathBuf| {
+        let too_big = std::fs::metadata(&path).is_ok_and(|m| m.len() > MAX_QUESTIONS_BYTES);
+        match if too_big { None } else { std::fs::read(&path).ok() } {
+            Some(bytes) => {
+                let _ = std::fs::remove_file(&path);
+                load(name, bytes);
+            }
+            None => {
+                if too_big {
+                    let _ = std::fs::remove_file(&path);
+                }
+                step.set(Step::Failed(tx::COPY_FAILED.into()));
+            }
         }
-        Err(_) => step.set(Step::Failed(tx::COPY_FAILED.into())),
     };
 
     let body = match step() {
