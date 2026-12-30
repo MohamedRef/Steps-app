@@ -279,6 +279,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-30. Study time fixes (study-libs #79, ported from Batna): «وقتي» shows whole minutes like the lesson timer (59:40 read 60 against a 60-minute goal that was not met), one answer counts at most 20 minutes of study time on the timer and the dashboard (`study_ui::time_stats::answer_ms`: a card left open over lunch is not an hour), and the timer recounts its answer time at the 4 am rollover instead of carrying yesterday's.
+
 2026-12-30. Lesson resume after a content update (ported from Batna): when a lesson gains or loses steps, `Attempt::restore` remaps the saved attempt by step fingerprint (`Attempt::regrown`), so he reopens on the step he was on with his answers instead of a fresh attempt at step 1. Test: `response::tests::a_lesson_that_gained_a_step_keeps_his_place_and_answers`.
 
 2026-12-30. Updates (from Batna #1605): a check that found no network is tried again at the loop's next half-hourly step (`RETRY_OFFLINE`, was 6 h), and in automatic mode on Wi-Fi a download the network cut resumes then from its `.part`. Every content and update file is written to `<name>.part`, flushed (`sync_all`) and renamed (`write_whole`). A pack found torn or missing on disk at start is dropped for that start but not refused, so the next check fetches it again; only a pack that fails to open, isn't sound or stops Steps starting is refused.
