@@ -153,15 +153,26 @@ impl Updater {
         if s.off.is_some() || s.prefs.mode == Mode::Off {
             return;
         }
-        let due =
-            s.prefs.last_check_ms.is_none_or(|t| now_ms().saturating_sub(t) >= every.as_millis() as u64);
+        // A look the network stopped (offline at that moment) is tried
+        // again at the loop's next step, not `every` later.
+        let offline = matches!(s.phase, Phase::Failed { offer: None, why: Failure::Network });
+        let due = s.prefs.last_check_ms.is_none_or(|t| {
+            let since = now_ms().saturating_sub(t);
+            since >= every.as_millis() as u64 || (offline && since >= RETRY_OFFLINE.as_millis() as u64)
+        });
         // Automatic downloads wait for Wi-Fi (an APK on mobile data, up to
         // every push on the preview channel); the offer still shows.
         let wifi = !metered;
         let auto = s.prefs.mode == Mode::Auto && wifi;
         if due {
             self.check_with(auto, wifi);
-        } else if auto && let Phase::Available(_) = s.phase {
+        } else if auto
+            && matches!(
+                s.phase,
+                Phase::Available(_) | Phase::Failed { offer: Some(_), why: Failure::Network }
+            )
+        {
+            // A download the network cut goes on from its `.part`.
             // Not behind a job already running: the next step comes soon.
             if let Some(_job) = try_lock_unpoisoned(&self.job) {
                 self.download_now();
@@ -452,9 +463,7 @@ impl Updater {
                 Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(io(e)),
                 _ => {}
             }
-            let tmp = self.dir.join(format!("{PACK_FILE}.part"));
-            fs::write(&tmp, &bytes).map_err(io)?;
-            fs::rename(&tmp, self.dir.join(PACK_FILE)).map_err(io)?;
+            write_whole(&self.dir.join(PACK_FILE), &bytes).map_err(io)?;
             let _ = fs::remove_file(self.dir.join(PACK_STARTS));
             let info = PackInfo {
                 version: m.version.clone(),
