@@ -152,15 +152,13 @@ pub const SEARCH: &str = "محاضرة، موضوع، أو كلمة…";
 pub const SEARCH_LABEL: &str = "دوّر في الدروس";
 pub const CLEAR_SEARCH: &str = "امسح البحث";
 pub fn no_match(q: &str) -> String {
-    format!("مفيش درس فيه «{q}». جرّب كلمة تانية أو اسم المحاضرة بالإنجليزي.")
+    // The query is usually English: isolated (FSI … PDI) so «» and the
+    // full stop stay on their side in the Arabic line.
+    format!("مفيش درس فيه «\u{2068}{q}\u{2069}». جرّب كلمة تانية أو اسم المحاضرة بالإنجليزي.")
 }
+/// "7 دروس", "12 درس", "103 دروس" (the shared count rule).
 pub fn lessons_n(n: usize) -> String {
-    match n {
-        1 => "درس واحد".to_string(),
-        2 => "درسين".to_string(),
-        3..=10 => format!("{n} دروس"),
-        _ => format!("{n} درس"),
-    }
+    super::count::count(n, &super::count::LESSON)
 }
 /// "20 محاضرة": a course's lecture count.
 pub fn lectures_n(n: usize) -> String {

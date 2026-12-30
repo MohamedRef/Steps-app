@@ -129,6 +129,17 @@ fn numbers_and_names_land_where_the_sentence_wants_them() {
     assert_eq!(learn::should_be(1), "مكانها رقم 1");
     assert_eq!(learn::sort_left(4, 9), "فاضل 4 من 9");
     assert_eq!(learn::in_place(5, 7), "5 من 7 في مكانهم.");
-    assert!(learn::no_match("VSD").starts_with("مفيش درس فيه «VSD»."));
+    assert!(learn::no_match("VSD").starts_with("مفيش درس فيه «\u{2068}VSD\u{2069}»."));
     assert_eq!(learn::resume_at(3, 8), "هتكمّل من خطوة 3 من 8");
+}
+
+/// Counts past 100 follow the same 3–10 rule on the last two digits.
+#[test]
+fn hundreds_agree() {
+    assert_eq!(learn::lessons_n(103), "103 دروس");
+    assert_eq!(learn::lessons_n(111), "111 درس");
+    assert_eq!(study::due_elsewhere(105), "فيه 105 كروت مستحقة في مواد تانية.");
+    assert_eq!(study::due_elsewhere(12), "فيه 12 كارت مستحق في مواد تانية.");
+    assert_eq!(update::builds_count(104), "104 نسخ جديدة");
+    assert_eq!(update::content_updates_count(203), "203 تحديثات محتوى");
 }
