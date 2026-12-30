@@ -82,10 +82,20 @@ items:
     answer: 0
     why:
       - "Right. A higher y-intercept means lower Vmax with the same Km. An irreversible competitive inhibitor gives the same plot, but it resembles the substrate; this one does not, so it is a noncompetitive inhibitor: it binds an allosteric site, is not overcome by ↑ [S] and ↓ efficacy."
-      - "A competitive inhibitor raises Km (x-intercept moves toward 0) and leaves Vmax unchanged; here the x-intercept did not move."
-      - "A reversible competitive inhibitor is overcome by excess substrate and its line crosses the uninhibited line; neither happened."
-      - "Affinity is unchanged because Km (the x-intercept) is unchanged."
-      - "Vmax fell: the y-intercept (1/Vmax) went up."
+      - "A competitive inhibitor resembles the substrate, raises Km (the x-intercept moves toward 0) and leaves Vmax unchanged; here the x-intercept stayed put and the drug does not resemble the substrate."
+      - "A reversible competitive inhibitor sits in the active site, is overcome by excess substrate and its line crosses the uninhibited line; excess substrate failed here and the lines meet only on the x-axis."
+      - "Higher affinity would lower Km and move the x-intercept away from 0; the x-intercept is unchanged, so affinity is unchanged."
+      - "An inhibitor cannot raise Vmax; the higher y-intercept (1/Vmax) means Vmax fell. Only more enzyme raises Vmax, and a drug does not add enzyme."
+    explanation:
+      - "On a Lineweaver-Burk plot the **y-intercept is 1/Vmax** and the **x-intercept is −1/Km**. A higher y-intercept means **Vmax fell**; the same x-intercept means **Km (affinity) did not change** (p228)."
+      - table:
+          columns: ["Inhibitor", "Resembles substrate", "Overcome by ↑ [S]", "Binds", "Vmax", "Km"]
+          rows:
+            - ["Competitive, reversible", "Yes", "Yes", "Active site", "Unchanged", "↑"]
+            - ["Competitive, irreversible", "Yes", "No", "Active site", "↓", "Unchanged"]
+            - ["Noncompetitive", "**No**", "**No**", "**Allosteric site**", "↓", "Unchanged"]
+      - "Both an irreversible competitive and a noncompetitive inhibitor give this plot and resist excess substrate. The deciding clue is that the drug **does not resemble the substrate**, so it binds an allosteric site: a noncompetitive inhibitor, which ↓ efficacy (p228)."
+    objective: "A Lineweaver-Burk line with a higher y-intercept and the same x-intercept (↓ Vmax, same Km), not overcome by substrate and not resembling it, is a noncompetitive (allosteric) inhibitor."
     src: { page: 228, quote: "Noncompetitive inhibitors Resemble substrate Yes Yes No Overcome by ↑ [S] Yes No No Bind site Active Active Allosteric" }
     status: unverified
   # ---------- p229: pharmacokinetics ----------
@@ -195,10 +205,14 @@ items:
     answer: 0
     why:
       - "Right. Small lipophilic, tissue-bound drugs have a high Vd (distributed in all tissues including fat), so little is in the plasma for dialysis to remove."
-      - "Hemodialysis is most effective for drugs with a low Vd, which stay in the plasma."
-      - "Bioavailability is how much reaches the circulation; it does not decide what dialysis can remove."
-      - "Zero-order elimination describes the rate of metabolism (phenytoin, ethanol, aspirin), not dialyzability."
-      - "A short half-life clears the drug faster and does not stop dialysis from working."
+      - "A low Vd keeps the drug in the plasma (large, charged or plasma protein-bound molecules), which is exactly when hemodialysis works well; a lipophilic, tissue-bound drug is the opposite."
+      - "Bioavailability is the fraction of a dose that reaches the systemic circulation; once there, where the drug distributes (Vd), not how much was absorbed, decides what dialysis can remove."
+      - "Zero-order elimination describes saturated metabolism (phenytoin, ethanol, aspirin at high levels); it says nothing about whether the drug is in the plasma for a dialysis filter to reach."
+      - "A short half-life means the body clears the drug fast on its own; it would not stop dialysis from working, and the stem's clues are lipophilic and tissue-bound, which point to distribution."
+    explanation:
+      - "Vd = amount of drug in the body / plasma concentration. **Small lipophilic molecules, especially if bound to tissue protein**, spread into all tissues including fat, so the plasma holds only a tiny share and Vd is **high** (p229)."
+      - "A dialysis filter can only clear what is in the blood passing through it. That is why **hemodialysis is most effective for drugs with a low Vd** (large, charged or plasma protein-bound drugs kept in the vessels) and removes very little of a high-Vd drug (p229)."
+    objective: "A lipophilic, tissue-bound drug has a high volume of distribution, so little is in the plasma and hemodialysis removes little of it."
     src: { page: 229, quote: "Hemodialysis is most effective for drugs with a low Vd." }
     status: unverified
   # ---------- p229: age-related changes ----------
@@ -240,9 +254,13 @@ items:
     why:
       - "Right. Older patients have more body fat, so a lipophilic drug's Vd rises and, since t1/2 = 0.7 × Vd / CL, its half-life lengthens."
       - "Less body water affects hydrophilic drugs: lower Vd and higher concentration, not a longer half-life of a lipophilic drug."
-      - "Absorption is mostly unaffected by aging."
-      - "Phase I is lost first; phase II is relatively preserved."
-      - "Renal clearance falls with age (↓ GFR)."
+      - "Aging leaves absorption mostly unaffected, so absorption cannot explain a lipophilic drug lasting longer; the change is in where the drug distributes."
+      - "Aging loses phase I metabolism first, and phase II (conjugation) is relatively preserved; this item would fit only if the book said conjugation failed first."
+      - "Renal clearance falls with age (↓ renal mass, blood flow and GFR); a rise in clearance would shorten the effect, not prolong it."
+    explanation:
+      - "Older adults have **less body water and more body fat**. For a hydrophilic drug the smaller water space lowers Vd and raises the concentration; for a **lipophilic drug** such as diazepam the larger fat store **raises Vd**, and since **t1/2 = 0.7 × Vd / CL**, the half-life lengthens (p229)."
+      - "With normal liver and kidney tests for her age, the best single explanation is distribution: diazepam builds up in fat and is released slowly, giving day-long drowsiness and falls. The book's advice follows: older patients often need reduced doses (p229)."
+    objective: "In older adults ↑ body fat raises the volume of distribution and half-life of lipophilic drugs such as diazepam, prolonging their effect."
     src: { page: 229, quote: "↑ total body fat (↑ Vd of lipophilic drugs → ↑ half-life)." }
     status: unverified
   # ---------- p230: drug metabolism ----------
@@ -315,10 +333,14 @@ items:
     answer: 0
     why:
       - "Right. Acetylation is a phase II reaction; slow acetylators metabolize isoniazid slowly and get more adverse effects."
-      - "CYP450 oxidation is phase I; acetylation is not CYP450-dependent."
-      - "Hydrolysis is a phase I reaction, not acetylation."
-      - "Reduction is a phase I reaction, not acetylation."
-      - "Tubular secretion is excretion, not metabolism."
+      - "CYP450 oxidation is a phase I reaction; acetylation is a phase II conjugation that does not depend on CYP450, so a CYP450 defect would not make someone a slow acetylator."
+      - "Hydrolysis is a phase I reaction (with oxidation and reduction); acetylation is phase II, so a hydrolysis defect does not describe slow acetylators."
+      - "Reduction is a phase I reaction; acetylation belongs to phase II with methylation, glucuronidation and sulfation, so reduction is not the deficient step."
+      - "Tubular secretion is a route of excretion, not metabolism; slow acetylators have a slow metabolic (phase II) reaction, not a kidney problem."
+    explanation:
+      - "Drug metabolism has two families. **Phase I** (oxidation, reduction, hydrolysis, mostly CYP450-dependent) gives a slightly polar metabolite; **phase II** (methylation, glucuronidation, **acetylation**, sulfation) conjugates the drug to a very polar one (p230)."
+      - "Isoniazid is cleared by acetylation, so **slow acetylators** (a family trait, as in these brothers) metabolize it slowly and have **↑ adverse effects** such as peripheral neuropathy (p230)."
+    objective: "Acetylation is a phase II conjugation; slow acetylators clear isoniazid slowly and get more adverse effects such as neuropathy."
     src: { page: 230, quote: "Patients who are slow acetylators have ↑ adverse effects from certain drugs because of ↓ rate of metabolism (eg, isoniazid)." }
     status: unverified
   # ---------- p230: elimination ----------
@@ -380,10 +402,20 @@ items:
     answer: 0
     why:
       - "Right. Phenytoin has zero-order (capacity-limited) elimination: a fixed amount is cleared per hour, so a small dose rise above that capacity makes the level climb out of proportion."
-      - "A constant fraction is first-order elimination, where level rises in proportion to dose."
-      - "Flow-dependent elimination is first-order, not phenytoin's saturable kinetics."
-      - "Urine pH trapping applies to weak acids and bases such as phenobarbital and aspirin; it is not the reason here."
-      - "A constant half-life is a feature of first-order elimination."
+      - "A constant fraction eliminated per unit time is first-order elimination, where the level rises in proportion to the dose; that would not explain a toxic jump after a small dose increase."
+      - "Flow-dependent elimination is the book's label for first-order kinetics; phenytoin is the classic capacity-limited (zero-order) drug instead."
+      - "Urine pH trapping applies to weak acids such as phenobarbital and aspirin; it changes excretion when urine is alkalinized, and does not explain a disproportionate rise after a small dose change."
+      - "A half-life that stays constant at every concentration is the feature of first-order elimination; in zero-order kinetics the half-life lengthens as the concentration rises."
+    explanation:
+      - "In **zero-order (capacity-limited) elimination** the enzymes are saturated, so a **constant amount** is removed per hour whatever the level; the concentration falls in a straight line. The book's examples are **Phenytoin, Ethanol and Aspirin** at high levels (mnemonic: a PEA is round like the 0 in zero-order) (p230)."
+      - "Once the dose exceeds that fixed capacity, the excess cannot be cleared faster, so a small dose increase makes the level climb out of proportion. Nystagmus, ataxia and slurred speech are the signs of phenytoin toxicity."
+      - table:
+          columns: ["Feature", "Zero-order", "First-order"]
+          rows:
+            - ["Amount removed per hour", "**Constant amount**", "Constant fraction"]
+            - ["Half-life as concentration rises", "Lengthens", "Constant"]
+            - ["Label", "Capacity-limited", "Flow-dependent"]
+    objective: "Phenytoin has zero-order (capacity-limited) elimination, so a small dose increase can push its level up out of proportion and cause toxicity."
     src: { page: 230, quote: "Rate of elimination is constant regardless of Cp (ie, constant amount of drug eliminated per unit time). Cp ↓ linearly with time. Examples of drugs—Phenytoin, Ethanol, and Aspirin" }
     status: unverified
     tags: [high-yield]
@@ -437,10 +469,19 @@ items:
     answer: 0
     why:
       - "Right. Aspirin is a weak acid; alkaline urine ionizes it (RCOO−), and the ionized form is trapped in urine and cleared."
-      - "Neutral (nonionized) forms are lipid soluble and are reabsorbed, so making it neutral would slow excretion."
-      - "Bicarbonate's sodium-channel effect is the reason it is used in TCA toxicity, and that does not speed elimination."
-      - "At toxic levels aspirin already shows zero-order elimination because metabolism is saturated; bicarbonate does not cause that."
-      - "Acidifying the urine (ammonium chloride) traps weak bases such as amphetamines, not aspirin."
+      - "The neutral (nonionized) form is lipid soluble and is reabsorbed across the tubule; making aspirin neutral would slow its excretion, not speed it."
+      - "Bicarbonate's sodium-channel effect is why it treats TCA cardiac toxicity, and the book notes it does not speed elimination there; this patient took aspirin, not a TCA."
+      - "At toxic levels aspirin already shows zero-order elimination because its metabolism is saturated; bicarbonate does not change the order of elimination."
+      - "Acidifying the urine with ammonium chloride traps weak bases such as TCAs and amphetamines; aspirin is a weak acid, so it needs alkaline urine."
+    explanation:
+      - "Tinnitus, vomiting and a **mixed respiratory alkalosis with anion gap metabolic acidosis** after an over-the-counter analgesic point to salicylate (aspirin) overdose."
+      - "**Ionized species are trapped in urine and cleared quickly; neutral forms are reabsorbed.** Aspirin is a **weak acid** (RCOOH ⇌ RCOO⁻ + H⁺): sodium bicarbonate **alkalinizes the urine**, pulls the balance toward the ionized RCOO⁻ form, which cannot cross back through the tubule and leaves in the urine (p231)."
+      - table:
+          columns: ["Drug type", "Examples", "Urine that traps it"]
+          rows:
+            - ["Weak acid", "Phenobarbital, methotrexate, aspirin", "**Alkaline** (sodium bicarbonate)"]
+            - ["Weak base", "TCAs, amphetamines", "Acidic (ammonium chloride)"]
+    objective: "In aspirin overdose, sodium bicarbonate alkalinizes the urine, ionizing the weak acid so it is trapped in urine and cleared."
     src: { page: 231, quote: "Weak acids Examples: phenobarbital, methotrexate, aspirin (salicylates). Treat overdose with sodium bicarbonate to alkalinize urine." }
     status: unverified
   # ---------- p231: dosage calculations ----------
@@ -481,10 +522,14 @@ items:
     answer: 0
     why:
       - "Right. The loading dose depends on Vd (Cp × Vd / F), which is usually unchanged; the maintenance dose depends on CL (Cp × CL × τ / F), which falls in renal disease."
-      - "Vd, not clearance, sets the loading dose, so it usually stays the same."
-      - "Only the maintenance dose needs cutting; lowering the loading dose delays reaching the target level."
-      - "Higher doses would accumulate with reduced clearance."
-      - "Time to steady state depends on half-life and not on dosing frequency."
+      - "Vd, not clearance, sets the loading dose, and Vd is usually unchanged in kidney disease; keeping the full maintenance dose would let the drug accumulate."
+      - "Only the maintenance dose depends on clearance; cutting the loading dose as well would leave him below the target level when the infection needs it fast."
+      - "Higher doses would make a renally cleared drug accumulate even faster; a higher loading dose would fit only a larger Vd."
+      - "Time to steady state depends on half-life and is independent of dose and dosing frequency, so giving doses more often would not get there sooner."
+    explanation:
+      - "**Loading dose = Cp × Vd / F** and **maintenance dose = Cp × CL × τ / F** (p231). The loading dose fills the volume of distribution to reach the target level at once; the maintenance dose replaces what is cleared each interval."
+      - "Kidney disease lowers **clearance** but usually not Vd, so the book's rule is **maintenance dose ↓, loading dose usually unchanged** (p231): he reaches the target fast and does not accumulate the drug."
+    objective: "In renal or liver disease the loading dose (set by Vd) usually stays the same and the maintenance dose (set by clearance) is reduced."
     src: { page: 231, quote: "In renal or liver disease, maintenance dose ↓ and loading dose is usually unchanged." }
     status: unverified
   # ---------- p232: efficacy vs potency ----------
@@ -519,10 +564,14 @@ items:
     answer: 0
     why:
       - "Right. A lower EC50 (2 mg) means higher potency; a higher maximal effect (Emax) means higher efficacy. The two properties are unrelated."
-      - "Drug A's Emax is lower (60%), so it is less efficacious."
-      - "Drug B needs 10 times more drug for half effect, so it is less potent."
-      - "Their maximal effects differ (60% vs 100%)."
-      - "Drug B reaches full effect; drug A, with the lower maximal effect, behaves like a partial agonist."
+      - "Drug A is more potent (lower EC50), but its maximal effect is only 60%, so it is less efficacious than drug B."
+      - "Drug B needs 10 times more drug for half its maximal effect (20 mg vs 2 mg), so it is less potent; and its maximal effect is the higher one."
+      - "Efficacy is the maximal effect (Emax); 60% and 100% are different maxima, so their efficacy differs."
+      - "Drug B reaches full relief, as a full agonist does; a partial agonist has less efficacy than a full agonist, which describes drug A, not B."
+    explanation:
+      - "**Potency** is the amount of drug needed for a given effect, read on the x-axis as **EC50**: lower EC50 = more potent. **Efficacy** is the **maximal effect** (Emax), read on the y-axis. The two are **unrelated**: a potent drug can have high or low efficacy (p232)."
+      - "Drug A reaches half its effect at 2 mg (more potent) but peaks at 60%; drug B needs 20 mg but reaches 100% (more efficacious). For a patient, efficacy matters more: no dose of drug A gives full relief."
+    objective: "Potency is read from EC50 (lower = more potent) and efficacy from the maximal effect; the two are independent."
     src: { page: 232, quote: "Represented by the x-value (EC50). Left shifting = ↓ EC50 = ↑ potency = ↓ drug needed. Unrelated to efficacy (ie, potent drugs can have high or low efficacy)." }
     status: unverified
   # ---------- p233: receptor binding ----------
@@ -562,10 +611,19 @@ items:
     answer: 0
     why:
       - "Right. Phenoxybenzamine is a noncompetitive antagonist: efficacy ↓, potency unchanged, and it cannot be overcome by ↑ agonist concentration."
-      - "A right shift with the same maximum is a competitive antagonist, like flumazenil with diazepam."
-      - "A left shift means higher potency, which an antagonist does not cause."
-      - "An antagonist cannot raise the agonist's maximal effect."
-      - "A negative effect is what an inverse agonist does alone, not an antagonist with an agonist."
+      - "A right shift with the same maximum (↓ potency, overcome by more agonist) is a competitive antagonist, like flumazenil with diazepam at the GABA receptor; phenoxybenzamine binds irreversibly instead."
+      - "A left shift means higher potency of the agonist; an antagonist never makes norepinephrine work at a lower dose."
+      - "An antagonist cannot raise the agonist's maximal effect; a noncompetitive one lowers it."
+      - "A negative effect is what an inverse agonist does alone at a constitutively active receptor (H1 antihistamines); an antagonist given with an agonist only blocks it."
+    explanation:
+      - "Phenoxybenzamine is the book's example of a **noncompetitive antagonist** of norepinephrine at α-receptors. It **lowers efficacy** (the maximal effect falls), leaves potency unchanged and **cannot be overcome by ↑ agonist concentration** (p233)."
+      - table:
+          columns: ["Drug with agonist", "Potency", "Efficacy", "Overcome by more agonist", "Book example"]
+          rows:
+            - ["Competitive antagonist", "↓ (right shift)", "No change", "Yes", "Flumazenil with diazepam"]
+            - ["Noncompetitive antagonist", "No change", "**↓**", "**No**", "Phenoxybenzamine with norepinephrine"]
+      - "That is why it suits pheochromocytoma: a surge of catecholamines from the tumor cannot outcompete the block."
+    objective: "A noncompetitive antagonist such as phenoxybenzamine lowers the agonist's maximal effect (efficacy) and cannot be overcome by more agonist."
     src: { page: 233, quote: "Noncompetitive antagonist No change ↓ Cannot be overcome by ↑ agonist concentration Norepinephrine (agonist) + phenoxybenzamine (noncompetitive antagonist) on α-receptors." }
     status: unverified
   # ---------- p233: therapeutic index ----------
@@ -621,10 +679,14 @@ items:
     answer: 0
     why:
       - "Right. Lithium has a low therapeutic index (TD50/ED50), like warfarin, theophylline, digoxin and antiepileptics, so its levels need frequent monitoring."
-      - "Vd affects dosing and dialysis, not why levels must be monitored."
-      - "The zero-order drugs in the book are phenytoin, ethanol and aspirin."
-      - "First-pass metabolism lowers oral bioavailability; it is not why lithium is monitored."
-      - "Inverse agonism is the action of H1 antihistamines."
+      - "Vd shapes the loading dose and whether dialysis works; it is not the reason a drug needs regular levels. The narrow gap between helpful and toxic levels is."
+      - "The zero-order drugs in the book are phenytoin, ethanol and aspirin; lithium is not one of them, and the monitoring rule rests on the therapeutic index."
+      - "First-pass metabolism lowers oral bioavailability; lithium is a salt the liver does not metabolize, and first-pass loss is not why levels are checked."
+      - "Inverse agonism (binding a constitutively active receptor and lowering its activity) is the book's description of H1 antihistamines, not of lithium."
+    explanation:
+      - "The **therapeutic index (TI) = TD50 / ED50**: the higher it is, the safer the drug. Drugs with a **low TI** have toxic levels close to effective ones, so they **need frequent monitoring**: warfarin, theophylline, digoxin, antiepileptic drugs and **lithium** (the book's warning: these drugs are lethal) (p233)."
+      - "Her coarse tremor, diarrhea and confusion are lithium toxicity. A thiazide such as hydrochlorothiazide raises lithium levels, which shows how little margin a low-TI drug leaves."
+    objective: "Lithium has a low therapeutic index (TD50/ED50), so small changes push it into toxicity and its levels need regular monitoring."
     src: { page: 233, quote: "drugs with ↓ TI require frequent monitoring (eg, warfarin, theophylline, digoxin, antiepileptic drugs, lithium; Warning! These drugs are lethal!)." }
     status: unverified
     tags: [high-yield]
