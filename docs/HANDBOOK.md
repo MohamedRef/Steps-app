@@ -279,6 +279,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-30. Lesson resume after a content update (ported from Batna): when a lesson gains or loses steps, `Attempt::restore` remaps the saved attempt by step fingerprint (`Attempt::regrown`), so he reopens on the step he was on with his answers instead of a fresh attempt at step 1. Test: `response::tests::a_lesson_that_gained_a_step_keeps_his_place_and_answers`.
+
 2026-12-30. Deep explanations, first half of the courses (bio, cvs, endo, gi, heme, imm, mic, msk, neuro): every MCQ there now carries `explanation:` and `objective:` (about 1,030 more, model `cvs.L04`, how-to `steps-expl-howto.md`), checked against the First Aid pages, and thin wrong-option whys were rewritten. A few misleading wrong-option whys were corrected (endo.L03.055, endo.L04.069, gi.L04.080, heme.L04.111, mic.L06.052, msk.L04.031, neuro.L01.033); no keyed answer was wrong. Gap: `validate` checks MCQ abbreviations only against other courses' glossaries, not for terms no glossary defines. The other courses follow in their own PR.
 
 2026-12-30. The nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `nightly.yml` (Nightly checks) and `mac.yml` run by hand only; the Mac afternoon second try, its "Mac run needed?" gate and the Release's "Nightly checks and Mac on this commit" warning are gone. The Release still builds and checks Android and Mac. The daily WebView regression and Settings check, the weekly advisories and QBank sync keep their schedules.
