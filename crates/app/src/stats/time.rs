@@ -96,7 +96,7 @@ fn demo_lessons(data: &StudyData) -> Vec<Entry> {
 pub fn title(course: &str, unit: &str) -> String {
     let lib = Library::get();
     if course.is_empty() {
-        return "من غير درس محدد".into();
+        return tx::NO_LESSON.into();
     }
     if unit.is_empty() {
         return lib.program.course(course).map_or_else(|| course.to_owned(), |c| c.title.clone());
@@ -151,7 +151,7 @@ mod tests {
         assert_eq!((e[0].day, e[0].right, e[0].ms), (clock.today().0, 1, 20_000));
         assert_eq!(e[0].hour, ((clock.now_ms / 3_600_000 + 2) % 24) as u8);
         assert_eq!((e[1].course.as_str(), e[1].right), ("", 0));
-        assert!(title("", "").contains("درس"));
+        assert_eq!(title("", ""), tx::NO_LESSON);
         assert!(title(course_of(lecture), lecture).contains(Library::get().title(lecture)));
     }
 }

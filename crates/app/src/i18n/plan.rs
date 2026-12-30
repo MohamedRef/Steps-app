@@ -72,9 +72,9 @@ pub const TIGHT_ADD: &str = "لو زوّدت أيام مذاكرة في الأس
 pub fn tight_cap(cap: u32) -> String {
     format!("لو علّيت حد المراجعات اليومي لـ {cap} هتلحق كلها.")
 }
-pub const TIGHT_HIGH_YIELD: &str = "حتى بأيام أكتر وحد مراجعات أعلى مش هتلحق كلها، فركّز على high-yield الأول.";
-pub const TIGHT_DEDICATED: &str =
-    "إنت في الفترة المركّزة، فالوقت لبنك الأسئلة والمواضيع الضعيفة. في الجديد، ركّز على high-yield بس.";
+pub const TIGHT_HIGH_YIELD: &str =
+    "حتى بأيام أكتر وحد مراجعات أعلى مش هتلحق كلها، فركّز على \u{2066}high-\u{2060}yield\u{2069} الأول.";
+pub const TIGHT_DEDICATED: &str = "إنت في الفترة المركّزة، فالوقت لبنك الأسئلة والمواضيع الضعيفة. في الجديد، ركّز على \u{2066}high-\u{2060}yield\u{2069} بس.";
 /// The calm offer to move the exam day, never to cut dedicated short.
 pub fn later_exam(date: &str) -> String {
     format!("أو أجّل الامتحان لـ {date} وتفضل الفترة المركّزة كاملة. ده تخطيط، مش فشل.")

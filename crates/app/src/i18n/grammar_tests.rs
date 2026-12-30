@@ -96,6 +96,15 @@ fn each_count_takes_the_right_form() {
     assert_eq!(onboard::studied_sub(103), "103 محاضرات");
     assert_eq!(recap::exam_in(0), "الامتحان النهارده. بالتوفيق.");
     assert_eq!(recap::exam_in(30), "فاضل على الامتحان 30 يوم.");
+    assert_eq!(recap::exam_in(1), "الامتحان بكرة.");
+    assert_eq!(today::tomorrow(9), "بكرة: 9 مراجعات");
+    assert_eq!(today::tomorrow(1), "بكرة: مراجعة واحدة");
+    assert_eq!(today::tomorrow(0), "بكرة: مفيش مراجعات مستحقة");
+    assert_eq!(final_review::weak_head(1), "أضعف موضوع عندك");
+    assert_eq!(final_review::weak_head(2), "أضعف موضوعين عندك");
+    assert_eq!(final_review::weak_head(3), "أضعف 3 مواضيع عندك");
+    assert_eq!(stats::weak_title(2), "أضعف موضوعين دلوقتي");
+    assert_eq!(stats::weak_title(3), stats::WEAK_TITLE);
     assert_eq!(learn::misses(1), "وصّلتهم كلهم، بغلطة واحدة في السكة.");
     assert_eq!(learn::score_line(5, 5), "ولا غلطة. الدرس ده بقى بتاعك.");
     assert_eq!(learn::score_line(3, 5), "كويس جدًا. اللي غلطت فيه هيرجعلك في المراجعة.");
@@ -108,8 +117,9 @@ fn numbers_and_names_land_where_the_sentence_wants_them() {
     assert_eq!(bank::all_of("قلب"), "كل محاضرات قلب");
     assert_eq!(bank::checked(true, 'C'), "إجابتك صح.");
     assert_eq!(bank::checked(false, 'C'), "إجابتك غلط. الإجابة الصح C.");
-    assert_eq!(stats::better(true, 12), "أحسن من الأسبوع اللي فات بـ 12%");
-    assert_eq!(stats::better(false, 3), "أحسن من الشهر اللي فات بـ 3%");
+    assert_eq!(stats::better(true, 12), "أحسن من السبع أيام اللي قبلهم بـ 12%");
+    assert_eq!(stats::same(false), "زي التلاتين يوم اللي قبلهم تقريبًا");
+    assert_eq!(stats::better(false, 3), "أحسن من التلاتين يوم اللي قبلهم بـ 3%");
     assert!(today::tight_cap(150).starts_with("لو علّيت حد المراجعات اليومي لـ 150، الخطة تلحق كلها."));
     assert_eq!(plan::tight_cap(150), "لو علّيت حد المراجعات اليومي لـ 150 هتلحق كلها.");
     assert!(order::in_place(3, 5).starts_with("3 من 5 في مكانها."));

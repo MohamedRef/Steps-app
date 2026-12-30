@@ -32,7 +32,7 @@ const CSS: &str = r#"
 .onboard-body .segmented { align-self: stretch; }
 .onboard-body .segmented > button { flex: 1; }
 .onboard-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.onboard-chips button { min-block-size: 44px; padding-inline: var(--sp-3); border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--surface); }
+.onboard-chips button { min-block-size: var(--target, 48px); padding-inline: var(--sp-3); border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--surface); }
 .onboard-chips button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 /* The action stays at the foot; the last line of a long step scrolls clear of it. */
 .onboard-actions { display: flex; flex-direction: column; gap: var(--sp-1); margin-block-start: auto;
@@ -40,17 +40,17 @@ const CSS: &str = r#"
 .onboard-actions .btn { justify-content: center; gap: var(--sp-2); }
 .onboard-lectures { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-1); }
 .onboard-lectures li { display: flex; align-items: center; gap: var(--sp-2); }
-.onboard-lecture { flex: 1; display: flex; align-items: center; gap: var(--sp-2); min-block-size: 44px; padding-inline: var(--sp-3);
+.onboard-lecture { flex: 1; display: flex; align-items: center; gap: var(--sp-2); min-block-size: var(--target, 48px); padding-inline: var(--sp-3);
   text-align: start; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
 .onboard-lecture[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
 .onboard-check { flex: none; inline-size: 1.1rem; block-size: 1.1rem; border-radius: 4px; border: 2px solid var(--line); }
 .onboard-lecture[aria-pressed="true"] .onboard-check { background: var(--accent); border-color: var(--accent); }
 .onboard-num { flex: none; font-variant-numeric: tabular-nums; color: var(--muted); }
 .onboard-lectures li.onboard-course { margin-block-start: var(--sp-2); font-weight: 700; color: var(--accent); }
-.onboard-upto { flex: none; min-block-size: 44px; padding-inline: var(--sp-2); border: 0; background: none; color: var(--accent); }
+.onboard-upto { flex: none; min-block-size: var(--target, 48px); padding-inline: var(--sp-2); border: 0; background: none; color: var(--accent); }
 /* Six themes with long names: whole-word rows, two columns once there is room (#232). */
 .onboard-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); gap: var(--sp-2); }
-.onboard-theme { display: flex; align-items: center; gap: var(--sp-2); min-block-size: 44px; padding-inline: var(--sp-3);
+.onboard-theme { display: flex; align-items: center; gap: var(--sp-2); min-block-size: var(--target, 48px); padding-inline: var(--sp-3);
   text-align: start; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
 .onboard-theme[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 .onboard-theme .onboard-swatch { flex: none; margin-inline-end: 0; }
@@ -388,6 +388,8 @@ fn Questions() -> Element {
                                 button {
                                     class: "onboard-upto small",
                                     title: tx::UP_TO_HERE,
+                                    // 84 buttons say «لحد هنا»: read aloud, each names its lecture.
+                                    aria_label: "{tx::UP_TO_HERE}: {l.title}",
                                     onclick: {
                                         // Up to here in this course; other courses keep their picks.
                                         let course = steps_core::program::course_of(&l.id).to_string();
@@ -425,7 +427,7 @@ fn Questions() -> Element {
                             }
                         },
                     }
-                    button { class: "btn btn-secondary", onclick: move |_| { times.write().remove(i); }, {tx::REMOVE} }
+                    button { class: "btn btn-secondary", aria_label: "{tx::REMOVE} {hhmm(t)}", onclick: move |_| { times.write().remove(i); }, {tx::REMOVE} }
                 }
             }
             if times.read().len() < MAX_TIMES {

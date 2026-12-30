@@ -19,6 +19,14 @@ pub const TOPICS: &str = "المواضيع";
 pub const UNTAGGED: &str = "من غير موضوع";
 
 pub const WEAK_TITLE: &str = "أضعف 3 مواضيع دلوقتي";
+/// `WEAK_TITLE` while fewer than three topics can be told apart.
+pub fn weak_title(n: usize) -> String {
+    match n {
+        1 => "أضعف موضوع دلوقتي".to_owned(),
+        2 => "أضعف موضوعين دلوقتي".to_owned(),
+        _ => WEAK_TITLE.to_owned(),
+    }
+}
 pub const WEAK_EMPTY: &str = "لسه بدري نحكم. بعد كام مراجعة هنعرف إيه اللي محتاج شغل زيادة.";
 pub const WEAK_START: &str = "ذاكر دول";
 
@@ -44,20 +52,30 @@ pub const DEMO: &str = "أرقام تجريبية للعرض بس، مش مذا�
 // The 2026-10-29 redesign: a period switch with retention, activity and a next step.
 pub const HEAD: &str = "تقدّم له معنى";
 pub const PERIOD_LABEL: &str = "الفترة";
-pub const WEEK: &str = "الأسبوع ده";
-pub const MONTH: &str = "الشهر ده";
+/// The windows are the last 7 and 30 days, not calendar weeks and months
+/// (as «وقتي» names them, UX-7).
+pub const WEEK: &str = "آخر 7 أيام";
+pub const MONTH: &str = "آخر 30 يوم";
 pub const RECALL: &str = "تذكّر المعلومات";
 pub const RECALL_SUB: &str = "من الأسئلة اللي رجعتلك بعد يوم أو أكتر.";
 pub const RECALL_NONE: &str = "لسه مفيش أسئلة رجعتلك تاني في الفترة دي.";
 pub const RECALL_HINT: &str = "شوف اللي غلطت فيه";
+/// The period before this one: the 7 or 30 days before.
+fn before(week: bool) -> &'static str {
+    if week {
+        "السبع أيام اللي قبلهم"
+    } else {
+        "التلاتين يوم اللي قبلهم"
+    }
+}
 pub fn better(week: bool, pts: u32) -> String {
-    format!("أحسن من {} بـ {pts}%", if week { "الأسبوع اللي فات" } else { "الشهر اللي فات" })
+    format!("أحسن من {} بـ {pts}%", before(week))
 }
 pub fn worse(week: bool, pts: u32) -> String {
-    format!("أقل من {} بـ {pts}%، عادي يحصل", if week { "الأسبوع اللي فات" } else { "الشهر اللي فات" })
+    format!("أقل من {} بـ {pts}%، عادي يحصل", before(week))
 }
 pub fn same(week: bool) -> String {
-    format!("زي {} تقريبًا", if week { "الأسبوع اللي فات" } else { "الشهر اللي فات" })
+    format!("زي {} تقريبًا", before(week))
 }
 pub const ACTIVITY: &str = "جلساتك على مدار الفترة";
 pub const ACTIVITY_UNIT: &str = "دقيقة / يوم";
@@ -79,7 +97,7 @@ pub fn activity_summary<'a>(days: impl Iterator<Item = (&'a str, u32)>, week: bo
     } else {
         let total: u32 = days.iter().map(|(_, m)| m).sum();
         let studied = days.iter().filter(|(_, m)| *m > 0).count();
-        format!("{} مذاكرة في {} من الشهر", count(total, &MINUTE), count(studied, &DAY))
+        format!("{} مذاكرة في {} من آخر 30 يوم", count(total, &MINUTE), count(studied, &DAY))
     }
 }
 pub fn day_bar(minutes: u32, answers: u32) -> String {
