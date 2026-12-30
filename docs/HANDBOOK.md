@@ -279,6 +279,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 
 ## 12. State, roadmap and known issues
 
+2026-12-30. Review fixes (same as Batna): `same_as` twins share one weak mark (`weak::weak_ids` keys the log by group); Today's «بكرة» counts reviews due on tomorrow's study day, not ones coming back later today; a catch-up share is cut only from the due items the session can play (`study::planning::playable_due`: picked lectures and topics, playable kinds, not hidden, one per twin group), and a session on explicit ids plays a twin pair once.
+
 2026-12-30. Final review fixes (`steps_core::final_review::session`): every course shares one exam day, so the session now takes all courses together source by source (every mistake before any high-yield item, so Biochemistry's long high-yield list no longer crowds out later courses' mistakes); a `same_as` pair is one item; items answered today wait for tomorrow, so a second tap brings the next 40 and an empty card says the day's review is done (`Counts::done_today`).
 
 2026-12-30. Study time fixes (study-libs #79, ported from Batna): «وقتي» shows whole minutes like the lesson timer (59:40 read 60 against a 60-minute goal that was not met), one answer counts at most 20 minutes of study time on the timer and the dashboard (`study_ui::time_stats::answer_ms`: a card left open over lunch is not an hour), and the timer recounts its answer time at the 4 am rollover instead of carrying yesterday's.
@@ -294,6 +296,8 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 2026-12-30. The nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `nightly.yml` (Nightly checks) and `mac.yml` run by hand only; the Mac afternoon second try, its "Mac run needed?" gate and the Release's "Nightly checks and Mac on this commit" warning are gone. The Release still builds and checks Android and Mac. The daily WebView regression and Settings check, the weekly advisories and QBank sync keep their schedules.
 
 2026-12-30. Steps Cloud hardening (docs/CLOUD.md, limits): made-up account ids and usernames store nothing (the account object makes its tables on the first sign-in only); an idle socket's pings write "last seen" at most every 5 minutes, to spare the free plan's daily row writes; the hub refuses an upsert or append whose payload isn't the op's own stamped row, which would stop every device's catch-up.
+
+2026-12-30. Sync: a remote op that can never merge here (a bad or newer row) is set aside in `meta` and reported instead of stopping its page, so one bad op no longer stalls sync for good (`docs/CLOUD.md` § sync paragraph; from Batna).
 
 2026-12-26. Final review (Mohamed; Batna has the same with an exam day per course): from 21 days before the exam (`steps_core::final_review::FINAL_REVIEW_DAYS`, inside dedicated, which already brings no new items) Today offers no new lessons (its lesson card and "get ahead" skip every course) and shows «المراجعة النهائية»: one session of at most 40 items, all courses together source by source (2026-12-30), from the mistakes log, the weak items (last answer a miss) and the seen items of each course's weakest topics, then its `high-yield` items (seen first). Today also has a card with the three weakest topics (`stats::weakest_topics`), each opening a session on that topic; it is hidden until there are enough answers.
 
