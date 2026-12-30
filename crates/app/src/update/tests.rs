@@ -644,6 +644,35 @@ fn a_pack_that_keeps_stopping_steps_goes_and_stays_gone() {
     assert!(!dir.join(PACK_FILE).exists());
 }
 
+/// A pack torn on disk (power lost right after it was written) is not the
+/// pack's fault: it is dropped for this start, but not refused, so the next
+/// check fetches it again instead of keeping the built-in content for good.
+#[test]
+fn a_pack_damaged_on_disk_is_fetched_again() {
+    let pack = Pack::new(crate::content::Library::get().index.clone(), Vec::new()).encode();
+    let signer = ed25519_dalek::SigningKey::from_bytes(&[6; 32]);
+    let feed = pack_feed(&signer, 42, None, &pack, Vec::new());
+    let url = serve(feed.path().to_path_buf());
+    let info = BuildInfo { key: Some(signer.verifying_key()), ..build("0.1.0", 42, true) };
+    let (u, data) = updater(&url, info.clone());
+    u.check(false);
+    let dir = data.path().join("updates");
+    assert_eq!(fs::read(dir.join(PACK_FILE)).unwrap(), pack);
+    // Half the bytes reached the disk.
+    fs::write(dir.join(PACK_FILE), &pack[..pack.len() / 2]).unwrap();
+    assert!(installed_pack_in(&dir, &info).is_none(), "the built-in content opens");
+    assert!(!is_rejected(&dir, &sha256_hex(&pack)), "not refused: it was the disk");
+    // Gone from disk altogether: the same.
+    u.check(false);
+    assert_eq!(fs::read(dir.join(PACK_FILE)).unwrap(), pack, "fetched again");
+    fs::remove_file(dir.join(PACK_FILE)).unwrap();
+    assert!(installed_pack_in(&dir, &info).is_none());
+    assert!(!is_rejected(&dir, &sha256_hex(&pack)));
+    u.check(false);
+    assert_eq!(fs::read(dir.join(PACK_FILE)).unwrap(), pack, "fetched again");
+    assert!(installed_pack_in(&dir, &info).is_some());
+}
+
 #[test]
 fn a_pack_with_a_stylesheet_that_reaches_out_is_refused() {
     let look =
@@ -1195,14 +1224,16 @@ fn a_pack_in_use_that_is_gone_unreadable_or_unsafe_is_dropped() {
         published_at: None,
         ui_build: Some(40),
     };
-    // Its file is gone.
+    // Its file is gone: dropped, but not refused (the disk lost it, the
+    // next check fetches it again).
     write_json(dir, PACK_INFO, &meta(sha256_hex(b"gone"))).unwrap();
     assert!(installed_pack_in(dir, &app).is_none());
-    assert!(is_rejected(dir, &sha256_hex(b"gone")));
+    assert!(!is_rejected(dir, &sha256_hex(b"gone")));
     // Bytes that don't open.
     put_pack(dir, b"not a pack", 41, &sha256_hex(b"not a pack"));
     assert!(installed_pack_in(dir, &app).is_none());
     assert!(!dir.join(PACK_FILE).exists());
+    assert!(is_rejected(dir, &sha256_hex(b"not a pack")));
     // A stylesheet for this very build that reaches out.
     let reaching = plain_pack("@import 'https://x.example/a.css';");
     put_pack(dir, &reaching, 41, &sha256_hex(&reaching));
@@ -1413,4 +1444,38 @@ fn a_prepared_pack_goes_in_only_while_it_is_still_the_newest() {
     assert!(u.finish_content(u.prepare_content().unwrap()));
     assert!(!u.status().content_waiting);
     assert_eq!(u.status().content_build, 45);
+}
+
+/// Offline when the loop looked: it looks again at its next step (half an
+/// hour), not six hours later, and an automatic download the network cut
+/// goes on at the next step too.
+#[test]
+fn a_check_or_download_the_network_stopped_is_tried_again_soon() {
+    let feed = fixture_feed();
+    let (url, seen) = serve_logged(feed.path().to_path_buf(), None);
+    let (u, _data) = updater(&url, build("0.1.0", 41, true));
+    u.set_mode(Mode::Notify);
+    let ago = |min: u64| now_ms() - min * 60 * 1000;
+    // Looked a few minutes ago and found the feed fine: not due.
+    u.set_phase(Phase::UpToDate);
+    u.update_prefs(|p| p.last_check_ms = Some(ago(26)));
+    u.step(CHECK_EVERY, false);
+    assert!(seen.lock().unwrap().is_empty(), "not due");
+    // The same look found no network: the next step looks again.
+    u.set_phase(Phase::Failed { offer: None, why: Failure::Network });
+    u.update_prefs(|p| p.last_check_ms = Some(ago(5)));
+    u.step(CHECK_EVERY, false);
+    assert!(seen.lock().unwrap().is_empty(), "not straight away");
+    u.update_prefs(|p| p.last_check_ms = Some(ago(26)));
+    u.step(CHECK_EVERY, false);
+    assert!(matches!(u.status().phase, Phase::Available(_)), "{:?}", u.status().phase);
+
+    // Automatic on Wi-Fi: a download the network cut goes on at the next step.
+    let Phase::Available(offer) = u.status().phase else { unreachable!() };
+    u.set_mode(Mode::Auto);
+    u.set_phase(Phase::Failed { offer: Some(offer.clone()), why: Failure::Network });
+    u.step(CHECK_EVERY, true);
+    assert!(matches!(u.status().phase, Phase::Failed { .. }), "mobile data: waits for Wi-Fi");
+    u.step(CHECK_EVERY, false);
+    assert_eq!(u.status().phase, Phase::Ready(offer));
 }
