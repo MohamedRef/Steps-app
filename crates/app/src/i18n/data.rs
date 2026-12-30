@@ -43,6 +43,7 @@ pub const IMPORT_FILE: &str = "الملف:";
 pub const IMPORT_FROM: &str = "من جهاز";
 pub const IMPORT_AT: &str = "اتعمل";
 pub const IMPORT_NOTHING: &str = "كل اللي في النسخة دي موجود هنا بالفعل.";
+pub const IMPORT_NEWER: &str = "النسخة دي من Steps أحدث، وفيها حاجات النسخة دي لسه ما تعرفهاش. هندمج الباقي، وحدّث التطبيق وادمجها تاني عشان ترجع كلها.";
 pub const IMPORT_SAFE: &str = "الجديد هيتضاف، والأحدث هيحل محل القديم. مفيش حاجة هتتمسح.";
 pub const IMPORT_APPLY_1: &str = "ادمج";
 pub const IMPORT_CANCEL: &str = "إلغاء";
