@@ -1041,10 +1041,11 @@ button.ls-slot:hover { border-color: var(--accent); }
 .uhl-opt[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .uhl-del { color: var(--bad); background: var(--bad-soft); }
 .uhl-del[hidden] { display: none; }
-/* A finger needs bigger targets than a mouse. */
+/* A finger needs bigger targets than a mouse: a full touch target each
+   (the bar wraps when they don't fit on one line). */
 @media (pointer: coarse) {
-  .uhl-dot { inline-size: 40px; block-size: 40px; }
-  .uhl-opt, .uhl-del { min-block-size: 40px; }
+  .uhl-dot { inline-size: var(--target, 48px); block-size: var(--target, 48px); }
+  .uhl-opt, .uhl-del { min-block-size: var(--target, 48px); }
 }
 /* Reminders under a step: the تحشيشة this topic already has (remind.rs). */
 .ls-remind { display: flex; flex-direction: column; gap: var(--sp-2); margin-block-start: var(--sp-3); }

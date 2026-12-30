@@ -4,7 +4,12 @@
 .or-item { display: flex; flex-direction: column; gap: var(--sp-3); }
 .or-prompt { font-size: var(--fs-lg); line-height: 1.45; }
 .or-board { display: grid; gap: var(--sp-4); }
+/* Two columns once each has room for a step and its two move buttons:
+   from 1100px beside the 13.5rem sidebar, from 840px beside the slim rail. */
 @media (min-width: 840px) {
+  :root[data-nav-style="slim"] .or-board { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+@media (min-width: 1100px) {
   .or-board { grid-template-columns: 1fr 1fr; align-items: start; }
 }
 .or-col { display: flex; flex-direction: column; gap: var(--sp-2); min-width: 0; }
@@ -48,8 +53,9 @@
 .or-back { border: 0; background: none; text-align: start; cursor: pointer; }
 .or-nudge { display: flex; gap: 2px; flex: none; }
 .or-mini {
-  inline-size: 36px;
-  block-size: 36px;
+  /* A full touch target each (they sit side by side, so no overlap). */
+  inline-size: var(--target, 48px);
+  block-size: var(--target, 48px);
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg);
