@@ -80,6 +80,10 @@ items:
       - "100 mg is Cp × Vd without dividing by F, the dose an IV drug (F = 1) would need."
       - "Right. LD = Cp × Vd / F = 2 mg/L × 50 L / 0.5 = 200 mg."
       - "400 mg divides by F twice (2 × 50 / 0.5 / 0.5); F divides only once."
+    explanation:
+      - "A **loading dose** fills the volume of distribution to the target concentration at once: **LD = Cp × Vd / F** (p231, p744). Only the fraction F of an oral dose reaches the plasma, so the dose is **divided by F**, which makes an oral loading dose larger than an IV one."
+      - "Here: 2 mg/L × 50 L = 100 mg would be enough IV (F = 1); with F = 0.5 the oral dose is **100 / 0.5 = 200 mg**."
+    objective: "Oral loading dose = target Cp × Vd / F; a bioavailability under 1 raises the dose, it never lowers it."
     src: { page: 744, quote: "Cp × Vd" }
     status: unverified
     tags: [high-yield]
@@ -244,6 +248,10 @@ items:
       - "2.67 is a relative risk, (40/60) / (10/40), which treats the study as a cohort. A case-control study starts from disease, so it gives an odds ratio."
       - "3 is 30/10, only the unexposed pair of cells; the odds ratio needs all four."
       - "Right. a = 40, b = 20, c = 10, d = 30. OR = ad / bc = (40 × 30) / (20 × 10) = 6."
+    explanation:
+      - "Set up the 2 × 2 table with cases and controls in columns: exposed cases **a = 40**, exposed controls **b = 20**, unexposed cases **c = 10**, unexposed controls **d = 30**."
+      - "A **case-control study** starts from disease and looks back at exposure, so it measures the **odds ratio**: the odds of exposure among cases (a/c) over the odds among controls (b/d), which equals **ad / bc** (p258, p744). (40/10) / (20/30) = 4 / 0.67 = **6**: cases had 6 times the odds of having smoked. A relative risk needs incidence, which only a cohort study gives."
+    objective: "A case-control study gives an odds ratio, OR = ad / bc (here 6), not a relative risk."
     src: { page: 744, quote: "OR = a/c ad = b/d bc" }
     status: unverified
     tags: [high-yield]
@@ -264,10 +272,14 @@ items:
     answer: 3
     why:
       - "2 is the relative risk (10% / 5%) upside down, not the NNT."
-      - "5 is the treated group's risk as a percentage."
-      - "10 is the placebo group's risk as a percentage."
+      - "5 is the treated group's stroke risk written as a percentage (10/200 = 5%); the NNT comes from the difference between the two risks."
+      - "10 is the placebo group's stroke risk as a percentage (20/200 = 10%); it is one of the two risks, not their difference inverted."
       - "Right. ARR = 20/200 − 10/200 = 0.10 − 0.05 = 0.05, and NNT = 1 / ARR = 20."
       - "50 would need an ARR of 0.02; here the ARR is 0.05. Do not use the 50% relative risk reduction for NNT."
+    explanation:
+      - "**NNT = 1 / ARR** (p258, p744). The absolute risk reduction is the event rate with placebo minus the rate with treatment: 20/200 − 10/200 = 0.10 − 0.05 = **0.05**. So **1 / 0.05 = 20** patients must be treated for 2 years to prevent one stroke."
+      - "The relative risk reduction is 50% here, but NNT uses the **absolute** difference; a lower NNT means a better treatment (p258)."
+    objective: "NNT = 1 / absolute risk reduction (0.10 − 0.05 = 0.05, so NNT = 20)."
     src: { page: 744, quote: "Number needed to treat NNT = 1/ARR" }
     status: unverified
     tags: [high-yield]
@@ -288,9 +300,13 @@ items:
     why:
       - "0.125 is the negative likelihood ratio: (1 − 0.9) / 0.8."
       - "0.72 is sensitivity × specificity, which is not a likelihood ratio."
-      - "1.125 is sensitivity / specificity."
+      - "1.125 is sensitivity divided by specificity; the positive likelihood ratio divides sensitivity by the false-positive rate, 1 − specificity."
       - "Right. LR+ = sensitivity / (1 − specificity) = 0.9 / 0.2 = 4.5."
-      - "9 is sensitivity / (1 − sensitivity)."
+      - "9 is sensitivity / (1 − sensitivity), a ratio inside the diseased group alone; the likelihood ratio compares diseased with healthy people."
+    explanation:
+      - "The positive likelihood ratio asks how much more often a positive result occurs in someone with the disease than in someone without it: **LR+ = sensitivity / (1 − specificity) = TP rate / FP rate** (p259, p744)."
+      - "With sensitivity 0.9 and specificity 0.8: 0.9 / 0.2 = **4.5**. Like sensitivity and specificity, it is a property of the test and does not change with prevalence."
+    objective: "LR+ = sensitivity / (1 − specificity), here 0.9 / 0.2 = 4.5."
     src: { page: 744, quote: "LR+ = sensitivity/(1 – specificity) = TP rate/FP rate" }
     status: unverified
     tags: [high-yield]
@@ -315,6 +331,10 @@ items:
       - "Right. PPV = TP / (TP + FP) is proportional to prevalence: more diseased people make a positive result more often a true positive."
       - "NPV varies inversely with prevalence, so it falls when the disease is more common."
       - "Likelihood ratios are built from sensitivity and specificity only, so they do not change."
+    explanation:
+      - "Sensitivity and specificity are **fixed properties of the test**; **PPV and NPV change with disease prevalence** in the population tested (p260)."
+      - "**PPV = TP / (TP + FP)** and varies **directly** with pretest probability (p260, p744). With the disease three times as common in the specialist clinic, more of the positives come from people who truly have it, so the same positive result is more likely a true positive. NPV moves the other way, falling as prevalence rises."
+    objective: "Higher prevalence (pretest probability) raises PPV and lowers NPV, while sensitivity, specificity and likelihood ratios stay the same."
     src: { page: 744, quote: "PPV = TP / (TP + FP); PPV is proportional to prevalence" }
     status: unverified
     tags: [high-yield]
@@ -419,8 +439,12 @@ items:
       - "1.25 L/min divides by the arterial content alone (250 / 0.20 = 1250 mL/min)."
       - "2.5 L/min halves the right answer; the difference is 0.05, not 0.10."
       - "Right. CO = O2 consumption / (arterial − venous O2 content) = 250 / (0.20 − 0.15) = 5000 mL/min = 5 L/min."
-      - "12.5 L/min would need an arteriovenous difference of 0.02."
-      - "50 L/min misplaces the decimal of the content difference."
+      - "12.5 L/min would need an arteriovenous difference of 0.02; here it is 0.20 − 0.15 = 0.05."
+      - "50 L/min divides 250 by 0.005, a decimal slip in the 0.05 difference; no human heart pumps 50 L/min."
+    explanation:
+      - "The **Fick principle**: the O2 the body takes up each minute equals the blood flow times the O2 each unit of blood gives up, so **CO = O2 consumption / (arterial − venous O2 content)** (p289, p744)."
+      - "250 mL/min ÷ (0.20 − 0.15) = 250 / 0.05 = 5000 mL/min = **5 L/min**. The pulmonary artery sample is used because it is true mixed venous blood."
+    objective: "Fick principle: CO = O2 consumption / (arterial − mixed venous O2 content), here 250 / 0.05 = 5 L/min."
     src: { page: 744, quote: "CO = rate of O2 consumption (arterial O2 content − venous O2 content)" }
     status: unverified
     tags: [high-yield]
@@ -439,11 +463,15 @@ items:
       - "It rises 16-fold"
     answer: 4
     why:
-      - "Resistance rises when the radius falls; it does not halve."
+      - "Resistance rises when the radius falls, because it varies with 1/r⁴; halving it would need the radius to grow."
       - "Doubling would mean resistance varies with 1/r; it varies with 1/r^4."
       - "4-fold would be 1/r^2 (cross-sectional area), not the resistance equation."
       - "8-fold would mean resistance varies with 1/r³; it varies with 1/r⁴."
       - "Right. Resistance = 8η × length / (π × r^4): halving r multiplies resistance by 2^4 = 16."
+    explanation:
+      - "Poiseuille: **Resistance = ΔP / Q = 8η × length / (π r⁴)** (p290, p745). Viscosity and length enter in the numerator, but the radius sits in the denominator **to the fourth power**."
+      - "Halving r makes r⁴ one sixteenth (½ × ½ × ½ × ½), so resistance rises **16-fold**. That is why a small narrowing of a vessel has such a large effect on flow."
+    objective: "Resistance varies with 1/r⁴, so halving a vessel's radius raises its resistance 16-fold."
     src: { page: 745, quote: "Resistance = driving pressure (ΔP) 8η (viscosity) × length = flow (Q) πr4" }
     status: unverified
     tags: [high-yield]
@@ -504,6 +532,10 @@ items:
       - "6 is the raw reticulocyte count, which overstates production in anemia."
       - "12 skips the hematocrit correction and multiplies by the maturation time instead of dividing."
       - "0.75 divides by the maturation time twice."
+    explanation:
+      - "A raw reticulocyte percentage is falsely high in anemia, because the same number of new cells is counted against fewer red cells. The **RPI** corrects for it: **% reticulocytes × (actual Hct / normal Hct) / maturation time** (p423, p745)."
+      - "6 × (22.5 / 45) / 2 = 6 × 0.5 / 2 = **1.5**. **Under 2 means an inadequate marrow response**; over 3 means compensatory red cell production (p423)."
+    objective: "RPI = % reticulocytes × (Hct / normal Hct) / maturation time; under 2 means the marrow is not responding enough."
     src: { page: 745, quote: "RPI = % reticulocytes × Hct / maturation time" }
     status: unverified
     tags: [high-yield]
@@ -588,10 +620,20 @@ items:
     answer: 0
     why:
       - "Right. FENa = PCr × UNa / (UCr × PNa) = (2 × 10) / (100 × 140) = 0.0014, about 0.14%. Under 1% means the tubules are still saving sodium: prerenal azotemia."
-      - "1.4% misplaces the decimal by a factor of 10."
-      - "14% misplaces the decimal by a factor of 100."
+      - "1.4% comes from misplacing the decimal by a factor of 10; (2 × 10) / (100 × 140) is 0.0014, which is 0.14%."
+      - "14% misplaces the decimal by a factor of 100; a value that high would mean tubules wasting sodium, which the urine sodium of 10 does not show."
       - "Acute tubular necrosis is intrinsic renal failure, where damaged tubules lose sodium and FENa is above 2%."
       - "The creatinine form, PCr × UNa / UCr × PNa, needs no urine volume: V cancels out."
+    explanation:
+      - "**FENa = PCr × UNa / (UCr × PNa)** (p602, p745); urine volume cancels out, so a spot sample is enough. (2 × 10) / (100 × 140) = 20 / 14,000 = 0.0014 = **0.14%**."
+      - table:
+          columns: ["Finding", "Prerenal", "Intrinsic (eg, ATN)"]
+          rows:
+            - ["FENa", "**<1%**", ">2%"]
+            - ["Urine Na+ (mEq/L)", "**<20**", ">40"]
+            - ["Serum BUN/Cr", ">20", "<15"]
+      - "Vomiting and poor intake lower renal perfusion; healthy tubules respond by **holding on to sodium**, so FENa stays under 1%: **prerenal azotemia** (p620)."
+    objective: "FENa = PCr × UNa / (UCr × PNa); under 1% means healthy tubules saving sodium, as in prerenal azotemia."
     src: { page: 745, quote: "FENa+ = V × UNa / GFR × PNa = PCr × UNa / UCr × PNa" }
     status: unverified
     tags: [high-yield]
@@ -680,6 +722,10 @@ items:
       - "100 mm Hg is the normal alveolar PO2 with a PaCO2 of 40 mm Hg."
       - "110 mm Hg would need a PaCO2 of 32 mm Hg, hyperventilation."
       - "250 mm Hg adds the CO2 term (150 + 100) instead of subtracting it."
+    explanation:
+      - "At sea level on room air the **alveolar gas equation** is **PAO2 ≈ 150 − PaCO2 / 0.8** (p685, p745); 0.8 is the respiratory quotient."
+      - "With PaCO2 80: 80 / 0.8 = 100, so PAO2 ≈ 150 − 100 = **50 mm Hg**. Opioid hypoventilation lets CO2 accumulate in the alveoli and displace O2, so hypoxemia follows with a normal A-a gradient."
+    objective: "Alveolar gas equation: PAO2 ≈ 150 − PaCO2 / 0.8, so a PaCO2 of 80 gives a PAO2 of about 50 mm Hg."
     src: { page: 745, quote: "PAo2 = PIo2 – Paco2 = 150 mm Hga – Paco2 / 0.8 RQ" }
     status: unverified
     tags: [high-yield]
