@@ -116,6 +116,17 @@ items:
       - "Isotype switching is a later, antigen-driven step that needs CD40L and cytokines; it does not explain missing T cells."
       - "Somatic hypermutation happens in germinal centers after antigen exposure; it does not explain missing T and B cells."
       - "Random heavy-light pairing needs receptor genes that have already been recombined, and T cells do not use it."
+    explanation:
+      - "Absent TRECs, no thymic shadow, thrush, chronic diarrhea and Pneumocystis in infancy mean **SCID**. First Aid lists its main types: defective IL-2R γ chain (most common, X-linked), adenosine deaminase deficiency, and **RAG mutation → V(D)J recombination defect** (p115). Normal ADA activity removes one type, and **no T or B cells with spared NK cells** fits a RAG defect, because NK cells do not use rearranged receptors."
+      - "**RAG1 and RAG2** cut and rejoin the VJ (light chain) and V(D)J (heavy chain) gene segments; the same enzymes build the T-cell receptor (p102). Without them no B-cell or T-cell receptor forms, and lymphocytes that cannot make a receptor die in development."
+      - table:
+          columns: ["Step in antibody diversity (p102)", "Depends on antigen?"]
+          rows:
+            - ["**V(D)J recombination (RAG1, RAG2)**", "No"]
+            - ["Nucleotide addition by TdT", "No"]
+            - ["Heavy-light chain pairing", "No"]
+            - ["Somatic hypermutation, isotype switching", "Yes"]
+    objective: "RAG1/RAG2 deficiency blocks V(D)J recombination, so neither T- nor B-cell receptors form: SCID with absent T and B cells but normal NK cells."
     src: { page: 102, quote: "Random recombination of VJ (light-chain) or V(D)J (heavy-chain) genes by RAG1 and RAG2" }
     status: unverified
   # ---------- p103: immunoglobulin isotypes ----------
@@ -202,8 +213,12 @@ items:
       - "Breast-milk IgA protects the gut lumen; it is not the serum antibody crossing from mother."
       - "Right. IgG is the only isotype that crosses the placenta, giving passive immunity that wanes after birth."
       - "IgM is a pentamer that does not cross the placenta; IgM in a newborn suggests fetal infection."
-      - "IgE mediates allergy and antiparasite defense."
-      - "IgD sits on naïve B cells and has low serum levels."
+      - "IgE binds mast cells and basophils and mediates allergy and antiparasite defense; it does not cross the placenta."
+      - "IgD sits on mature naïve B cells and has low serum levels; it gives the newborn no passive protection."
+    explanation:
+      - "**IgG is the only isotype that crosses the placenta**, so the newborn carries the mother's anti-measles IgG and has **passive immunity that starts to wane after birth** (\"IgG Greets the Growing fetus\") (p103). That is why the measles vaccine is given later, once maternal antibody has fallen and no longer neutralizes the live vaccine."
+      - "Breast-milk IgA protects the infant's gut lumen but does not enter the blood; IgM is a large pentamer and stays on the mother's side (p103)."
+    objective: "IgG is the only antibody that crosses the placenta, giving the newborn passive immunity that wanes after birth."
     src: { page: 103, quote: "Only isotype that crosses the placenta (provides infants with passive immunity that starts to wane after birth)." }
     status: unverified
   # ---------- p103: antigen type and memory ----------
@@ -234,11 +249,15 @@ items:
       - It is degraded by the secretory component
     answer: 1
     why:
-      - "Polysaccharides are not presented on MHC I or II."
+      - "Polysaccharides have no peptide, so they are not presented on MHC I or MHC II to any T cell."
       - "Right. A polysaccharide is a thymus-independent antigen: it cannot be shown to T cells, so there is no T-cell help for class switching and memory, and it is weakly immunogenic."
-      - "PPSV23 is not live; it is a polysaccharide subunit vaccine."
-      - "Toxoids (tetanus, diphtheria) are proteins and are thymus dependent."
-      - "The secretory component protects IgA in the gut lumen; it has nothing to do with vaccine antigens."
+      - "PPSV23 is not live; it is a polysaccharide subunit vaccine, so it cannot revert to virulence."
+      - "Toxoids (tetanus, diphtheria) are proteins with an intact receptor binding site and are thymus dependent, unlike a polysaccharide."
+      - "The secretory component protects IgA in the gut lumen from proteases; it has nothing to do with vaccine antigens."
+    explanation:
+      - "**Thymus-independent antigens** lack a peptide component, so they **cannot be presented by MHC to T cells** (p103). B cells can still respond, but without T-cell help there is little class switching and little memory: the antigen is **weakly immunogenic** and vaccines often need boosters and adjuvants. First Aid's own example is the **capsular polysaccharide of PPSV23** (p103)."
+      - "Conjugating a polysaccharide to a carrier protein turns it into a T-cell-dependent antigen, which is why the conjugate pneumococcal vaccines give a memory response (p109)."
+    objective: "Polysaccharide (thymus-independent) antigens such as PPSV23 cannot be presented on MHC to T cells, so they are weakly immunogenic and give little memory."
     src: { page: 103, quote: "Antigens lacking a peptide component (eg, lipopolysaccharides from gram ⊝ bacteria); cannot be presented by MHC to T cells. Weakly immunogenic; vaccines often require boosters and adjuvants (eg, capsular polysaccharide subunit of Streptococcus pneumoniae PPSV23 vaccine)." }
     status: unverified
   # ---------- p104: complement ----------
@@ -315,10 +334,20 @@ items:
     answer: 2
     why:
       - "C3b deficiency gives severe recurrent pyogenic infections from many organisms, not a Neisseria-only picture."
-      - "Loss of C5a chemotaxis alone does not give a selective Neisseria susceptibility; the MAC does."
+      - "C5a draws neutrophils to sites of infection, but losing chemotaxis alone does not give a Neisseria-only picture; the MAC does."
       - "Right. The MAC (C5b-9) is important for neutralizing Neisseria; terminal complement deficiency gives recurrent Neisseria bacteremia."
-      - "Anaphylatoxins cause vasodilation and mast-cell degranulation; their loss doesn't predispose to Neisseria."
-      - "CD55 (DAF) loss causes complement-mediated hemolysis (PNH), not meningitis."
+      - "C3a and C4a are anaphylatoxins that cause mast-cell degranulation and vasodilation; their loss does not predispose to Neisseria."
+      - "CD55 (DAF) loss causes complement-mediated hemolysis in PNH, not recurrent meningococcal infection."
+    explanation:
+      - "Recurrent **Neisseria** infection (two episodes, an affected brother) points to a **terminal complement (C5-C9) deficiency**. The **membrane attack complex (C5b-9)** lyses the thin-walled gram-negative Neisseria, and First Aid says the MAC is important for neutralizing Neisseria, so deficiency gives recurrent infection (\"Get Neis Big MACs from 5-9 pm\") (p104, p105)."
+      - table:
+          columns: ["Complement product", "Function (p104)"]
+          rows:
+            - ["C3b", "Opsonization"]
+            - ["C3a, C4a, C5a", "Anaphylaxis"]
+            - ["C5a", "Neutrophil chemotaxis"]
+            - ["**C5b-9 (MAC)**", "**Cytolysis**; key against Neisseria"]
+    objective: "Terminal complement (C5-C9) deficiency removes the membrane attack complex and causes recurrent Neisseria infections."
     src: { page: 104, quote: "MAC complex is important for neutralizing Neisseria species. Deficiency results in recurrent infection." }
     status: unverified
     tags: [high-yield]
@@ -410,11 +439,15 @@ items:
       - Tryptase
     answer: 1
     why:
-      - "Histamine-driven swelling comes with urticaria and responds to antihistamines."
+      - "Histamine-driven swelling comes with itchy urticaria and responds to antihistamines; this swelling did neither."
       - "Right. C1 inhibitor deficiency → unregulated kallikrein → ↑ bradykinin → hereditary angioedema, with low C4. ACE inhibitors are contraindicated."
-      - "Leukotriene B4 is a neutrophil chemoattractant."
-      - "C5a is an anaphylatoxin and chemoattractant, not the cause of hereditary angioedema."
-      - "Tryptase marks mast cell activation in anaphylaxis."
+      - "Leukotriene B4 is a neutrophil chemoattractant; it does not cause recurrent nonpitting swelling with low C4."
+      - "C5a is an anaphylatoxin and chemoattractant; it is not the mediator of hereditary angioedema."
+      - "Tryptase is released by mast cells and marks anaphylaxis, which responds to antihistamines and epinephrine."
+    explanation:
+      - "Painless, nonpitting swelling of lips and limbs with colicky abdominal pain (bowel wall edema), no response to antihistamines, an affected parent and **low C4**: **hereditary angioedema** from **C1 inhibitor deficiency** (p105)."
+      - "C1 inhibitor normally holds back both the classical complement pathway and **kallikrein**. Without it, C1 keeps consuming C4 (hence ↓ C4), and unregulated kallikrein makes **bradykinin**, which opens the endothelium (p105). This is why **ACE inhibitors are contraindicated** (they also ↑ bradykinin), and why the treatments are ecallantide (kallikrein inhibitor) and icatibant (bradykinin B2 receptor antagonist) (p105)."
+    objective: "Hereditary angioedema is C1 inhibitor deficiency: unregulated kallikrein raises bradykinin (not histamine), with low C4; ACE inhibitors are contraindicated."
     src: { page: 105, quote: "Causes hereditary angioedema due to unregulated activation of kallikrein → ↑ bradykinin. Characterized by ↓ C4 levels." }
     status: unverified
   - id: imm.L03.035
@@ -434,11 +467,16 @@ items:
       - Bradykinin B2 receptor
     answer: 1
     why:
-      - "C1 inhibitor replacement is for hereditary angioedema."
+      - "C1 inhibitor replacement treats hereditary angioedema (low C4, bradykinin swelling), not complement attack on RBCs."
       - "Right. This is PNH (loss of CD59 → uninhibited MAC). Eculizumab, an anti-C5 antibody, blocks terminal complement and prevents intravascular hemolysis."
-      - "Kallikrein inhibition (ecallantide) treats hereditary angioedema."
-      - "Anti-CD20 (rituximab) targets B cells, which are not the cause here."
-      - "B2 receptor antagonists (icatibant) treat hereditary angioedema."
+      - "Kallikrein inhibition (ecallantide) treats hereditary angioedema; kallikrein does not lyse red cells."
+      - "Anti-CD20 (rituximab) removes B cells; here the RBCs are lysed by complement, not by antibody (negative Coombs)."
+      - "Bradykinin B2 receptor antagonists (icatibant) treat hereditary angioedema, not intravascular hemolysis."
+    explanation:
+      - "Morning dark urine, intravascular hemolysis (undetectable haptoglobin, high LDH) with a **negative Coombs**, **pancytopenia** and **hepatic vein thrombosis** (Budd-Chiari) is First Aid's triad of **paroxysmal nocturnal hemoglobinuria** (p105)."
+      - "An acquired PIGA mutation removes GPI anchors, so RBCs lose CD55 (DAF) and **CD59**. **Loss of CD59 → uninhibited MAC formation → intravascular hemolysis**, the major part; loss of CD55 adds minor extravascular hemolysis (p105)."
+      - "**Eculizumab**, an **anti-C5 antibody**, blocks terminal complement: no C5b, no MAC, so it **prevents intravascular hemolysis only** (p105)."
+    objective: "PNH (loss of CD55/CD59) causes MAC-mediated intravascular hemolysis, which eculizumab (anti-C5) prevents by blocking terminal complement."
     src: { page: 105, quote: "Eculizumab (anti-C5 antibody)—blocks terminal complement (prevents intravascular hemolysis only)" }
     status: unverified
   # ---------- p105: complement pathway testing ----------
@@ -474,7 +512,17 @@ items:
       - "Factor B is alternative only, so AH50 would be low with a normal CH50."
       - "Properdin is alternative only (low AH50, normal CH50)."
       - "Right. Low CH50 and AH50 together point to the common/terminal pathway (C3, C5-C9); a C7 defect also explains recurrent Neisseria."
-      - "C4 is classical only."
+      - "C4 is in the classical pathway only, so CH50 would be low with a normal AH50; early deficiency predisposes to SLE."
+    explanation:
+      - "The two screening tests each run one pathway all the way to lysis, so both pass through the common steps (p105)."
+      - table:
+          columns: ["Test result", "Where the defect is"]
+          rows:
+            - ["Low CH50, normal AH50", "Classical pathway (C1, C2, C4)"]
+            - ["Normal CH50, low AH50", "Alternative pathway (factor D, factor B, properdin)"]
+            - ["**Both low**", "**Common/terminal pathway (C3, C5-C9)** or consumption"]
+      - "First Aid's mnemonic: **CH50 = Classical, AH50 = Alternative, Together = Terminal (CAT)** (p105). Both tests are low here, and recurrent **meningococcal** infection is the signature of a **terminal (C5-C9) deficiency**, so C7 fits both clues."
+    objective: "Low CH50 and low AH50 together point to a common/terminal complement defect (C3, C5-C9), and a C5-C9 defect causes recurrent Neisseria infection."
     src: { page: 105, quote: "CH50 + AH50 test common/terminal pathways (C3, C5-C9); ↓ in terminal pathway defect (C5-C9) or complement consumption (eg, sepsis, autoimmune disease). CH50 = Classical, AH50 = Alternative, Together = Terminal (CAT)." }
     status: unverified
     tags: [high-yield]
@@ -579,11 +627,15 @@ items:
       - Attenuates the inflammatory response
     answer: 1
     why:
-      - "That is IL-8."
+      - "Recruiting neutrophils as the major chemotactic factor is the job of IL-8 (\"clean up on aisle 8\"), not TNF-α."
       - "Right. TNF-α maintains granulomas in TB; blocking it lets walled-off mycobacteria escape."
-      - "That is IL-4 (and IL-13)."
-      - "That is IL-3."
-      - "That is IL-10 (and TGF-β)."
+      - "Class switching to IgE is driven by IL-4 and IL-13, Th2 cytokines that are not the target of infliximab."
+      - "Supporting growth of bone marrow stem cells is IL-3, which acts like GM-CSF; infliximab does not block it."
+      - "Attenuating the inflammatory response is the job of IL-10 and TGF-β; blocking them would not reactivate TB."
+    explanation:
+      - "Infliximab is an antibody against **TNF-α**. Among TNF-α's jobs First Aid lists activating endothelium, WBC recruitment, vascular leak, cachexia, and **maintaining granulomas in TB** (p106)."
+      - "A latent TB focus (positive skin test, calcified granuloma) is mycobacteria walled off inside a granuloma that macrophages and T cells keep intact with TNF-α. Blocking TNF-α lets the granuloma break down and the bacilli escape, so latent TB is screened for and treated before anti-TNF therapy is started."
+    objective: "TNF-α maintains granulomas in TB, so TNF-α blockers such as infliximab can reactivate latent tuberculosis."
     src: { page: 106, quote: "Activates endothelium. Causes WBC recruitment, vascular leak. Causes cachexia in malignancy. Maintains granulomas in TB." }
     status: unverified
   # ---------- p107: respiratory burst ----------
@@ -644,7 +696,12 @@ items:
       - "Superoxide dismutase acts after NADPH oxidase; it is not the CGD defect."
       - "Right. NADPH oxidase deficiency is chronic granulomatous disease: no superoxide, abnormal DHR test, infections with catalase ⊕ organisms."
       - "G6PD makes NADPH via the HMP shunt; severe deficiency can mimic CGD but is not the classic cause."
-      - "Catalase is the organism's enzyme that destroys its own H2O2; the patient's defect is NADPH oxidase."
+      - "Catalase is the organism's own enzyme that destroys its H2O2; it explains which bugs infect CGD patients, not the host defect."
+    explanation:
+      - "Recurrent **S aureus** abscesses, **Aspergillus** pneumonia and **granulomas**, with normal phagocytosis but **↓ fluorescence on dihydrorhodamine flow cytometry**: **chronic granulomatous disease (CGD)**, a defect of **NADPH oxidase** (p107, p115)."
+      - "The respiratory burst runs in order (\"NO Safe Microbe\"): **NADPH oxidase** makes superoxide, superoxide dismutase turns it into H2O2, and myeloperoxidase turns H2O2 into HOCl (bleach) (p107). The DHR test measures that first step."
+      - "Phagocytes in CGD can borrow H2O2 made by the invading bacteria, but **catalase-positive** organisms (S aureus, Aspergillus, Serratia, Nocardia) destroy their own H2O2, so they survive inside the phagocyte (p107)."
+    objective: "Chronic granulomatous disease is NADPH oxidase deficiency: no respiratory burst (abnormal DHR test), so catalase-positive organisms cause recurrent infections and granulomas."
     src: { page: 107, quote: "NADPH oxidase deficiency = chronic granulomatous disease" }
     status: unverified
   # ---------- p107: type I interferons ----------
@@ -709,10 +766,14 @@ items:
     answer: 0
     why:
       - "Right. She is on interferon-β; type I interferons cause flulike symptoms, depression, neutropenia, myopathy and autoimmunity."
-      - "Gingival hyperplasia is a cyclosporine or phenytoin effect."
-      - "Hyperkalemia is a calcineurin inhibitor or ACE inhibitor effect, not interferon."
-      - "Pulmonary fibrosis goes with bleomycin, amiodarone, busulfan."
-      - "Ototoxicity goes with aminoglycosides, loop diuretics, cisplatin."
+      - "Gingival hyperplasia is a cyclosporine or phenytoin effect, not an effect of interferon therapy."
+      - "Hyperkalemia is a calcineurin inhibitor or ACE inhibitor effect; interferons are not known for it."
+      - "Pulmonary fibrosis is linked to bleomycin, amiodarone and busulfan, not to type I interferons."
+      - "Ototoxicity is linked to aminoglycosides, loop diuretics and cisplatin, not to interferon-β."
+    explanation:
+      - "A glycoprotein made by **virus-infected cells** that acts on neighboring cells is a **type I interferon**, and interferon-β is used for **multiple sclerosis** (p107). Interferons prime nearby cells against viruses by slowing protein synthesis and raising MHC expression."
+      - "First Aid lists their adverse effects as **flulike symptoms, depression, neutropenia, myopathy and interferon-induced autoimmunity** (p107). Her low mood is the depression on that list, so neutropenia is the other one to watch with blood counts."
+    objective: "Type I interferons (IFN-α, IFN-β) cause flulike symptoms, depression, neutropenia, myopathy and autoimmunity."
     src: { page: 107, quote: "Flulike symptoms, depression, neutropenia, myopathy, interferon-induced autoimmunity." }
     status: unverified
   # ---------- p108: cell surface proteins ----------
@@ -764,9 +825,13 @@ items:
     why:
       - "CD4 (with CXCR4/CCR5) is the HIV receptor on helper T cells."
       - "Right. This is EBV mononucleosis; CD21 on B cells is the EBV receptor (\"21 to drink at a Barr\")."
-      - "CD14 on macrophages binds PAMPs such as LPS."
-      - "CD34 marks hematopoietic stem cells."
-      - "CCR5 is an HIV coreceptor."
+      - "CD14 on macrophages is the receptor for PAMPs such as LPS; EBV does not use it to enter B cells."
+      - "CD34 marks hematopoietic stem cells; it is not the receptor EBV uses on B cells."
+      - "CCR5 is an HIV coreceptor on helper T cells and macrophages, not the EBV receptor."
+    explanation:
+      - "Fever, sore throat, **posterior cervical lymphadenopathy**, splenomegaly, a **positive heterophile test** and **atypical lymphocytes** mean infectious mononucleosis from **Epstein-Barr virus**."
+      - "EBV enters **B cells** through **CD21** (complement receptor 2). First Aid lists CD19, CD20 and CD21 as B-cell markers, with CD21 as the **receptor for EBV**, and the mnemonic \"Must be 21 to drink at a Barr\" (p108). The atypical lymphocytes on the smear are the CD8+ T cells reacting to the infected B cells."
+    objective: "EBV infects B cells through CD21 (\"Must be 21 to drink at a Barr\")."
     src: { page: 108, quote: "B cells Ig (binds antigen), CD19, CD20, CD21 (receptor for Epstein-Barr virus)" }
     status: unverified
     tags: [high-yield]
@@ -809,8 +874,18 @@ items:
       - "That describes active immunity, given here by the vaccine."
       - "Right. Immune globulin is passive immunity: preformed antibodies, rapid onset, short duration (half-life about 3 weeks). Combined passive and active immunization is given for rabies exposure."
       - "Rabies vaccine is killed, and immune globulin induces no immune response at all."
-      - "Toxoids are for tetanus and diphtheria."
-      - "Placental transfer is natural passive immunity from mother to fetus."
+      - "Toxoids are denatured toxins (tetanus, diphtheria) that make the body produce antitoxin; immune globulin is ready-made antibody."
+      - "Placental transfer is natural passive immunity from mother to fetus (IgG), not the immune globulin injected after a bite."
+    explanation:
+      - "**Passive immunity** is the transfer of **preformed antibodies**: its onset is **rapid** and its duration **short** (antibody half-life about 3 weeks). **Active immunity** comes from exposure to antigen (infection, vaccine, toxoid): slow onset but **long-lasting memory** (p108)."
+      - table:
+          columns: ["", "Passive", "Active"]
+          rows:
+            - ["Means", "**Preformed antibodies**", "Exposure to antigen"]
+            - ["Onset", "**Rapid**", "Slow"]
+            - ["Duration", "**Short** (half-life 3 weeks)", "Long-lasting (memory)"]
+      - "For rabies (and hepatitis B) exposure, First Aid lists **combined passive and active immunization**: the immune globulin covers the weeks until the vaccine's own antibodies arrive (p108)."
+    objective: "Immune globulin is passive immunity (preformed antibody, rapid but short-lived); after rabies exposure it is combined with the vaccine (active immunity)."
     src: { page: 108, quote: "Combined passive and active immunizations can be given for hepatitis B or rabies exposure" }
     status: unverified
   # ---------- p109: vaccination ----------
@@ -913,11 +988,22 @@ items:
       - SARS-CoV-2 mRNA vaccine
     answer: 2
     why:
-      - "Intramuscular influenza vaccine is killed, so it is safe."
-      - "HBV vaccine is a recombinant subunit (HBsAg) vaccine."
+      - "Intramuscular influenza vaccine is killed (inactivated), so it cannot replicate and is safe in pregnancy."
+      - "The hepatitis B vaccine is a recombinant subunit (HBsAg) vaccine with no living virus, so pregnancy is no bar."
       - "Right. MMR is live attenuated; live vaccines may revert to virulence and are contraindicated in pregnancy."
-      - "Toxoids are denatured toxins and cause no disease."
-      - "The book lists mRNA vaccines as safe in pregnancy."
+      - "Toxoids are denatured toxins with an intact receptor binding site; they make antibodies but cannot cause disease."
+      - "The book lists mRNA vaccines as safe in pregnancy; the mRNA only makes cells produce one viral protein."
+    explanation:
+      - "Only **live attenuated vaccines** carry a living organism that grows briefly in the host. Their strength is strong cellular and humoral immunity; their risk is that they **may revert to virulent form**, so they are **contraindicated in pregnancy** and in immunodeficiency (p109). **MMR** is live attenuated."
+      - table:
+          columns: ["Vaccine type (p109)", "Examples here", "In pregnancy"]
+          rows:
+            - ["**Live attenuated**", "**MMR**", "**Contraindicated**"]
+            - ["Killed / inactivated", "Influenza (intramuscular)", "Safe"]
+            - ["Subunit / recombinant", "Hepatitis B (HBsAg)", "Safe"]
+            - ["Toxoid", "Tetanus, diphtheria", "Safe"]
+            - ["mRNA", "SARS-CoV-2", "Safe"]
+    objective: "Live attenuated vaccines such as MMR may revert to virulence and are contraindicated in pregnancy; killed, subunit, toxoid and mRNA vaccines are not."
     src: { page: 109, quote: "Cons: may revert to virulent form. Contraindicated in pregnancy and patients with immunodeficiency." }
     status: unverified
   # ---------- p110-111: hypersensitivity types ----------
@@ -1091,7 +1177,18 @@ items:
       - "Antireceptor antibodies cause type II cellular dysfunction (myasthenia gravis, Graves disease)."
       - "Right. This is serum sickness (type III): antibodies to the foreign protein form complexes 1-2 weeks later that deposit and activate complement (↓ C3, C4)."
       - "Type IV is T-cell mediated without antibodies or complement consumption."
-      - "That is graft-versus-host disease, after a lymphocyte-rich transplant."
+      - "Donor T cells attacking host tissues is graft-versus-host disease after a lymphocyte-rich transplant, not a drug reaction."
+    explanation:
+      - "**Serum sickness** is the prototypic **type III (immune complex)** disease. The body makes antibodies to a **foreign protein**, and **1-2 weeks later** antigen-antibody complexes form and deposit in tissues, activate complement (**↓ C3, C4**) and attract neutrophils (p111)."
+      - "First Aid lists its picture, **fever, urticaria, arthralgia, proteinuria and lymphadenopathy** 1-2 weeks after exposure, and names **monoclonal antibodies** among the drugs that cause it (p111). A chimeric antibody still carries mouse protein, which is the foreign antigen here."
+      - table:
+          columns: ["Type", "Mechanism", "Timing"]
+          rows:
+            - ["I", "IgE crosslinking on mast cells", "Minutes"]
+            - ["II", "Antibody to cell-surface antigens", "Variable"]
+            - ["**III**", "**Immune complexes fix complement**", "**1-2 weeks** in serum sickness"]
+            - ["IV", "T cells, no antibody", "Delayed (days)"]
+    objective: "Serum sickness is type III hypersensitivity: 1-2 weeks after a foreign protein (such as a monoclonal antibody), immune complexes fix complement, causing fever, urticaria, arthralgia and proteinuria with low C3 and C4."
     src: { page: 111, quote: "Fever, urticaria, arthralgia, proteinuria, lymphadenopathy occur 1-2 weeks after antigen exposure. Serum sickness–like reactions are associated with some drugs (may act as haptens, eg, penicillin, monoclonal antibodies)" }
     status: unverified
   - id: imm.L03.082
@@ -1109,11 +1206,22 @@ items:
       - Polyarteritis nodosa
     answer: 2
     why:
-      - "Poststreptococcal glomerulonephritis is type III."
-      - "Contact dermatitis is type IV."
+      - "Poststreptococcal glomerulonephritis is a type III (immune complex) disease, not antibody against a fixed antigen."
+      - "Contact dermatitis to nickel is type IV, mediated by T cells without antibody."
       - "Right. A positive direct Coombs test means warm autoimmune hemolytic anemia, a type II reaction; Goodpasture syndrome is also type II."
-      - "Allergic asthma is type I."
-      - "Polyarteritis nodosa is type III."
+      - "Allergic asthma is type I, mediated by IgE on mast cells."
+      - "Polyarteritis nodosa is a type III (immune complex) vasculitis."
+    explanation:
+      - "Anti-human immunoglobulin that agglutinates washed RBCs is a **positive direct Coombs test**: antibody is fixed to the RBC surface. With spherocytes, this is **autoimmune hemolytic anemia**, a **type II hypersensitivity** reaction (p110)."
+      - "In type II, antibodies bind **antigens on cells or extracellular matrix**, causing cell destruction, inflammation or cell dysfunction (p110). **Goodpasture syndrome** (antibody to basement membrane collagen) is on the same list, with rheumatic fever, hyperacute rejection, myasthenia gravis and Graves disease."
+      - table:
+          columns: ["Type", "Examples (p110-111)"]
+          rows:
+            - ["I", "Anaphylaxis, allergic asthma"]
+            - ["**II**", "**AIHA**, immune thrombocytopenia, **Goodpasture**, myasthenia gravis"]
+            - ["III", "SLE, polyarteritis nodosa, poststreptococcal GN"]
+            - ["IV", "Contact dermatitis, PPD, GVHD"]
+    objective: "Autoimmune hemolytic anemia (positive direct Coombs) is type II hypersensitivity, like Goodpasture syndrome, myasthenia gravis and Graves disease."
     src: { page: 110, quote: "Autoimmune hemolytic anemia (including drug-induced form) Immune thrombocytopenia Transfusion reactions Hemolytic disease of the newborn Examples: Goodpasture syndrome Rheumatic fever Hyperacute transplant rejection" }
     status: unverified
   # ---------- p112: transfusion reactions ----------
@@ -1167,8 +1275,19 @@ items:
       - "Acute hemolytic reaction gives hypotension, flank pain, hemoglobinuria and DIC, not isolated pulmonary edema."
       - "An allergic reaction gives urticaria and wheezing, not bilateral infiltrates with hypoxemia."
       - "Right. TRALI: donor anti-HLA or antineutrophil antibodies → host neutrophil activation → noncardiogenic pulmonary edema, within 6 hours, normal BNP."
-      - "TACO gives hypertension, JVD and a raised BNP."
-      - "Febrile nonhemolytic reaction gives fever without lung injury."
+      - "Volume overload (TACO) gives hypertension, JVD, an S3 and a raised BNP; this patient has none of them."
+      - "Cytokines from stored donor WBCs cause a febrile nonhemolytic reaction: fever, but no hypoxemia or lung infiltrates."
+    explanation:
+      - "Acute hypoxemia with **new bilateral infiltrates** within hours of a transfusion, but **normal BNP, normal cardiac function and no JVD**, is **noncardiogenic** pulmonary edema: **transfusion-related acute lung injury (TRALI)** (p112)."
+      - "**Donor anti-HLA or antineutrophil antibodies** bind the **recipient's neutrophils**, which are activated in the lung capillaries and make them leak (p112)."
+      - table:
+          columns: ["Reaction", "Mechanism", "Key findings"]
+          rows:
+            - ["**TRALI**", "**Donor antibodies → host neutrophils**", "Bilateral infiltrates, **normal BNP**, onset <6 hr"]
+            - ["TACO", "Volume overload", "JVD, hypertension, S3, **↑ BNP**"]
+            - ["Acute hemolytic", "Host anti-A/B vs donor RBCs", "Hypotension, flank pain, hemoglobinuria"]
+            - ["Allergic", "Host IgE vs donor plasma proteins", "Urticaria, wheezing"]
+    objective: "TRALI is noncardiogenic pulmonary edema within 6 hours of transfusion, caused by donor anti-HLA or antineutrophil antibodies activating host neutrophils (normal BNP)."
     src: { page: 112, quote: "Donor anti-HLA or antineutrophil antibodies → neutrophil activation → noncardiogenic pulmonary edema" }
     status: unverified
   # ---------- p113: autoantibodies ----------
@@ -1238,11 +1357,15 @@ items:
       - Anti-Scl-70
     answer: 1
     why:
-      - "Anti-U1 RNP goes with mixed connective tissue disease."
+      - "Anti-U1 RNP goes with mixed connective tissue disease, not with a lupus-like illness after a new drug."
       - "Right. Drug-induced lupus (e.g., procainamide, hydralazine) is associated with antihistone antibodies."
-      - "Anticentromere goes with limited scleroderma (CREST)."
-      - "Anti-Ro/SSA goes with Sjögren syndrome."
-      - "Anti-Scl-70 goes with diffuse scleroderma."
+      - "Anticentromere goes with limited scleroderma (CREST), not with drug-induced lupus."
+      - "Anti-Ro/SSA goes with Sjögren syndrome (dry eyes and mouth), not with drug-induced lupus."
+      - "Anti-Scl-70 (anti-topoisomerase I) goes with diffuse scleroderma, not with drug-induced lupus."
+    explanation:
+      - "A lupus-like illness (fever, arthralgia, serositis) that starts months after a new drug, with a **positive ANA** but **negative anti-dsDNA and anti-Smith**, and **no renal or neurologic disease**, is **drug-induced lupus**. The drugs here fit the classic culprits for arrhythmia and hypertension (procainamide, hydralazine)."
+      - "First Aid pairs **antihistone** antibodies with **drug-induced lupus**, and anti-dsDNA and anti-Smith with SLE (p113). Stopping the drug usually ends the illness."
+    objective: "Drug-induced lupus (eg, procainamide, hydralazine) gives a positive ANA with antihistone antibodies, but no anti-dsDNA or anti-Smith."
     src: { page: 113, quote: "Antihistone Drug-induced lupus" }
     status: unverified
   # ---------- p114-115: immunodeficiencies ----------
@@ -1382,9 +1505,19 @@ items:
     why:
       - "CD40L defects give hyper-IgM: IgM normal or high, B cells present."
       - "Right. X-linked (Bruton) agammaglobulinemia: BTK defect → no B-cell maturation, all Ig low, scanty lymph nodes and tonsils, infections after maternal IgG wanes."
-      - "ADA deficiency causes SCID with T cells absent too."
-      - "WAS mutation gives thrombocytopenia, eczema and infections."
-      - "STAT3 mutation gives hyper-IgE syndrome."
+      - "ADA deficiency causes SCID, so T cells would be absent too; this boy's T cells are normal."
+      - "A WAS mutation gives thrombocytopenia, eczema and infections, with B cells present."
+      - "A STAT3 mutation gives hyper-IgE syndrome with high IgE, not absent B cells and low IgM."
+    explanation:
+      - "Infections starting **after 6 months** (when maternal IgG wanes), **no palpable tonsils or nodes**, **all Ig classes low** and **no CD19+ B cells** with normal T cells: **X-linked (Bruton) agammaglobulinemia** (p114)."
+      - "**BTK** is a tyrosine kinase that pre-B cells need to mature. Without it **no B cells mature**, so there are no plasma cells and no follicles or germinal centers, and the nodes and tonsils are scanty. It is X-linked recessive (↑ in boys), and **live vaccines are contraindicated** (p114)."
+      - table:
+          columns: ["Disorder", "B cells", "Immunoglobulins"]
+          rows:
+            - ["**Bruton (BTK)**", "**Absent**", "**All classes ↓**"]
+            - ["Hyper-IgM (CD40L)", "Present", "IgM normal or ↑, IgG/IgA/IgE ↓↓"]
+            - ["Selective IgA deficiency", "Present", "IgA ↓ only"]
+    objective: "X-linked (Bruton) agammaglobulinemia is a BTK defect: no B-cell maturation, all immunoglobulin classes low, scanty tonsils and nodes, infections after 6 months."
     src: { page: 114, quote: "Absent B cells in peripheral blood, ↓ Ig of all classes. Absent/scanty lymph nodes and tonsils (1° follicles and germinal centers absent) → live vaccines contraindicated" }
     status: unverified
   - id: imm.L03.102
@@ -1403,10 +1536,14 @@ items:
     answer: 0
     why:
       - "Right. Selective IgA deficiency (most common 1° immunodeficiency): airway and GI infections, giardiasis, and anaphylaxis to IgA in blood products."
-      - "That is Bruton agammaglobulinemia, which presents in infancy."
-      - "That is hyper-IgM syndrome."
-      - "That is hyper-IgE (Job) syndrome."
-      - "Low C4 suggests C1 inhibitor deficiency (hereditary angioedema), which doesn't follow a transfusion."
+      - "Absent B cells with all immunoglobulins low is Bruton agammaglobulinemia, which presents in infancy, not in a well 30-year-old."
+      - "High IgM with low IgG, IgA and IgE is hyper-IgM syndrome, with severe infections early in life."
+      - "High IgE with eosinophils is hyper-IgE (Job) syndrome, with cold abscesses and eczema, not transfusion anaphylaxis."
+      - "Low C4 suggests C1 inhibitor deficiency (hereditary angioedema), which gives slow swelling, not anaphylaxis to blood."
+    explanation:
+      - "Recurrent sinus infections, **Giardia**, and **anaphylaxis at the first transfusion** fit **selective IgA deficiency**, the **most common 1° immunodeficiency** (p114). Lab: **↓ IgA with normal IgG and IgM**."
+      - "IgA guards mucous membranes and protects the gut against Giardia, hence airway and GI infections (p103, p114). With no IgA of his own, he can form antibodies against the IgA in donor plasma, which causes **anaphylaxis to IgA in blood products** (p114). Most patients have no symptoms at all."
+    objective: "Selective IgA deficiency (most common 1° immunodeficiency): ↓ IgA with normal IgG and IgM, sinopulmonary and GI infections (giardiasis) and anaphylaxis to IgA in blood products."
     src: { page: 114, quote: "↓ IgA with normal IgG, IgM levels ↑ susceptibility to giardiasis" }
     status: unverified
   - id: imm.L03.103
@@ -1425,11 +1562,15 @@ items:
       - IL-12 receptor
     answer: 2
     why:
-      - "CGD gives catalase ⊕ infections and granulomas, with pus; cord separation is normal."
-      - "LYST defects give Chédiak-Higashi: giant granules and partial albinism."
+      - "NADPH oxidase defects (CGD) give catalase-positive infections with granulomas and pus, and the cord separates normally."
+      - "LYST defects give Chédiak-Higashi syndrome: giant granules, partial albinism and neuropathy, not delayed cord separation."
       - "Right. Leukocyte adhesion deficiency type 1: CD18 defect → neutrophils can't migrate to tissues, so neutrophilia, no pus and delayed cord separation."
-      - "BTK defects give agammaglobulinemia from 6 months."
-      - "IL-12R deficiency gives disseminated mycobacterial infection."
+      - "BTK defects give agammaglobulinemia with infections after 6 months; neutrophils migrate normally."
+      - "IL-12 receptor deficiency gives disseminated mycobacterial infection, not delayed cord separation without pus."
+    explanation:
+      - "**Late separation of the umbilical cord** (>30 days), infected sites with **no pus**, poor wound healing and **very high blood neutrophils**: **leukocyte adhesion deficiency type 1** (p115)."
+      - "The defect is in **CD18**, part of the **LFA-1 integrin** on phagocytes (autosomal recessive). Neutrophils cannot stick firmly to endothelium and migrate out in response to C5a, IL-8 and leukotriene B4, so they pile up in the blood and are **absent at infection sites** (p115). Cord separation needs neutrophils in the stump, so it is delayed."
+    objective: "Leukocyte adhesion deficiency type 1 (CD18/LFA-1 defect): neutrophils cannot leave vessels, so delayed cord separation, no pus and marked neutrophilia."
     src: { page: 115, quote: "Late separation (>30 days) of umbilical cord, absent pus, dysfunctional neutrophils → recurrent skin and mucosal bacterial infections ↑ neutrophils in blood" }
     status: unverified
   # ---------- p116: infections in immunodeficiency ----------
@@ -1500,11 +1641,21 @@ items:
       - Enterovirus
     answer: 1
     why:
-      - "PCP goes with ↓ T cells (e.g., HIV)."
+      - "Pneumocystis goes with ↓ T cells (eg, HIV) and gives diffuse ground glass, not a nodule with a halo in neutropenia."
       - "Right. Profound granulocyte deficiency predisposes to systemic Candida, Aspergillus and Mucor."
-      - "Cryptococcus goes with ↓ T cells."
-      - "Giardiasis goes with ↓ B cells (no IgA)."
-      - "Enteroviral encephalitis goes with ↓ B cells."
+      - "Cryptococcus goes with ↓ T cells and classically causes meningitis, not a halo nodule in profound neutropenia."
+      - "Giardiasis goes with ↓ B cells (no IgA) and causes diarrhea, not pneumonia."
+      - "Enteroviral encephalitis goes with ↓ B cells; enteroviruses do not cause a nodular pneumonia."
+    explanation:
+      - "Weeks of **profound neutropenia** during leukemia induction, then fever, hemoptysis and a lung **nodule with a ground-glass halo** (bleeding around a fungus invading vessels) is **invasive aspergillosis**."
+      - "First Aid sorts infections by which arm of immunity is lost; with **↓ granulocytes** the fungi are **systemic Candida, Aspergillus and Mucor** (p116)."
+      - table:
+          columns: ["Immune defect", "Fungi and parasites (p116)"]
+          rows:
+            - ["↓ T cells", "Local Candida, Pneumocystis, Cryptococcus"]
+            - ["↓ B cells", "GI giardiasis (no IgA)"]
+            - ["**↓ Granulocytes**", "**Systemic Candida, Aspergillus, Mucor**"]
+    objective: "Profound neutropenia predisposes to systemic Candida, Aspergillus and Mucor; T-cell deficiency to Pneumocystis and Cryptococcus."
     src: { page: 116, quote: "Candida (systemic), Aspergillus, Mucor" }
     status: unverified
   # ---------- p117: transplant rejection ----------
@@ -1555,11 +1706,20 @@ items:
       - Immune complex deposition 1-2 weeks after exposure
     answer: 2
     why:
-      - "That is GVHD."
-      - "Acute cellular rejection takes weeks to months."
+      - "Donor T cells attacking the host is graft-versus-host disease, after a lymphocyte-rich graft, over weeks, not minutes."
+      - "Recipient CD8+ T cells against donor MHC is acute cellular rejection, which takes weeks to months, not minutes."
       - "Right. Hyperacute rejection (within minutes) is a type II reaction: pre-existing antibodies react with donor antigen and activate complement → thrombosis; the graft must be removed."
       - "That is chronic rejection, months to years later."
-      - "That describes serum sickness."
+      - "Immune complex deposition 1-2 weeks after exposure describes serum sickness, not a graft failing on the table."
+    explanation:
+      - "Rejection **within minutes** of reperfusion, with **thrombosis of graft vessels** and fibrinoid necrosis, is **hyperacute rejection**. Only antibody already in the blood can act that fast: **pre-existing recipient antibodies** (from earlier transfusions, pregnancy or transplant, or ABO mismatch) bind donor antigen on the endothelium and **activate complement**, a **type II** reaction (p117). The graft must be removed."
+      - table:
+          columns: ["Rejection", "Onset", "Mechanism (p117)"]
+          rows:
+            - ["**Hyperacute**", "**Minutes**", "**Preformed recipient antibodies** (type II)"]
+            - ["Acute", "Weeks to months", "CD8+/CD4+ T cells vs donor MHC (IV); or new antibodies"]
+            - ["Chronic", "Months to years", "CD4+ T cells vs donor peptides on recipient APCs (II and IV)"]
+    objective: "Hyperacute rejection occurs within minutes, when preformed recipient antibodies bind donor antigen and activate complement (type II), thrombosing the graft."
     src: { page: 117, quote: "Pre-existing recipient antibodies react to donor antigen (type II hypersensitivity reaction), activate complement Widespread thrombosis of graft vessels (arrows within glomerulus A ) → ischemia and fibrinoid necrosis Graft must be removed" }
     status: unverified
   - id: imm.L03.113
@@ -1577,11 +1737,15 @@ items:
       - It has no possible benefit to her
     answer: 1
     why:
-      - "Preformed recipient antibodies cause hyperacute rejection."
+      - "Preformed recipient antibodies cause hyperacute rejection of a solid organ within minutes, not rash, diarrhea and jaundice weeks later."
       - "Right. GVHD: immunocompetent donor T cells proliferate in the immunocompromised host and reject host cells (type IV); HLA mismatch raises the risk."
-      - "Blood products are irradiated to prevent GVHD."
-      - "GVHD is usual after bone marrow and liver transplants, which are rich in lymphocytes."
-      - "In leukemia it can be beneficial (graft-versus-tumor effect)."
+      - "Blood products for immunocompromised patients are irradiated to prevent GVHD, because their donor leukocytes can cause it."
+      - "GVHD is usual after bone marrow and liver transplants, which are rich in lymphocytes, not kidney transplants."
+      - "In leukemia GVHD can be beneficial: the same donor T cells attack leukemic cells (graft-versus-tumor effect)."
+    explanation:
+      - "Weeks after an **allogeneic bone marrow transplant**, a **maculopapular rash** (palms and soles), **diarrhea** and **jaundice** (skin, gut, liver) mean **graft-versus-host disease** (p117)."
+      - "The graft carries **immunocompetent donor T cells** into an **immunocompromised host**; they proliferate and reject host cells as foreign. It is a **type IV** hypersensitivity reaction, and **HLA mismatch ↑ the risk** (p117). In leukemia the same donor T cells can also kill leukemic cells, the graft-versus-tumor effect."
+    objective: "GVHD is type IV: donor T cells from a lymphocyte-rich graft (bone marrow, liver) attack host skin, gut and liver; HLA mismatch raises the risk."
     src: { page: 117, quote: "Grafted immunocompetent T cells proliferate in the immunocompromised host and reject host cells with “foreign” proteins → severe organ dysfunction HLA mismatches ↑ the risk for GVHD Type IV hypersensitivity reaction" }
     status: unverified
   # ---------- coverage pass: complement figure and margin notes (p104) ----------

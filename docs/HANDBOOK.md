@@ -145,8 +145,8 @@ On Linux the desktop app needs `libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev li
 |---|---|---|
 | `ci.yml` (CI) | every PR and push to `main` | "fmt, clippy, tests, content", about 5 to 13 minutes; the app is checked with `--no-default-features`, so no WebKitGTK install |
 | `screens-browser.yml` | every PR and push to `main` | lesson and study browser check; a red run on `main` opens an alert issue |
-| `nightly.yml` (Nightly checks) | daily (see below) + by hand | Android arm64, web wasm32 and Worker compiles; the 90% coverage gate; tests on later dates; README and §12 counts within 5% of the content |
-| `mac.yml` (Mac) | daily at 04:41 UTC + a second try at 14:19 UTC that builds only when no Mac run passed that day, on `macos-26` + by hand (input `runner`: `macos-15` or `macos-26`) | Mac clippy, tests and `dx bundle`; never on PRs, Mac runners are slow |
+| `nightly.yml` (Nightly checks) | by hand only (no schedule since 2026-12-30) | Android arm64, web wasm32 and Worker compiles; the 90% coverage gate; tests on later dates; README and §12 counts within 5% of the content |
+| `mac.yml` (Mac) | by hand only (no schedule since 2026-12-30; input `runner`: `macos-15` or `macos-26`) | Mac clippy, tests and `dx bundle`; never on PRs, Mac runners are slow |
 | `steps-android-preview.yml` | by hand only (no schedule since 2026-12-07: releases carry every change) | signed preview APK on the `steps-preview` prerelease; PRs touching `android/` build it as a check. It and `release.yml` build the APK through `scripts/android-bundle.sh`, which also has Gradle search Google's mirror of Maven Central (an init script in `~/.gradle/init.d`) and, when Gradle still couldn't fetch, runs Gradle again in dx's project with `--refresh-dependencies`, after 1 and 3 minutes. Every job that bundles (these two and `mac.yml`) gets dx from `.github/actions/dx`: the Actions cache, keyed by version, OS and architecture, else a prebuilt download on Linux (with the job's token) or a build from source on macOS |
 | `settings-browser.yml`, `android-webview-regression.yml` | daily + by hand | Settings browser check; Android WebView renderer-loss tests |
 | `web-deploy.yml` | after green CI on `main`, when app or content changed, and after a release | deploys the web app to `https://steps-web.hamorefaat85.workers.dev` |
@@ -252,7 +252,7 @@ CI computes and applies calendar versions through the pinned study-libs release-
 
 **Release day:**
 1. A PR sets the new `version` in `Cargo.toml` with its `changes/` line; merge it.
-2. On that commit of `main`: Nightly checks and Mac are best green (the Release only warns if Nightly or Mac didn't run green on it; since 2026-11-26 the flow matches Batna and Kabar). A dry run (tick "Dry run") is optional.
+2. Optional: run Nightly checks or Mac by hand on that commit, or a dry run (tick "Dry run"). The Release builds and checks both platforms itself, as in Batna and Kabar.
 3. Actions › Release (publishes by default; "Dry run" unticked). It builds the content pack, the signed APK and Steps.app, and publishes the `v<version>` release (download table by platform, `Steps-<version>-android-arm64.apk`, `Steps-<version>-macos-arm64.zip`) and the signed channel feed (`steps-alpha`, …). "Mac runner" picks the hosted image for Steps.app: `macos-15` by default, `macos-26` when `macos-15` gets no runner (same input as Batna).
 4. Web and Cloud deploy by themselves after green CI on `main`.
 5. Update the README's version and links, and §12 here.
@@ -280,6 +280,11 @@ On a day with assigned lessons, Today uses the shared study-start cards for the 
 ## 12. State, roadmap and known issues
 
 2026-12-30. Steps Cloud hardening (docs/CLOUD.md, limits): made-up account ids and usernames store nothing (the account object makes its tables on the first sign-in only); an idle socket's pings write "last seen" at most every 5 minutes, to spare the free plan's daily row writes; the hub refuses an upsert or append whose payload isn't the op's own stamped row, which would stop every device's catch-up.
+2026-12-30. Deep explanations, second half: every open MCQ in path, pharm, phs, psych, renal, repro, resp and rr (644) now carries `explanation:` and `objective:`, and thin wrong-option whys were rewritten (the first half is #940), so every open MCQ in Steps now has both. rr.L03.005's cystic fibrosis patient is now 17, since First Aid places Pseudomonas colonisation in adulthood and S aureus in early childhood (p58). Glossary: resp adds DNA and SSRIs, rr adds mRNA and RIPE.
+
+2026-12-30. Deep explanations, first half of the courses (bio, cvs, endo, gi, heme, imm, mic, msk, neuro): every MCQ there now carries `explanation:` and `objective:` (about 1,030 more, model `cvs.L04`, how-to `steps-expl-howto.md`), checked against the First Aid pages, and thin wrong-option whys were rewritten. A few misleading wrong-option whys were corrected (endo.L03.055, endo.L04.069, gi.L04.080, heme.L04.111, mic.L06.052, msk.L04.031, neuro.L01.033); no keyed answer was wrong. Gap: `validate` checks MCQ abbreviations only against other courses' glossaries, not for terms no glossary defines. The other courses follow in their own PR.
+
+2026-12-30. The nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `nightly.yml` (Nightly checks) and `mac.yml` run by hand only; the Mac afternoon second try, its "Mac run needed?" gate and the Release's "Nightly checks and Mac on this commit" warning are gone. The Release still builds and checks Android and Mac. The daily WebView regression and Settings check, the weekly advisories and QBank sync keep their schedules.
 
 2026-12-26. Final review (Mohamed; Batna has the same with an exam day per course): from 21 days before the exam (`steps_core::final_review::FINAL_REVIEW_DAYS`, inside dedicated, which already brings no new items) Today offers no new lessons (its lesson card and "get ahead" skip every course) and shows «المراجعة النهائية»: one session of at most 40 items, course by course in First Aid order, from the mistakes log, the weak items (last answer a miss) and the seen items of each course's weakest topics, then its `high-yield` items (seen first). Today also has a card with the three weakest topics (`stats::weakest_topics`), each opening a session on that topic; it is hidden until there are enough answers.
 

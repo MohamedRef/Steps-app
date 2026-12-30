@@ -99,10 +99,14 @@ items:
     answer: 0
     why:
       - "Right. Valproate has the highest teratogenic risk (neural tube defects); switching before conception is preferred."
-      - "Agranulocytosis is a carbamazepine risk."
-      - "Valproate inhibits, not induces, CYP450."
-      - "Kidney stones go with topiramate."
-      - "Gingival hypertrophy goes with phenytoin."
+      - "Agranulocytosis and aplastic anemia are rare serious effects of carbamazepine, not of the drug she takes."
+      - "Valproate inhibits CYP450 rather than inducing it; inducers that lower contraceptive levels are phenytoin and carbamazepine."
+      - "Kidney stones (and angle-closure glaucoma) are the serious effects of topiramate, not of valproate."
+      - "Gingival hypertrophy is a phenytoin effect (preventable with folate); valproate causes weight gain and hair loss."
+    explanation:
+      - "The drug that blocks Na+ channels, Ca2+ channels **and GABA transaminase** is **valproate**, the broad-spectrum anticonvulsant used for generalized epilepsies such as juvenile myoclonic epilepsy (p560)."
+      - "First Aid gives valproate the **highest teratogenic risk of all anticonvulsants** (classically neural tube defects), alongside hepatotoxicity and pancreatitis (p560). Neural tube closure happens in the first weeks, often before a pregnancy is known, so the drug is changed **before conception**, not after a positive test."
+    objective: "Valproate has the highest teratogenic risk of all anticonvulsants, so it should be switched before a planned pregnancy."
     src: { page: 560, quote: "Hepatotoxicity, pancreatitis, teratogenicity (highest risk of all anticonvulsants)" }
     status: unverified
   - id: neuro.L06.007
@@ -120,10 +124,20 @@ items:
     answer: 0
     why:
       - "Right. Ethosuximide is narrow spectrum for absence seizures only and blocks (T-type) Ca2+ channels."
-      - "Phenytoin is for focal seizures and can worsen absence."
-      - "Levetiracetam is broad spectrum, not absence only."
-      - "Carbamazepine is for focal seizures and can worsen absence."
-      - "Gabapentinoids are for focal seizures."
+      - "Phenytoin blocks Na+ channels and is a narrow-spectrum drug for focal seizures, not for absence seizures."
+      - "Levetiracetam does bind SV2A, but it is broad spectrum (focal and generalized), not a drug for absence seizures only."
+      - "Carbamazepine blocks Na+ channels and is a narrow-spectrum drug for focal seizures, not for absence seizures."
+      - "Gabapentinoids do block Ca2+ channels, but First Aid lists them as narrow-spectrum drugs for focal seizures."
+    explanation:
+      - "Staring spells with **3 Hz spike-and-wave** discharges are absence seizures. First Aid sorts anticonvulsants by spectrum (p560):"
+      - table:
+          columns: ["Spectrum", "Drugs", "Main mechanism"]
+          rows:
+            - ["Narrow, focal seizures", "Phenytoin, carbamazepine; gabapentin, pregabalin", "Na+ channel block; Ca2+ channel block"]
+            - ["**Narrow, absence only**", "**Ethosuximide**", "**Ca2+ channel block**"]
+            - ["Broad (focal and generalized)", "Valproate, lamotrigine, levetiracetam, topiramate", "Mixed"]
+      - "Absence seizures arise from rhythmic thalamic firing driven by **T-type Ca2+ channels**; ethosuximide blocks them, which is why it treats this one seizure type and nothing else."
+    objective: "Ethosuximide, a Ca2+ channel (T-type) blocker, is the narrow-spectrum drug for absence seizures only."
     src: { page: 560, quote: "Narrow spectrum (absence seizures only) Ethosuximide Blocks Ca2+ channel" }
     status: unverified
   - id: neuro.L06.008
@@ -141,10 +155,14 @@ items:
     answer: 0
     why:
       - "Right. Phenytoin: gingival hypertrophy (preventable with folate), hirsutism and folate depletion."
-      - "Valproate causes hair loss and weight gain."
-      - "Lamotrigine's signature is rash and SJS."
-      - "Levetiracetam's signature is neuropsychiatric effects."
-      - "Ethosuximide is for absence seizures."
+      - "Valproate causes weight gain, hair loss and easy bruising, not overgrown gums and coarse facial hair."
+      - "Lamotrigine's warning is rash progressing to SJS or DRESS, not gum overgrowth or hirsutism."
+      - "Levetiracetam's typical problems are fatigue and neuropsychiatric effects such as psychosis, not gum overgrowth."
+      - "Ethosuximide treats absence seizures only, so it would not be used for focal seizures and does not cause gum overgrowth."
+    explanation:
+      - "**Phenytoin** (a Na+ channel blocker for focal seizures) has a recognizable set of long-term effects: **gingival hypertrophy**, **hirsutism**, rash, sedation and diplopia, and CYP450 induction; its rarer serious effects include **folate depletion**, neuropathy, osteoporosis and teratogenicity (p560)."
+      - "First Aid notes that the gum overgrowth is **preventable with folate supplementation**, which links the two findings in this man: overgrown gums, coarse facial hair and low folate after 2 years on a drug for focal seizures point to phenytoin."
+    objective: "Phenytoin causes gingival hypertrophy (preventable with folate), hirsutism and folate depletion."
     src: { page: 560, quote: "Sedation, dizziness, diplopia, gingival hypertrophy (preventable with folate supplementation), rash, hirsutism, drug interactions (CYP450 induction)" }
     status: unverified
   - id: neuro.L06.107
@@ -218,9 +236,13 @@ items:
     why:
       - "Right. Barbiturates induce CYP-450 (and ALA synthase demand) and can precipitate an attack of acute porphyria, so they are contraindicated in porphyria."
       - "Zolpidem is a nonbenzodiazepine hypnotic; First Aid lists porphyria as a contraindication only for barbiturates."
-      - "Ramelteon is a melatonin agonist without this risk."
+      - "Ramelteon is a melatonin MT1/MT2 agonist with dizziness or nausea as side effects; it is not linked to porphyria attacks."
       - "Benzodiazepines such as lorazepam are not contraindicated in porphyria; barbiturates are."
-      - "Suvorexant is an orexin antagonist."
+      - "Suvorexant is an orexin receptor antagonist; its warnings are narcolepsy and strong CYP3A4 inhibitors, not porphyria."
+    explanation:
+      - "Abdominal pain, confusion, proximal weakness and urine that darkens on standing are an **acute porphyria attack** (acute intermittent porphyria), a defect in heme synthesis."
+      - "**Barbiturates such as phenobarbital induce CYP-450** (p561). Making more CYP enzyme uses more heme, so the liver raises ALA synthase, the first step of heme synthesis. In porphyria the pathway is blocked further down, and the extra flow piles up toxic precursors (ALA, porphobilinogen) that cause the attack. That is why First Aid lists barbiturates as **contraindicated in porphyria** (p561)."
+    objective: "Barbiturates induce CYP-450 and are contraindicated in porphyria because they can precipitate an acute attack."
     src: { page: 561, quote: "Contraindicated in porphyria." }
     status: unverified
   # ---------- p562: benzodiazepines, insomnia, triptans ----------
@@ -310,9 +332,13 @@ items:
     why:
       - "Right. In liver disease, use benzodiazepines with minimal first-pass (hepatic) metabolism: Lorazepam, Oxazepam, Temazepam («LOT»)."
       - "Chlordiazepoxide is preferred for withdrawal in patients with a normal liver, but it relies on hepatic metabolism."
-      - "Barbiturates are second-line and cause more respiratory depression."
-      - "Zolpidem is a hypnotic, not withdrawal treatment."
-      - "Flumazenil reverses benzodiazepines and can provoke seizures."
+      - "Phenobarbital treats withdrawal but causes more respiratory and CNS depression than benzodiazepines, and is a CYP-450 inducer."
+      - "Zolpidem is a short-acting hypnotic for insomnia; it does not cover alcohol withdrawal or prevent seizures and delirium."
+      - "Flumazenil reverses benzodiazepines; in a patient withdrawing it treats nothing and can provoke seizures."
+    explanation:
+      - "Tremor, sweating, anxiety and tachycardia on day 2 in a heavy drinker are **early alcohol withdrawal**. Benzodiazepines treat it and prevent progression to seizures and delirium tremens; in a normal liver the long-acting **chlordiazepoxide and diazepam** are preferred (p562)."
+      - "Most benzodiazepines are oxidized by the liver into active metabolites, which build up when the liver fails and can tip a cirrhotic patient into oversedation. **Lorazepam, oxazepam and temazepam** have **minimal first-pass metabolism** and are safe \"for those with liver disease who drink a LOT\" (p562). With cirrhosis and ascites, lorazepam is the choice."
+    objective: "In alcohol withdrawal with liver disease, use lorazepam, oxazepam or temazepam (LOT), which have minimal first-pass hepatic metabolism."
     src: { page: 562, quote: "Lorazepam, Oxazepam, and Temazepam can be used for those with liver disease who drink a LOT due to minimal first-pass metabolism." }
     status: unverified
     tags: [high-yield]
@@ -396,6 +422,17 @@ items:
       - "Zolpidem acts on the BZ1 GABA receptor and still carries some dependency risk."
       - "Triazolam is a short-acting benzodiazepine with high addictive potential."
       - "Phenobarbital causes dependence and respiratory depression."
+    explanation:
+      - "First Aid compares the insomnia drugs by mechanism and dependency risk (p562):"
+      - table:
+          columns: ["Drug", "Mechanism", "Dependency risk"]
+          rows:
+            - ["Benzodiazepines (triazolam)", "↑ frequency of GABAA Cl− channel opening", "High (short-acting ones most)"]
+            - ["Zolpidem, zaleplon, eszopiclone", "BZ1 subtype of the GABA receptor", "↓ compared with benzodiazepines"]
+            - ["Suvorexant", "Orexin receptor antagonist", "Limited"]
+            - ["**Ramelteon**", "**Melatonin MT1/MT2 agonist in the suprachiasmatic nucleus**", "**No known risk**"]
+      - "The suprachiasmatic nucleus is the body's circadian clock, and melatonin is its night signal. Ramelteon mimics that signal, so it is the only option with **no known dependency risk**, which suits an older man who has already fallen on a benzodiazepine (p562)."
+    objective: "Ramelteon, a melatonin MT1/MT2 agonist acting in the suprachiasmatic nucleus, treats insomnia with no known risk of dependency."
     src: { page: 562, quote: "Melatonin receptor agonist: binds MT1 and MT2 in suprachiasmatic nucleus" }
     status: unverified
     tags: [high-yield]
@@ -433,10 +470,14 @@ items:
     answer: 0
     why:
       - "Right. Triptans cause coronary vasospasm and are contraindicated in vasospastic angina and CAD."
-      - "NSAIDs are acute migraine options without vasospasm risk."
-      - "Metoclopramide is an antiemetic used in migraine."
-      - "Acetaminophen is a safe analgesic here."
-      - "Prochlorperazine is an antiemetic used in migraine."
+      - "NSAIDs such as ibuprofen are acute migraine options with no vasoconstrictor effect, so her coronary spasm is not a reason to avoid them."
+      - "Metoclopramide is a D2-blocking antiemetic used in migraine; it does not constrict coronary arteries."
+      - "Acetaminophen is a simple analgesic with no vasoconstrictor effect, so it is safe with vasospastic angina."
+      - "Prochlorperazine is a D2-blocking antiemetic used in migraine; it does not constrict coronary arteries."
+    explanation:
+      - "Rest chest pain in the early morning with transient ST elevation and clean coronaries is **vasospastic (Prinzmetal) angina**."
+      - "**Sumatriptan** is a **5-HT1B/1D agonist**: it inhibits trigeminal activation and vasoactive peptide release and **induces vasoconstriction** (p562). The same vasoconstriction can reach the coronary arteries, so **coronary vasospasm** is its key adverse effect, and triptans are **contraindicated in CAD or vasospastic angina** (p562)."
+    objective: "Triptans cause coronary vasospasm and are contraindicated in coronary artery disease and vasospastic (Prinzmetal) angina."
     src: { page: 562, quote: "Coronary vasospasm (contraindicated in patients with CAD or vasospastic angina), mild paresthesia, serotonin syndrome (in combination with other 5-HT agonists)." }
     status: unverified
   - id: neuro.L06.073
@@ -459,7 +500,11 @@ items:
       - "5-HT3 antagonists (ondansetron) are antiemetics; sumatriptan stimulates serotonin receptors rather than blocking them."
       - "D2 antagonists (metoclopramide, prochlorperazine) are migraine antiemetics; their danger is neuroleptic malignant syndrome or parkinsonism, not this."
       - "Sumatriptan is not an opioid; μ agonists cause miosis and respiratory depression."
-      - "MT1/MT2 agonism is ramelteon, a hypnotic."
+      - "MT1/MT2 agonism is the mechanism of ramelteon, a hypnotic; it has no serotonergic action and plays no part here."
+    explanation:
+      - "Agitation, sweating, fever, tachycardia, hyperreflexia and inducible clonus after combining serotonergic drugs is **serotonin syndrome**."
+      - "Sertraline (an SSRI) raises synaptic serotonin; **sumatriptan is a 5-HT1B/1D agonist**, so repeated doses add direct serotonin-receptor stimulation. First Aid lists **serotonin syndrome in combination with other 5-HT agonists** among triptan adverse effects (p562). Several doses in one day while on an SSRI explain the timing."
+    objective: "Sumatriptan is a 5-HT1B/1D agonist, and combined with an SSRI or other serotonergic drug it can cause serotonin syndrome."
     src: { page: 562, quote: "5-HT1B/1D agonists. Inhibit trigeminal nerve activation, prevent vasoactive peptide release, induce vasoconstriction." }
     status: unverified
   # ---------- p563-564: Parkinson and neurodegenerative therapy ----------
@@ -536,10 +581,14 @@ items:
     answer: 0
     why:
       - "Right. Non-ergot dopamine agonists (pramipexole, ropinirole) cause impulse control disorders such as gambling."
-      - "Benztropine is an antimuscarinic causing dry mouth, confusion, urinary retention."
+      - "Benztropine is an antimuscarinic: its effects are dry mouth, confusion and urinary retention, not compulsive gambling."
       - "Selegiline is an MAO-B inhibitor that helps on/off fluctuations; impulse control disorder is the hallmark of dopamine agonists."
-      - "Amantadine causes livedo reticularis and edema."
-      - "Entacapone is a peripheral COMT inhibitor used with levodopa."
+      - "Amantadine's typical effects are livedo reticularis, peripheral edema and ataxia, not impulse control disorders."
+      - "Entacapone is a peripheral COMT inhibitor given with levodopa; impulse control disorder is the hallmark of dopamine agonists."
+    explanation:
+      - "**Pramipexole and ropinirole** are non-ergot **dopamine agonists**, preferred as first drugs in younger patients with Parkinson disease (p563)."
+      - "They stimulate dopamine receptors directly, including those in the brain's reward pathways. First Aid lists their toxicity: nausea, **impulse control disorder (eg, gambling)**, postural hypotension, hallucinations, confusion, sleepiness and edema (p563). New gambling and compulsive shopping months after starting a dopamine agonist is the classic picture."
+    objective: "Non-ergot dopamine agonists such as pramipexole and ropinirole can cause impulse control disorders like pathological gambling."
     src: { page: 563, quote: "Non-ergot (preferred)—pramipexole, ropinirole; toxicity includes nausea, impulse control disorder (eg, gambling)," }
     status: unverified
   - id: neuro.L06.029
@@ -607,10 +656,14 @@ items:
     answer: 0
     why:
       - "Right. AChE inhibitors raise vagal tone and are contraindicated with conduction abnormalities; memantine (NMDA antagonist) is used in moderate to advanced dementia."
-      - "Rivastigmine is also an AChE inhibitor."
-      - "Galantamine is also an AChE inhibitor."
-      - "Tetrabenazine treats chorea."
-      - "Riluzole treats ALS."
+      - "Rivastigmine is another AChE inhibitor, so it carries the same vagal effects and conduction risk as donepezil."
+      - "Galantamine is another AChE inhibitor, so it carries the same vagal effects and conduction risk as donepezil."
+      - "Tetrabenazine is a VMAT inhibitor for Huntington chorea and tardive dyskinesia; it has no role in Alzheimer disease."
+      - "Riluzole lowers glutamate excitotoxicity and prolongs survival in ALS; it is not used for Alzheimer disease."
+    explanation:
+      - "**AChE inhibitors** (donepezil, rivastigmine, galantamine: \"Dona Riva forgot the gala\") are 1st-line for Alzheimer disease, but more acetylcholine also means **more vagal tone** on the SA and AV nodes. First Aid therefore makes them **contraindicated in patients with cardiac conduction abnormalities** (p564). Her long PR interval and syncope with bradycardia are exactly that."
+      - "**Memantine** works differently: it is an **NMDA receptor antagonist** that helps prevent Ca2+-mediated excitotoxicity, and it is used for **moderate to advanced dementia** (p564). It has no cholinergic effect on the heart, so it fits her."
+    objective: "AChE inhibitors are contraindicated with cardiac conduction abnormalities; memantine (NMDA antagonist) is the alternative for moderate to advanced Alzheimer disease."
     src: { page: 564, quote: "NMDA receptor antagonist; helps prevent excitotoxicity (mediated by Ca2+ )" }
     status: unverified
   # ---------- p565: anesthetics ----------
@@ -687,9 +740,13 @@ items:
     why:
       - "Right. Local anesthetics are weak bases; in acidic infected tissue more is ionized and cannot penetrate the membrane."
       - "Infection does not change the channels; the problem is the acidic pH, which keeps the weak-base anesthetic charged."
-      - "Amides are metabolized in the liver, but the abscess does not change that."
+      - "Amides are metabolized in the liver, but a local abscess does not speed liver metabolism; the problem is local tissue pH."
       - "Inflammation causes vasodilation, not vasoconstriction."
       - "Esters, not amides, are hydrolyzed (by plasma esterases)."
+    explanation:
+      - "Local anesthetics such as lidocaine are **weak bases** (tertiary amines). They must **cross the nerve membrane in the uncharged form**, then bind the inside of the voltage-gated Na+ channel in the **charged form** (p565)."
+      - "Infected tissue is **acidic**. At low pH more of the drug is protonated (charged) outside the nerve, so less can cross the membrane to reach its binding site, and **more anesthetic is needed** (p565)."
+    objective: "In acidic (infected) tissue, local anesthetics stay charged and cannot cross the nerve membrane, so larger doses are needed."
     src: { page: 565, quote: "In infected (acidic) tissue, alkaline anesthetics are charged and cannot penetrate membrane effectively → need more anesthetic." }
     status: unverified
   - id: neuro.L06.040
@@ -752,10 +809,21 @@ items:
     answer: 0
     why:
       - "Right. Ketamine (NMDA antagonist) is sympathomimetic, raising BP and HR, and bronchodilates."
-      - "Propofol causes respiratory depression and ↓ BP."
+      - "Propofol is the usual induction agent but causes respiratory depression and ↓ BP, dangerous at 78/40 mm Hg."
       - "Midazolam is a benzodiazepine that gives sedation and amnesia; it neither raises BP nor dilates the airways as ketamine does."
       - "Inhaled agents cause myocardial depression and ↓ BP, and are not used for rapid induction here."
       - "N2O has very low potency and expands gas-filled cavities such as a traumatic pneumothorax."
+    explanation:
+      - "The choice of induction agent follows its hemodynamic effect (p565):"
+      - table:
+          columns: ["Agent", "Mechanism", "Effect that matters here"]
+          rows:
+            - ["Propofol", "Potentiates GABAA, inhibits NMDA", "Respiratory depression, **↓ BP**"]
+            - ["Etomidate", "Potentiates GABAA", "Hemodynamically neutral; adrenal insufficiency"]
+            - ["**Ketamine**", "**Inhibits NMDA**", "**Sympathomimetic: ↑ BP, ↑ HR; bronchodilation**"]
+            - ["Inhaled agents (isoflurane)", "Unknown", "Myocardial depression, ↓ BP"]
+      - "Ketamine releases sympathetic tone, so it **supports blood pressure** in shock and **dilates the bronchi** in asthma: both of this man's problems (p565). Its psychotomimetic effects (hallucinations, vivid dreams) are the trade-off."
+    objective: "Ketamine, an NMDA antagonist, is sympathomimetic (raises BP and HR) and bronchodilates, so it suits induction in hypotension or asthma."
     src: { page: 565, quote: "Sympathomimetic: ↑ BP, ↑ HR, ↑ cerebral blood flow (↑ ICP), bronchodilation" }
     status: unverified
   # ---------- p566: neuromuscular blockers, malignant hyperthermia ----------
@@ -809,9 +877,13 @@ items:
     why:
       - "Right. Plasma pseudocholinesterase normally breaks down succinylcholine quickly; inherited deficiency prolongs the paralysis."
       - "Malignant hyperthermia brings fever, rigidity and hypercapnia, not quiet paralysis."
-      - "Hyperkalemia causes arrhythmias, not prolonged paralysis."
+      - "Hyperkalemia is a succinylcholine complication that causes arrhythmias; it does not keep a patient apneic for hours."
       - "Myasthenia patients are resistant to succinylcholine."
       - "Cholinesterase inhibitors potentiate a phase I block rather than reverse it."
+    explanation:
+      - "**Succinylcholine** is a depolarizing blocker: a strong Nm nicotinic agonist that holds the end plate depolarized (p566). Its effect is normally over in minutes because **plasma pseudocholinesterase** hydrolyzes it quickly."
+      - "In inherited **pseudocholinesterase deficiency**, the drug is not broken down, so the paralysis and apnea **last for hours** (p566). The clue is a quiet, prolonged paralysis with stable vital signs and a relative who reacted the same way."
+    objective: "Pseudocholinesterase deficiency, often familial, causes prolonged paralysis and apnea after succinylcholine."
     src: { page: 566, quote: "↑ risk of prolonged muscle paralysis in patients with pseudocholinesterase deficiency." }
     status: unverified
   - id: neuro.L06.048
@@ -848,10 +920,14 @@ items:
     answer: 0
     why:
       - "Right. Malignant hyperthermia: dantrolene blocks the ryanodine receptor and stops Ca2+ release from the sarcoplasmic reticulum."
-      - "Neostigmine reverses nondepolarizing blockade."
-      - "Sugammadex reverses rocuronium and vecuronium."
+      - "Neostigmine reverses nondepolarizing blockade; it does nothing for the runaway Ca2+ release of this reaction."
+      - "Sugammadex reverses rocuronium and vecuronium; it does not act on the muscle ryanodine receptor."
       - "Bromocriptine is sometimes used for neuroleptic malignant syndrome, not this."
-      - "Antipyretics do not act on muscle-generated heat."
+      - "Antipyretics act on the hypothalamic set point; this heat comes from sustained muscle contraction, so they do not help."
+    explanation:
+      - "**Malignant hyperthermia** is a hypermetabolic reaction to potent inhaled anesthetics (sevoflurane, desflurane, isoflurane) or succinylcholine in susceptible people with **RYR1 or DHPR mutations** (p566)."
+      - "The faulty channel releases **↑↑ Ca2+ from the sarcoplasmic reticulum**, so muscles contract without stopping: masseter rigidity, **hypercapnia** (rising end-tidal CO2), tachycardia, rhabdomyolysis and hyperthermia (p566). **Dantrolene**, a ryanodine receptor antagonist, closes that release at its source (p566, p567)."
+    objective: "Malignant hyperthermia (rigidity, rising end-tidal CO2, tachycardia, fever after inhaled anesthetics or succinylcholine) is treated with dantrolene, which blocks the ryanodine receptor."
     src: { page: 566, quote: "Treatment: dantrolene (ryanodine receptor antagonist)." }
     status: unverified
   # ---------- p567: muscle relaxants, opioids ----------
@@ -958,9 +1034,13 @@ items:
     why:
       - "Right. Naloxone reverses opioid toxicity; naltrexone prevents relapse once detoxified."
       - "Reversed roles: naltrexone is the long-acting antagonist given after detox; naloxone is the fast reversal for an overdose."
-      - "Flumazenil reverses benzodiazepines."
+      - "Flumazenil reverses benzodiazepines, not opioids; pinpoint pupils with respiratory depression need naloxone."
       - "Methylnaltrexone is peripheral and treats opioid constipation."
-      - "Methadone is maintenance, and naloxone is not relapse prevention."
+      - "Methadone is a full agonist used for maintenance, not overdose reversal, and naloxone is short-acting, not relapse prevention."
+    explanation:
+      - "Coma, a respiratory rate of 5 and **pinpoint pupils** are opioid toxicity. First Aid gives the pair in one line: **treat toxicity with naloxone** and **prevent relapse with naltrexone once detoxified** (p567)."
+      - "Both are opioid receptor antagonists. **Naloxone** acts fast and briefly, ideal for reversing an overdose. **Naltrexone** is long-acting and blocks the euphoria of any opioid taken later; it is given only after detoxification, because in a dependent patient it would precipitate withdrawal."
+    objective: "Opioid overdose is reversed with naloxone, and relapse is prevented with naltrexone once the patient is detoxified."
     src: { page: 567, quote: "Treat toxicity with naloxone and prevent relapse with naltrexone once detoxified." }
     status: unverified
     tags: [high-yield]
@@ -987,10 +1067,14 @@ items:
     answer: 0
     why:
       - "Right. Tramadol inhibits serotonin reuptake, so with an SSRI it can cause serotonin syndrome (and it lowers the seizure threshold)."
-      - "Morphine is not a serotonergic opioid."
-      - "Buprenorphine is a partial agonist without this risk."
-      - "Baclofen causes sedation."
-      - "Capsaicin acts locally on nociceptive fibers."
+      - "Morphine is a full μ agonist without reuptake inhibition, so it does not add serotonin to an SSRI."
+      - "Buprenorphine is a partial μ agonist; it does not inhibit serotonin reuptake and First Aid does not tie it to this syndrome."
+      - "Baclofen is a GABAB agonist muscle relaxant that causes sedation, not serotonin excess."
+      - "Capsaicin cream acts locally by depleting substance P in nociceptors; it has no systemic serotonergic effect."
+    explanation:
+      - "Agitation, sweating, fever, tremor, hyperreflexia and inducible clonus in someone on an SSRI is **serotonin syndrome**."
+      - "**Tramadol** is a very weak opioid agonist that **also inhibits the reuptake of norepinephrine and serotonin** (p567). Added to sertraline, it raises synaptic serotonin further. First Aid lists **serotonin syndrome** and a **lowered seizure threshold** as its adverse effects beyond the usual opioid ones (p567)."
+    objective: "Tramadol inhibits serotonin and norepinephrine reuptake, so with an SSRI it can cause serotonin syndrome; it also lowers the seizure threshold."
     src: { page: 567, quote: "Similar to opioids; decreases seizure threshold; serotonin syndrome." }
     status: unverified
   # ---------- p568: butorphanol, capsaicin, glaucoma therapy ----------
@@ -1042,10 +1126,21 @@ items:
     answer: 0
     why:
       - "Right. Butorphanol (and nalbuphine) is a mixed agonist/antagonist: in someone taking a full agonist it competes at μ receptors and precipitates withdrawal."
-      - "Fentanyl is a full agonist."
-      - "Morphine is a full agonist."
-      - "Meperidine is a full agonist."
-      - "Codeine is a full agonist prodrug."
+      - "Fentanyl is a full μ agonist; in a patient on methadone it adds to the effect rather than precipitating withdrawal."
+      - "Morphine is a full μ agonist; it would add analgesia on top of methadone, not cause withdrawal."
+      - "Meperidine is a full μ agonist; it would not displace methadone and cause yawning and rhinorrhea."
+      - "Codeine is a full agonist prodrug activated by CYP2D6; it adds to methadone rather than causing withdrawal."
+    explanation:
+      - "**Butorphanol and nalbuphine** are **μ-opioid partial agonists and κ full agonists**, used for severe pain such as **labor** (p568). A partial agonist binds the μ receptor tightly but activates it less than a full agonist."
+      - "In a patient on methadone, a **full agonist**, butorphanol displaces it from μ receptors and the net μ signal falls. The result is **precipitated opioid withdrawal**: yawning, rhinorrhea, abdominal cramps and agitation within minutes (p568)."
+      - table:
+          columns: ["Class", "Examples"]
+          rows:
+            - ["Full agonist", "Morphine, meperidine, methadone, codeine, fentanyl"]
+            - ["Partial agonist", "Buprenorphine"]
+            - ["**Mixed agonist/antagonist**", "**Butorphanol, nalbuphine**"]
+            - ["Antagonist", "Naloxone, naltrexone, methylnaltrexone"]
+    objective: "Mixed opioid agonist/antagonists such as butorphanol and nalbuphine precipitate withdrawal in patients taking a full opioid agonist such as methadone."
     src: { page: 568, quote: "Analgesia for severe pain (eg, labor)." }
     status: unverified
   - id: neuro.L06.062
@@ -1070,10 +1165,14 @@ items:
     answer: 0
     why:
       - "Right. Capsaicin overstimulates and then desensitizes nociceptors, ↓ substance P release."
-      - "That is the local anesthetic mechanism."
-      - "Capsaicin is not an opioid."
-      - "That is NSAIDs."
-      - "That is the gabapentinoids."
+      - "Blocking Na+ channels from inside the axon is how local anesthetics work; a pepper cream that first burns acts differently."
+      - "Capsaicin is not an opioid and has no action at μ receptors; its first burning effect shows it stimulates nociceptors."
+      - "Peripheral COX inhibition is how NSAIDs work; capsaicin does not affect prostaglandin synthesis."
+      - "Blocking the α2δ subunit of Ca2+ channels is how gabapentin and pregabalin work, taken by mouth, not as a cream."
+    explanation:
+      - "**Capsaicin**, the active compound of hot peppers, causes **excessive stimulation and then desensitization of nociceptive fibers**, so their **substance P release falls** and pain eases (p568). That is why the cream first burns more and then works over weeks."
+      - "First Aid lists its use for musculoskeletal and **neuropathic pain**; burning pain over a healed shingles band is postherpetic neuralgia, a neuropathic pain (p568)."
+    objective: "Capsaicin overstimulates and then desensitizes nociceptive fibers, reducing substance P release, and treats neuropathic pain such as postherpetic neuralgia."
     src: { page: 568, quote: "Musculoskeletal and neuropathic pain." }
     status: unverified
   - id: neuro.L06.064
@@ -1135,8 +1234,20 @@ items:
       - "Right. Acetazolamide inhibits carbonic anhydrase, ↓ aqueous synthesis, with no pupillary or vision changes."
       - "That is timolol, a β-blocker that can be absorbed and worsen bronchospasm."
       - "That is pilocarpine (M3 agonist), which causes miosis."
-      - "That is latanoprost or bimatoprost."
+      - "Prostaglandin agonism raising uveoscleral outflow is how latanoprost and bimatoprost work, not acetazolamide."
       - "That is epinephrine, which causes mydriasis."
+    explanation:
+      - "First Aid's glaucoma drugs either cut aqueous production or raise its outflow (p568):"
+      - table:
+          columns: ["Class", "Mechanism", "Effect on pupil or other"]
+          rows:
+            - ["β-blockers (timolol)", "↓ aqueous synthesis", "No pupil change; systemic β-block can affect airways"]
+            - ["α-agonists", "Epinephrine (α1): ↓ synthesis by vasoconstriction; brimonidine (α2): ↓ synthesis, ↑ uveoscleral outflow", "Mydriasis with α1"]
+            - ["**Diuretics (acetazolamide)**", "**↓ aqueous synthesis by inhibiting carbonic anhydrase**", "**No pupillary or vision changes**"]
+            - ["Prostaglandins (latanoprost)", "↑ uveoscleral outflow", "Darker iris, eyelash growth"]
+            - ["Cholinomimetics (pilocarpine)", "↑ trabecular outflow by ciliary muscle contraction", "Miosis, cyclospasm"]
+      - "The ciliary epithelium needs carbonic anhydrase to make the bicarbonate that drives aqueous secretion; acetazolamide blocks it, so less aqueous forms. It leaves the pupil alone and has no β-blocking effect on his airways (p568)."
+    objective: "Acetazolamide lowers intraocular pressure by inhibiting carbonic anhydrase and so decreasing aqueous humor synthesis, with no pupillary or vision changes."
     src: { page: 568, quote: "Acetazolamide ↓ aqueous humor synthesis via inhibition of carbonic anhydrase No pupillary or vision changes" }
     status: unverified
   - id: neuro.L06.067
@@ -1155,10 +1266,14 @@ items:
     answer: 0
     why:
       - "Right. Carbidopa blocks peripheral DOPA decarboxylase (it cannot cross the BBB), so more L-DOPA reaches the brain and less dopamine forms peripherally to cause nausea."
-      - "Selegiline inhibits central MAO-B and does not reduce peripheral conversion."
-      - "Benztropine helps tremor and rigidity but not the nausea."
-      - "Metoclopramide blocks D2 receptors centrally and worsens parkinsonism."
-      - "Amantadine is used mainly for levodopa dyskinesias."
+      - "Selegiline inhibits MAO-B in the brain to slow dopamine breakdown; it does not stop peripheral conversion that causes nausea."
+      - "Benztropine helps tremor and rigidity as an antimuscarinic, but it does nothing for peripheral dopamine and the nausea."
+      - "Metoclopramide blocks D2 receptors centrally and would worsen his parkinsonism, even if it eased the nausea."
+      - "Amantadine is used mainly to reduce levodopa dyskinesias; it does not block peripheral conversion of levodopa."
+    explanation:
+      - "Levodopa given alone is mostly converted to dopamine **in the periphery** by DOPA decarboxylase. Peripheral dopamine cannot cross the blood-brain barrier, so little reaches the brain (poor motor response), and it stimulates the area postrema and vessels, causing **nausea, vomiting and postural hypotension** (p564)."
+      - "**Carbidopa** is a peripheral DOPA decarboxylase inhibitor that **cannot cross the BBB**. It blocks conversion outside the brain only, so **more L-DOPA enters the CNS** and **peripheral adverse effects fall** (p563, p564). One drug fixes both of his problems."
+    objective: "Carbidopa inhibits peripheral DOPA decarboxylase without crossing the BBB, raising brain L-DOPA and reducing peripheral effects such as nausea."
     src: { page: 564, quote: "Carbidopa, a peripheral DOPA decarboxylase inhibitor that cannot cross BBB, is given with l-DOPA to ↑ bioavailability of l-DOPA in the brain and to limit peripheral adverse effects." }
     status: unverified
   - id: neuro.L06.068
@@ -1176,10 +1291,21 @@ items:
     answer: 0
     why:
       - "Right. Baclofen (GABA-B agonist acting on the back, the spinal cord) may cause sedation."
-      - "Malignant hyperthermia is treated by dantrolene, not caused by baclofen."
-      - "TCA-like anticholinergic effects go with cyclobenzaprine."
+      - "Malignant hyperthermia is a reaction to inhaled anesthetics or succinylcholine; baclofen does not cause it."
+      - "TCA-like anticholinergic effects go with cyclobenzaprine, which is structurally related to TCAs, not with baclofen."
       - "First Aid's warning for baclofen is sedation; hepatotoxicity is not listed for it."
-      - "Central α2 agonists (tizanidine) tend to lower blood pressure."
+      - "Tizanidine, the central α2 agonist muscle relaxant, tends to lower blood pressure; baclofen is not linked to hypertension."
+    explanation:
+      - "**Baclofen** is a **GABAB receptor agonist in the spinal cord** (\"acts on the back\"), used for spasticity, dystonia and multiple sclerosis (p567). Activating GABAB receptors inhibits spinal reflex arcs and relaxes the muscles."
+      - "GABAB receptors are also in the brain, so the warning First Aid gives is that it **may cause sedation** (p567)."
+      - table:
+          columns: ["Relaxant", "Mechanism", "Note"]
+          rows:
+            - ["**Baclofen**", "**GABAB agonist, spinal cord**", "**Sedation**"]
+            - ["Cyclobenzaprine", "Central, mainly brainstem", "TCA-like: anticholinergic effects, sedation"]
+            - ["Dantrolene", "Blocks ryanodine receptor in muscle", "Malignant hyperthermia, neuroleptic malignant syndrome"]
+            - ["Tizanidine", "Central α2 agonist", "Spasticity, multiple sclerosis, ALS"]
+    objective: "Baclofen, a GABAB agonist acting in the spinal cord, treats spasticity (eg, in multiple sclerosis) and may cause sedation."
     src: { page: 567, quote: "Acts on the back (spinal cord) May cause sedation" }
     status: unverified
     tags: [high-yield]

@@ -81,9 +81,13 @@ items:
     why:
       - "D-dimer has low specificity; a positive result doesn't confirm DVT."
       - "Right. D-dimer is highly sensitive, so a negative result rules out DVT when probability is low or moderate; compression ultrasound with Doppler is the imaging test of choice."
-      - "D-dimer gives no location."
-      - "Ultrasound remains the imaging test of choice."
-      - "Location needs imaging."
+      - "D-dimer is a breakdown product in the blood; it says a clot exists somewhere, never where it is."
+      - "D-dimer only helps exclude DVT at low or moderate probability; compression ultrasound stays the imaging test of choice."
+      - "Telling a proximal from a distal clot needs imaging; a blood level cannot show which vein is involved."
+    explanation:
+      - "D-dimer is a fibrin breakdown product, so it rises whenever a clot forms and is broken down, but also after surgery, in infection, pregnancy and many other states. First Aid sums it up as **high sensitivity, low specificity** (p321)."
+      - "A highly sensitive test is useful when it is **negative**: it can **rule out DVT when probability is low or moderate**, as here. A positive result proves nothing, and the **imaging test of choice is compression ultrasound with Doppler** (p321)."
+    objective: "D-dimer is highly sensitive but not specific: a negative result rules out DVT at low or moderate probability, and compression ultrasound is the imaging test of choice."
     src: { page: 321, quote: "D-dimer test may be used clinically to rule out DVT if disease probability is low or moderate (high sensitivity, low specificity)." }
     status: unverified
   # ---------- p321: hypertension treatment ----------
@@ -134,11 +138,15 @@ items:
       - Replace hydrochlorothiazide with propranolol
     answer: 1
     why:
-      - "Loop diuretics also cause gout flares."
+      - "Furosemide is a loop diuretic, and First Aid says to avoid loop as well as thiazide diuretics in gout."
       - "Right. In hypertension with gout, avoid loop and thiazide diuretics; use ACE inhibitors, CCBs or ARBs, especially losartan."
       - "Chlorthalidone is a thiazide-like diuretic, so the hyperuricemia and gout flares go on."
       - "Metolazone is also a thiazide, so swapping to it keeps the gout risk."
       - "β-blockers aren't on First Aid's list for hypertension with gout (ACE inhibitors, CCBs, ARBs); losartan is the agent it names."
+    explanation:
+      - "Two attacks of a hot first metatarsophalangeal joint mean **gout**, and his thiazide is part of the problem: First Aid says to **avoid loop and thiazide diuretics** in hypertension with gout, because they can cause gout flares (p321)."
+      - "The drugs it recommends instead are **ACE inhibitors, Ca2+ channel blockers and ARBs, especially losartan** (p321). Losartan is the one named, so swapping the thiazide for losartan treats the pressure without feeding the gout."
+    objective: "In hypertension with gout, avoid loop and thiazide diuretics and use ACE inhibitors, CCBs or ARBs, especially losartan."
     src: { page: 321, quote: "ACE inhibitors, channel blockers, ARBs (especially losartan). Ca2+ Avoid loop and thiazide diuretics as these can cause gout flares." }
     status: unverified
   # ---------- p322: cardiovascular agents and molecular targets (figure) ----------
@@ -211,6 +219,17 @@ items:
       - "Activating the natriuretic peptide receptor, a guanylate cyclase, is how ANP and BNP relax vessels."
       - "L-type channel blockade is the calcium channel blocker mechanism (p323)."
       - "Gs agonists (eg, epinephrine at β2, prostacyclin, fenoldopam) raise cAMP by stimulating adenylate cyclase; milrinone instead stops cAMP from being broken down."
+    explanation:
+      - "In First Aid's figure of vascular smooth muscle targets, **cAMP** is broken down to AMP by **PDE-3**, and cGMP to GMP by PDE-5. **Milrinone is the PDE-3 inhibitor**: cAMP is not broken down, so it builds up in the smooth muscle cell and promotes relaxation (p322)."
+      - "The vessels dilate and systemic vascular resistance falls; in the heart the same rise in cAMP raises contractility, which is why milrinone is used in low-output heart failure."
+      - table:
+          columns: ["Drug", "Target in the figure (p322)", "Second messenger"]
+          rows:
+            - ["**Milrinone**", "**PDE-3 inhibitor**", "**↑ cAMP**"]
+            - ["Sildenafil", "PDE-5 inhibitor", "↑ cGMP"]
+            - ["ANP, BNP", "Natriuretic peptide receptor (guanylate cyclase)", "↑ cGMP"]
+            - ["Nitrates", "NO → guanylate cyclase", "↑ cGMP"]
+    objective: "Milrinone inhibits PDE-3, so cAMP is not broken down; vascular smooth muscle relaxes and systemic vascular resistance falls."
     src: { page: 322, quote: "Milrinone PDE-3 INHIBITOR Sildenafil PDE-5 INHIBITOR" }
     status: unverified
   # ---------- p322: nitrates ----------
@@ -269,11 +288,15 @@ items:
       - Atorvastatin
     answer: 1
     why:
-      - "Aspirin is part of ACS treatment."
+      - "Aspirin is a standard ACS drug and has no dangerous interaction with a PDE-5 inhibitor."
       - "Right. Nitrates are contraindicated with concurrent PDE-5 inhibitor use: both raise cGMP and together cause profound hypotension."
-      - "β-blockers are part of ACS treatment."
-      - "Anticoagulation is part of ACS treatment."
-      - "Statins are part of ACS treatment."
+      - "Metoprolol is a standard ACS drug; it does not act on cGMP, so it is not barred by the erectile dysfunction drug."
+      - "Heparin is standard ACS anticoagulation and has no interaction with a PDE-5 inhibitor."
+      - "Atorvastatin is standard ACS therapy and is safe with a PDE-5 inhibitor."
+    explanation:
+      - "A drug for erectile dysfunction taken hours earlier is a **PDE-5 inhibitor** (eg, sildenafil), which keeps cGMP from being broken down. Nitrates raise cGMP from the other side, by releasing NO (p322)."
+      - "Together the two drive cGMP so high that the vessels dilate profoundly and blood pressure collapses, so First Aid lists nitrates as **contraindicated with concurrent PDE-5 inhibitor use** (and in RV infarction and HCM) (p322)."
+    objective: "Nitrates are contraindicated after a PDE-5 inhibitor: both raise cGMP and together cause profound hypotension."
     src: { page: 322, quote: "Contraindicated in right ventricular infarction, hypertrophic cardiomyopathy, and with concurrent PDE-5 inhibitor use." }
     status: unverified
   # ---------- p323: CCBs ----------
@@ -354,11 +377,15 @@ items:
       - Hydralazine
     answer: 1
     why:
-      - "Verapamil acts mainly on the heart."
+      - "Verapamil is a nondihydropyridine that acts mainly on the heart (rate control); it has no role after SAH."
       - "Right. Nimodipine is used in subarachnoid hemorrhage to prevent delayed ischemia."
-      - "Amlodipine is used for hypertension and angina."
-      - "Nitroprusside is for hypertensive emergency."
-      - "Hydralazine doesn't prevent vasospasm after SAH."
+      - "Amlodipine is a dihydropyridine for hypertension and angina; First Aid gives nimodipine, not amlodipine, for SAH."
+      - "Nitroprusside is for a hypertensive emergency; it does not prevent delayed ischemia after SAH."
+      - "Hydralazine is an arteriolar dilator for severe hypertension; it is not used to prevent ischemia after SAH."
+    explanation:
+      - "A thunderclap headache with blood in the basal cisterns and a ruptured berry aneurysm is **subarachnoid hemorrhage**. Days later the arteries bathed in blood can spasm and cause **delayed cerebral ischemia**."
+      - "Among the dihydropyridine Ca2+ channel blockers, First Aid sets **nimodipine** apart: its use is **subarachnoid hemorrhage, to prevent delayed ischemia** (p323). The others treat hypertension, angina and Raynaud phenomenon."
+    objective: "Nimodipine, a dihydropyridine calcium channel blocker, is given after subarachnoid hemorrhage to prevent delayed ischemia."
     src: { page: 323, quote: "Nimodipine: subarachnoid hemorrhage (prevents delayed ischemia)." }
     status: unverified
   # ---------- p323: hydralazine ----------
@@ -399,11 +426,15 @@ items:
       - Hydrochlorothiazide
     answer: 1
     why:
-      - "Amlodipine causes edema and flushing."
+      - "Amlodipine causes peripheral edema, flushing and dizziness, not a lupus-like syndrome with antihistone antibodies."
       - "Right. Hydralazine can cause drug-induced lupus (antihistone antibodies)."
-      - "Lisinopril causes cough and angioedema."
-      - "Metoprolol causes bradycardia and fatigue."
-      - "Thiazides cause metabolic adverse effects."
+      - "Lisinopril causes cough, angioedema and hyperkalemia; it is not a classic cause of drug-induced lupus."
+      - "Metoprolol causes bradycardia, fatigue and AV block, not fever, arthralgias and serositis with antihistone antibodies."
+      - "Thiazides cause low K+, high glucose, lipids and uric acid; they do not cause drug-induced lupus."
+    explanation:
+      - "Fever, arthralgias and a pleural effusion with **antihistone antibodies** and a negative anti-dsDNA is **drug-induced lupus**."
+      - "Among antihypertensives, **hydralazine** is the classic cause; First Aid lists **drug-induced lupus** among its adverse effects, with reflex tachycardia, fluid retention and headache (p323). It is used for severe hypertension, which fits a resistant case."
+    objective: "Hydralazine can cause drug-induced lupus (antihistone antibodies), along with reflex tachycardia and fluid retention."
     src: { page: 323, quote: "Compensatory tachycardia (contraindicated in angina/CAD), fluid retention, headache, angina, drug-induced lupus." }
     status: unverified
   # ---------- p323: hypertensive emergency ----------
@@ -454,8 +485,12 @@ items:
       - "Methemoglobinemia causes chocolate-colored blood and cyanosis, classically with nitrates."
       - "Right. Nitroprusside releases cyanide; cyanide blocks oxygen use, causing lactic acidosis and highly oxygenated venous blood."
       - "Nitroprusside's danger is the cyanide it releases; hyperkalemia would not explain bright red venous blood (oxygen left unused by the tissues) or the lactic acidosis."
-      - "Lupus is a hydralazine effect."
+      - "Drug-induced lupus comes from hydralazine and takes months; it gives no lactic acidosis or bright red venous blood."
       - "Rebound hypertension follows abrupt withdrawal of drugs such as clonidine; it gives no lactic acidosis or bright red venous blood."
+    explanation:
+      - "A drug infused for a hypertensive emergency that **releases NO directly** is **nitroprusside**. First Aid warns it **can cause cyanide toxicity (releases cyanide)** (p323), a risk that grows with long infusions."
+      - "Cyanide blocks cytochrome c oxidase, so cells cannot use O2: they switch to anaerobic metabolism (**lactic acidosis**, confusion), and the unused O2 stays in the venous blood, which looks **bright red** (standard physiology)."
+    objective: "Prolonged nitroprusside infusion releases cyanide, which blocks O2 use and causes lactic acidosis with bright red venous blood."
     src: { page: 323, quote: "Can cause cyanide toxicity (releases cyanide)." }
     status: unverified
   # ---------- p323: antianginal therapy ----------
@@ -496,11 +531,23 @@ items:
       - Nitroglycerin directly blocks the cardiac β1 receptor
     answer: 3
     why:
-      - "Raising preload would raise O2 demand."
-      - "Nitrates shorten ejection time."
-      - "Both lower BP."
+      - "β-blockers can raise EDV, but a higher preload raises wall tension and O2 demand; it is the nitrate that offsets this."
+      - "Nitrates shorten ejection time and β-blockers lengthen it, so the two do not act together on it."
+      - "Both drugs lower blood pressure, so neither raises coronary perfusion pressure."
       - "Right. Nitrates cause reflex ↑ HR and contractility; β-blockers block that. β-blockers can ↑ EDV and ejection time; nitrates offset that. Together MVO2 falls most (↓↓)."
-      - "Nitrates act through NO and cGMP."
+      - "Nitroglycerin acts through NO and cGMP in vascular smooth muscle; it has no action at β1 receptors."
+    explanation:
+      - "The goal of antianginal therapy is to lower myocardial O2 consumption (MVO2) through its determinants: EDV, BP, HR and contractility (p323). Each drug alone lowers MVO2 but leaves a compensatory effect that works against it."
+      - "Nitrates lower preload and BP but cause **reflex ↑ HR and contractility** (his pounding heartbeat); the β-blocker removes those. β-blockers in turn can **↑ EDV and ejection time**; the nitrate cancels that. Together **MVO2 falls most (↓↓)** (p323)."
+      - table:
+          columns: ["Component", "Nitrates", "β-blockers", "Both (p323)"]
+          rows:
+            - ["End-diastolic volume", "↓", "No effect or ↑", "No effect or ↓"]
+            - ["Contractility", "↑ (reflex)", "↓", "Little/no effect"]
+            - ["Heart rate", "↑ (reflex)", "↓", "No effect or ↓"]
+            - ["Ejection time", "↓", "↑", "Little/no effect"]
+            - ["MVO2", "↓", "↓", "**↓↓**"]
+    objective: "Nitrates and β-blockers cancel each other's compensatory effects (reflex tachycardia vs ↑ EDV and ejection time), so together they lower MVO2 the most."
     src: { page: 323, quote: "COMPONENT NITRATES β-blOCKERS NITRATES + β-blOCKERS End-diastolic volume Blood pressure Contractility Heart rate Ejection time MVO2" }
     status: unverified
   - id: cvs.L05.111
@@ -547,10 +594,14 @@ items:
     answer: 0
     why:
       - "Right. Ranolazine blocks the late Na+ current, lowers diastolic wall tension and O2 use, and leaves HR and BP alone."
-      - "CCBs lower BP, and verapamil and diltiazem lower HR."
-      - "That is ivabradine, which lowers HR."
-      - "Nitrates lower BP."
+      - "Ca2+ channel blockers lower BP, and verapamil and diltiazem also lower HR, which his 102/64 and 54/min cannot afford."
+      - "Inhibiting the funny current is ivabradine, which lowers HR, and his pulse is already 54/min."
+      - "Releasing NO in veins is a nitrate, which lowers BP; he is already on a long-acting one."
       - "He is already on a β-blocker, and more would lower HR and BP."
+    explanation:
+      - "He needs an antianginal that touches **neither heart rate nor blood pressure**. That is **ranolazine**: it **inhibits the late phase of the inward Na+ current**, which lowers diastolic wall tension and O2 consumption, and it **does not affect HR or BP** (p324)."
+      - "First Aid places it as therapy for **refractory angina**; watch for QT prolongation, constipation, dizziness and headache (p324)."
+    objective: "Ranolazine blocks the late inward Na+ current, relieving refractory angina without changing heart rate or blood pressure."
     src: { page: 324, quote: "Does not affect heart rate or blood pressure. ClINICAl uSE Refractory angina." }
     status: unverified
   # ---------- p324: sacubitril ----------
@@ -589,11 +640,15 @@ items:
       - Neprilysin inhibition destroys angiotensin II
     answer: 2
     why:
-      - "Neither is a β-blocker."
-      - "Cyanide toxicity comes from nitroprusside."
+      - "Neither an ACE inhibitor nor sacubitril blocks β1 receptors; he is already on metoprolol for that."
+      - "Cyanide toxicity comes from nitroprusside, which releases cyanide; neither drug here does."
       - "Right. ACE inhibitors and neprilysin inhibitors both block bradykinin breakdown, so together they risk angioedema."
       - "QT prolongation is not the problem here; ranolazine and class IA/III drugs do that."
       - "Neprilysin inhibition preserves angiotensin II, which is why it is paired with an ARB."
+    explanation:
+      - "**Sacubitril** is a **neprilysin inhibitor**: it stops the breakdown of natriuretic peptides, bradykinin, angiotensin II and substance P. It is given with valsartan (an ARB) for HFrEF (p324)."
+      - "ACE (kininase II) also breaks down bradykinin, so an ACE inhibitor raises it too. With both drugs **bradykinin builds up and can cause angioedema**, which is why sacubitril is **contraindicated with ACE inhibitors** (p324). Because neprilysin inhibition also preserves angiotensin II, it is paired with an ARB rather than given alone."
+    objective: "Sacubitril (a neprilysin inhibitor) is contraindicated with ACE inhibitors because both raise bradykinin and together risk angioedema."
     src: { page: 324, quote: "contraindicated with ACE inhibitors due to angioedema (both drugs ↑ bradykinin)" }
     status: unverified
   # ---------- p324-325: lipid-lowering agents ----------
@@ -720,10 +775,14 @@ items:
     answer: 0
     why:
       - "Right. Fibrates inhibit 7α-hydroxylase, so less cholesterol becomes bile acid and bile becomes supersaturated with cholesterol."
-      - "That is the statin mechanism."
-      - "That is the bile acid resin mechanism."
-      - "That is niacin."
-      - "That is ezetimibe."
+      - "Inhibiting HMG-CoA reductase is the statin mechanism; it causes myopathy and raised LFTs, not gallstones."
+      - "Binding bile acids in the gut is the resin mechanism; it causes GI upset and poor fat-soluble vitamin absorption."
+      - "Inhibiting hormone-sensitive lipase in fat is niacin, which causes flushing and hyperuricemia, not gallstones."
+      - "Blocking cholesterol absorption at the brush border is ezetimibe, whose adverse effects are rare raised LFTs and diarrhea."
+    explanation:
+      - "Gemfibrozil is a **fibrate**, the drug for very high triglycerides (PPAR-α → ↑ lipoprotein lipase → ↑ TG clearance). Its adverse effects are myopathy and **cholesterol gallstones**, which First Aid explains **via inhibition of cholesterol 7α-hydroxylase** (p325)."
+      - "7α-hydroxylase is the step that turns cholesterol into bile acids. Blocking it leaves bile with more cholesterol and fewer bile acids to keep it dissolved, so cholesterol precipitates as stones."
+    objective: "Fibrates cause cholesterol gallstones by inhibiting cholesterol 7α-hydroxylase, so less cholesterol becomes bile acid."
     src: { page: 325, quote: "cholesterol gallstones (via inhibition of cholesterol 7α-hydroxylase)" }
     status: unverified
   - id: cvs.L05.050
@@ -743,9 +802,13 @@ items:
     why:
       - "Right. Niacin flushing is prostaglandin mediated, so NSAIDs reduce it (so does long-term use)."
       - "A statin does not change prostaglandin flushing and adds myopathy risk with niacin."
-      - "β-blockers do not block prostaglandin flushing."
-      - "Grapefruit is a CYP interaction, not a fix for flushing."
-      - "Resins raise HDL only slightly; niacin raises it the most."
+      - "β-blockers act on adrenergic receptors; niacin flushing is prostaglandin mediated, so they do not prevent it."
+      - "Grapefruit juice inhibits CYP enzymes; it does not change a prostaglandin-mediated flush."
+      - "Bile acid resins raise HDL only slightly; niacin is the drug for raising HDL, so switching would not help."
+    explanation:
+      - "A drug that **inhibits lipolysis (hormone-sensitive lipase) in adipose tissue**, raises HDL, and causes **flushing and hyperuricemia** is **niacin** (p325)."
+      - "Its flushed face is **prostaglandin mediated**, so it is **↓ by NSAIDs** (eg, aspirin taken before each dose) or by long-term use (p325)."
+    objective: "Niacin flushing is prostaglandin mediated and is reduced by NSAIDs such as aspirin before the dose, or by long-term use."
     src: { page: 325, quote: "Flushed face (prostaglandin mediated; ↓ by NSAIDs or long-term use)" }
     status: unverified
   - id: cvs.L05.051
@@ -763,10 +826,14 @@ items:
     answer: 0
     why:
       - "Right. Bile acid resins ↓ absorption of fat-soluble vitamins: low vitamin A gives night blindness and low vitamin K gives bruising."
-      - "Resins are not hepatotoxic; statins raise LFTs."
+      - "Bile acid resins are not hepatotoxic (statins raise LFTs), and liver injury would not explain night blindness."
       - "Myopathy is a statin and fibrate effect, and does not explain his vision."
-      - "That is niacin flushing."
-      - "Resins ↑ LDL receptor recycling."
+      - "Prostaglandin-mediated vasodilation is niacin flushing; it causes no night blindness or bruising."
+      - "Resins increase LDL receptor recycling, which lowers LDL; they do not inhibit it."
+    explanation:
+      - "Cholestyramine is a **bile acid resin**: it binds bile acids in the gut and breaks their enterohepatic circulation, so the liver converts more cholesterol into bile and recycles more LDL receptors (p324)."
+      - "Without enough bile acids, dietary fat is poorly absorbed, and so are the **fat-soluble vitamins** (A, D, E, K) and other drugs (p324). Low **vitamin A** gives **night blindness**; low **vitamin K** lowers clotting factors, so he **bruises easily**."
+    objective: "Bile acid resins reduce absorption of fat-soluble vitamins and other drugs, so vitamin A deficiency (night blindness) and vitamin K deficiency (bruising) can follow."
     src: { page: 324, quote: "GI upset, ↓ absorption of other drugs and fat-soluble vitamins" }
     status: unverified
   # ---------- p326: digoxin ----------
@@ -846,10 +913,14 @@ items:
     answer: 0
     why:
       - "Right. Verapamil (like amiodarone and quinidine) ↓ digoxin clearance and causes toxicity."
-      - "Higher excretion would lower the digoxin level."
-      - "Low K+, not high, increases digoxin binding."
-      - "Digoxin does not induce its own metabolism."
+      - "Higher excretion would lower the digoxin level and could not cause the toxicity seen here."
+      - "It is low K+, not high, that lets more digoxin bind the pump, and nothing suggests a K+ change here."
+      - "Digoxin is cleared mostly unchanged by the kidney and does not induce its own metabolism."
       - "Blocking vagal effects would not cause these toxic features."
+    explanation:
+      - "Nausea, vomiting, **yellow-tinged vision** and **atrial tachycardia with AV block** are digoxin toxicity (p326). What changed two weeks ago was **verapamil**."
+      - "First Aid lists **drugs that ↓ digoxin clearance (verapamil, amiodarone, quinidine)** among the factors that predispose to toxicity, with renal failure, hypokalemia and drugs that displace digoxin from tissue binding sites (p326). The same dose now accumulates."
+    objective: "Verapamil, amiodarone and quinidine decrease digoxin clearance and can tip a stable patient into digoxin toxicity."
     src: { page: 326, quote: "clearance (eg, verapamil, amiodarone, quinidine)" }
     status: unverified
   - id: cvs.L05.059
@@ -869,9 +940,13 @@ items:
     why:
       - "Right. Anti-digoxin Fab fragments bind digoxin; K+ is normalized slowly, with a pacer and Mg2+ as needed."
       - "His potassium is already high, which signals a poor prognosis."
-      - "Verapamil ↓ digoxin clearance and worsens AV block."
-      - "Amiodarone ↓ digoxin clearance."
-      - "Quinidine ↓ digoxin clearance."
+      - "Verapamil lowers digoxin clearance and itself slows AV conduction, so it would deepen the block."
+      - "Amiodarone lowers digoxin clearance and slows the heart, so it would raise the level and worsen the block."
+      - "Quinidine lowers digoxin clearance, so it would raise the digoxin level further."
+    explanation:
+      - "Digoxin overdose with vomiting, **high-grade AV block** and **hyperkalemia** is severe: First Aid notes the hyperkalemia **indicates poor prognosis** (p326). It comes from the poisoned Na+/K+ pump, which can no longer move K+ into cells."
+      - "The **specific** antidote is **anti-digoxin Fab fragments**, which bind digoxin and pull it off the pump. Supportive steps are to slowly normalize K+, pace the heart and give Mg2+ (p326)."
+    objective: "Severe digoxin toxicity (AV block, hyperkalemia, a sign of poor prognosis) is treated specifically with anti-digoxin Fab fragments."
     src: { page: 326, quote: "Slowly normalize K+, cardiac pacer, anti-digoxin Fab fragments, Mg2+" }
     status: unverified
   # ---------- p326-327: class I ----------
@@ -1021,10 +1096,20 @@ items:
     answer: 0
     why:
       - "Right. The drug is lidocaine (class IB), whose adverse effects include CNS stimulation or depression."
-      - "Cinchonism comes from quinidine."
-      - "The SLE-like syndrome comes from procainamide."
-      - "Pulmonary fibrosis comes from amiodarone."
+      - "Tinnitus and headache are cinchonism, an adverse effect of quinidine (class IA), not of this drug."
+      - "A lupus-like syndrome is a procainamide (class IA) effect, not a class IB one."
+      - "Pulmonary fibrosis is an amiodarone (class III) effect, from months of use, not an acute IV drug."
       - "Gingival hyperplasia comes from class IV calcium channel blockers."
+    explanation:
+      - "**Weak Na+ channel blockade**, a **shorter action potential**, and a preference for **ischemic or depolarized** Purkinje and ventricular tissue describe **class IB**: lidocaine and mexiletine. Its use is acute ventricular arrhythmias, especially **post-MI** (\"IB is Best post-MI\") (p326)."
+      - "Lidocaine's adverse effects are **CNS stimulation or depression** (confusion, seizures) and cardiovascular depression (p326)."
+      - table:
+          columns: ["Class I", "Na+ block", "Key adverse effects (p326-327)"]
+          rows:
+            - ["IA (quinidine, procainamide, disopyramide)", "Moderate", "Cinchonism, SLE-like syndrome, HF, torsades"]
+            - ["**IB (lidocaine, mexiletine)**", "**Weak**", "**CNS stimulation/depression**, cardiovascular depression"]
+            - ["IC (flecainide, propafenone)", "Strong", "Proarrhythmic, contraindicated post-MI"]
+    objective: "Lidocaine (class IB) blocks Na+ channels weakly in ischemic tissue, is used for ventricular arrhythmias post-MI, and causes CNS stimulation or depression."
     src: { page: 326, quote: "CNS stimulation/depression, cardiovascular depression." }
     status: unverified
   - id: cvs.L05.075
@@ -1042,11 +1127,14 @@ items:
       - Amiodarone
     answer: 1
     why:
-      - "Quinidine causes cinchonism (headache, tinnitus)."
+      - "Quinidine, also class IA, causes cinchonism (headache, tinnitus), not the lupus-like syndrome."
       - "Right. Procainamide causes a reversible SLE-like syndrome."
-      - "Lidocaine causes CNS effects and is given acutely."
-      - "Flecainide is proarrhythmic, not lupus-like."
-      - "Amiodarone causes lung, liver, thyroid and skin effects."
+      - "Lidocaine is an acute IV drug whose adverse effects are CNS stimulation or depression, not lupus."
+      - "Flecainide's danger is proarrhythmia, especially after MI; it does not cause a lupus-like syndrome."
+      - "Amiodarone causes lung fibrosis, liver injury, thyroid disease and blue-gray skin, not a reversible lupus picture."
+    explanation:
+      - "Joint pains, a malar rash and pleuritic pain that **resolve when the drug is stopped** describe drug-induced lupus. Among antiarrhythmics, First Aid ties the **reversible SLE-like syndrome** to **procainamide**, a class IA drug used for both atrial and ventricular arrhythmias, including VT (p326)."
+    objective: "Procainamide (class IA) causes a reversible SLE-like syndrome."
     src: { page: 326, quote: "reversible SLE-like syndrome (procainamide)" }
     status: unverified
   - id: cvs.L05.076
@@ -1064,10 +1152,14 @@ items:
     answer: 2
     why:
       - "Amiodarone is a class III drug used for atrial fibrillation; First Aid's contraindication in structural and ischemic heart disease belongs to class IC, not class III."
-      - "Digoxin slows AV conduction in AF and helps HF."
+      - "Digoxin slows AV nodal conduction in AF and supports contractility in HF, so it suits him."
       - "Right. Class IC drugs are proarrhythmic post-MI and contraindicated in structural and ischemic heart disease."
-      - "β-blockers control rate in AF and are given post-MI."
-      - "Dofetilide (class III) treats AF."
+      - "β-blockers control the ventricular rate in AF and are given after MI to prevent ventricular arrhythmias."
+      - "Dofetilide is a class III drug used for AF; First Aid's contraindication in ischemic heart disease is for class IC."
+    explanation:
+      - "**Flecainide** is a **class IC** drug (strong Na+ channel blockade). It is used for SVTs including AF, but it is **proarrhythmic, especially post-MI**: \"**IC is Contraindicated in structural and ischemic heart disease**\" (p327)."
+      - "A scarred ventricle after MI gives the slowed conduction that class IC can turn into fatal reentry, so with ischemic cardiomyopathy it is the drug to avoid."
+    objective: "Class IC drugs (flecainide, propafenone) are contraindicated in structural and ischemic heart disease, such as after an MI, because they are proarrhythmic."
     src: { page: 327, quote: "Proarrhythmic, especially post-MI (contraindicated). IC is Contraindicated in structural and ischemic heart disease." }
     status: unverified
     tags: [high-yield]
@@ -1163,10 +1255,14 @@ items:
     answer: 0
     why:
       - "Right. β-blocker overdose is treated with Glucagon, Atropine and Saline (GAS)."
-      - "Flumazenil reverses benzodiazepines."
-      - "Naloxone reverses opioids."
-      - "Fab fragments treat digoxin toxicity."
-      - "Esmolol is another β-blocker and would worsen her."
+      - "Flumazenil reverses benzodiazepine overdose; it does nothing for β-blockade."
+      - "Naloxone reverses opioid overdose, which would show pinpoint pupils and slow breathing, not this."
+      - "Anti-digoxin Fab fragments treat digoxin toxicity; she took propranolol."
+      - "Esmolol is another β-blocker, so it would deepen the bradycardia and hypotension."
+    explanation:
+      - "Profound bradycardia and hypotension after a bottle of **propranolol** is **β-blocker overdose**. First Aid's treatment is **GAS: Glucagon, Atropine, Saline** (p327)."
+      - "Saline and atropine have already failed, so **glucagon** is next. It acts on its own receptor, which raises cAMP in myocytes without going through the blocked β1 receptor, so heart rate and contractility recover (standard pharmacology)."
+    objective: "β-blocker overdose is treated with Glucagon, Atropine and Saline (GAS); glucagon raises cAMP in the heart by a route that bypasses β-receptors."
     src: { page: 327, quote: "Treat β-blocker overdose with Glucagon, Atropine, Saline (GAS)." }
     status: unverified
     tags: [high-yield]
@@ -1187,9 +1283,13 @@ items:
     why:
       - "Right. β-blockers may mask the signs of hypoglycemia, such as tremor and palpitations."
       - "β-blockade does not stimulate insulin release, so it does not explain the low glucose; the point is that the adrenergic warning signs are blunted. Sweating is sympathetic cholinergic, so it stays."
-      - "Hepatotoxicity is not a β-blocker effect here."
+      - "Hepatotoxicity is not a β-blocker effect, and liver injury would not explain silent hypoglycemia."
       - "Unopposed α1-agonism is a concern in pheochromocytoma, not hypoglycemia."
-      - "QT prolongation is a class IA and III effect."
+      - "QT prolongation is a class IA and class III effect (and sotalol's); it would not hide hypoglycemia."
+    explanation:
+      - "Hypoglycemia normally triggers a sympathetic warning: **tremor and palpitations** through adrenergic receptors. A β-blocker blunts these, so First Aid warns that β-blockers **may mask the signs of hypoglycemia** (p327; also p321)."
+      - "**Sweating** is driven by **sympathetic cholinergic** fibers, not β-receptors, so it is the warning sign that remains, as he noticed (standard physiology). This matters most in a patient on insulin, like him."
+    objective: "β-blockers mask the adrenergic warning signs of hypoglycemia (tremor, palpitations); sweating, which is cholinergic, remains."
     src: { page: 327, quote: "May mask the signs of hypoglycemia." }
     status: unverified
   # ---------- p328: class III ----------
@@ -1265,10 +1365,21 @@ items:
     answer: 0
     why:
       - "Right. Amiodarone is 40% iodine by weight and can cause hypo- or hyperthyroidism."
-      - "Its class I effect does not affect the thyroid."
-      - "Its class II effect does not cause hypothyroidism."
+      - "Amiodarone does have class I (Na+ channel) effects, but they do not act on the thyroid."
+      - "Its class II (β-blocking) effect slows the heart; it does not cause hypothyroidism."
       - "Lipophilicity explains its tissue build-up, not the thyroid effect."
-      - "Hapten effects explain the corneal and skin deposits."
+      - "Acting as a hapten explains the corneal deposits and blue-gray skin, not the high TSH."
+    explanation:
+      - "Cough with dyspnea (pulmonary fibrosis), **blue-gray skin** in sun-exposed areas and thyroid disease after long antiarrhythmic use mean **amiodarone** (p328)."
+      - "First Aid explains the thyroid effect in one line: **amiodarone is 40% iodine by weight**, so it can cause **hypothyroidism or hyperthyroidism** (p328). A markedly raised TSH here means hypothyroidism. Check PFTs, LFTs and TFTs on it (p328)."
+      - table:
+          columns: ["Amiodarone property", "What it explains (p328)"]
+          rows:
+            - ["**40% iodine by weight**", "**Hypo- or hyperthyroidism**"]
+            - ["Acts as a hapten", "Corneal deposits, blue-gray skin, photodermatitis"]
+            - ["Lipophilic", "Builds up in tissues"]
+            - ["Class I, II, III and IV effects", "Bradycardia, heart block, HF"]
+    objective: "Amiodarone is 40% iodine by weight, so it can cause hypothyroidism or hyperthyroidism; check thyroid, lung and liver function."
     src: { page: 328, quote: "hypothyroidism or hyperthyroidism (amiodarone is 40% iodine by weight)" }
     status: unverified
     tags: [high-yield]
@@ -1290,8 +1401,12 @@ items:
       - "Right. Class III drugs block K+ channels, ↑ AP duration and QT, and sotalol causes torsades de pointes."
       - "Class IV drugs slow AV conduction; they do not cause torsades."
       - "Strong Na+ channel block is class IC, which leaves the ERP of Purkinje and ventricular tissue unchanged and barely changes AP duration, so it does not lengthen the QT that sets up torsades; sotalol is class III."
-      - "That is digoxin."
-      - "That is ivabradine."
+      - "Inhibiting the Na+/K+-ATPase is digoxin, whose toxic rhythms are atrial tachycardia with AV block, not sotalol's."
+      - "Selective funny current inhibition is ivabradine, which slows the sinus rate and does not prolong the QT."
+    explanation:
+      - "A polymorphic VT whose QRS axis **twists around the baseline** is **torsades de pointes**, which grows out of a long QT. Sotalol is a **class III** drug: it **blocks K+ channels**, so **AP duration, ERP and the QT interval rise** (p328)."
+      - "First Aid lists **torsades de pointes** (and excessive β-blockade) as sotalol's adverse effects (p328). Delayed repolarization lets early afterdepolarizations fire and start the twisting rhythm."
+    objective: "Sotalol (class III) blocks K+ channels, prolonging repolarization and the QT interval, and can cause torsades de pointes."
     src: { page: 328, quote: "Sotalol—torsades de pointes, excessive β blockade." }
     status: unverified
   # ---------- p328: class IV ----------
@@ -1330,11 +1445,15 @@ items:
       - Inhibition of Na+/K+-ATPase
     answer: 2
     why:
-      - "Class III drugs prolong the QT, not cause gingival hyperplasia."
-      - "Class I drugs do not cause gingival hyperplasia."
+      - "K+ channel blockers (class III) prolong the QT; amiodarone can constipate, but none causes gum overgrowth."
+      - "Class I Na+ channel blockers do not cause gingival hyperplasia or constipation."
       - "Right. Verapamil or diltiazem (class IV): ↑ PR, constipation and gingival hyperplasia."
-      - "β-blockers ↑ PR but do not cause gingival hyperplasia."
+      - "β-blockers lengthen the PR too, but they do not cause gingival hyperplasia or constipation."
       - "Digoxin causes GI upset and yellow vision, not gum overgrowth."
+    explanation:
+      - "A drug for **rate control of AF** that **prolongs the PR**, **constipates** and causes **gingival hyperplasia** is a **class IV Ca2+ channel blocker**: verapamil or diltiazem. They decrease AV nodal conduction velocity and ↑ ERP and PR, and their listed adverse effects are constipation, gingival hyperplasia, flushing, edema and cardiac depression (p328; also p323)."
+      - "β-blockers share the long PR and rate control, but gingival hyperplasia is what singles out the calcium channel blockers."
+    objective: "Class IV antiarrhythmics (verapamil, diltiazem) block Ca2+ channels, prolong the PR, and cause constipation and gingival hyperplasia."
     src: { page: 328, quote: "Constipation, gingival hyperplasia, flushing, edema" }
     status: unverified
   # ---------- p328: other antiarrhythmics ----------
@@ -1403,9 +1522,13 @@ items:
     why:
       - "Right. Caffeine and theophylline are adenosine receptor antagonists and blunt its effect."
       - "Adenosine acts for about 15 seconds; enzyme induction is not the issue."
-      - "Opening K+ channels would add to adenosine's effect."
-      - "That is digoxin's mechanism."
-      - "QT prolongation does not explain resistance to adenosine."
+      - "Opening K+ channels is what adenosine itself does in the AV node, so it would add to its effect, not blunt it."
+      - "Inhibiting the Na+/K+-ATPase is digoxin's mechanism; caffeine does not act this way."
+      - "QT prolongation has nothing to do with adenosine's AV nodal action, so it cannot explain the resistance."
+    explanation:
+      - "A rapid IV bolus for a narrow-complex SVT is **adenosine**, the drug of choice for diagnosing and terminating certain forms of SVT. It **↑ K+ efflux** (hyperpolarizing the cell) and **↓ ICa**, which slows AV node conduction; it lasts only about **15 seconds** (p328)."
+      - "First Aid: its **effects are blunted by theophylline and caffeine**, both **adenosine receptor antagonists** (p328). Six cups of coffee occupy the receptors, so a larger dose is needed."
+    objective: "Caffeine and theophylline are adenosine receptor antagonists, so they blunt adenosine's effect on the AV node."
     src: { page: 328, quote: "Effects blunted by theophylline and caffeine (both are adenosine receptor antagonists)." }
     status: unverified
   - id: cvs.L05.102
@@ -1424,10 +1547,14 @@ items:
     answer: 0
     why:
       - "Right. Magnesium is effective in torsades de pointes."
-      - "Amiodarone prolongs the QT further."
+      - "Amiodarone is class III and prolongs the QT further, so it would feed a rhythm that comes from a long QT."
       - "Procainamide (class IA) prolongs the QT and causes torsades."
-      - "Sotalol causes torsades."
-      - "Ibutilide causes torsades."
+      - "Sotalol is class III and causes torsades itself, so it would make her rhythm worse."
+      - "Ibutilide is class III and causes torsades itself, so it would make her rhythm worse."
+    explanation:
+      - "Polymorphic VT with a twisting QRS on a long QT is **torsades de pointes**, and her **dofetilide** (class III, ↑ QT) set it up (p328). She has a pulse, so a drug comes first."
+      - "First Aid: **magnesium is effective in torsades de pointes** (and in digoxin toxicity) (p328). It stabilizes the membrane and suppresses the early afterdepolarizations without lengthening the QT. Every other option here prolongs the QT and can cause torsades itself."
+    objective: "IV magnesium treats torsades de pointes; class IA and class III drugs prolong the QT and can cause it."
     src: { page: 328, quote: "Magnesium Effective in torsades de pointes and digoxin toxicity." }
     status: unverified
   # ---------- p328: ivabradine ----------
@@ -1468,9 +1595,13 @@ items:
     answer: 0
     why:
       - "Right. Ivabradine inhibits If, slows phase 4, and causes luminous phenomena."
-      - "That is ranolazine, which does not change HR."
+      - "Inhibiting the late Na+ current is ranolazine, which does not change heart rate or cause visual brightness."
       - "Verapamil and diltiazem are avoided in HFrEF because they cause HF."
-      - "K+ channel blockers prolong the QT."
-      - "Digoxin causes yellow vision, not bright spots."
+      - "Delayed rectifier K+ channel blockers (class III) prolong the QT and do not cause luminous phenomena."
+      - "Inhibiting the Na+/K+-ATPase is digoxin, which gives blurry yellow vision rather than bright spots."
+    explanation:
+      - "A drug added in **chronic HFrEF** to lower a sinus rate that stays high despite a β-blocker is **ivabradine**. It **selectively inhibits the funny current (If)**, so it prolongs the slow phase 4 depolarization of the SA node (\"IVabradine, phase IV\") and slows the heart (p328)."
+      - "Its signature adverse effect is **luminous phenomena / visual brightness** (the shimmering spots), with hypertension and bradycardia (p328)."
+    objective: "Ivabradine inhibits the funny current (If) in the SA node, lowers heart rate in chronic HFrEF, and causes luminous visual phenomena."
     src: { page: 328, quote: "Luminous phenomena/visual brightness, hypertension, bradycardia." }
     status: unverified
