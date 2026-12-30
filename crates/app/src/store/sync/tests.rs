@@ -35,18 +35,51 @@ fn a_build_that_syncs_a_new_table_reads_the_log_again() {
 }
 
 #[test]
-fn a_row_that_does_not_merge_keeps_last_seq() {
+fn a_row_that_never_merges_is_set_aside_and_the_page_goes_on() {
     let tablet = Store::open_in_memory().unwrap();
     tablet.set_last_seq(7).unwrap();
     let phone = Store::open_in_memory().unwrap();
     phone.put_setting("sound", &2u32).unwrap();
+    phone.put_setting("daily_new", &20u32).unwrap();
     let mut ops = relay(&phone, 8);
-    // A payload this build can't store (`value` is NOT NULL).
+    // A payload this build can't store (`value` is NOT NULL), then one
+    // with the wrong type for a STRICT column.
+    let mut typed = ops[1].clone();
     if let Some(Value::Object(row)) = &mut ops[0].op.payload {
         row.insert("value".into(), Value::Null);
     }
+    typed.seq = 10;
+    typed.op.id.push_str("-typed");
+    if let Some(Value::Object(row)) = &mut typed.op.payload {
+        row.insert("key".into(), "typed".into());
+        row.insert("hlc_wall".into(), "soon".into());
+    }
+    ops.push(typed.clone());
+    let changed = tablet.apply_remote(&ops, 10).unwrap();
+    assert!(changed.contains("settings"));
+    assert_eq!(tablet.setting::<u32>("daily_new"), Some(20));
+    assert_eq!(tablet.setting::<u32>("sound"), None);
+    assert_eq!(tablet.last_seq(), 10);
+    let mut skipped = vec![ops[0].op.id.clone(), typed.op.id.clone()];
+    skipped.sort();
+    assert_eq!(tablet.skipped_remote().unwrap(), skipped);
+}
+
+#[test]
+fn a_page_that_fails_for_another_reason_keeps_last_seq() {
+    let tablet = Store::open_in_memory().unwrap();
+    tablet.set_last_seq(7).unwrap();
+    let phone = Store::open_in_memory().unwrap();
+    phone.put_setting("sound", &2u32).unwrap();
+    let ops = relay(&phone, 8);
+    // Can't write right now: nothing is set aside, the page comes again.
+    tablet.set_read_only(true);
     assert!(tablet.apply_remote(&ops, 8).is_err());
+    tablet.set_read_only(false);
     assert_eq!(tablet.last_seq(), 7);
+    assert!(tablet.skipped_remote().unwrap().is_empty());
+    tablet.apply_remote(&ops, 8).unwrap();
+    assert_eq!(tablet.setting::<u32>("sound"), Some(2));
 }
 
 fn tagged(item: &str, at_ms: i64) -> ReviewEvent {

@@ -204,13 +204,30 @@ impl Store {
                             [&op.row_id],
                         )? > 0
                     }
-                    // A row that won't merge stops the page: `last_seq` stays put
-                    // and the page is fetched again on the next connection (#21).
-                    (_, Some(Value::Object(row))) => {
-                        merge_row(&tx, &op.table, target, row).inspect_err(|e| {
-                            crate::diag::report!("sync: op {} on {} did not merge: {e}", op.id, op.table)
-                        })?
-                    }
+                    (_, Some(Value::Object(row))) => match merge_row(&tx, &op.table, target, row) {
+                        Ok(applied) => applied,
+                        // A row this build can never store (a NOT NULL value
+                        // missing, a wrong type) is set aside and the page goes
+                        // on. Stopping on it kept `last_seq` put, so every
+                        // connection fetched the same page and failed again:
+                        // nothing after it ever arrived (#21).
+                        Err(e) if never_merges(&e) => {
+                            crate::diag::report!(
+                                "sync: op {} on {} skipped, it can't merge: {e}",
+                                op.id,
+                                op.table
+                            );
+                            set_aside(&tx, op, &e)?;
+                            continue;
+                        }
+                        // Anything else (busy, disk full, I/O) may pass: the
+                        // whole page waits and comes again on the next
+                        // connection.
+                        Err(e) => {
+                            crate::diag::report!("sync: op {} on {} did not merge: {e}", op.id, op.table);
+                            return Err(e.into());
+                        }
+                    },
                     _ => false,
                 };
                 if applied {
@@ -385,12 +402,52 @@ impl Store {
         Ok(())
     }
 
+    /// Ids of remote ops set aside because they can't merge.
+    #[cfg(test)]
+    pub fn skipped_remote(&self) -> Result<Vec<String>> {
+        let conn = self.conn.lock().unwrap();
+        let mut stmt =
+            conn.prepare("SELECT substr(key, ?2) FROM meta WHERE substr(key, 1, ?3) = ?1 ORDER BY key")?;
+        let n = SKIPPED_PREFIX.len() as i64;
+        let ids = stmt.query_map(params![SKIPPED_PREFIX, n + 1, n], |r| r.get(0))?;
+        Ok(ids.collect::<rusqlite::Result<_>>()?)
+    }
+
     /// Forgets the account's log position: the next sign-in reads it all
     /// again (merging is idempotent, so nothing doubles).
     pub fn reset_sync(&self) -> Result<()> {
         forget_position(&self.conn.lock().unwrap())?;
         Ok(())
     }
+}
+
+/// `meta` keys of remote ops set aside because they can't merge, with the op
+/// and the reason: kept for diagnostics and a later build.
+const SKIPPED_PREFIX: &str = "sync.skipped.";
+/// At most this many are kept; later ones are only reported.
+const SKIPPED_KEEP: i64 = 100;
+
+/// Whether an op's row failed on its own data, so it fails the same way on
+/// every try: a constraint (NOT NULL, CHECK, a STRICT column's type) or a
+/// value SQLite can't take. Busy, locked, full or I/O errors may pass.
+fn never_merges(e: &rusqlite::Error) -> bool {
+    use rusqlite::ErrorCode as C;
+    matches!(e, rusqlite::Error::ToSqlConversionFailure(_))
+        || matches!(e.sqlite_error_code(), Some(C::ConstraintViolation | C::TypeMismatch | C::TooBig))
+}
+
+/// Keeps a remote op that can't merge in `meta`, up to [`SKIPPED_KEEP`].
+fn set_aside(conn: &Connection, op: &Op, e: &rusqlite::Error) -> rusqlite::Result<()> {
+    let kept: i64 = conn.query_row(
+        "SELECT COUNT(*) FROM meta WHERE substr(key, 1, length(?1)) = ?1",
+        [SKIPPED_PREFIX],
+        |r| r.get(0),
+    )?;
+    if kept >= SKIPPED_KEEP {
+        return Ok(());
+    }
+    let value = serde_json::json!({ "op": op, "error": e.to_string() });
+    meta_set(conn, &format!("{SKIPPED_PREFIX}{}", op.id), &value.to_string())
 }
 
 /// Forgets how far this device has read the log, so the next hello asks for
