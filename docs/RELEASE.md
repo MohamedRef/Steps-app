@@ -136,11 +136,9 @@ other and keeps the data.
 2. Nothing to bump: the Release workflow works out the version
    (`scripts/version.sh release`). Before you press Release, on the
    commit of `main` it will build (#341, #342):
-   - **Nightly checks** and **Mac** are best green
-     (their nightly schedules usually have run them). Since 2026-11-26 (Mohamed: one
-     release flow for Batna, Kabar and Steps) the Release only warns when
-     Nightly checks or Mac has no green run on the commit; it builds and
-     checks both platforms itself.
+   - Nothing has to be green first: **Nightly checks** and **Mac** run by
+     hand only since 2026-12-30 (Mohamed turned the nightly off), and the
+     Release builds and checks both platforms itself.
    - Optional: **Release with "Dry run" ticked** builds, signs and checks
      the APK and Steps.app exactly as the real run does and publishes
      nothing, so a Mac signing problem shows up before a version number is

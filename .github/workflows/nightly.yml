@@ -1,13 +1,12 @@
 name: Nightly checks
 
-# The slow and platform checks, nightly and by hand only, never per pull
-# request (Mohamed, 2026-11-04; they moved here from ci.yml): Android arm64,
-# web and Worker compiles, the Worker end-to-end test and the 90% coverage
-# gate, and the content counts quoted in README.md and docs/HANDBOOK.md.
-# Run one now: Actions › Nightly checks › Run workflow.
+# The slow and platform checks, never per pull request (Mohamed, 2026-11-04;
+# they moved here from ci.yml): Android arm64, web and Worker compiles, the
+# Worker end-to-end test and the 90% coverage gate, and the content counts
+# quoted in README.md and docs/HANDBOOK.md. By hand only since Mohamed
+# turned the nightly schedule off (2026-12-30): Actions › Nightly checks ›
+# Run workflow.
 on:
-  schedule:
-    - cron: "9 3 * * *"
   workflow_dispatch:
 
 # A started run finishes; a newer one waits for it.
